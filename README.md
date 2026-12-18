@@ -43,6 +43,7 @@ npm run db:deploy --prefix backend
 | --- | --- | --- |
 | `.env` | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT` | параметри контейнера PostgreSQL |
 | `backend/.env` | `PORT` | порт backend, типово `3000` |
+| `backend/.env` | `APP_ORIGIN` | адреса frontend, типово `http://localhost:5173`; запити, що змінюють стан, з інших адрес відхиляються |
 | `backend/.env` | `DATABASE_URL` | підключення до БД, обов'язкова |
 | `backend/.env` | `TEST_DATABASE_URL` | окрема БД для `test:db`, назва має закінчуватися на `_test` |
 | `frontend/.env` | `BACKEND_URL` | адреса backend для dev-проксі, типово `http://localhost:3000` |
@@ -77,6 +78,14 @@ npm run db:migrate --prefix backend
 CHECK-обмеження Prisma не підтримує, їх дописують у SQL-файл міграції вручну.
 
 `docker compose down` зупиняє PostgreSQL і зберігає дані; `docker compose down -v` видаляє їх безповоротно.
+
+## Адміністратор
+
+Реєстрація завжди створює звичайного користувача. Адміністратора створює лише команда, яка запитає пароль (від 8 символів):
+
+```powershell
+npm run admin:create --prefix backend -- admin@example.com
+```
 
 ## Імпорт даних
 

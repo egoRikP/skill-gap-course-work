@@ -1,6 +1,15 @@
 import express from 'express';
+import { authRoutes } from './auth/routes.js';
+import type { PrismaClient } from './generated/prisma/client.js';
+import { checkOrigin, handleError, notFound } from './http.js';
 
-export function createApp() {
+export interface AppDeps {
+  prisma: PrismaClient;
+  /** Адреса frontend, наприклад http://localhost:5173. */
+  appOrigin: string;
+}
+
+export function createApp(deps: AppDeps) {
   const app = express();
   app.disable('x-powered-by');
 
@@ -8,9 +17,11 @@ export function createApp() {
     res.json({ status: 'ok' });
   });
 
-  app.use((_req, res) => {
-    res.status(404).json({ error: 'Not found' });
-  });
+  app.use(checkOrigin(deps.appOrigin));
+  app.use(express.json());
+  app.use('/api/auth', authRoutes(deps));
 
+  app.use(notFound);
+  app.use(handleError);
   return app;
 }

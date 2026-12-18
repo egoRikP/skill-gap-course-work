@@ -1,8 +1,6 @@
-export interface ImportIssue {
-  /** Місце у файлі, наприклад topics[2].skill; порожнє — файл загалом. */
-  path: string;
-  message: string;
-}
+import type { ValidationIssue } from '../validation.js';
+
+export type ImportIssue = ValidationIssue;
 
 /** Пакет відхилено повністю; issues містить усі знайдені проблеми. */
 export class ImportError extends Error {

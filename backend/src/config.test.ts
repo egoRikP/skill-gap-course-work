@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { parsePort, requireEnv } from './config.js';
+import { parseAppOrigin, parsePort, requireEnv } from './config.js';
 
 describe('parsePort', () => {
   it('використовує 3000, якщо PORT не задано', () => {
@@ -28,4 +28,21 @@ describe('requireEnv', () => {
     vi.stubEnv('SOME_VAR', ' ');
     expect(() => requireEnv('SOME_VAR')).toThrow('SOME_VAR');
   });
+});
+
+describe('parseAppOrigin', () => {
+  it('має типове значення для розробки', () => {
+    expect(parseAppOrigin(undefined)).toBe('http://localhost:5173');
+  });
+
+  it('приймає адресу без шляху', () => {
+    expect(parseAppOrigin('https://example.com')).toBe('https://example.com');
+  });
+
+  it.each(['example.com', 'https://example.com/', 'https://example.com/app', 'ftp://example.com'])(
+    'відхиляє "%s"',
+    (value) => {
+      expect(() => parseAppOrigin(value)).toThrow('APP_ORIGIN');
+    },
+  );
 });
