@@ -1,8 +1,6 @@
-import { z } from 'zod';
 import { Level, LevelSource } from '../generated/prisma/enums.js';
+import { toIssues, z } from '../validation.js';
 import { ImportError } from './errors.js';
-
-z.config(z.locales.uk());
 
 const key = z
   .string()
@@ -65,12 +63,7 @@ export function parsePackage<T extends z.ZodType>(schema: T, input: unknown): z.
   const result = schema.safeParse(input);
   if (result.success) return result.data;
 
-  throw new ImportError(
-    result.error.issues.map((issue) => ({
-      path: formatPath(issue.path),
-      message: issue.message,
-    })),
-  );
+  throw new ImportError(toIssues(result.error));
 }
 
 export function parseJson(source: string): unknown {
@@ -79,11 +72,4 @@ export function parseJson(source: string): unknown {
   } catch (error) {
     throw new ImportError([{ path: '', message: `Некоректний JSON: ${(error as Error).message}` }]);
   }
-}
-
-function formatPath(path: PropertyKey[]): string {
-  return path.reduce<string>((result, part) => {
-    if (typeof part === 'number') return `${result}[${part}]`;
-    return result ? `${result}.${String(part)}` : String(part);
-  }, '');
 }
