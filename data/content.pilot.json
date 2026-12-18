@@ -1,5 +1,5 @@
 {
-  "professions": [{ "key": "frontend", "name": "Frontend" }],
+  "professions": [{ "key": "frontend-pilot", "name": "Frontend (пілот)" }],
   "skills": [
     { "key": "html", "name": "HTML" },
     { "key": "css", "name": "CSS" }
@@ -10,7 +10,7 @@
   ],
   "profiles": [
     {
-      "profession": "frontend",
+      "profession": "frontend-pilot",
       "level": "TRAINEE",
       "skills": [
         { "skill": "html", "expertWeight": 0.9 },

@@ -52,7 +52,7 @@ describe('KAN-13: каталог Frontend', () => {
   it('пілотні HTML і CSS утворюють замкнену двотемну пару', () => {
     expect(validateContent(pilotContent, emptyState)).toEqual([]);
     expect(pilotContent.profiles.map(({ profession, level }) => `${profession}/${level}`)).toEqual([
-      'frontend/TRAINEE',
+      'frontend-pilot/TRAINEE',
     ]);
     const pilot = new Set(pilotContent.profiles[0]!.topics.map(({ topic }) => topic));
     expect(pilot).toEqual(new Set(['html-basics', 'css-basics']));
@@ -60,10 +60,17 @@ describe('KAN-13: каталог Frontend', () => {
       expect(content.topics.find(({ key }) => key === topic.key)).toEqual(topic);
       expect(topic.prerequisites.every((prerequisite) => pilot.has(prerequisite))).toBe(true);
     }
+    const trainee = content.profiles.find(({ level }) => level === 'TRAINEE')!;
     for (const requirement of pilotContent.profiles[0]!.topics) {
-      expect(content.profiles[0]!.topics.find(({ topic }) => topic === requirement.topic)).toEqual(
+      expect(trainee.topics.find(({ topic }) => topic === requirement.topic)).toEqual(
         requirement,
       );
     }
+  });
+
+  it('пілот не перезаписує професії та профілі основного каталогу', () => {
+    const professions = new Set(content.professions.map(({ key }) => key));
+    expect(pilotContent.professions.some(({ key }) => professions.has(key))).toBe(false);
+    expect(pilotContent.profiles.some(({ profession }) => professions.has(profession))).toBe(false);
   });
 });
