@@ -5,40 +5,53 @@
 ## Структура
 
 - `frontend/` — React, TypeScript, Vite, Tailwind CSS
-- `backend/` — Node.js, Express, TypeScript
+- `backend/` — Node.js, Express, TypeScript, Prisma
 - `data/` — підготовлені JSON-дані
 - `scripts/` — допоміжні скрипти
 
 ## Вимоги
 
-Node.js 22.12 або новіший та npm.
+Node.js 22.12 або новіший, npm та Docker з Docker Compose.
 
 ## Встановлення
 
 Команди виконуються з кореня репозиторію.
+
+1. Створіть файли змінних середовища:
+
+```powershell
+Copy-Item .env.example .env
+Copy-Item backend/.env.example backend/.env
+Copy-Item frontend/.env.example frontend/.env
+```
+
+2. Встановіть пакети:
 
 ```powershell
 npm ci --prefix backend
 npm ci --prefix frontend
 ```
 
-Змінні середовища (необов'язково, є типові значення):
+3. Запустіть PostgreSQL і застосуйте міграції:
 
 ```powershell
-Copy-Item backend/.env.example backend/.env
-Copy-Item frontend/.env.example frontend/.env
+docker compose up -d --wait
+npm run db:deploy --prefix backend
 ```
 
-| Файл | Змінна | Призначення | Типове значення |
-| --- | --- | --- | --- |
-| `backend/.env` | `PORT` | порт backend | `3000` |
-| `frontend/.env` | `BACKEND_URL` | адреса backend для dev-проксі | `http://localhost:3000` |
+| Файл | Змінна | Призначення |
+| --- | --- | --- |
+| `.env` | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT` | параметри контейнера PostgreSQL |
+| `backend/.env` | `PORT` | порт backend, типово `3000` |
+| `backend/.env` | `DATABASE_URL` | підключення до БД, обов'язкова |
+| `backend/.env` | `TEST_DATABASE_URL` | окрема БД для `test:db`, назва має закінчуватися на `_test` |
+| `frontend/.env` | `BACKEND_URL` | адреса backend для dev-проксі, типово `http://localhost:3000` |
 
-Якщо змінюєте `PORT`, змініть і `BACKEND_URL`. Файли `.env` не додаються до Git.
+Значення `POSTGRES_*` мають збігатися з `DATABASE_URL` і `TEST_DATABASE_URL`, а `PORT` — з `BACKEND_URL`. Файли `.env` не додаються до Git.
 
 ## Запуск для розробки
 
-У двох окремих терміналах:
+PostgreSQL має бути запущений (`docker compose up -d --wait`). У двох окремих терміналах:
 
 ```powershell
 npm run dev --prefix backend
@@ -50,6 +63,20 @@ npm run dev --prefix frontend
 
 Відкрийте <http://localhost:5173>: сторінка має показати «Сервер доступний».
 Перевірка API напряму: <http://localhost:3000/api/health>.
+
+## База даних
+
+Схема — `backend/prisma/schema.prisma`, міграції — `backend/prisma/migrations/`.
+
+Після зміни схеми створіть і застосуйте нову міграцію:
+
+```powershell
+npm run db:migrate --prefix backend
+```
+
+CHECK-обмеження Prisma не підтримує, їх дописують у SQL-файл міграції вручну.
+
+`docker compose down` зупиняє PostgreSQL і зберігає дані; `docker compose down -v` видаляє їх безповоротно.
 
 ## Збірка
 
@@ -66,6 +93,9 @@ npm run build --prefix frontend
 npm run typecheck --prefix backend
 npm run lint --prefix backend
 npm test --prefix backend
+npm run test:db --prefix backend
 npm run typecheck --prefix frontend
 npm run lint --prefix frontend
 ```
+
+`test:db` потребує запущеного PostgreSQL; тестову БД команда створює сама й очищує під час тестів.
