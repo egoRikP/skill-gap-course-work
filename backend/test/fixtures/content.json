@@ -1,0 +1,27 @@
+{
+  "professions": [{ "key": "frontend", "name": "Frontend" }],
+  "skills": [
+    { "key": "html", "name": "HTML" },
+    { "key": "javascript", "name": "JavaScript" }
+  ],
+  "topics": [
+    { "key": "js-dom", "name": "DOM", "skill": "javascript", "prerequisites": ["html-basics", "js-basics"] },
+    { "key": "html-basics", "name": "Основи HTML", "skill": "html", "prerequisites": [] },
+    { "key": "js-basics", "name": "Основи JavaScript", "skill": "javascript", "prerequisites": [] }
+  ],
+  "profiles": [
+    {
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "skills": [
+        { "skill": "html", "expertWeight": 0.8 },
+        { "skill": "javascript", "expertWeight": 1 }
+      ],
+      "topics": [
+        { "topic": "html-basics", "requiredLevel": 4, "isBase": true },
+        { "topic": "js-basics", "requiredLevel": 4, "isBase": true },
+        { "topic": "js-dom", "requiredLevel": 3, "isBase": false }
+      ]
+    }
+  ]
+}

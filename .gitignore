@@ -13,3 +13,6 @@ coverage/
 .vscode/
 .idea/
 .claude/settings.local.json
+
+# Згенерований Prisma Client
+backend/src/generated/

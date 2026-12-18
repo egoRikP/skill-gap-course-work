@@ -1,0 +1,156 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// CHECK-обмеження (діапазони E і R, рівень вакансії, самопосилання тем)
+// Prisma не описує: вони задані в SQL першої міграції.
+
+enum Level {
+  TRAINEE
+  JUNIOR
+
+  @@map("level")
+}
+
+enum ProfileStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+
+  @@map("profile_status")
+}
+
+enum LevelSource {
+  EXPLICIT
+  INFERRED
+  UNKNOWN
+
+  @@map("level_source")
+}
+
+model Profession {
+  id        Int                 @id @default(autoincrement())
+  key       String              @unique
+  name      String
+  profiles  ProfessionProfile[]
+  vacancies Vacancy[]
+
+  @@map("professions")
+}
+
+model ProfessionProfile {
+  id           Int            @id @default(autoincrement())
+  professionId Int            @map("profession_id")
+  level        Level
+  status       ProfileStatus  @default(DRAFT)
+  profession   Profession     @relation(fields: [professionId], references: [id], onDelete: Restrict)
+  skills       ProfileSkill[]
+  topics       ProfileTopic[]
+
+  @@unique([professionId, level])
+  @@map("profession_profiles")
+}
+
+model Skill {
+  id        Int            @id @default(autoincrement())
+  key       String         @unique
+  name      String
+  topics    Topic[]
+  profiles  ProfileSkill[]
+  vacancies VacancySkill[]
+
+  @@map("skills")
+}
+
+model Topic {
+  id            Int               @id @default(autoincrement())
+  key           String            @unique
+  name          String
+  skillId       Int               @map("skill_id")
+  skill         Skill             @relation(fields: [skillId], references: [id], onDelete: Restrict)
+  profiles      ProfileTopic[]
+  prerequisites TopicDependency[] @relation("dependent")
+  dependents    TopicDependency[] @relation("prerequisite")
+
+  @@index([skillId])
+  @@map("topics")
+}
+
+model ProfileSkill {
+  profileId    Int               @map("profile_id")
+  skillId      Int               @map("skill_id")
+  /// Експертна вага E, (0; 1]
+  expertWeight Float             @map("expert_weight")
+  profile      ProfessionProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  skill        Skill             @relation(fields: [skillId], references: [id], onDelete: Restrict)
+
+  @@id([profileId, skillId])
+  @@index([skillId])
+  @@map("profile_skills")
+}
+
+/// Усі теми профілю є обов'язковими.
+model ProfileTopic {
+  profileId     Int               @map("profile_id")
+  topicId       Int               @map("topic_id")
+  /// Вимога R, 1–5
+  requiredLevel Int               @map("required_level") @db.SmallInt
+  /// Базова діагностична тема (ALG-02), не більше 4 на профіль
+  isBase        Boolean           @default(false) @map("is_base")
+  profile       ProfessionProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  topic         Topic             @relation(fields: [topicId], references: [id], onDelete: Restrict)
+
+  @@id([profileId, topicId])
+  @@index([topicId])
+  @@map("profile_topics")
+}
+
+/// Ребро prerequisite → topic, спільне для всіх профілів.
+model TopicDependency {
+  prerequisiteId Int   @map("prerequisite_id")
+  topicId        Int   @map("topic_id")
+  prerequisite   Topic @relation("prerequisite", fields: [prerequisiteId], references: [id], onDelete: Restrict)
+  topic          Topic @relation("dependent", fields: [topicId], references: [id], onDelete: Restrict)
+
+  @@id([prerequisiteId, topicId])
+  @@index([topicId])
+  @@map("topic_dependencies")
+}
+
+model Vacancy {
+  id              Int            @id @default(autoincrement())
+  source          String
+  externalId      String         @map("external_id")
+  title           String
+  professionId    Int            @map("profession_id")
+  /// null лише тоді, коли levelSource = UNKNOWN
+  level           Level?
+  levelSource     LevelSource    @map("level_source")
+  publishedAt     DateTime?      @map("published_at") @db.Date
+  /// Навички успішно опрацьовано; лише такі вакансії входять до N
+  skillsProcessed Boolean        @map("skills_processed")
+  profession      Profession     @relation(fields: [professionId], references: [id], onDelete: Restrict)
+  skills          VacancySkill[]
+
+  @@unique([source, externalId])
+  @@index([professionId, level])
+  @@map("vacancies")
+}
+
+model VacancySkill {
+  vacancyId Int     @map("vacancy_id")
+  skillId   Int     @map("skill_id")
+  vacancy   Vacancy @relation(fields: [vacancyId], references: [id], onDelete: Cascade)
+  skill     Skill   @relation(fields: [skillId], references: [id], onDelete: Restrict)
+
+  @@id([vacancyId, skillId])
+  @@index([skillId])
+  @@map("vacancy_skills")
+}

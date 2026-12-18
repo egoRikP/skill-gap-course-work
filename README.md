@@ -5,40 +5,53 @@
 ## Структура
 
 - `frontend/` — React, TypeScript, Vite, Tailwind CSS
-- `backend/` — Node.js, Express, TypeScript
+- `backend/` — Node.js, Express, TypeScript, Prisma
 - `data/` — підготовлені JSON-дані
 - `scripts/` — допоміжні скрипти
 
 ## Вимоги
 
-Node.js 22.12 або новіший та npm.
+Node.js 22.12 або новіший, npm та Docker з Docker Compose.
 
 ## Встановлення
 
 Команди виконуються з кореня репозиторію.
+
+1. Створіть файли змінних середовища:
+
+```powershell
+Copy-Item .env.example .env
+Copy-Item backend/.env.example backend/.env
+Copy-Item frontend/.env.example frontend/.env
+```
+
+2. Встановіть пакети:
 
 ```powershell
 npm ci --prefix backend
 npm ci --prefix frontend
 ```
 
-Змінні середовища (необов'язково, є типові значення):
+3. Запустіть PostgreSQL і застосуйте міграції:
 
 ```powershell
-Copy-Item backend/.env.example backend/.env
-Copy-Item frontend/.env.example frontend/.env
+docker compose up -d --wait
+npm run db:deploy --prefix backend
 ```
 
-| Файл | Змінна | Призначення | Типове значення |
-| --- | --- | --- | --- |
-| `backend/.env` | `PORT` | порт backend | `3000` |
-| `frontend/.env` | `BACKEND_URL` | адреса backend для dev-проксі | `http://localhost:3000` |
+| Файл | Змінна | Призначення |
+| --- | --- | --- |
+| `.env` | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT` | параметри контейнера PostgreSQL |
+| `backend/.env` | `PORT` | порт backend, типово `3000` |
+| `backend/.env` | `DATABASE_URL` | підключення до БД, обов'язкова |
+| `backend/.env` | `TEST_DATABASE_URL` | окрема БД для `test:db`, назва має закінчуватися на `_test` |
+| `frontend/.env` | `BACKEND_URL` | адреса backend для dev-проксі, типово `http://localhost:3000` |
 
-Якщо змінюєте `PORT`, змініть і `BACKEND_URL`. Файли `.env` не додаються до Git.
+Значення `POSTGRES_*` мають збігатися з `DATABASE_URL` і `TEST_DATABASE_URL`, а `PORT` — з `BACKEND_URL`. Файли `.env` не додаються до Git.
 
 ## Запуск для розробки
 
-У двох окремих терміналах:
+PostgreSQL має бути запущений (`docker compose up -d --wait`). У двох окремих терміналах:
 
 ```powershell
 npm run dev --prefix backend
@@ -51,6 +64,36 @@ npm run dev --prefix frontend
 Відкрийте <http://localhost:5173>: сторінка має показати «Сервер доступний».
 Перевірка API напряму: <http://localhost:3000/api/health>.
 
+## База даних
+
+Схема — `backend/prisma/schema.prisma`, міграції — `backend/prisma/migrations/`.
+
+Після зміни схеми створіть і застосуйте нову міграцію:
+
+```powershell
+npm run db:migrate --prefix backend
+```
+
+CHECK-обмеження Prisma не підтримує, їх дописують у SQL-файл міграції вручну.
+
+`docker compose down` зупиняє PostgreSQL і зберігає дані; `docker compose down -v` видаляє їх безповоротно.
+
+## Імпорт даних
+
+Шлях до файлу — відносно директорії, з якої запущено команду. Спершу імпортують каталог, потім вакансії:
+
+```powershell
+npm run import:content --prefix backend -- data/content.json
+npm run import:vacancies --prefix backend -- data/vacancies.json
+```
+
+Приклади форматів — у `backend/test/fixtures/`, повний опис полів — у `backend/src/import/schemas.ts`.
+
+- Файл імпортується однією транзакцією: якщо є хоча б одна помилка, дані не змінюються, а команда виводить усі знайдені помилки.
+- Записи зіставляються за `key`, профілі — за професією та рівнем, вакансії — за `source` і `externalId`. Повторний імпорт не створює дублікатів.
+- Записи, яких немає у файлі, не видаляються. Якщо запис є у файлі, його вкладені списки (передумови теми, вимоги профілю, навички вакансії) вважаються повними й замінюють попередні.
+- Нові профілі мають стан Draft. Пакет, що змінює вимоги, ваги чи залежності профілю в стані Published або Archived, відхиляється.
+
 ## Збірка
 
 ```powershell
@@ -62,10 +105,24 @@ npm run build --prefix frontend
 
 ## Перевірки
 
+Усі перевірки перед Pull Request (потрібен запущений PostgreSQL):
+
 ```powershell
-npm run typecheck --prefix backend
-npm run lint --prefix backend
-npm test --prefix backend
-npm run typecheck --prefix frontend
-npm run lint --prefix frontend
+npm run check --prefix backend
+npm run check --prefix frontend
 ```
+
+`check` послідовно виконує `typecheck`, `lint`, тести (лише backend) і `build`; кожну команду можна запустити й окремо.
+
+Ті самі перевірки виконує GitHub Actions (`.github/workflows/ci.yml`) для кожного Pull Request до `main` і кожного push до `main`. Тести з БД у CI працюють із тимчасовим PostgreSQL.
+
+### Тести backend
+
+| Команда | Що запускає |
+| --- | --- |
+| `npm test --prefix backend` | модульні тести та API без БД (`backend/src/`) |
+| `npm run test:watch --prefix backend` | ті самі тести з перезапуском після змін |
+| `npm run test:db --prefix backend` | інтеграційні тести з БД (`backend/test/`) |
+| `npm run test:all --prefix backend` | усі тести |
+
+Тести з БД потребують запущеного PostgreSQL. Вони працюють лише з окремою БД із `TEST_DATABASE_URL`: команда сама створює її, застосовує міграції та очищує дані. Якщо назва БД не закінчується на `_test`, тести не запустяться.

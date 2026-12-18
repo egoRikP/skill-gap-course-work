@@ -9,3 +9,9 @@ export function parsePort(value: string | undefined): number {
   }
   return port;
 }
+
+export function requireEnv(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) throw new Error(`Не задано змінну середовища ${name} (див. .env.example)`);
+  return value;
+}
