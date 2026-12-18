@@ -1,0 +1,25 @@
+{
+  "professions": [{ "key": "frontend", "name": "Frontend" }],
+  "skills": [
+    { "key": "html", "name": "HTML" },
+    { "key": "css", "name": "CSS" }
+  ],
+  "topics": [
+    { "key": "html-basics", "name": "Основи HTML", "skill": "html", "prerequisites": [] },
+    { "key": "css-basics", "name": "Основи CSS", "skill": "css", "prerequisites": ["html-basics"] }
+  ],
+  "profiles": [
+    {
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "skills": [
+        { "skill": "html", "expertWeight": 0.9 },
+        { "skill": "css", "expertWeight": 0.9 }
+      ],
+      "topics": [
+        { "topic": "html-basics", "requiredLevel": 2, "isBase": true },
+        { "topic": "css-basics", "requiredLevel": 2, "isBase": true }
+      ]
+    }
+  ]
+}
