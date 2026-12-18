@@ -2,7 +2,7 @@
   "html": ["(?<![\\w])html(?:5)?(?![\\w])"],
   "css": ["(?<![\\w])css(?:3)?(?![\\w])", "(?<![\\w])(?:scss|sass)(?![\\w])"],
   "javascript": ["(?<![\\w])java[ -]?script(?![\\w])", "(?<![\\w.])js(?![\\w])", "(?<![\\w])(?:ecmascript|es6)(?![\\w])"],
-  "react": ["(?<![\\w])(?:(?-i:React)(?:\\.?js)?|(?-i:react)(?:\\.?js))(?![\\w-])(?![ -]*native)"],
-  "git": ["(?<![\\w])git(?:lab)?(?![\\w])"],
-  "typescript": ["(?<![\\w])type[ -]?script(?![\\w])"]
+  "react": ["(?<![\\w])(?:(?-i:React|REACT)(?:\\.?js)?|(?-i:react)\\.?js)(?![\\w-])(?![ -]*native)", "(?:[,/•]|\\s-|\\b(?:in|with))\\s*(?-i:react)(?![\\w-])(?![ -]*native)"],
+  "git": ["(?<![\\w])git(?![\\w])"],
+  "typescript": ["(?<![\\w])type[ -]?script(?![\\w])", "(?<![\\w.])(?-i:TS)(?![\\w])"]
 }

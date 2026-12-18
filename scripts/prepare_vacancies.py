@@ -19,17 +19,31 @@ FRONTEND = re.compile(r"front[\s-]?end", re.IGNORECASE)
 FRAMEWORK_ROLE = re.compile(r"\b(?:react(?:\.?js)?|vue(?:\.?js)?|angular)\b", re.IGNORECASE)
 DEVELOPER = re.compile(r"\b(?:developer|engineer)\b", re.IGNORECASE)
 NON_FRONTEND = re.compile(
-    r"\b(?:full[\s-]?stack|back[\s-]?end|node\.?js|python|django|php|laravel|ruby|rails|java|react[\s-]?native|android|ios|mobile|growth|consultant|support|webflow|no[\s-]?code)\b|\.net\b",
+    r"\b(?:full[\s-]?stack|back[\s-]?end|node\.?js|python|django|php|laravel|ruby|rails|java|react[\s-]?native|android|ios|mobile|growth|consultant|support|webflow|no[\s-]?code|qa)\b|\.net\b",
     re.IGNORECASE,
 )
 DESIGN_ROLE = re.compile(r"\b(?:design|designer|ux)\b", re.IGNORECASE)
 TRAINEE = re.compile(r"\b(?:trainee|intern(?:ship)?)\b", re.IGNORECASE)
 JUNIOR = re.compile(r"\b(?:junior|jr\.?)\b", re.IGNORECASE)
 SENIOR = re.compile(
-    r"\b(?:middle|mid[\s-]?level|senior|sr\.?|lead|principal|staff)\b",
+    r"\b(?:middle|mid(?:[\s-]?level)?|intermediate|senior|sr\.?|lead|principal|staff)\b",
     re.IGNORECASE,
 )
-YEARS = re.compile(r"\b([1-9])\s*\+?\s*(?:years?|yrs?)\b", re.IGNORECASE)
+# The lower bound of "1.5+ years", "0,5 year" or "1-3 years"; two-digit values are company ages.
+YEARS = re.compile(
+    r"(?<![\d.,])(\d(?:[.,]\d+)?)[^\S\r\n]*\+?\s*"
+    r"(?:(?<![\r\n])(?:[-–—]|to)[^\S\r\n]*\d+(?:[.,]\d+)?\s*\+?\s*)?(?:years?|yrs?)\b",
+    re.IGNORECASE,
+)
+# Durations that describe the company, product or benefits rather than required experience.
+NOT_EXPERIENCE_BEFORE = re.compile(
+    r"\b(?:every|(?:past|last|next)|students? of|market for(?: (?:more than|over|about|almost))?)\s*$",
+    re.IGNORECASE,
+)
+NOT_EXPERIENCE_AFTER = re.compile(
+    r"^\s*(?:ago\b|old\b|(?:\w+\s+){0,2}(?:on|in) (?:the|this) (?:\w+ )?market\b)",
+    re.IGNORECASE,
+)
 SENIOR_ROLE_IN_DESCRIPTION = re.compile(
     r"\b(?:senior|principal|lead|staff|middle)\s+"
     r"(?:front[\s-]?end|react|angular|vue|software)\s+"
@@ -74,7 +88,12 @@ def classify_level(title: str, experience: str) -> tuple[str | None, str]:
 
 
 def conflicts_with_description(level: str, level_source: str, description: str) -> bool:
-    years = [int(match.group(1)) for match in YEARS.finditer(description)]
+    years = [
+        float(match.group(1).replace(",", "."))
+        for match in YEARS.finditer(description)
+        if not NOT_EXPERIENCE_BEFORE.search(description[: match.start()][-60:])
+        and not NOT_EXPERIENCE_AFTER.search(description[match.end() :][:60])
+    ]
     if not years:
         return False
     # Explicit titles have priority, but clearly senior requirements contradict entry-level roles.

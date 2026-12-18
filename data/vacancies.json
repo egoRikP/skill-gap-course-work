@@ -48,6 +48,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "00ddda7e-99c4-512d-ab0a-583545950cb7",
+      "title": "Front-end Developer (React.js)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-04-01",
+      "skills": [
+        "git",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "013cf2ac-13fd-5354-b33c-53205dd8ff2c",
       "title": "Front-end Developer (Platform for managing your financial future)",
       "profession": "frontend",
@@ -68,6 +84,23 @@
       "level": "JUNIOR",
       "levelSource": "INFERRED",
       "publishedAt": "2022-02-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "018e589e-9297-5e2f-88ae-267def633082",
+      "title": "Front-end React.js developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-08-01",
       "skills": [
         "css",
         "git",
@@ -110,6 +143,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "026f69b4-48a8-55fb-a28c-7aabada0088e",
+      "title": "Trainee  Front-end Engineer",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-01-01",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "0295f705-1cf2-5ce6-92b3-b1684a52f5de",
       "title": "Front-end developer (Junior)",
       "profession": "frontend",
@@ -118,7 +166,6 @@
       "publishedAt": "2022-08-01",
       "skills": [
         "css",
-        "git",
         "javascript",
         "react",
         "typescript"
@@ -139,6 +186,23 @@
         "html",
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "041ce113-2136-56bd-b25b-c7f862300bbc",
+      "title": "Front-end developer (Vue.js)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -223,6 +287,37 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "0603797f-f4d3-53fc-abcf-cf574035b2f0",
+      "title": "Strong Junior Front-End Developer (React) for RaccoonDoc Intelligent Document Processing Platform",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-10-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "06335337-1e85-5b50-b255-3948adb7e64e",
+      "title": "Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "css",
+        "git",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "066d5dcb-5c1a-5141-96c3-df2b54e569bd",
       "title": "Junior Angular Developer",
       "profession": "frontend",
@@ -258,6 +353,21 @@
       "skills": [
         "css",
         "html",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "0688d7fa-fa87-5b5c-a46b-fba7d0a1c2f6",
+      "title": "Front-End Developer (React)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "git",
+        "react",
         "typescript"
       ],
       "skillsProcessed": true
@@ -433,6 +543,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "09a90646-e7c6-59a5-963b-20a2fcac80da",
+      "title": "Junior Frontend (Angular) Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "09fa6bf9-0f86-5873-9d86-b92b7709c6b5",
       "title": "Front-End Developer (React)",
       "profession": "frontend",
@@ -527,6 +652,19 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "0adcbb53-2984-545f-96ce-2397d7733886",
+      "title": "Junior Front-End Software Developer в німецьку medtech компанію (JavaScript)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-09-01",
+      "skills": [
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "0b13287a-a32f-57de-a022-271775106691",
       "title": "React.JS, Front-End developer",
       "profession": "frontend",
@@ -537,6 +675,39 @@
         "css",
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "0b152b50-314d-54fd-a1fe-51f424f295ba",
+      "title": "Frontend Vue.js  Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-07-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "0b68abb6-cbc9-5b67-9af0-8c72b284fd55",
+      "title": "Frontend developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-05-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -564,6 +735,19 @@
       "levelSource": "INFERRED",
       "publishedAt": "2020-06-01",
       "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "0bea77a2-5d6b-5e74-90fe-7e8034ec4996",
+      "title": "Front End Developer for Ciklum (Cellebrite)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "react"
+      ],
       "skillsProcessed": true
     },
     {
@@ -939,6 +1123,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "133bbad2-02eb-5c24-ae85-a9ff3811181e",
+      "title": "Front-End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "136ca324-23a1-5de3-8ad2-725db4cbb992",
       "title": "Junior Front End Developer for EFG",
       "profession": "frontend",
@@ -1001,6 +1201,22 @@
         "html",
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "14669ce5-69e9-5af4-a9df-0605f8ba816c",
+      "title": "Junior Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-12-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -1145,6 +1361,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "153256b5-5e18-59a2-96fd-81f5f0b4e9ac",
+      "title": "Junior Front-End Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "15cabe4f-b3a2-5fcf-917d-c13a21a7b6ea",
       "title": "Front-End (Magento)",
       "profession": "frontend",
@@ -1170,7 +1402,6 @@
       "publishedAt": "2023-01-01",
       "skills": [
         "css",
-        "git",
         "html",
         "typescript"
       ],
@@ -1269,6 +1500,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "17895bec-ed9a-5667-8cb1-71b05d8c7bf3",
+      "title": "Strong junior Angular/Ionic developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-11-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "17bc1273-8fc0-55d5-a581-bea18de53cab",
       "title": "Front-End Developer",
       "profession": "frontend",
@@ -1352,6 +1599,23 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "18727653-7afc-5e6b-b45b-9a42960760b7",
+      "title": "Front-End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "1884c08b-6070-5509-a2e2-088dfb0f5a57",
       "title": "Junior React Engineer",
       "profession": "frontend",
@@ -1365,6 +1629,17 @@
         "react",
         "typescript"
       ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "189f6ec2-f1b7-55f5-85be-45e1691d9cc1",
+      "title": "Front End (Angular) Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-07-01",
+      "skills": [],
       "skillsProcessed": true
     },
     {
@@ -1458,6 +1733,23 @@
       "publishedAt": "2023-08-01",
       "skills": [
         "git",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "19fb0cfc-2bb4-5f91-b7cd-80a8c5d85966",
+      "title": "Front End Developer (Vue.js)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
         "javascript"
       ],
       "skillsProcessed": true
@@ -1485,6 +1777,20 @@
         "css",
         "git",
         "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "1a488135-5314-5f4a-be6e-1182e2a95477",
+      "title": "Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "css",
         "javascript"
       ],
       "skillsProcessed": true
@@ -1677,6 +1983,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "1c5739a7-b292-57ab-ad6f-a8e98b89e38c",
+      "title": "Front-end Shopify Theme Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-09-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "1c8a73b3-a13e-5bdd-8802-0681801e0e4b",
       "title": "Junior React Developer",
       "profession": "frontend",
@@ -1697,7 +2019,9 @@
       "level": "JUNIOR",
       "levelSource": "INFERRED",
       "publishedAt": "2021-12-01",
-      "skills": [],
+      "skills": [
+        "react"
+      ],
       "skillsProcessed": true
     },
     {
@@ -1732,12 +2056,45 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "1d3434ea-468e-57a9-bfd5-568ce2e84d10",
+      "title": "React.js Front-End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-08-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "1db495bb-a861-5f51-ad28-ef6a4db2b37f",
       "title": "Strong Junior Frontend Developer",
       "profession": "frontend",
       "level": "JUNIOR",
       "levelSource": "EXPLICIT",
       "publishedAt": "2021-06-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "1dc52230-b38e-509e-a707-8c926b0ce736",
+      "title": "Junior Front-End developer for PMI",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-11-01",
       "skills": [
         "css",
         "git",
@@ -1857,6 +2214,24 @@
         "html",
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "1fd58c0f-ab61-547e-8a41-d10a103eb414",
+      "title": "React.js Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-04-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -2064,6 +2439,20 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "22ab5b35-4ef5-514b-93e1-1e0ca1084e79",
+      "title": "Front-end (React) Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "22b282ca-fee3-5a8b-9678-3da841ec6d9e",
       "title": "Front-end developer (React)",
       "profession": "frontend",
@@ -2174,6 +2563,23 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "24092ff8-98de-502b-baca-062bd718d38e",
+      "title": "Junior Front-End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-04-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "2432e00d-51a1-5f60-93ac-1aca7e924839",
       "title": "Frontend Developer",
       "profession": "frontend",
@@ -2267,7 +2673,6 @@
       "levelSource": "EXPLICIT",
       "publishedAt": "2021-10-01",
       "skills": [
-        "git",
         "javascript",
         "typescript"
       ],
@@ -2415,6 +2820,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "27af8171-1282-5c61-a7ad-eaac42f10ae3",
+      "title": "React Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "css",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "283617e7-82d9-57f6-a798-bd2bdf022a46",
       "title": "Junior Front-end Developer",
       "profession": "frontend",
@@ -2479,6 +2899,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "287eacd6-4595-51cc-b40e-01aeac40657d",
+      "title": "Front End (React.js) Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-01-01",
+      "skills": [
+        "css",
+        "git",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "28e70540-b75c-52be-88e5-905f0ebf9d99",
       "title": "Front-end developer",
       "profession": "frontend",
@@ -2487,6 +2923,23 @@
       "publishedAt": "2023-01-01",
       "skills": [
         "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "28ee6acb-05a1-5b6b-a73e-66d4958e1843",
+      "title": "Junior Front end 3D developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-05-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -2530,7 +2983,6 @@
       "publishedAt": "2022-07-01",
       "skills": [
         "css",
-        "git",
         "html",
         "javascript",
         "typescript"
@@ -2577,6 +3029,24 @@
       "levelSource": "INFERRED",
       "publishedAt": "2022-11-01",
       "skills": [
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2a100568-c21d-59e9-9dd1-937dba3f5067",
+      "title": "Front-end",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
         "react",
         "typescript"
       ],
@@ -2638,7 +3108,8 @@
         "css",
         "html",
         "javascript",
-        "react"
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -2730,6 +3201,34 @@
       "levelSource": "INFERRED",
       "publishedAt": "2022-11-01",
       "skills": [
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2cddb36c-9e18-5580-a972-874a8632e948",
+      "title": "Junior JavaScript Engineer (Node/Angular)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-12-01",
+      "skills": [
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2ce0280d-21c9-57ec-a8bc-fe0f2922ce66",
+      "title": "Junior+ Front End Developer (React)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "css",
+        "html",
         "react"
       ],
       "skillsProcessed": true
@@ -2873,6 +3372,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "2f7c5086-93e4-5aa4-9f3e-067ff2a6acb4",
+      "title": "Vue.js Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-09-01",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "2f860ab6-24f8-5920-ba60-ab37d141bab9",
       "title": "Frontend Developer (Odoo)",
       "profession": "frontend",
@@ -2987,6 +3501,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "30cc6d5c-be6e-5333-8d30-d7bed8d44a06",
+      "title": "Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-10-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "31464fcf-abed-5f1b-8850-d7852e47bdd1",
       "title": "Junior Strong React.JS Engineer",
       "profession": "frontend",
@@ -3034,6 +3564,20 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "32752b26-b320-5294-b727-3cc753ec2387",
+      "title": "Angular developer (product company)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-11-01",
+      "skills": [
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "32793332-a647-56fa-85cc-5796a604f8e5",
       "title": "Junior Front end Developer",
       "profession": "frontend",
@@ -3044,6 +3588,24 @@
         "css",
         "html",
         "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3298feca-691c-576b-99d0-1d0a1513dcfe",
+      "title": "Junior Strong React.js Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -3258,6 +3820,20 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "3533c284-caa0-5154-8c15-ebc7bb5ee46a",
+      "title": "Front-end React.js Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "356f859c-c1aa-5012-b053-4a4c79de054d",
       "title": "Junior Front-end Developer (Angular)",
       "profession": "frontend",
@@ -3330,6 +3906,19 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "382f62e0-cc10-5fdc-9a06-385acde6115f",
+      "title": "Front-End Developer (JavaScript)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-06-01",
+      "skills": [
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "38382669-b462-5730-b877-7ad7d630b0bc",
       "title": "Junior Front-end (Angular) Developer",
       "profession": "frontend",
@@ -3373,6 +3962,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "39106df9-b8ca-510f-8327-3a509868d2f0",
+      "title": "Front-End React.js Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "39215759-ebdb-536a-9236-92d235018ec3",
       "title": "Front-End Engineer",
       "profession": "frontend",
@@ -3381,6 +3986,53 @@
       "publishedAt": "2023-06-01",
       "skills": [
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "39369aee-8db6-5093-8c4c-b7c18fa4f786",
+      "title": "Junior React Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "397b6ba3-c182-5ced-bdb0-e0359fd60570",
+      "title": "Junior JavaScript Developer (Angular)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "css",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3a8d0b6e-0b84-5f52-b9e1-e81d9518c4e7",
+      "title": "Strong Junior front end (с коммерческим опытом 1,5+)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -3610,6 +4262,19 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "3d88c864-7479-5ce2-8e26-cdd245c95a8c",
+      "title": "Junior React Developer IRC143842",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "3dcad4fd-5ef2-5c3f-a7c5-a2353cce50de",
       "title": "Frontend Engineer (Angular)",
       "profession": "frontend",
@@ -3746,6 +4411,20 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "3f62cc59-f827-5e29-872a-a62a38ec6dd3",
+      "title": "Front-end (React) developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "3f9933cf-79b6-5ca7-86db-acdbde30f53e",
       "title": "Strong Junior Front-end Developer",
       "profession": "frontend",
@@ -3825,6 +4504,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "4079f7d6-bb52-585e-877c-2ea8fc93cac3",
+      "title": "Front-End (Angular) Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-02-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "408468b3-9cee-5bde-b963-9e3a2fa387ff",
       "title": "Angular developer",
       "profession": "frontend",
@@ -3849,6 +4544,23 @@
       "skills": [
         "javascript",
         "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "40f9173d-ac43-500b-ad96-bd2b3d59ff6f",
+      "title": "Front-end Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
         "typescript"
       ],
       "skillsProcessed": true
@@ -3918,6 +4630,23 @@
         "javascript",
         "react",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4175a693-0042-5d16-9086-b19ab340f066",
+      "title": "Junior JavaScript (React) Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -4070,6 +4799,20 @@
         "git",
         "html",
         "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "434fbdb2-aa3b-551e-bb1d-c1fb39acaa75",
+      "title": "Front End Developer (React.js)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -4337,6 +5080,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "469dbf25-6420-5787-bcb9-95c4293cff85",
+      "title": "Front-end Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "46a64b0b-20ae-5fdd-a200-95dd1b668024",
       "title": "Junior React Developer",
       "profession": "frontend",
@@ -4348,7 +5107,8 @@
         "git",
         "html",
         "javascript",
-        "react"
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -4381,6 +5141,23 @@
         "git",
         "html",
         "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "470909c5-21d0-552c-ac84-ef7186ada24e",
+      "title": "Frontend Developer (React)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -4562,6 +5339,40 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "498ecd34-81b8-5f93-93f5-548f21b247e1",
+      "title": "Front End React Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-04-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "49a5cde1-c850-5aed-ac6d-a3a7276557da",
+      "title": "Front-end developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "49c3556a-c36e-578c-8664-105af95b9a2d",
       "title": "Front-End Engineer (JS, HTML/CSS)",
       "profession": "frontend",
@@ -4574,6 +5385,17 @@
         "javascript",
         "react"
       ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4a1bd179-78b8-5f8e-a686-7cfe07dab670",
+      "title": "Trainee Angular Developer",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-12-01",
+      "skills": [],
       "skillsProcessed": true
     },
     {
@@ -4664,7 +5486,6 @@
       "publishedAt": "2022-01-01",
       "skills": [
         "css",
-        "git",
         "html",
         "javascript",
         "typescript"
@@ -4757,6 +5578,21 @@
       "levelSource": "EXPLICIT",
       "publishedAt": "2021-05-01",
       "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4afe1eb6-7e1a-5bc8-8ddc-c8cd1ea7e23c",
+      "title": "Junior Frontend (Angular) Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript"
+      ],
       "skillsProcessed": true
     },
     {
@@ -4959,6 +5795,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "5051626d-e89b-5a8d-8cb9-da470ab0e7e8",
+      "title": "Front-end Developer",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-08-01",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "506d8abd-25ef-50d9-97f9-f71e9aecf398",
       "title": "Junior React.Js Developer",
       "profession": "frontend",
@@ -5113,6 +5964,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "51f69e1c-f1bd-5d8f-95b6-ef55b18a7a8f",
+      "title": "Angular developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "5219305b-56cd-540f-9908-6242aa2a1607",
       "title": "Trainee Frontend Game Developer (Pixi.js)",
       "profession": "frontend",
@@ -5122,7 +5989,8 @@
       "skills": [
         "css",
         "html",
-        "javascript"
+        "javascript",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -5288,6 +6156,23 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "5446036b-8249-537c-8c9f-7787dd4a3a38",
+      "title": "Front-end Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-04-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "5447bf96-af21-5628-a688-8cbdeffe096d",
       "title": "React Engineer",
       "profession": "frontend",
@@ -5331,6 +6216,52 @@
       "skills": [
         "css",
         "html"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "54e40026-5375-57c8-a825-ceb56759461c",
+      "title": "React Developer for Australian SaaS Product startup",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "54fc713e-cab1-5310-b02b-4c36c2996290",
+      "title": "JavaScript /Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "55271d82-ee48-5c5b-a2cf-e10d0087b519",
+      "title": "Frontend Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-07-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -5398,6 +6329,21 @@
         "html",
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "565fb634-ee00-550d-802c-0511040c4fdf",
+      "title": "Junior Frontend React Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "css",
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -5601,6 +6547,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "57c5addd-00c8-501c-9025-e8cc6382d701",
+      "title": "Strong junior Frontend developer (for devs outside Ukraine)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-08-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "57c773fa-f5ad-5a2d-80b8-0cb1d725225f",
       "title": "Front-end developer (C#, React)",
       "profession": "frontend",
@@ -5611,6 +6572,22 @@
         "html",
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "57dacc95-49ea-5171-90c0-68cc5ac86293",
+      "title": "Frontend Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-12-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -5746,6 +6723,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "5b4ab695-96d1-5cbf-88d6-3ed96fdeb70a",
+      "title": "Front end Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "5b55dac9-b0d2-5521-8402-2701d3814b70",
       "title": "Front-End Developer (Vue.js + GraphQL)",
       "profession": "frontend",
@@ -5781,6 +6773,20 @@
       "publishedAt": "2021-09-01",
       "skills": [
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "5b902041-80d6-5fd4-aeab-78860b848d76",
+      "title": "Junior Angular Developer (Insurance)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "css",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -5838,6 +6844,38 @@
       "skills": [
         "css",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "5d39c1e9-79d6-591e-a4f3-9084a1becae5",
+      "title": "Front-End Developer (React)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-01-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "5d638112-f703-57bd-b3c1-0e9eb52ce963",
+      "title": "Front-End developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-01-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -5979,6 +7017,20 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "5fc915af-d77f-568b-bdde-f6858767e9b2",
+      "title": "Junior React developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "5fe5815c-ebb7-5b64-9d9b-ea250e69eb2f",
       "title": "Front-end Engineer for ZAGROZA digital agency",
       "profession": "frontend",
@@ -6008,6 +7060,22 @@
         "html",
         "javascript",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "60751e0d-deb4-5364-a4c5-1822caa7aa86",
+      "title": "Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -6050,6 +7118,22 @@
         "html",
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "60f706a1-38be-55cc-b5c9-41880e02e928",
+      "title": "Front-end Developer (React)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "git",
+        "javascript",
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -6098,6 +7182,23 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "61e771dd-7efa-5c89-ba7c-e58ca1705f6f",
+      "title": "Junior Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-10-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "62bea6a3-5b64-588e-a3ab-af0a603a805b",
       "title": "Junior React.JS Developer",
       "profession": "frontend",
@@ -6109,21 +7210,6 @@
         "html",
         "javascript",
         "react"
-      ],
-      "skillsProcessed": true
-    },
-    {
-      "source": "djinni-recruitment-english",
-      "externalId": "62f36055-09ff-5137-b428-c507d213532e",
-      "title": "Jr/Mid. Front-End Engineer (IRC96040)",
-      "profession": "frontend",
-      "level": "JUNIOR",
-      "levelSource": "EXPLICIT",
-      "publishedAt": "2020-07-01",
-      "skills": [
-        "css",
-        "html",
-        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -6434,7 +7520,8 @@
         "git",
         "html",
         "javascript",
-        "react"
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -6484,6 +7571,21 @@
         "git",
         "html",
         "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "66adf3e4-5d14-5e68-a84d-64d8dc6ca36b",
+      "title": "Vue Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "css",
+        "git",
+        "html"
       ],
       "skillsProcessed": true
     },
@@ -6726,6 +7828,24 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "6973881d-28f8-58c9-9bbf-3db59164fc42",
+      "title": "React.JS Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-06-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "69c2c7c4-9b83-5f8a-9922-37b1348adcdd",
       "title": "Junior Front end developer (Angular)",
       "profession": "frontend",
@@ -6851,6 +7971,24 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "6ae9d7b4-7d04-5079-a47c-bb2dbf4a4147",
+      "title": "Front-end Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-12-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "6b0d4548-51ba-5e8d-a5ea-f0357b19a304",
       "title": "Front-End Developer",
       "profession": "frontend",
@@ -6899,6 +8037,23 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "6be15f4e-7996-5509-b029-1a9b05ac09c3",
+      "title": "Strong Junior Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "6cb248bd-c8f9-5040-8580-33f456cbb6a2",
       "title": "Front End Engineer",
       "profession": "frontend",
@@ -6909,6 +8064,39 @@
         "css",
         "html",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6d374f1a-1199-56e2-9f33-1dcd1c45179c",
+      "title": "Front-End Developer (VueJS)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "css",
+        "git",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6d769818-3d7f-509c-844d-a4998025a97b",
+      "title": "Front-End Developer Angular2+",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-11-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -6954,6 +8142,21 @@
         "git",
         "html",
         "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6df66ea8-de5b-52dd-ad30-ab580a0bd32c",
+      "title": "Trainee React  Engineer",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "html",
         "react"
       ],
       "skillsProcessed": true
@@ -7386,6 +8589,37 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "74a68da8-450c-5e1c-bb46-9eff2ecf3742",
+      "title": "Front-end Developer (Angular)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-08-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "74ff9525-7a08-5067-b965-7ddc8bd6dcae",
+      "title": "Junior Strong\\Miiddle Frontend (React) developeer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "7505e890-5cdc-54fe-8054-aa372f4dd25c",
       "title": "Junior Frontend (React js.) developer",
       "profession": "frontend",
@@ -7431,6 +8665,24 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "758e8315-d1cc-5318-b0a6-0199502efe75",
+      "title": "Junior Frontend Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-06-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "75e6cebf-8289-5d2f-a979-af269437caa4",
       "title": "Front-end Engineer",
       "profession": "frontend",
@@ -7470,7 +8722,6 @@
       "publishedAt": "2023-08-01",
       "skills": [
         "css",
-        "git",
         "javascript",
         "react",
         "typescript"
@@ -7518,7 +8769,8 @@
         "git",
         "html",
         "javascript",
-        "react"
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -7563,6 +8815,23 @@
       "publishedAt": "2021-08-01",
       "skills": [
         "git",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "777cc80e-1c04-5e36-87ef-6349e7b7cc85",
+      "title": "Front-End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
         "javascript",
         "react"
       ],
@@ -7632,6 +8901,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "79a6233b-2e08-5efa-a24d-3f3f573cd4d1",
+      "title": "Junior Strong React Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-12-01",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "79c8638d-d9ef-5743-844e-d50f3ed6855d",
       "title": "Junior Frontend developer",
       "profession": "frontend",
@@ -7692,6 +8976,20 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "7b3665ef-b340-59f8-a093-827dc86e929d",
+      "title": "Strong Junior Vue.JS Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-08-01",
+      "skills": [
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "7b58e7eb-6801-5ccc-8377-4e3212db86a9",
       "title": "Front-end Developer (ReactJS)",
       "profession": "frontend",
@@ -7730,7 +9028,8 @@
       "levelSource": "EXPLICIT",
       "publishedAt": "2021-04-01",
       "skills": [
-        "react"
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -7792,6 +9091,23 @@
         "javascript",
         "react",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7ce92ec3-b16c-5ed7-8f51-f775f7c92e73",
+      "title": "Frontend Developer (HTML/CSS)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -7934,12 +9250,46 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "7e61ed42-c126-5116-9328-c89d6181cce4",
+      "title": "Front-end developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-09-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "7e880d4d-67a5-5761-8767-af96f0d1bc6e",
       "title": "Trainee Front-end developer",
       "profession": "frontend",
       "level": "TRAINEE",
       "levelSource": "EXPLICIT",
       "publishedAt": "2020-10-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7e88e639-65a3-5a40-89f5-94f0bce0f4cf",
+      "title": "Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-07-01",
       "skills": [
         "css",
         "git",
@@ -8200,6 +9550,20 @@
         "git",
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "830e0164-8746-5930-b632-154b6d2276e8",
+      "title": "Junior Angular developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "javascript",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -8474,6 +9838,42 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "8677e02d-7c1b-54fc-a9f4-e488411283dc",
+      "title": "Front End Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "86978a86-c1f2-5786-afd9-bf5239359215",
+      "title": "Junior JavaScript (React) Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-06-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "86add6d7-ac52-58cc-87b6-e05de30cdf0b",
       "title": "Magento Front End Developer",
       "profession": "frontend",
@@ -8484,6 +9884,19 @@
         "css",
         "git",
         "html"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "86f0ddb5-8596-52a4-b900-2571934bc88b",
+      "title": "Junior Front-End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -8566,6 +9979,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "88a0a10d-f4c7-50de-84af-ff665c47a928",
+      "title": "Front-End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "css",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "88dbc554-6287-5a79-bfb0-9457bbceb2fb",
       "title": "Frontend (Angular) Junior +",
       "profession": "frontend",
@@ -8593,6 +10021,22 @@
         "html",
         "javascript",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "892a44bc-eec6-5278-977b-958a112fe14f",
+      "title": "Front-End JavaScript Developer (React.js)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "css",
+        "git",
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -8670,21 +10114,6 @@
     },
     {
       "source": "djinni-recruitment-english",
-      "externalId": "8b5c2460-50e2-567b-aa74-573b50396415",
-      "title": "Junior / Mid Front End Developer (Angular / VueJS)",
-      "profession": "frontend",
-      "level": "JUNIOR",
-      "levelSource": "EXPLICIT",
-      "publishedAt": "2022-05-01",
-      "skills": [
-        "css",
-        "git",
-        "html"
-      ],
-      "skillsProcessed": true
-    },
-    {
-      "source": "djinni-recruitment-english",
       "externalId": "8b5fe062-d3c1-513f-b91a-11e817d38e63",
       "title": "React front-end developer (Strong Junior)",
       "profession": "frontend",
@@ -8693,6 +10122,24 @@
       "publishedAt": "2021-08-01",
       "skills": [
         "css",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "8b74b185-9964-5504-8748-ce98ebb8e8c5",
+      "title": "Frontend Developer (CMS projects)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-03-01",
+      "skills": [
+        "css",
+        "git",
         "html",
         "javascript",
         "react"
@@ -8829,13 +10276,16 @@
     },
     {
       "source": "djinni-recruitment-english",
-      "externalId": "8d768bc6-6087-550f-a46a-6c103240c3c7",
-      "title": "Jr QA, Frontend or Data Entry associate",
+      "externalId": "8d84c3ce-a8b3-5583-bb79-d9c8158feb54",
+      "title": "Junior React developer",
       "profession": "frontend",
       "level": "JUNIOR",
       "levelSource": "EXPLICIT",
-      "publishedAt": "2023-05-01",
-      "skills": [],
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "react",
+        "typescript"
+      ],
       "skillsProcessed": true
     },
     {
@@ -8964,6 +10414,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "8f8cb402-77ec-52c6-8ec6-5cdc988ba4ff",
+      "title": "Frontend Developer (Vue.js)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "90124d41-62c3-5570-b098-b04b4e157097",
       "title": "Junior Vue Developer",
       "profession": "frontend",
@@ -8999,6 +10465,21 @@
       "publishedAt": "2020-04-01",
       "skills": [
         "git",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "90ab1646-fe6a-57d5-b5a0-64419660422f",
+      "title": "Frontend React Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-08-01",
+      "skills": [
         "javascript",
         "react",
         "typescript"
@@ -9448,6 +10929,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "976f80de-fd11-56d2-ae48-780ffe649621",
+      "title": "Junior Angular Software Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-12-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "97776fb3-2d6e-56a0-b851-b18a3b8a7705",
       "title": "Front-end Developer (Vue.js and TypeScript)",
       "profession": "frontend",
@@ -9528,6 +11025,22 @@
         "javascript",
         "react",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9998c6a0-4540-51ef-a191-4cfa27e7549b",
+      "title": "Trainee Front-end Developer",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-01-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -9625,6 +11138,34 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "9b0567c0-d3ab-5f7d-a047-a33117b079f9",
+      "title": "Front-end (Angular) Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-03-01",
+      "skills": [
+        "git",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9b13a9eb-4700-5cd9-9da3-4f6655ca538f",
+      "title": "Front-end Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-09-01",
+      "skills": [
+        "git"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "9b2d42fb-2fd1-54af-bc68-d179b8e72f09",
       "title": "Junior Frontend developer (React)",
       "profession": "frontend",
@@ -9638,6 +11179,21 @@
         "javascript",
         "react",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9b2dbad1-0d57-57d6-86df-b3714e61a1f6",
+      "title": "Junior Frontend Developer with website visual builder experience",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -9668,6 +11224,52 @@
       "skills": [
         "css",
         "html",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9cb29e03-0d7b-5599-a357-6fdf60dc3e3e",
+      "title": "React Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "git",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9d089dc4-384f-5900-afc7-8fd4797d38ca",
+      "title": "Vue.js Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "git",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9d36bcbb-e04c-594a-b074-418b09eafad4",
+      "title": "Front-End Developer (React)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-04-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
         "react"
       ],
       "skillsProcessed": true
@@ -9806,6 +11408,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "9efb9317-fe02-5931-a2b6-a141127f6d16",
+      "title": "Javascript (Vue.js) engineer (product company)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-02-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "9f270ae3-641d-5752-be87-1edb3deff983",
       "title": "Front-end developer - Angular.js",
       "profession": "frontend",
@@ -9828,7 +11445,8 @@
         "git",
         "html",
         "javascript",
-        "react"
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -10003,6 +11621,20 @@
         "javascript",
         "react",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a29716ca-692a-5a9b-8b36-5ed9bfac0252",
+      "title": "Junior Angular developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-01-01",
+      "skills": [
+        "git",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -10209,6 +11841,22 @@
         "git",
         "html",
         "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a6925afe-4da9-57cf-b48c-73e8e75acf99",
+      "title": "Junior Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -10427,19 +12075,6 @@
     },
     {
       "source": "djinni-recruitment-english",
-      "externalId": "a910515a-c1bd-51be-a287-0acc7d072ca3",
-      "title": "Jr/Mid React developer",
-      "profession": "frontend",
-      "level": "JUNIOR",
-      "levelSource": "EXPLICIT",
-      "publishedAt": "2021-04-01",
-      "skills": [
-        "react"
-      ],
-      "skillsProcessed": true
-    },
-    {
-      "source": "djinni-recruitment-english",
       "externalId": "a962af82-4c2b-57d9-b75f-cdc219e473dc",
       "title": "In Need Of Killer Frontend Developers",
       "profession": "frontend",
@@ -10482,6 +12117,20 @@
         "css",
         "git",
         "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "aa2e3ae2-b7f4-53a0-a845-9540fd2ae63e",
+      "title": "Trainee React.js Engineer",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-09-01",
+      "skills": [
         "javascript",
         "react"
       ],
@@ -10679,6 +12328,22 @@
         "css",
         "git",
         "html"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "aca5e0a3-414e-5071-8e11-28a003255849",
+      "title": "Front-end developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -10931,6 +12596,17 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "b1368120-7827-5056-a28c-a4e55c2fd3e6",
+      "title": "Angular/Ionic Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-05-01",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "b1a847ee-f75c-5b88-bd30-7c0dfcc40be0",
       "title": "Strong Junior Front End Developer",
       "profession": "frontend",
@@ -10943,6 +12619,22 @@
         "html",
         "react",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "b1b63b0c-032c-57ef-a56e-bb6603725f85",
+      "title": "Front-End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-03-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -10973,7 +12665,6 @@
       "publishedAt": "2021-08-01",
       "skills": [
         "css",
-        "git",
         "html",
         "javascript",
         "react"
@@ -11089,6 +12780,21 @@
         "git",
         "html",
         "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "b396dd67-9f8d-547f-b1f1-e188363d485a",
+      "title": "Junior Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "css",
+        "html",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -11350,7 +13056,6 @@
       "publishedAt": "2021-09-01",
       "skills": [
         "css",
-        "git",
         "html",
         "typescript"
       ],
@@ -11415,6 +13120,23 @@
         "javascript",
         "react",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "b8584855-fe5c-55b3-9faf-81c0d7303400",
+      "title": "FrontEnd (Vue) developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -11618,6 +13340,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "baf8ac05-68e5-527b-b127-036cf0e32661",
+      "title": "JavaScript Developer (ReactJS)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "bb48b98f-6884-54d0-bc80-45fac1442075",
       "title": "Junior Angular Developer",
       "profession": "frontend",
@@ -11676,6 +13413,19 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "bc6d1b50-ea54-5ace-9afa-2314d40fe11f",
+      "title": "Junior Front-End (Angular) Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-10-01",
+      "skills": [
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "bccf92b0-484c-5f76-904f-3d791aa904b2",
       "title": "Junior Frontend Developer",
       "profession": "frontend",
@@ -11699,6 +13449,7 @@
       "publishedAt": "2021-10-01",
       "skills": [
         "javascript",
+        "react",
         "typescript"
       ],
       "skillsProcessed": true
@@ -11748,7 +13499,23 @@
       "skills": [
         "css",
         "html",
-        "javascript"
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "be645f12-7ecf-58b9-bee5-a86d7965d3f3",
+      "title": "Junior Frontend Engineer (Contract)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "git",
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -12028,6 +13795,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "c389eb46-d781-543e-8217-2ac4de39d0c4",
+      "title": "Angular developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "c3c9a108-0ec0-5965-a271-563f5a2b4959",
       "title": "Frontend (React)",
       "profession": "frontend",
@@ -12069,6 +13852,23 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "c3f446e6-3c9d-5107-8fb5-2f0e67e3b062",
+      "title": "Junior Frontend with Vue.js Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "c3fad200-5889-56df-854d-545321ae142f",
       "title": "React.JS Developer (Junior)",
       "profession": "frontend",
@@ -12076,6 +13876,22 @@
       "levelSource": "EXPLICIT",
       "publishedAt": "2020-10-01",
       "skills": [
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "c410b190-6396-53b9-acdb-2f4fa383745a",
+      "title": "Junior Frontend Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-11-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
         "react"
       ],
       "skillsProcessed": true
@@ -12617,8 +14433,21 @@
       "levelSource": "INFERRED",
       "publishedAt": "2022-10-01",
       "skills": [
-        "git",
         "html"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "cc22c8c4-b792-5505-8aae-8041bdc8a031",
+      "title": "Junior React developer | Urgent!",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "git",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -12942,6 +14771,20 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "d1684108-a336-5cc2-be63-95fc640e835d",
+      "title": "Junior React.js developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "git",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "d197ae9a-e7b7-5251-874e-2029a8ccb1e6",
       "title": "Front-end developer (Vue.js)",
       "profession": "frontend",
@@ -12958,6 +14801,20 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "d225584b-b283-5781-8225-12f80f903cd1",
+      "title": "JavaScript/React Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "d29f74d6-62d3-5294-bb27-fe0fe62ea67b",
       "title": "Front-end developer",
       "profession": "frontend",
@@ -12968,6 +14825,19 @@
         "css",
         "git",
         "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d2c4f820-9d94-56c4-b102-e3dd0650b54a",
+      "title": "Junior Front End developer - Vue REQUIRED",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-03-01",
+      "skills": [
         "javascript"
       ],
       "skillsProcessed": true
@@ -13023,6 +14893,24 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "d395a657-2015-594c-8bec-9ab9275b733d",
+      "title": "Junior Frontend Developer (React.js)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "d3bdf814-08dc-5792-9693-93e1eb803612",
       "title": "React Developer",
       "profession": "frontend",
@@ -13030,7 +14918,23 @@
       "levelSource": "INFERRED",
       "publishedAt": "2021-09-01",
       "skills": [
-        "git",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d3e97cb9-dd4e-5ebf-ad8b-681c58f2cfe6",
+      "title": "Junior Front End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
         "react",
         "typescript"
       ],
@@ -13082,6 +14986,20 @@
         "git",
         "react",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d49265db-a254-5da1-8708-38b512ccf41d",
+      "title": "Front-end (React) Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -13160,6 +15078,21 @@
         "html",
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d6575ac5-986d-56bc-8836-25032e054633",
+      "title": "React Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -13296,7 +15229,8 @@
       "levelSource": "INFERRED",
       "publishedAt": "2021-11-01",
       "skills": [
-        "javascript"
+        "javascript",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -13347,6 +15281,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "d9462a63-9d2f-58d7-b69e-6cc4d701e1d9",
+      "title": "Frontend (React) junior",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "d95ce027-9439-5980-8725-bcbee6ea2302",
       "title": "Front-End Developer (ReactJS)",
       "profession": "frontend",
@@ -13387,7 +15336,6 @@
       "publishedAt": "2022-05-01",
       "skills": [
         "css",
-        "git",
         "html",
         "react"
       ],
@@ -13455,6 +15403,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "da7e9c73-8ae6-5ce5-8ca0-990b51bfd3fc",
+      "title": "Junior Front-End Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "da7ec902-b58c-5984-8756-0680025a8600",
       "title": "Frontend UI developer",
       "profession": "frontend",
@@ -13480,7 +15443,6 @@
       "publishedAt": "2021-09-01",
       "skills": [
         "css",
-        "git",
         "html",
         "typescript"
       ],
@@ -13584,6 +15546,21 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "db27887a-5856-5e8a-88ba-0803a3629cda",
+      "title": "Junior Frontend Developer (Angular",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-11-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "db2cee8d-f6cd-52f2-9cf2-39f5ceff64a3",
       "title": "Magento front end developer",
       "profession": "frontend",
@@ -13642,6 +15619,22 @@
         "html",
         "javascript",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "dbcdd74d-6098-53da-b471-1c275868a4f3",
+      "title": "Junior Frontend (AngularJS) Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -13777,6 +15770,22 @@
       "skills": [
         "git",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "dd009690-c8f0-528a-9698-faca9b9f9c65",
+      "title": "Front-End Vue.js Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -13932,6 +15941,22 @@
       "skills": [
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "df605e41-ea24-5407-b653-a35aeac6f2ca",
+      "title": "Junior FrontEnd Developer for Wireless Headphone App Store",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -14231,11 +16256,23 @@
       "publishedAt": "2021-11-01",
       "skills": [
         "css",
-        "git",
         "html",
         "javascript",
         "react",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e3583027-0db9-5f02-aa13-df4add27b7fb",
+      "title": "Front-End Developer (Angular)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "javascript"
       ],
       "skillsProcessed": true
     },
@@ -14250,6 +16287,19 @@
       "skills": [
         "css",
         "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e3f03006-b782-5a43-a73a-83ccf0626d84",
+      "title": "React engineer with 1.5+ years of experience. Ukraine only!",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-07-01",
+      "skills": [
         "react"
       ],
       "skillsProcessed": true
@@ -14401,6 +16451,22 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "e56fc705-53e6-539d-a408-f4a8919eea3b",
+      "title": "Junior+ Front-end Developer (Angular)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-04-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "e5e72b5e-2584-50c9-b867-0da1661e4a3c",
       "title": "Front end developer",
       "profession": "frontend",
@@ -14413,22 +16479,6 @@
         "html",
         "javascript",
         "typescript"
-      ],
-      "skillsProcessed": true
-    },
-    {
-      "source": "djinni-recruitment-english",
-      "externalId": "e60b4bbf-fd4d-50b5-a732-a93fb38927cd",
-      "title": "Junior/Mid ReactJS Developer",
-      "profession": "frontend",
-      "level": "JUNIOR",
-      "levelSource": "EXPLICIT",
-      "publishedAt": "2023-02-01",
-      "skills": [
-        "css",
-        "html",
-        "javascript",
-        "react"
       ],
       "skillsProcessed": true
     },
@@ -14501,6 +16551,23 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "e7f24512-a897-5f76-8212-5bd46a330418",
+      "title": "Junior JavaScript Developer (Angular)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "e818d94b-54a9-54a3-8aed-8ffc2f7304e4",
       "title": "Frontend (react) Developer",
       "profession": "frontend",
@@ -14510,6 +16577,23 @@
       "skills": [
         "react",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e872a2e7-a165-55ca-b133-58867e318684",
+      "title": "Front-end web developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-02-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -14695,6 +16779,24 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "ea5c8b96-d282-590a-baee-366964df4d1c",
+      "title": "Junior+ React.js developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "ea961bac-0200-5a90-8a61-442fc6bd4524",
       "title": "Junior React Developer",
       "profession": "frontend",
@@ -14767,6 +16869,21 @@
         "html",
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ebff582c-66e6-5259-8f9c-bcf73a2375dc",
+      "title": "React.js Developer (Live)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -14916,11 +17033,26 @@
       "publishedAt": "2022-02-01",
       "skills": [
         "css",
-        "git",
         "html",
         "javascript",
         "react",
         "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ee89985c-e056-5db0-ab61-4963732da8ec",
+      "title": "Junior React developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-07-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -15124,6 +17256,23 @@
     },
     {
       "source": "djinni-recruitment-english",
+      "externalId": "f18798a9-011b-5845-b134-229abc23987e",
+      "title": "Junior Frontend Developer (React)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
       "externalId": "f19e3057-e9eb-5675-8940-7fb9d40be8d5",
       "title": "Junior Front-end developer",
       "profession": "frontend",
@@ -15256,7 +17405,6 @@
       "publishedAt": "2021-09-01",
       "skills": [
         "css",
-        "git",
         "html",
         "javascript"
       ],
@@ -15287,6 +17435,22 @@
       "publishedAt": "2021-07-01",
       "skills": [
         "html"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "f4e7a51b-c4fa-5695-ae8c-cfebda394177",
+      "title": "React.js Front-End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-08-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -15588,6 +17752,22 @@
         "css",
         "html",
         "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "f88de448-3fe9-5e5e-a0fa-87515fb4316d",
+      "title": "Junior React Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -15923,7 +18103,25 @@
       "publishedAt": "2022-02-01",
       "skills": [
         "css",
-        "javascript"
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "fd2760a7-7b59-5445-a797-c57132ba4f72",
+      "title": "Junior Front-end/ markup developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-09-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react"
       ],
       "skillsProcessed": true
     },
@@ -16000,6 +18198,20 @@
         "html",
         "javascript",
         "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "fe1f984d-a513-5e88-9883-98f9e002a4bb",
+      "title": "Intern React Developer",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "react",
+        "typescript"
       ],
       "skillsProcessed": true
     },
@@ -16096,6 +18308,22 @@
         "git",
         "html",
         "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ff1db1d6-9edb-598e-aad2-1e5d4cd9f0bf",
+      "title": "Strong Junior Vue.js developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-04-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "typescript"
       ],
       "skillsProcessed": true
     },

@@ -23,6 +23,7 @@ class VacancyRulesTest(unittest.TestCase):
             "Growth Engineer (React.js)",
             "Front-end Consultant",
             "Webflow Front End Developer",
+            "Jr QA, Frontend or Data Entry associate",
         ]:
             with self.subTest(title=title):
                 self.assertFalse(is_frontend(title))
@@ -33,9 +34,36 @@ class VacancyRulesTest(unittest.TestCase):
         self.assertEqual(classify_level("Frontend Developer", "no_exp"), ("TRAINEE", "INFERRED"))
         self.assertEqual(classify_level("Frontend Developer", "1y"), ("JUNIOR", "INFERRED"))
         self.assertEqual(classify_level("Senior Frontend Developer", "1y"), (None, "UNKNOWN"))
+        self.assertEqual(classify_level("Mid React.js engineer", "1y"), (None, "UNKNOWN"))
         self.assertTrue(conflicts_with_description("TRAINEE", "INFERRED", "2+ years of React"))
         self.assertTrue(conflicts_with_description("JUNIOR", "INFERRED", "3 years experience"))
         self.assertFalse(conflicts_with_description("JUNIOR", "EXPLICIT", "2 years experience"))
+
+    def test_fractional_and_range_experience_uses_lower_bound(self) -> None:
+        for text in ["0.5+ years of experience", "1,5 + years with Angular", "1-3 years", "Angular 2+\r\n-1+ years"]:
+            with self.subTest(text=text):
+                self.assertFalse(conflicts_with_description("JUNIOR", "INFERRED", text))
+        self.assertTrue(conflicts_with_description("JUNIOR", "INFERRED", "2-3 years of React"))
+        self.assertTrue(conflicts_with_description("JUNIOR", "INFERRED", "JavaScript (2+ year)"))
+        self.assertTrue(conflicts_with_description("JUNIOR", "EXPLICIT", "-5 years of experience"))
+        self.assertFalse(conflicts_with_description("TRAINEE", "INFERRED", "0,5+ year(s)"))
+
+    def test_company_age_is_not_required_experience(self) -> None:
+        for text in [
+            "Our company has 8 years on the market",
+            "We have been on the worldwide market for more than 8 years.",
+            "founded 5 years ago",
+            "a 3 years old startup",
+            "home office upgrade every 3 years",
+            "developed for the past 6 years",
+        ]:
+            with self.subTest(text=text):
+                self.assertFalse(conflicts_with_description("JUNIOR", "INFERRED", text))
+        self.assertTrue(
+            conflicts_with_description(
+                "JUNIOR", "INFERRED", "8 years on the market. Requirements: 3+ years of React"
+            )
+        )
 
     def test_aliases_match_technical_terms_without_substrings(self) -> None:
         aliases = load_aliases(Path("data/skill-aliases.json"))
@@ -43,12 +71,16 @@ class VacancyRulesTest(unittest.TestCase):
             set(aliases), {"html", "css", "javascript", "react", "git", "typescript"}
         )
         self.assertEqual(
-            detect_skills("HTML5, SCSS, JS, React.js, GitLab, TypeScript", aliases),
+            detect_skills("HTML5, SCSS, JS, React.js, Git, TypeScript", aliases),
             ["css", "git", "html", "javascript", "react", "typescript"],
         )
-        self.assertEqual(detect_skills("Node.js, GitHub, React Native", aliases), [])
+        self.assertEqual(detect_skills("Node.js, GitHub, GitLab CI, React Native, react native", aliases), [])
         self.assertEqual(detect_skills("We react quickly to change", aliases), [])
-        self.assertEqual(detect_skills("react.js", aliases), ["react"])
+        for text in ["react.js", "REACT", "redux, react", "experience with react", "angular - react"]:
+            with self.subTest(text=text):
+                self.assertEqual(detect_skills(text, aliases), ["react"])
+        self.assertEqual(detect_skills("JS/TS", aliases), ["javascript", "typescript"])
+        self.assertEqual(detect_skills("requirements and tests, index.ts", aliases), [])
         self.assertEqual(detect_skills("HTML and HTML5", aliases), ["html"])
 
 
