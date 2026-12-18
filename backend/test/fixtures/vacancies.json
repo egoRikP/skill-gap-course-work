@@ -1,0 +1,26 @@
+{
+  "vacancies": [
+    {
+      "source": "fixture",
+      "externalId": "1",
+      "title": "Junior Frontend Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-05-10",
+      "skills": ["html", "javascript"],
+      "skillsProcessed": true
+    },
+    {
+      "source": "fixture",
+      "externalId": "2",
+      "title": "Frontend Developer",
+      "profession": "frontend",
+      "level": null,
+      "levelSource": "UNKNOWN",
+      "publishedAt": null,
+      "skills": [],
+      "skillsProcessed": false
+    }
+  ]
+}

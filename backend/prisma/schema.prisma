@@ -102,6 +102,8 @@ model ProfileTopic {
   topicId       Int               @map("topic_id")
   /// Вимога R, 1–5
   requiredLevel Int               @map("required_level") @db.SmallInt
+  /// Базова діагностична тема (ALG-02), не більше 4 на профіль
+  isBase        Boolean           @default(false) @map("is_base")
   profile       ProfessionProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
   topic         Topic             @relation(fields: [topicId], references: [id], onDelete: Restrict)
 
