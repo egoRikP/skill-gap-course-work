@@ -1,0 +1,79 @@
+{
+  "professions": [
+    { "key": "frontend", "name": "Frontend" },
+    { "key": "backend-nodejs", "name": "Backend (Node.js)" },
+    { "key": "full-stack", "name": "Full Stack" },
+    { "key": "data-analyst", "name": "Data Analyst" },
+    { "key": "ai-ml-engineer", "name": "AI/ML Engineer" }
+  ],
+  "skills": [
+    { "key": "html", "name": "HTML" },
+    { "key": "css", "name": "CSS" },
+    { "key": "javascript", "name": "JavaScript" },
+    { "key": "react", "name": "React" },
+    { "key": "git", "name": "Git" },
+    { "key": "typescript", "name": "TypeScript" }
+  ],
+  "topics": [
+    { "key": "html-basics", "name": "Основи HTML", "skill": "html", "prerequisites": [] },
+    { "key": "css-basics", "name": "Основи CSS", "skill": "css", "prerequisites": ["html-basics"] },
+    { "key": "js-basics", "name": "Основи JavaScript", "skill": "javascript", "prerequisites": [] },
+    { "key": "js-dom", "name": "DOM і події", "skill": "javascript", "prerequisites": ["html-basics", "js-basics"] },
+    { "key": "react-basics", "name": "Компоненти React та JSX", "skill": "react", "prerequisites": ["html-basics", "js-basics"] },
+    { "key": "git-basics", "name": "Основи Git", "skill": "git", "prerequisites": [] },
+    { "key": "css-layout", "name": "CSS layout і responsive design", "skill": "css", "prerequisites": ["css-basics"] },
+    { "key": "js-async", "name": "Асинхронний JavaScript і Fetch API", "skill": "javascript", "prerequisites": ["js-basics"] },
+    { "key": "typescript-basics", "name": "Основи TypeScript", "skill": "typescript", "prerequisites": ["js-basics"] },
+    { "key": "react-state", "name": "State і взаємодія в React", "skill": "react", "prerequisites": ["react-basics"] }
+  ],
+  "profiles": [
+    {
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "skills": [
+        { "skill": "html", "expertWeight": 0.9 },
+        { "skill": "css", "expertWeight": 0.9 },
+        { "skill": "javascript", "expertWeight": 1 },
+        { "skill": "react", "expertWeight": 0.6 },
+        { "skill": "git", "expertWeight": 0.6 },
+        { "skill": "typescript", "expertWeight": 0.5 }
+      ],
+      "topics": [
+        { "topic": "html-basics", "requiredLevel": 2, "isBase": true },
+        { "topic": "css-basics", "requiredLevel": 2, "isBase": true },
+        { "topic": "js-basics", "requiredLevel": 2, "isBase": true },
+        { "topic": "js-dom", "requiredLevel": 1, "isBase": true },
+        { "topic": "react-basics", "requiredLevel": 1, "isBase": false },
+        { "topic": "git-basics", "requiredLevel": 2, "isBase": false },
+        { "topic": "css-layout", "requiredLevel": 1, "isBase": false },
+        { "topic": "js-async", "requiredLevel": 1, "isBase": false },
+        { "topic": "typescript-basics", "requiredLevel": 1, "isBase": false },
+        { "topic": "react-state", "requiredLevel": 1, "isBase": false }
+      ]
+    },
+    {
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "skills": [
+        { "skill": "html", "expertWeight": 0.9 },
+        { "skill": "css", "expertWeight": 0.9 },
+        { "skill": "javascript", "expertWeight": 1 },
+        { "skill": "react", "expertWeight": 0.9 },
+        { "skill": "git", "expertWeight": 0.7 },
+        { "skill": "typescript", "expertWeight": 0.8 }
+      ],
+      "topics": [
+        { "topic": "html-basics", "requiredLevel": 3, "isBase": true },
+        { "topic": "css-basics", "requiredLevel": 3, "isBase": true },
+        { "topic": "js-basics", "requiredLevel": 3, "isBase": true },
+        { "topic": "js-dom", "requiredLevel": 3, "isBase": true },
+        { "topic": "react-basics", "requiredLevel": 3, "isBase": false },
+        { "topic": "git-basics", "requiredLevel": 2, "isBase": false },
+        { "topic": "css-layout", "requiredLevel": 3, "isBase": false },
+        { "topic": "js-async", "requiredLevel": 3, "isBase": false },
+        { "topic": "typescript-basics", "requiredLevel": 2, "isBase": false },
+        { "topic": "react-state", "requiredLevel": 3, "isBase": false }
+      ]
+    }
+  ]
+}
