@@ -92,10 +92,17 @@ npm run build --prefix frontend
 ```powershell
 npm run typecheck --prefix backend
 npm run lint --prefix backend
-npm test --prefix backend
-npm run test:db --prefix backend
 npm run typecheck --prefix frontend
 npm run lint --prefix frontend
 ```
 
-`test:db` потребує запущеного PostgreSQL; тестову БД команда створює сама й очищує під час тестів.
+### Тести backend
+
+| Команда | Що запускає |
+| --- | --- |
+| `npm test --prefix backend` | модульні тести та API без БД (`backend/src/`) |
+| `npm run test:watch --prefix backend` | ті самі тести з перезапуском після змін |
+| `npm run test:db --prefix backend` | інтеграційні тести з БД (`backend/test/`) |
+| `npm run test:all --prefix backend` | усі тести |
+
+Тести з БД потребують запущеного PostgreSQL. Вони працюють лише з окремою БД із `TEST_DATABASE_URL`: команда сама створює її, застосовує міграції та очищує дані. Якщо назва БД не закінчується на `_test`, тести не запустяться.
