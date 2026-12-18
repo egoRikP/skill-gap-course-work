@@ -21,7 +21,8 @@
     "test:watch": "vitest",
     "test:all": "npm test && npm run test:db",
     "import:content": "tsx --env-file-if-exists=.env src/cli/import.ts content",
-    "import:vacancies": "tsx --env-file-if-exists=.env src/cli/import.ts vacancies"
+    "import:vacancies": "tsx --env-file-if-exists=.env src/cli/import.ts vacancies",
+    "check": "npm run typecheck && npm run lint && npm run test:all && npm run build"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

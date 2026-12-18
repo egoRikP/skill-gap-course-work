@@ -105,12 +105,16 @@ npm run build --prefix frontend
 
 ## Перевірки
 
+Усі перевірки перед Pull Request (потрібен запущений PostgreSQL):
+
 ```powershell
-npm run typecheck --prefix backend
-npm run lint --prefix backend
-npm run typecheck --prefix frontend
-npm run lint --prefix frontend
+npm run check --prefix backend
+npm run check --prefix frontend
 ```
+
+`check` послідовно виконує `typecheck`, `lint`, тести (лише backend) і `build`; кожну команду можна запустити й окремо.
+
+Ті самі перевірки виконує GitHub Actions (`.github/workflows/ci.yml`) для кожного Pull Request до `main` і кожного push до `main`. Тести з БД у CI працюють із тимчасовим PostgreSQL.
 
 ### Тести backend
 
