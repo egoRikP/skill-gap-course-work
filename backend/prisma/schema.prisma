@@ -10,7 +10,7 @@ datasource db {
 }
 
 // CHECK-обмеження (діапазони E, R і складності, рівень вакансії, самопосилання тем,
-// пояснення практики, текст статті) Prisma не описує: вони задані в SQL міграцій.
+// пояснення практики, текст статті, ваги й метадані публікації) Prisma не описує: вони задані в SQL міграцій.
 
 enum Level {
   TRAINEE
@@ -46,13 +46,21 @@ model Profession {
 }
 
 model ProfessionProfile {
-  id           Int            @id @default(autoincrement())
-  professionId Int            @map("profession_id")
-  level        Level
-  status       ProfileStatus  @default(DRAFT)
-  profession   Profession     @relation(fields: [professionId], references: [id], onDelete: Restrict)
-  skills       ProfileSkill[]
-  topics       ProfileTopic[]
+  id            Int            @id @default(autoincrement())
+  professionId  Int            @map("profession_id")
+  level         Level
+  status        ProfileStatus  @default(DRAFT)
+  /// Поля публікації заповнені для всіх станів, крім DRAFT, і далі не змінюються
+  publishedAt   DateTime?      @map("published_at") @db.Timestamptz(3)
+  /// N на момент публікації; за N < 30 ваги W дорівнюють E
+  sampleSize    Int?           @map("sample_size")
+  sampleSources String[]       @default([]) @map("sample_sources")
+  /// Найраніша й найпізніша дати вакансій вибірки; null, якщо дат немає
+  sampleFrom    DateTime?      @map("sample_from") @db.Date
+  sampleTo      DateTime?      @map("sample_to") @db.Date
+  profession    Profession     @relation(fields: [professionId], references: [id], onDelete: Restrict)
+  skills        ProfileSkill[]
+  topics        ProfileTopic[]
 
   @@unique([professionId, level])
   @@map("profession_profiles")
@@ -151,6 +159,10 @@ model ProfileSkill {
   skillId      Int               @map("skill_id")
   /// Експертна вага E, (0; 1]
   expertWeight Float             @map("expert_weight")
+  /// Зафіксована частота D; null у Draft або якщо вибірка порожня
+  marketShare  Float?            @map("market_share")
+  /// Зафіксована вага W; null лише в Draft
+  weight       Float?
   profile      ProfessionProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
   skill        Skill             @relation(fields: [skillId], references: [id], onDelete: Restrict)
 
