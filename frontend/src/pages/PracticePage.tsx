@@ -1,0 +1,277 @@
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
+import { ApiError, send } from '../api';
+import type { Practice, PracticeResult } from '../career/practice';
+import { Button, ButtonLink } from '../components/Button';
+import { CodeText } from '../components/CodeText';
+import { ExternalLink } from '../components/ExternalLink';
+import { WRAP } from '../components/Layout';
+import { ErrorNotice } from '../components/Notice';
+import { PageHeading } from '../components/PageHeading';
+import { Panel } from '../components/Panel';
+import { LoadingState, StateBox } from '../components/StateBox';
+import { QuestionForm } from '../diagnostics/QuestionForm';
+import { useAttemptAction } from '../diagnostics/useAttemptAction';
+import { formatShare } from '../format';
+import { useApi } from '../useApi';
+
+export function PracticePage() {
+  const { key = '' } = useParams();
+  // Новий key починає практику спочатку й перечитує питання.
+  const [round, setRound] = useState(0);
+  return (
+    <div className={`${WRAP} py-7 sm:py-10`}>
+      <title>Практика — Skill-Gap</title>
+      <Loader key={`${key} ${round}`} topicKey={key} onRestart={() => setRound(round + 1)} />
+    </div>
+  );
+}
+
+const apiPath = (topicKey: string) =>
+  `/career/roadmap/topics/${encodeURIComponent(topicKey)}/practice`;
+
+function Loader({ topicKey, onRestart }: { topicKey: string; onRestart: () => void }) {
+  const state = useApi<{ practice: Practice | null }>(apiPath(topicKey));
+
+  if (state.status === 'loading') return <LoadingState />;
+  if (state.status === 'error') {
+    return (
+      <StateBox
+        role="alert"
+        icon="alert"
+        title="Не вдалося завантажити практику"
+        message="Перевірте підключення та повторіть спробу."
+        action={
+          <Button variant="secondary" onClick={state.retry}>
+            Спробувати ще раз
+          </Button>
+        }
+      />
+    );
+  }
+  const { practice } = state.data;
+  if (!practice) {
+    return (
+      <StateBox
+        icon="search"
+        title="Теми немає у вашій Roadmap"
+        message="Практика доступна для тем із поточного плану."
+        action={<ButtonLink to="/goal/roadmap">До Roadmap</ButtonLink>}
+      />
+    );
+  }
+  return (
+    <>
+      <PageHeading
+        title={`Практика: ${practice.topic.name}`}
+        intro="Перевірте себе перед діагностикою. Практика не змінює рівень і Roadmap."
+      />
+      {practice.questions.length === 0 ? (
+        <Panel className="max-w-3xl">
+          <StateBox
+            heading="h2"
+            icon="inbox"
+            title="Практичних питань поки немає"
+            message="Можна повернутися до матеріалів теми або пройти діагностику."
+            action={
+              <ButtonLink to={`/goal/topics/${practice.topic.key}`}>До матеріалів</ButtonLink>
+            }
+          />
+        </Panel>
+      ) : (
+        <PracticeTest practice={practice} onRestart={onRestart} />
+      )}
+    </>
+  );
+}
+
+function PracticeTest({ practice, onRestart }: { practice: Practice; onRestart: () => void }) {
+  const { topic, revision, questions } = practice;
+  const [answers, setAnswers] = useState<{ questionId: number; selected: string[] }[]>([]);
+  const [result, setResult] = useState<PracticeResult | null>(null);
+  const [isPending, setIsPending] = useState(false);
+  const [isChanged, setIsChanged] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  if (result) return <Result topic={topic} result={result} onRestart={onRestart} />;
+  if (isChanged) {
+    return (
+      <Panel className="max-w-3xl">
+        <StateBox
+          role="alert"
+          heading="h2"
+          icon="reset"
+          title="Питання оновилися"
+          message="Поки ви відповідали, набір питань змінився."
+          action={<Button onClick={onRestart}>Почати знову</Button>}
+        />
+      </Panel>
+    );
+  }
+
+  const question = questions[answers.length]!;
+  const isLast = answers.length === questions.length - 1;
+
+  const answer = async (selected: string[]) => {
+    const given = [...answers, { questionId: question.id, selected }];
+    if (!isLast) return setAnswers(given);
+    setError(null);
+    setIsPending(true);
+    try {
+      const response = await send<{ result: PracticeResult }>('POST', apiPath(topic.key), {
+        revision,
+        answers: given,
+      });
+      setResult(response.result);
+    } catch (cause) {
+      setIsPending(false);
+      if (cause instanceof ApiError && cause.code === 'PRACTICE_CHANGED') return setIsChanged(true);
+      setError(cause instanceof ApiError ? cause.message : 'Не вдалося перевірити відповіді.');
+    }
+  };
+
+  return (
+    <Panel aria-labelledby="practice-progress" className="max-w-3xl">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line px-5 py-4 sm:px-6">
+        <h2 id="practice-progress" className="text-lg font-bold tracking-tight">
+          Питання {answers.length + 1} з {questions.length}
+        </h2>
+        <p className="text-sm text-muted">Відповіді перевіримо в кінці</p>
+      </div>
+      <QuestionForm
+        key={question.id}
+        question={question}
+        isPending={isPending}
+        error={error}
+        submitLabel={isLast ? 'Завершити' : 'Далі'}
+        onAnswer={(selected) => void answer(selected)}
+      />
+    </Panel>
+  );
+}
+
+function Result({
+  topic,
+  result,
+  onRestart,
+}: {
+  topic: Practice['topic'];
+  result: PracticeResult;
+  onRestart: () => void;
+}) {
+  const navigate = useNavigate();
+  const openDiagnostics = () => void navigate('/goal/diagnostics');
+  const { run, isPending, error } = useAttemptAction(openDiagnostics);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus(), []);
+
+  return (
+    <div className="grid max-w-3xl gap-4">
+      <Panel aria-labelledby="practice-result" className="grid gap-4 p-5 sm:p-6">
+        <div>
+          <p className="text-sm text-muted">Результат практики</p>
+          <h2
+            id="practice-result"
+            ref={heading}
+            tabIndex={-1}
+            className="mt-0.5 text-xl font-bold tracking-tight outline-none sm:text-[23px]"
+          >
+            Правильно {result.correctCount} з {result.total} (
+            {formatShare(result.correctCount / result.total)})
+          </h2>
+        </div>
+        <p className="text-muted">
+          Підтверджений рівень не змінився. Щоб оновити його й Roadmap, пройдіть діагностику.
+        </p>
+        {error && <ErrorNotice>{error}</ErrorNotice>}
+        <div className="flex flex-wrap gap-2.5">
+          <Button
+            disabled={isPending}
+            onClick={() => void run('', { topic: topic.key }, openDiagnostics)}
+          >
+            Пройти діагностику
+          </Button>
+          <Button variant="secondary" disabled={isPending} onClick={onRestart}>
+            Практика ще раз
+          </Button>
+          <ButtonLink to={`/goal/topics/${topic.key}`} variant="secondary">
+            До матеріалів
+          </ButtonLink>
+        </div>
+      </Panel>
+      <ol className="grid gap-4">
+        {result.questions.map((question, index) => (
+          <li key={question.id}>
+            <QuestionReview question={question} position={index + 1} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function QuestionReview({
+  question,
+  position,
+}: {
+  question: PracticeResult['questions'][number];
+  position: number;
+}) {
+  const { prompt, options, selected, correct, isCorrect, explanation, source } = question;
+  const verdict = isCorrect ? 'Правильно' : selected.length === 0 ? 'Пропущено' : 'Неправильно';
+  return (
+    <Panel aria-label={`Питання ${position}`} className="grid gap-3 p-5 sm:p-6">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm text-muted">Питання {position}</p>
+        <span
+          className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${
+            isCorrect
+              ? 'border-gap bg-tint text-primary'
+              : 'border-danger-line bg-danger-tint text-danger'
+          }`}
+        >
+          {verdict}
+        </span>
+      </div>
+      <div className="min-w-0 font-semibold break-words">
+        <CodeText>{prompt}</CodeText>
+      </div>
+      <ul className="grid gap-2">
+        {options.map(({ key, text }) => {
+          const isRight = correct.includes(key);
+          const isSelected = selected.includes(key);
+          const notes = [isSelected && 'ваш вибір', isRight && 'правильна відповідь'].filter(
+            Boolean,
+          );
+          return (
+            <li
+              key={key}
+              className={`min-w-0 rounded-control border px-3.5 py-2.5 break-words ${
+                isRight
+                  ? 'border-gap bg-tint'
+                  : isSelected
+                    ? 'border-danger-line bg-danger-tint'
+                    : 'border-line'
+              }`}
+            >
+              <CodeText>{text}</CodeText>
+              {notes.length > 0 && (
+                <p className="text-sm font-semibold text-muted-strong first-letter:uppercase">
+                  {notes.join(', ')}
+                </p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {explanation && (
+        <div className="min-w-0 break-words">
+          <CodeText>{explanation}</CodeText>
+        </div>
+      )}
+      <p className="text-sm text-muted">
+        Джерело: <ExternalLink url={source}>{new URL(source).hostname}</ExternalLink>
+      </p>
+    </Panel>
+  );
+}

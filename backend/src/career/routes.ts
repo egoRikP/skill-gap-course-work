@@ -3,6 +3,7 @@ import type { AppDeps } from '../app.js';
 import { currentUser, requireUser } from '../auth/middleware.js';
 import { Level } from '../generated/prisma/enums.js';
 import { HttpError, parseInput } from '../http.js';
+import { checkPractice, findPractice } from '../learning/practice.js';
 import { findLearningTopic } from '../learning/topics.js';
 import { findRoadmap, generateRoadmap } from '../roadmap/roadmaps.js';
 import { loadSkillGap } from '../skill-gap/load-skill-gap.js';
@@ -10,6 +11,11 @@ import { z } from '../validation.js';
 import { findCurrentGoal, listCareerProfiles, selectGoal } from './goals.js';
 
 const goalSchema = z.strictObject({ profession: z.string().min(1), level: z.enum(Level) });
+/** Порожній selected — питання пропущено. */
+const practiceSchema = z.strictObject({
+  revision: z.string(),
+  answers: z.array(z.strictObject({ questionId: z.int(), selected: z.array(z.string()) })),
+});
 
 export function careerRoutes({ prisma }: AppDeps): Router {
   const router = Router();
@@ -65,6 +71,17 @@ export function careerRoutes({ prisma }: AppDeps): Router {
 
   router.get('/roadmap/topics/:key', async (req, res) => {
     res.json({ topic: await findLearningTopic(prisma, currentUser(res).id, req.params.key) });
+  });
+
+  router.get('/roadmap/topics/:key/practice', async (req, res) => {
+    res.json({ practice: await findPractice(prisma, currentUser(res).id, req.params.key) });
+  });
+
+  router.post('/roadmap/topics/:key/practice', async (req, res) => {
+    const { revision, answers } = parseInput(practiceSchema, req.body);
+    res.json({
+      result: await checkPractice(prisma, currentUser(res).id, req.params.key, revision, answers),
+    });
   });
 
   return router;
