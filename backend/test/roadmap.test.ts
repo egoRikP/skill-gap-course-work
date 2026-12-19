@@ -279,6 +279,66 @@ describe('зміна цілі', () => {
   });
 });
 
+describe('навчальна тема', () => {
+  const getTopic = async (key: string, sid = cookie) =>
+    request(app).get(`/api/career/roadmap/topics/${key}`).set('Cookie', sid);
+
+  it('доступна лише після входу', async () => {
+    expect((await getTopic('html-basics', 'sid=x')).status).toBe(401);
+  });
+
+  it('віддає рівні та матеріали: спершу статті, далі посилання', async () => {
+    await assess('html-basics', 2);
+    await generate();
+    const before = roadmapOf(await get());
+    const { body } = await getTopic('html-basics');
+    expect(body.topic).toEqual({
+      key: 'html-basics',
+      name: 'Основи HTML',
+      skill: 'HTML',
+      step: { type: 'LEARNING', status: 'PENDING' },
+      requiredLevel: 4,
+      confirmedLevel: 2,
+      materials: [
+        expect.objectContaining({
+          key: 'html-basics-article',
+          type: 'ARTICLE',
+          body: expect.any(String),
+          url: 'https://example.com/html',
+        }),
+        expect.objectContaining({
+          key: 'html-basics-link',
+          type: 'LINK',
+          body: null,
+          url: 'https://example.com/reference',
+        }),
+      ],
+    });
+    // Перегляд матеріалів нічого не змінює.
+    expect(roadmapOf(await get())).toEqual(before);
+  });
+
+  it('завершений крок лишає матеріали доступними', async () => {
+    await assess('html-basics', 2);
+    await generate();
+    await assess('html-basics', 4);
+    await rebuild();
+    expect((await getTopic('html-basics')).body.topic.step.status).toBe('COMPLETED');
+  });
+
+  it('недоступна поза поточною Roadmap користувача', async () => {
+    await assess('html-basics', 2);
+    expect((await getTopic('html-basics')).body).toEqual({ topic: null });
+    await generate();
+    expect((await getTopic('unknown')).body).toEqual({ topic: null });
+    const other = await signIn('other@example.com');
+    expect((await getTopic('html-basics', other.cookie)).body).toEqual({ topic: null });
+    // Після зміни цілі крок лишається тільки в архівованому плані.
+    await selectGoal(prisma, userId, trainee);
+    expect((await getTopic('html-basics')).body).toEqual({ topic: null });
+  });
+});
+
 describe('обмеження БД', () => {
   const create = async (data: object = {}) => {
     const { id: roadmapId } = await prisma.roadmap.findFirstOrThrow({ where: { userId } });

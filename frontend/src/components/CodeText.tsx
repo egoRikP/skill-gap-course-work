@@ -17,7 +17,8 @@ export function CodeText({ children }: { children: string }) {
   );
 }
 
-function InlineCode({ text }: { text: string }) {
+/** Рядок із `кодом`. */
+export function InlineCode({ text }: { text: string }) {
   return (
     <span className="whitespace-pre-line">
       {text.split(/`([^`]+)`/).map((part, index) =>

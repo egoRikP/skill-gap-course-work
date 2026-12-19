@@ -63,3 +63,20 @@ export interface Roadmap {
   /** Незавершені кроки за порядком виконання, далі завершені. */
   steps: RoadmapStep[];
 }
+
+export interface LearningTopic {
+  key: string;
+  name: string;
+  skill: string;
+  step: Pick<RoadmapStep, 'type' | 'status'>;
+  requiredLevel: number;
+  confirmedLevel: number | null;
+  materials: {
+    key: string;
+    type: 'ARTICLE' | 'LINK';
+    title: string;
+    /** null для зовнішнього посилання. */
+    body: string | null;
+    url: string;
+  }[];
+}

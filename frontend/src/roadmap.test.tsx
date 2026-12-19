@@ -88,6 +88,14 @@ describe('сторінка Roadmap', () => {
     expect(init!.body).toBe(JSON.stringify({ topic: name }));
   });
 
+  it('навчальні й завершені кроки ведуть до матеріалів теми', async () => {
+    open('/goal/roadmap');
+    const link = await screen.findByRole('link', { name: 'Вивчати: Таблиці' });
+    expect(link.getAttribute('href')).toBe('/goal/topics/Таблиці');
+    expect(screen.getByRole('link', { name: 'Матеріали: Основи' })).toBeDefined();
+    expect(screen.queryByRole('link', { name: 'Вивчати: Форми' })).toBeNull();
+  });
+
   it('за наявності активної спроби відкриває її', async () => {
     replies['POST /api/diagnostics/attempts'] = errorReply(409, 'ACTIVE_ATTEMPT_EXISTS', 'Є');
     const router = open('/goal/roadmap');

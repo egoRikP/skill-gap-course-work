@@ -3,6 +3,7 @@ import type { AppDeps } from '../app.js';
 import { currentUser, requireUser } from '../auth/middleware.js';
 import { Level } from '../generated/prisma/enums.js';
 import { HttpError, parseInput } from '../http.js';
+import { findLearningTopic } from '../learning/topics.js';
 import { findRoadmap, generateRoadmap } from '../roadmap/roadmaps.js';
 import { loadSkillGap } from '../skill-gap/load-skill-gap.js';
 import { z } from '../validation.js';
@@ -60,6 +61,10 @@ export function careerRoutes({ prisma }: AppDeps): Router {
 
   router.post('/roadmap', async (_req, res) => {
     res.json({ roadmap: await generateRoadmap(prisma, currentUser(res).id) });
+  });
+
+  router.get('/roadmap/topics/:key', async (req, res) => {
+    res.json({ topic: await findLearningTopic(prisma, currentUser(res).id, req.params.key) });
   });
 
   return router;
