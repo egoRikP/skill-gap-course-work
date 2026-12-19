@@ -23,24 +23,25 @@ function Brand() {
 
 function NavItems({ className }: { className: string }) {
   const { session } = useAuth();
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `${className} ${isActive ? 'text-primary' : 'text-muted'}`;
   return (
     <>
-      <NavLink
-        to="/analytics"
-        className={({ isActive }) => `${className} ${isActive ? 'text-primary' : 'text-muted'}`}
-      >
+      <NavLink to="/analytics" className={linkClass}>
         Аналітика ринку
       </NavLink>
       <Link to="/#how-it-works" className={`${className} text-muted`}>
         Як це працює
       </Link>
       {session.status === 'user' && (
-        <NavLink
-          to="/profile"
-          className={({ isActive }) => `${className} ${isActive ? 'text-primary' : 'text-muted'}`}
-        >
-          Профіль
-        </NavLink>
+        <>
+          <NavLink to="/goal" className={linkClass}>
+            Моя ціль
+          </NavLink>
+          <NavLink to="/profile" className={linkClass}>
+            Профіль
+          </NavLink>
+        </>
       )}
     </>
   );
