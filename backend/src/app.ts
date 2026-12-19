@@ -1,6 +1,7 @@
 import express from 'express';
 import { authRoutes } from './auth/routes.js';
 import { careerRoutes } from './career/routes.js';
+import { diagnosticRoutes } from './diagnostics/routes.js';
 import type { PrismaClient } from './generated/prisma/client.js';
 import { checkOrigin, handleError, notFound } from './http.js';
 import { marketRoutes } from './market/routes.js';
@@ -24,6 +25,7 @@ export function createApp(deps: AppDeps) {
   app.use('/api/auth', authRoutes(deps));
   app.use('/api/market', marketRoutes(deps));
   app.use('/api/career', careerRoutes(deps));
+  app.use('/api/diagnostics', diagnosticRoutes(deps));
 
   app.use(notFound);
   app.use(handleError);

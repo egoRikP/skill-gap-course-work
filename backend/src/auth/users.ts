@@ -26,6 +26,11 @@ export const loginSchema = z.strictObject({
 
 type Credentials = z.infer<typeof registerSchema>;
 
+/** Блокує користувача до кінця транзакції, щоб його одночасні запити виконувалися по черзі. */
+export async function lockUser(tx: Prisma.TransactionClient, userId: number): Promise<void> {
+  await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
+}
+
 /** Повертає null, якщо email уже зайнято. */
 export async function createUser(
   prisma: PrismaClient,

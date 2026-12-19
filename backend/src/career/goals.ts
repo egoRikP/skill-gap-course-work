@@ -1,3 +1,5 @@
+import { lockUser } from '../auth/users.js';
+import { loadConfirmedLevels } from '../diagnostics/attempts.js';
 import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
 import type { Level } from '../generated/prisma/enums.js';
 import { selectInitialTopics } from './initial-topics.js';
@@ -83,8 +85,7 @@ export async function findCurrentGoal(
     if (weight == null) throw new Error(`Немає зафіксованої ваги для теми ${item.topic.key}`);
     return { ...item, weight };
   });
-  // Підтверджені рівні з'являться разом зі спробами діагностики (KAN-28).
-  const confirmedLevels = new Map<number, number>();
+  const confirmedLevels = await loadConfirmedLevels(prisma, userId);
 
   return {
     profession: profile.profession,
@@ -112,8 +113,7 @@ export function selectGoal(
   target: { profession: string; level: Level },
 ): Promise<CareerGoal | null> {
   return prisma.$transaction(async (tx) => {
-    // Одночасні запити одного користувача виконуються по черзі.
-    await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
+    await lockUser(tx, userId);
 
     const profile = await tx.professionProfile.findFirst({
       where: {
