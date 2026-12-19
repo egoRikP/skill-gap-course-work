@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import type { PrismaClient } from '../generated/prisma/client.js';
+import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
 import { authUserSelect, type AuthUser } from './users.js';
 
 export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -7,7 +7,10 @@ export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
 
 /** Повертає токен для cookie; у БД лишається тільки його хеш. */
-export async function createSession(prisma: PrismaClient, userId: number): Promise<string> {
+export async function createSession(
+  prisma: Prisma.TransactionClient,
+  userId: number,
+): Promise<string> {
   const token = randomBytes(32).toString('base64url');
   const now = Date.now();
   await prisma.session.deleteMany({ where: { expiresAt: { lte: new Date(now) } } });
@@ -28,6 +31,9 @@ export async function findSessionUser(
   return session?.user ?? null;
 }
 
-export async function deleteSession(prisma: PrismaClient, token: string): Promise<void> {
+export async function deleteSession(
+  prisma: Prisma.TransactionClient,
+  token: string,
+): Promise<void> {
   await prisma.session.deleteMany({ where: { tokenHash: hashToken(token) } });
 }

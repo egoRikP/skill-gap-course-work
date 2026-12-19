@@ -7,7 +7,7 @@ import { createUser } from '../src/auth/users.js';
 import { selectGoal } from '../src/career/goals.js';
 import { prisma } from '../src/db.js';
 import { importContent } from '../src/import/import-content.js';
-import { rebuildRoadmap, type RoadmapView } from '../src/roadmap/roadmaps.js';
+import { findRoadmap, rebuildRoadmap, type RoadmapView } from '../src/roadmap/roadmaps.js';
 
 const appOrigin = 'http://localhost:5173';
 const app = createApp({ prisma, appOrigin });
@@ -71,9 +71,40 @@ beforeEach(async () => {
 afterAll(() => prisma.$disconnect());
 
 describe('формування Roadmap', () => {
+  it('зміна цілі під час читання не змішує два плани', async () => {
+    await assess('html-basics', 2);
+    await generate();
+    let isChanged = false;
+    // Між першим і наступними запитами читання ціль змінює інша вкладка.
+    const interrupted = prisma.$extends({
+      query: {
+        roadmap: {
+          async findFirst({ args, query }) {
+            const result = await query(args);
+            if (!isChanged) {
+              isChanged = true;
+              await selectGoal(prisma, userId, trainee);
+            }
+            return result;
+          },
+        },
+      },
+    });
+    const roadmap = await findRoadmap(interrupted as unknown as typeof prisma, userId);
+    expect(roadmap).toMatchObject({ level: 'JUNIOR', status: 'ACTIVE' });
+    expect(roadmap!.steps).toHaveLength(3);
+    expect(roadmapOf(await get())).toMatchObject({ level: 'TRAINEE', status: 'NOT_GENERATED' });
+  });
+
   it('доступне лише після входу', async () => {
     expect((await get('sid=x')).status).toBe(401);
     expect((await generate('sid=x')).status).toBe(401);
+  });
+
+  it('зіпсоване кодування адреси — помилка клієнта', async () => {
+    const response = await request(app).get('/api/career/roadmap/topics/%XX').set('Cookie', cookie);
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe('BAD_REQUEST');
   });
 
   it('без цілі плану немає', async () => {

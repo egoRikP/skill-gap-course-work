@@ -1,6 +1,6 @@
 import express from 'express';
 import request from 'supertest';
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from '../src/app.js';
 import { requireAdmin } from '../src/auth/middleware.js';
 import { SESSION_TTL_MS } from '../src/auth/sessions.js';
@@ -44,6 +44,24 @@ describe('реєстрація', () => {
     expect(user.passwordHash).toMatch(/^\$argon2id\$v=19\$m=19456,t=2,p=1\$/);
     expect(user.sessions).toHaveLength(1);
     expect(user.sessions[0]?.tokenHash).not.toContain(token);
+  });
+
+  it('якщо сесію не створено, акаунта теж немає й реєстрацію можна повторити', async () => {
+    const failing = prisma.$extends({
+      query: {
+        session: {
+          create: () => Promise.reject(new Error('Збій створення сесії')),
+        },
+      },
+    });
+    const broken = createApp({ prisma: failing as unknown as typeof prisma, appOrigin });
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const response = await post('register', credentials, undefined, broken);
+    log.mockRestore();
+    expect(response.status).toBe(500);
+    expect(setCookie(response)).toBe('');
+    expect(await prisma.user.count()).toBe(0);
+    expect((await post('register', credentials)).status).toBe(201);
   });
 
   it('відхиляє дубль email незалежно від регістру', async () => {
