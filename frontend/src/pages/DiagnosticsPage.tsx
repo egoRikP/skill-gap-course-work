@@ -17,9 +17,9 @@ export function DiagnosticsPage() {
   const [version, setVersion] = useState(0);
   return (
     <div className={`${WRAP} py-7 sm:py-10`}>
-      <title>Початкова діагностика — Skill-Gap</title>
+      <title>Діагностика — Skill-Gap</title>
       <PageHeading
-        title="Початкова діагностика"
+        title="Діагностика"
         intro="Складність питань змінюється залежно від ваших відповідей. Якщо не знаєте відповіді, не вгадуйте."
       />
       <Loader key={version} onStale={() => setVersion(version + 1)} />

@@ -208,6 +208,24 @@ describe('спроба', () => {
     expect(screen.getByText(/^Питання 1 ·/)).toBeDefined();
   });
 
+  it('після теми поза початковими веде до оновленої Roadmap', async () => {
+    setTopics(3, 3);
+    replies[ACTIVE] = attempt(1, { topic: { key: 'extra', name: 'Додаткова' } });
+    replies[`${ATTEMPTS}/7/answers`] = attempt(null, {
+      topic: { key: 'extra', name: 'Додаткова' },
+      status: 'COMPLETED',
+      level: 2,
+      answeredCount: 4,
+    });
+    replies['/api/career/roadmap'] = ok({ roadmap: null });
+    const router = open('/goal/diagnostics');
+    await click('Не знаю');
+    await screen.findByRole('heading', { name: 'Підтверджений рівень: 2' });
+    expect(screen.getByText(/її оновлено за цим результатом/)).toBeDefined();
+    await userEvent.click(screen.getByRole('link', { name: 'До Roadmap' }));
+    expect(router.state.location.pathname).toBe('/goal/roadmap');
+  });
+
   it('нестачу питань не показує як рівень 0', async () => {
     replies[ACTIVE] = attempt(1);
     replies[`${ATTEMPTS}/7/answers`] = finished(null);

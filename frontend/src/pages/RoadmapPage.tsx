@@ -57,8 +57,6 @@ function Loader() {
 
 function RoadmapView({ initial }: { initial: Roadmap }) {
   const [roadmap, setRoadmap] = useState(initial);
-  const pending = roadmap.steps.filter(({ status }) => status === 'PENDING');
-  const completed = roadmap.steps.filter(({ status }) => status === 'COMPLETED');
   const isGenerated = roadmap.status !== 'NOT_GENERATED';
 
   return (
@@ -85,21 +83,7 @@ function RoadmapView({ initial }: { initial: Roadmap }) {
           />
         </Panel>
       )}
-      {pending.length > 0 && <PendingSteps steps={pending} />}
-      {completed.length > 0 && (
-        <StepGroup title="Завершені" count={completed.length}>
-          <ul className="divide-y divide-line border-t border-line">
-            {completed.map((step) => (
-              <StepRow key={step.topic.key} step={step}>
-                <p className="font-semibold">Завершено</p>
-                {step.completedAt && (
-                  <p className="text-muted">{formatDate(new Date(step.completedAt))}</p>
-                )}
-              </StepRow>
-            ))}
-          </ul>
-        </StepGroup>
-      )}
+      <Steps steps={roadmap.steps} />
     </div>
   );
 }
@@ -158,39 +142,63 @@ function NotGenerated({
   );
 }
 
-function PendingSteps({ steps }: { steps: RoadmapStep[] }) {
+function Steps({ steps }: { steps: RoadmapStep[] }) {
   const navigate = useNavigate();
   // Сторінка діагностики сама відкриє активну спробу, зокрема розпочату раніше.
   const openDiagnostics = () => void navigate('/goal/diagnostics');
   const { run, isPending, error } = useAttemptAction(openDiagnostics);
+  const pending = steps.filter(({ status }) => status === 'PENDING');
+  const completed = steps.filter(({ status }) => status === 'COMPLETED');
+
+  const diagnose = ({ topic, type, status }: RoadmapStep, isNext = false) => {
+    const isFirstTime = type === 'DIAGNOSTIC' && status === 'PENDING';
+    return (
+      <Button
+        variant={isNext && isFirstTime ? 'primary' : 'secondary'}
+        className="mt-2 w-full print:hidden"
+        aria-label={`${isFirstTime ? 'Почати діагностику' : 'Перевірити знову'}: ${topic.name}`}
+        disabled={isPending}
+        onClick={() => void run('', { topic: topic.key }, openDiagnostics)}
+      >
+        {isFirstTime ? 'Почати' : 'Перевірити знову'}
+      </Button>
+    );
+  };
 
   return (
     <>
       {error && <ErrorNotice>{error}</ErrorNotice>}
-      <StepGroup
-        title="Наступні кроки"
-        count={steps.length}
-        note="Рекомендований порядок. Пріоритет кроку враховує й важливіші теми, які від нього залежать."
-      >
-        <ol className="divide-y divide-line border-t border-line">
-          {steps.map((step, index) => (
-            <StepRow key={step.topic.key} step={step}>
-              <p className="text-muted">Пріоритет {formatPriority(step.priority)}</p>
-              {step.type === 'DIAGNOSTIC' && (
-                <Button
-                  variant={index === 0 ? 'primary' : 'secondary'}
-                  className="mt-2 w-full print:hidden"
-                  aria-label={`Почати діагностику: ${step.topic.name}`}
-                  disabled={isPending}
-                  onClick={() => void run('', { topic: step.topic.key }, openDiagnostics)}
-                >
-                  Почати
-                </Button>
-              )}
-            </StepRow>
-          ))}
-        </ol>
-      </StepGroup>
+      {pending.length > 0 && (
+        <StepGroup
+          title="Наступні кроки"
+          count={pending.length}
+          note="Рекомендований порядок. Пріоритет кроку враховує й важливіші теми, які від нього залежать. Навчальний крок завершує повторна діагностика."
+        >
+          <ol className="divide-y divide-line border-t border-line">
+            {pending.map((step, index) => (
+              <StepRow key={step.topic.key} step={step}>
+                <p className="text-muted">Пріоритет {formatPriority(step.priority)}</p>
+                {diagnose(step, index === 0)}
+              </StepRow>
+            ))}
+          </ol>
+        </StepGroup>
+      )}
+      {completed.length > 0 && (
+        <StepGroup title="Завершені" count={completed.length}>
+          <ul className="divide-y divide-line border-t border-line">
+            {completed.map((step) => (
+              <StepRow key={step.topic.key} step={step}>
+                <p className="font-semibold">Завершено</p>
+                {step.completedAt && (
+                  <p className="text-muted">{formatDate(new Date(step.completedAt))}</p>
+                )}
+                {diagnose(step)}
+              </StepRow>
+            ))}
+          </ul>
+        </StepGroup>
+      )}
     </>
   );
 }
@@ -222,7 +230,7 @@ function StepGroup({
 function StepRow({ step, children }: { step: RoadmapStep; children: ReactNode }) {
   const { topic, type, targetLevel, confirmedLevel, prerequisites, position } = step;
   return (
-    <li className="grid break-inside-avoid gap-3 px-5 py-4 sm:grid-cols-[1fr_180px_140px] sm:items-center sm:gap-5 sm:px-6">
+    <li className="grid break-inside-avoid gap-3 px-5 py-4 sm:grid-cols-[1fr_180px_160px] sm:items-center sm:gap-5 sm:px-6">
       <div className="flex min-w-0 items-start gap-3">
         {position !== null && (
           <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-tint text-sm font-semibold text-primary">

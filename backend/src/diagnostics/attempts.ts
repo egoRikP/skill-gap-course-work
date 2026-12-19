@@ -4,6 +4,7 @@ import { loadQuestionPool } from '../content/question-bank.js';
 import type { Prisma, PrismaClient, TestAttempt } from '../generated/prisma/client.js';
 import type { AttemptStatus, QuestionFormat } from '../generated/prisma/enums.js';
 import { HttpError } from '../http.js';
+import { rebuildRoadmap } from '../roadmap/roadmaps.js';
 import { nextDiagnosticStep, type ConfirmedLevel } from './adaptive-test.js';
 
 type Tx = Prisma.TransactionClient;
@@ -116,14 +117,21 @@ async function requireActiveAttempt(tx: Tx, userId: number, id: number): Promise
 /**
  * Єдине місце, де спроба підтверджує рівень. Викликається для активної спроби
  * в транзакції з блокуванням користувача, тому застосовується один раз.
- * Тут же буде перебудова вже сформованої Roadmap (KAN-35).
+ * Разом із рівнем оновлює вже сформовану Roadmap: або зберігається все, або нічого.
  */
-function completeAttempt(tx: Tx, id: number, items: AttemptItem[], level: ConfirmedLevel) {
-  return tx.testAttempt.update({
+async function completeAttempt(
+  tx: Tx,
+  { id, userId }: AttemptRow,
+  items: AttemptItem[],
+  level: ConfirmedLevel,
+) {
+  const completed = await tx.testAttempt.update({
     where: { id },
     data: { status: 'COMPLETED', level, finishedAt: new Date(), items: toJson(items) },
     include: withTopic,
   });
+  await rebuildRoadmap(tx, userId);
+  return completed;
 }
 
 /** Перервана спроба рівня не має й попереднього не змінює. */
@@ -223,7 +231,7 @@ export function answerQuestion(
     const step = await nextStep(tx, userId, attempt.topicId, answered);
     switch (step.status) {
       case 'completed':
-        return toView(await completeAttempt(tx, attempt.id, answered, step.level));
+        return toView(await completeAttempt(tx, attempt, answered, step.level));
       case 'insufficient':
         return toView(await abort(tx, attempt, answered));
       case 'question':
@@ -259,19 +267,4 @@ export function restartAttempt(
     await abort(tx, attempt);
     return createAttempt(tx, userId, attempt.topicId);
   });
-}
-
-/** Останній підтверджений рівень кожної оціненої теми; невідомі теми відсутні. */
-export async function loadConfirmedLevels(
-  prisma: PrismaClient | Tx,
-  userId: number,
-): Promise<Map<number, number>> {
-  // Активна спроба одна, тому порядок ID збігається з порядком завершення.
-  const attempts = await prisma.testAttempt.findMany({
-    where: { userId, status: 'COMPLETED' },
-    orderBy: { id: 'desc' },
-    distinct: ['topicId'],
-    select: { topicId: true, level: true },
-  });
-  return new Map(attempts.map(({ topicId, level }) => [topicId, level!]));
 }

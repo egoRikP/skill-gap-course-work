@@ -1,6 +1,6 @@
 import { lockUser } from '../auth/users.js';
 import { findCurrentGoal, type CareerGoal } from '../career/goals.js';
-import { loadConfirmedLevels } from '../diagnostics/attempts.js';
+import { loadConfirmedLevels } from '../diagnostics/confirmed-levels.js';
 import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
 import type { RoadmapStepStatus, RoadmapStepType } from '../generated/prisma/enums.js';
 import { HttpError } from '../http.js';
