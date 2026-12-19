@@ -14,8 +14,8 @@ export class HttpError extends Error {
   }
 }
 
-export function parseBody<T extends z.ZodType>(schema: T, body: unknown): z.infer<T> {
-  const result = schema.safeParse(body);
+export function parseInput<T extends z.ZodType>(schema: T, input: unknown): z.infer<T> {
+  const result = schema.safeParse(input);
   if (result.success) return result.data;
   throw new HttpError(400, 'VALIDATION_ERROR', 'Некоректні дані', toIssues(result.error));
 }

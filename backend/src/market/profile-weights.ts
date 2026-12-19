@@ -1,4 +1,4 @@
-import type { PrismaClient } from '../generated/prisma/client.js';
+import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
 import type { Level } from '../generated/prisma/enums.js';
 import {
   calculateSkillWeights,
@@ -18,19 +18,29 @@ export interface SampleFilter {
 }
 
 /** Вакансії з невідомим рівнем до рівневої вибірки не входять. */
+export function sampleWhere({
+  profession,
+  level,
+  source,
+  publishedFrom,
+  publishedTo,
+}: SampleFilter): Prisma.VacancyWhereInput {
+  return {
+    profession: { key: profession },
+    level,
+    source,
+    ...((publishedFrom || publishedTo) && {
+      publishedAt: { gte: publishedFrom, lte: publishedTo },
+    }),
+  };
+}
+
 export async function loadVacancySample(
   prisma: PrismaClient,
-  { profession, level, source, publishedFrom, publishedTo }: SampleFilter,
+  filter: SampleFilter,
 ): Promise<SampleVacancy[]> {
   const vacancies = await prisma.vacancy.findMany({
-    where: {
-      profession: { key: profession },
-      level,
-      source,
-      ...((publishedFrom || publishedTo) && {
-        publishedAt: { gte: publishedFrom, lte: publishedTo },
-      }),
-    },
+    where: sampleWhere(filter),
     select: { skillsProcessed: true, skills: { select: { skill: { select: { key: true } } } } },
   });
   return vacancies.map((vacancy) => ({

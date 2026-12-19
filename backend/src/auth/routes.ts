@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from 'express';
 import type { AppDeps } from '../app.js';
-import { HttpError, parseBody } from '../http.js';
+import { HttpError, parseInput } from '../http.js';
 import { clearSessionCookie, readSessionToken, setSessionCookie } from './cookie.js';
 import { currentUser, requireUser } from './middleware.js';
 import { createSession, deleteSession } from './sessions.js';
@@ -22,14 +22,14 @@ export function authRoutes({ prisma, appOrigin }: AppDeps): Router {
   }
 
   router.post('/register', async (req, res) => {
-    const user = await createUser(prisma, parseBody(registerSchema, req.body), 'USER');
+    const user = await createUser(prisma, parseInput(registerSchema, req.body), 'USER');
     if (!user) throw new HttpError(409, 'EMAIL_TAKEN', 'Цей email уже зареєстровано');
     await startSession(req, res, user);
     res.status(201).json({ user });
   });
 
   router.post('/login', async (req, res) => {
-    const user = await authenticate(prisma, parseBody(loginSchema, req.body));
+    const user = await authenticate(prisma, parseInput(loginSchema, req.body));
     if (!user) throw new HttpError(401, 'INVALID_CREDENTIALS', 'Неправильний email або пароль');
     await startSession(req, res, user);
     res.json({ user });
