@@ -1,0 +1,41 @@
+import type { RouteObject } from 'react-router';
+import { GuestOnly, RequireUser } from './auth/guards';
+import { Button } from './components/Button';
+import { Layout } from './components/Layout';
+import { StateBox } from './components/StateBox';
+import { HomePage } from './pages/HomePage';
+import { LoginPage } from './pages/LoginPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { RegisterPage } from './pages/RegisterPage';
+
+function CrashScreen() {
+  return (
+    <StateBox
+      role="alert"
+      icon="alert"
+      title="Щось пішло не так"
+      message="Сталася неочікувана помилка. Оновіть сторінку."
+      action={<Button onClick={() => window.location.reload()}>Оновити сторінку</Button>}
+    />
+  );
+}
+
+export const routes: RouteObject[] = [
+  {
+    element: <Layout />,
+    errorElement: <CrashScreen />,
+    children: [
+      { index: true, element: <HomePage /> },
+      {
+        element: <GuestOnly />,
+        children: [
+          { path: 'login', element: <LoginPage /> },
+          { path: 'register', element: <RegisterPage /> },
+        ],
+      },
+      { element: <RequireUser />, children: [{ path: 'profile', element: <ProfilePage /> }] },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+];
