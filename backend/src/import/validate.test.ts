@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ProfileStatus } from '../generated/prisma/enums.js';
-import type { ContentPackage, VacanciesPackage } from './schemas.js';
+import type { ContentPackage, Material, Question, VacanciesPackage } from './schemas.js';
 import { findCycle, validateContent, validateVacancies, type CatalogState } from './validate.js';
 
 const emptyState = (): CatalogState => ({
@@ -8,6 +8,8 @@ const emptyState = (): CatalogState => ({
   skills: new Map(),
   topics: new Map(),
   profiles: new Map(),
+  questions: new Map(),
+  materials: new Map(),
 });
 
 function catalog(status: ProfileStatus): CatalogState {
@@ -35,6 +37,8 @@ function catalog(status: ProfileStatus): CatalogState {
         },
       ],
     ]),
+    questions: new Map(),
+    materials: new Map(),
   };
 }
 
@@ -43,6 +47,8 @@ const pack = (changes: Partial<ContentPackage>): ContentPackage => ({
   skills: [],
   topics: [],
   profiles: [],
+  questions: [],
+  materials: [],
   ...changes,
 });
 
@@ -172,6 +178,90 @@ describe.each(['PUBLISHED', 'ARCHIVED'] as const)('validateContent: профіл
 it('validateContent дозволяє змінювати Draft-профіль', () => {
   const profiles = [{ ...juniorProfile(), skills: [{ skill: 'js', expertWeight: 0.5 }] }];
   expect(validateContent(pack({ profiles }), catalog('DRAFT'))).toEqual([]);
+});
+
+const question = (key: string, changes: Partial<Question> = {}): Question => ({
+  key,
+  topic: 'basics',
+  purpose: 'DIAGNOSTIC',
+  format: 'SINGLE',
+  difficulty: 1,
+  prompt: key,
+  options: [
+    { key: 'a', text: 'A' },
+    { key: 'b', text: 'B' },
+  ],
+  correct: ['a'],
+  explanation: null,
+  source: 'https://example.com/',
+  active: true,
+  ...changes,
+});
+const material = (key: string, topic = 'basics'): Material => ({
+  key,
+  topic,
+  type: 'LINK',
+  title: key,
+  url: 'https://example.com/',
+});
+
+describe('validateContent: питання й матеріали', () => {
+  it('знаходить дублікати та невідомі теми', () => {
+    const content = pack({
+      questions: [question('q'), question('q'), question('x', { topic: 'unknown' })],
+      materials: [material('m'), material('m', 'unknown')],
+    });
+    expect(paths(content, catalog('DRAFT'))).toEqual([
+      'questions[1].key',
+      'materials[1].key',
+      'questions[2].topic',
+      'materials[1].topic',
+    ]);
+  });
+});
+
+describe('validateContent: мінімум банку Published-профілю', () => {
+  /** Рівно мінімальний банк теми basics; тема async лишається без контенту. */
+  const withBank = (status: ProfileStatus): CatalogState => {
+    const diagnostic = [1, 2, 3, 4, 5].flatMap((difficulty) =>
+      [1, 2, 3].map((n) => question(`d${difficulty}-${n}`, { difficulty })),
+    );
+    const practice = ['p1', 'p2'].map((key) =>
+      question(key, { purpose: 'PRACTICE', explanation: 'Бо так' }),
+    );
+    return {
+      ...catalog(status),
+      questions: new Map([...diagnostic, ...practice].map((q) => [q.key, q])),
+      materials: new Map([['m', material('m')]]),
+    };
+  };
+  const disabled = question('d4-1', { difficulty: 4, active: false });
+
+  it.each([
+    ['вимкнення питання', { questions: [disabled] }, 'questions'],
+    ['зміна складності', { questions: [question('d4-1', { difficulty: 5 })] }, 'questions'],
+    ['перехід практичного питання в діагностичні', { questions: [question('p1')] }, 'questions'],
+    ['перенесення матеріалу', { materials: [material('m', 'forms')] }, 'materials'],
+  ])('відхиляє: %s', (_name, changes, path) => {
+    expect(paths(pack(changes), withBank('PUBLISHED'))).toEqual([path]);
+  });
+
+  it('дозволяє заміну питання в тому самому пакеті', () => {
+    const questions = [disabled, question('d4-new', { difficulty: 4 })];
+    expect(paths(pack({ questions }), withBank('PUBLISHED'))).toEqual([]);
+  });
+
+  it('не заважає доповнювати неповний банк і змінювати текст питання', () => {
+    const questions = [
+      question('async-1', { topic: 'async' }),
+      question('d1-1', { prompt: 'Уточнене питання' }),
+    ];
+    expect(paths(pack({ questions }), withBank('PUBLISHED'))).toEqual([]);
+  });
+
+  it('не обмежує Draft-профіль', () => {
+    expect(paths(pack({ questions: [disabled] }), withBank('DRAFT'))).toEqual([]);
+  });
 });
 
 describe('findCycle', () => {

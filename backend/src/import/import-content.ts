@@ -1,6 +1,13 @@
+import { isDeepStrictEqual } from 'node:util';
 import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
 import { ImportError } from './errors.js';
-import { contentSchema, parsePackage, type ContentPackage } from './schemas.js';
+import {
+  contentSchema,
+  parsePackage,
+  type ContentPackage,
+  type Material,
+  type Question,
+} from './schemas.js';
 import { classify, runImport, type ImportCounts } from './transaction.js';
 import {
   profileKey,
@@ -29,6 +36,8 @@ export async function importContent(
       skills: await saveSkills(tx, content, state),
       topics: await saveTopics(tx, content, state),
       profiles: await saveProfiles(tx, content, state),
+      questions: await saveQuestions(tx, content, state),
+      materials: await saveMaterials(tx, content, state),
     };
   });
 }
@@ -46,6 +55,12 @@ async function loadCatalog(tx: Prisma.TransactionClient): Promise<CatalogState> 
       topics: { include: { topic: true } },
     },
   });
+
+  const questions = await tx.question.findMany({
+    omit: { id: true, topicId: true },
+    include: { topic: true },
+  });
+  const materials = await tx.learningMaterial.findMany({ include: { topic: true } });
 
   return {
     professions: new Map(professions.map((p) => [p.key, p.name])),
@@ -72,6 +87,20 @@ async function loadCatalog(tx: Prisma.TransactionClient): Promise<CatalogState> 
             isBase: t.isBase,
           })),
         },
+      ]),
+    ),
+    questions: new Map(
+      questions.map(({ topic, options, ...question }) => [
+        question.key,
+        { ...question, topic: topic.key, options: options as Question['options'] },
+      ]),
+    ),
+    materials: new Map(
+      materials.map(({ key, topic, type, title, body, url }): [string, Material] => [
+        key,
+        type === 'ARTICLE'
+          ? { key, topic: topic.key, type, title, body: body ?? '', source: url }
+          : { key, topic: topic.key, type, title, url },
       ]),
     ),
   };
@@ -191,6 +220,53 @@ async function saveProfiles(
     });
   }
   return counts;
+}
+
+async function saveQuestions(
+  tx: Prisma.TransactionClient,
+  content: ContentPackage,
+  state: CatalogState,
+) {
+  const { created, updated, counts } = classifyContent(content.questions, state.questions);
+  const topicIds = await loadIds(tx.topic.findMany());
+  const toRow = ({ topic, ...question }: Question) => ({ ...question, topicId: topicIds(topic) });
+
+  await tx.question.createMany({ data: created.map(toRow) });
+  for (const question of updated) {
+    await tx.question.update({ where: { key: question.key }, data: toRow(question) });
+  }
+  return counts;
+}
+
+async function saveMaterials(
+  tx: Prisma.TransactionClient,
+  content: ContentPackage,
+  state: CatalogState,
+) {
+  const { created, updated, counts } = classifyContent(content.materials, state.materials);
+  const topicIds = await loadIds(tx.topic.findMany());
+  const toRow = (material: Material) => ({
+    key: material.key,
+    topicId: topicIds(material.topic),
+    type: material.type,
+    title: material.title,
+    body: material.type === 'ARTICLE' ? material.body : null,
+    url: material.type === 'ARTICLE' ? material.source : material.url,
+  });
+
+  await tx.learningMaterial.createMany({ data: created.map(toRow) });
+  for (const material of updated) {
+    await tx.learningMaterial.update({ where: { key: material.key }, data: toRow(material) });
+  }
+  return counts;
+}
+
+function classifyContent<T extends { key: string }>(items: T[], current: Map<string, T>) {
+  return classify(items, (item) => {
+    const saved = current.get(item.key);
+    if (!saved) return 'created';
+    return isDeepStrictEqual(saved, item) ? 'unchanged' : 'updated';
+  });
 }
 
 async function loadIds(query: Promise<{ key: string; id: number }[]>) {

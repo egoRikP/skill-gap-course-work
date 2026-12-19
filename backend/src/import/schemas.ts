@@ -1,4 +1,4 @@
-import { Level, LevelSource } from '../generated/prisma/enums.js';
+import { Level, LevelSource, QuestionFormat, QuestionPurpose } from '../generated/prisma/enums.js';
 import { toIssues, z } from '../validation.js';
 import { ImportError } from './errors.js';
 
@@ -9,32 +9,6 @@ const text = z.string().trim().min(1);
 
 const catalogItem = z.strictObject({ key, name: text });
 
-// Вкладені списки обов'язкові: вони вважаються повними, тож пропуск поля
-// не повинен непомітно означати «очистити список».
-export const contentSchema = z.strictObject({
-  professions: z.array(catalogItem).default([]),
-  skills: z.array(catalogItem).default([]),
-  topics: z
-    .array(z.strictObject({ key, name: text, skill: key, prerequisites: z.array(key) }))
-    .default([]),
-  profiles: z
-    .array(
-      z.strictObject({
-        profession: key,
-        level: z.enum(Level),
-        skills: z.array(z.strictObject({ skill: key, expertWeight: z.number().gt(0).lte(1) })),
-        topics: z.array(
-          z.strictObject({
-            topic: key,
-            requiredLevel: z.int().min(1).max(5),
-            isBase: z.boolean(),
-          }),
-        ),
-      }),
-    )
-    .default([]),
-});
-
 const url = z.url({ protocol: /^https$/ });
 
 /** Питання банку. Ключі `correct` для DIAGNOSTIC не можна передавати клієнту. */
@@ -42,14 +16,15 @@ export const questionSchema = z
   .strictObject({
     key,
     topic: key,
-    purpose: z.enum(['DIAGNOSTIC', 'PRACTICE']),
-    format: z.enum(['SINGLE', 'MULTIPLE']),
+    purpose: z.enum(QuestionPurpose),
+    format: z.enum(QuestionFormat),
     difficulty: z.int().min(1).max(5),
     prompt: text,
     options: z.array(z.strictObject({ key, text })).min(2),
     correct: z.array(key).min(1),
     explanation: text.nullable(),
     source: url,
+    active: z.boolean(),
   })
   .check(({ value: question, issues }) => {
     const report = (path: string, message: string) =>
@@ -89,6 +64,34 @@ export const materialSchema = z.discriminatedUnion('type', [
   z.strictObject({ key, topic: key, type: z.literal('LINK'), title: text, url }),
 ]);
 
+// Вкладені списки обов'язкові: вони вважаються повними, тож пропуск поля
+// не повинен непомітно означати «очистити список».
+export const contentSchema = z.strictObject({
+  professions: z.array(catalogItem).default([]),
+  skills: z.array(catalogItem).default([]),
+  topics: z
+    .array(z.strictObject({ key, name: text, skill: key, prerequisites: z.array(key) }))
+    .default([]),
+  profiles: z
+    .array(
+      z.strictObject({
+        profession: key,
+        level: z.enum(Level),
+        skills: z.array(z.strictObject({ skill: key, expertWeight: z.number().gt(0).lte(1) })),
+        topics: z.array(
+          z.strictObject({
+            topic: key,
+            requiredLevel: z.int().min(1).max(5),
+            isBase: z.boolean(),
+          }),
+        ),
+      }),
+    )
+    .default([]),
+  questions: z.array(questionSchema).default([]),
+  materials: z.array(materialSchema).default([]),
+});
+
 export const vacanciesSchema = z.strictObject({
   vacancies: z.array(
     z
@@ -110,6 +113,8 @@ export const vacanciesSchema = z.strictObject({
   ),
 });
 
+export type Question = z.infer<typeof questionSchema>;
+export type Material = z.infer<typeof materialSchema>;
 export type ContentPackage = z.infer<typeof contentSchema>;
 export type VacanciesPackage = z.infer<typeof vacanciesSchema>;
 

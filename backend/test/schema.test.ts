@@ -111,6 +111,51 @@ describe('каталог і вимоги', () => {
   });
 });
 
+describe('питання й матеріали', () => {
+  const question = {
+    key: 'q',
+    purpose: 'DIAGNOSTIC',
+    format: 'SINGLE',
+    difficulty: 1,
+    prompt: 'Питання',
+    options: [],
+    correct: ['a'],
+    source: 'https://example.com/',
+    active: true,
+  } as const;
+  const material = { key: 'm', title: 'Матеріал', url: 'https://example.com/' };
+
+  it('відхиляє складність поза межами та практику без пояснення', async () => {
+    const { basics } = await createCatalog();
+    const create = (changes: object) =>
+      prisma.question.create({
+        data: { ...question, correct: ['a'], options: [], topicId: basics.id, ...changes },
+      });
+    await expect(create({ difficulty: 6 })).rejects.toThrow('questions_difficulty_check');
+    await expect(create({ purpose: 'PRACTICE' })).rejects.toThrow('questions_explanation_check');
+  });
+
+  it('вимагає текст для статті й забороняє його для посилання', async () => {
+    const { basics } = await createCatalog();
+    const create = (data: { type: 'ARTICLE' | 'LINK'; body?: string }) =>
+      prisma.learningMaterial.create({ data: { ...material, ...data, topicId: basics.id } });
+    await expect(create({ type: 'ARTICLE' })).rejects.toThrow('learning_materials_body_check');
+    await expect(create({ type: 'LINK', body: 'Текст' })).rejects.toThrow(
+      'learning_materials_body_check',
+    );
+  });
+
+  it('не дозволяє видалити тему, яка має питання', async () => {
+    const { basics } = await createCatalog();
+    await prisma.question.create({
+      data: { ...question, correct: ['a'], options: [], topicId: basics.id },
+    });
+    await expect(prisma.topic.delete({ where: { id: basics.id } })).rejects.toMatchObject({
+      code: 'P2003',
+    });
+  });
+});
+
 describe('вакансії', () => {
   it('зберігає вакансію з навичками та датою', async () => {
     const { skill, profession } = await createCatalog();
