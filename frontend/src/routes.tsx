@@ -4,6 +4,7 @@ import { Button } from './components/Button';
 import { Layout } from './components/Layout';
 import { StateBox } from './components/StateBox';
 import { AnalyticsPage } from './pages/AnalyticsPage';
+import { GoalPage } from './pages/GoalPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -36,7 +37,13 @@ export const routes: RouteObject[] = [
           { path: 'register', element: <RegisterPage /> },
         ],
       },
-      { element: <RequireUser />, children: [{ path: 'profile', element: <ProfilePage /> }] },
+      {
+        element: <RequireUser />,
+        children: [
+          { path: 'goal', element: <GoalPage /> },
+          { path: 'profile', element: <ProfilePage /> },
+        ],
+      },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

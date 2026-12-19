@@ -61,6 +61,7 @@ model ProfessionProfile {
   profession    Profession     @relation(fields: [professionId], references: [id], onDelete: Restrict)
   skills        ProfileSkill[]
   topics        ProfileTopic[]
+  roadmaps      Roadmap[]
 
   @@unique([professionId, level])
   @@map("profession_profiles")
@@ -246,6 +247,7 @@ model User {
   role         UserRole  @default(USER)
   createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   sessions     Session[]
+  roadmaps     Roadmap[]
 
   @@map("users")
 }
@@ -260,4 +262,20 @@ model Session {
   @@index([userId])
   @@index([expiresAt])
   @@map("sessions")
+}
+
+/// Кар'єрна ціль користувача та її план. Поточна — єдина з archivedAt = null:
+/// це гарантує частковий унікальний індекс, доданий у SQL міграції.
+model Roadmap {
+  id         Int               @id @default(autoincrement())
+  userId     Int               @map("user_id")
+  profileId  Int               @map("profile_id")
+  createdAt  DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  archivedAt DateTime?         @map("archived_at") @db.Timestamptz(3)
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profile    ProfessionProfile @relation(fields: [profileId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([profileId])
+  @@map("roadmaps")
 }

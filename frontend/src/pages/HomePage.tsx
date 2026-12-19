@@ -52,8 +52,8 @@ export function HomePage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-2.5">
             {isUser ? (
-              <ButtonLink to="/profile">
-                Мій профіль <Icon name="arrow" className="size-4" />
+              <ButtonLink to="/goal">
+                Моя ціль <Icon name="arrow" className="size-4" />
               </ButtonLink>
             ) : (
               <ButtonLink to="/register">

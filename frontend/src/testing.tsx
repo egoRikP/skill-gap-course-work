@@ -16,7 +16,10 @@ export const errorReply = (
 
 export const GUEST = errorReply(401, 'UNAUTHENTICATED', 'Потрібно увійти');
 
-/** Підміна backend: відповіді за адресою запиту, типово — гість без даних аналітики. */
+/**
+ * Підміна backend: відповіді за адресою запиту, типово — гість без даних аналітики.
+ * Ключ із методом, як-от «PUT /api/career/goal», має пріоритет.
+ */
 export function setupApi() {
   const fetchMock = vi.fn<typeof fetch>();
   const replies: Record<string, Reply> = {};
@@ -24,8 +27,9 @@ export function setupApi() {
   beforeEach(() => {
     for (const path of Object.keys(replies)) delete replies[path];
     replies['/api/auth/me'] = GUEST;
-    fetchMock.mockReset().mockImplementation((input) => {
-      const reply = replies[String(input)] ?? { status: 404, body: {} };
+    fetchMock.mockReset().mockImplementation((input, init) => {
+      const path = String(input);
+      const reply = replies[`${init?.method ?? 'GET'} ${path}`] ?? replies[path] ?? { status: 404, body: {} };
       if (reply === 'offline') return Promise.reject(new TypeError('Failed to fetch'));
       return Promise.resolve(
         new Response(reply.body === undefined ? null : JSON.stringify(reply.body), {

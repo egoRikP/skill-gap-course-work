@@ -57,9 +57,9 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return body as T;
 }
 
-function post<T>(path: string, data?: unknown): Promise<T> {
+export function send<T>(method: 'POST' | 'PUT', path: string, data?: unknown): Promise<T> {
   return request<T>(path, {
-    method: 'POST',
+    method,
     ...(data !== undefined && {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
@@ -78,13 +78,13 @@ export async function fetchCurrentUser(signal?: AbortSignal): Promise<User | nul
 }
 
 export async function login(credentials: Credentials): Promise<User> {
-  return (await post<{ user: User }>('/auth/login', credentials)).user;
+  return (await send<{ user: User }>('POST', '/auth/login', credentials)).user;
 }
 
 export async function register(credentials: Credentials): Promise<User> {
-  return (await post<{ user: User }>('/auth/register', credentials)).user;
+  return (await send<{ user: User }>('POST', '/auth/register', credentials)).user;
 }
 
 export function logout(): Promise<void> {
-  return post('/auth/logout');
+  return send('POST', '/auth/logout');
 }

@@ -1,4 +1,5 @@
 import { useAuth } from '../auth/AuthContext';
+import { ButtonLink } from '../components/Button';
 import { WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
@@ -23,6 +24,15 @@ export function ProfilePage() {
           <dt className="text-muted">Роль</dt>
           <dd className="font-semibold">{ROLES[session.user.role]}</dd>
         </dl>
+      </Panel>
+      <Panel aria-labelledby="goal-title" className="mt-4 max-w-2xl p-5 sm:p-6">
+        <h2 id="goal-title" className="text-xl font-bold tracking-tight">
+          Кар’єрна ціль
+        </h2>
+        <p className="mt-1.5 mb-4 text-muted">
+          Професія та рівень, за якими добираються теми для діагностики.
+        </p>
+        <ButtonLink to="/goal">Перейти до цілі</ButtonLink>
       </Panel>
     </div>
   );
