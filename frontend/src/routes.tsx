@@ -4,6 +4,7 @@ import { Button } from './components/Button';
 import { Layout } from './components/Layout';
 import { StateBox } from './components/StateBox';
 import { AnalyticsPage } from './pages/AnalyticsPage';
+import { DiagnosticsPage } from './pages/DiagnosticsPage';
 import { GoalPage } from './pages/GoalPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
@@ -41,6 +42,7 @@ export const routes: RouteObject[] = [
         element: <RequireUser />,
         children: [
           { path: 'goal', element: <GoalPage /> },
+          { path: 'goal/diagnostics', element: <DiagnosticsPage /> },
           { path: 'profile', element: <ProfilePage /> },
         ],
       },

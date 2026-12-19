@@ -1,0 +1,16 @@
+export interface Question {
+  id: number;
+  format: 'SINGLE' | 'MULTIPLE';
+  prompt: string;
+  options: { key: string; text: string }[];
+}
+
+export interface Attempt {
+  id: number;
+  topic: { key: string; name: string };
+  status: 'ACTIVE' | 'COMPLETED' | 'ABORTED';
+  answeredCount: number;
+  question: Question | null;
+  /** null — спроба не дала оцінки; 0 — рівень 1 не підтверджено. */
+  level: number | null;
+}
