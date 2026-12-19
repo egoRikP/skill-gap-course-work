@@ -115,6 +115,9 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
           <ButtonLink to="/goal/skill-gap" variant="secondary">
             Мій Skill-Gap
           </ButtonLink>
+          <ButtonLink to="/goal/roadmap" variant="secondary">
+            Моя Roadmap
+          </ButtonLink>
         </div>
       </Panel>
     </div>

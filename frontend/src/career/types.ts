@@ -39,3 +39,27 @@ export interface CareerGoal {
   selectedAt: string;
   initialTopics: InitialTopic[];
 }
+
+export interface RoadmapStep {
+  topic: { key: string; name: string; skill: string };
+  type: 'DIAGNOSTIC' | 'LEARNING';
+  status: 'PENDING' | 'COMPLETED';
+  targetLevel: number;
+  confirmedLevel: number | null;
+  /** Теми з незавершеними кроками, після яких варто починати це навчання. */
+  prerequisites: string[];
+  priority: number;
+  /** Місце серед незавершених кроків, від 1; null — крок завершено. */
+  position: number | null;
+  completedAt: string | null;
+}
+
+export interface Roadmap {
+  profession: { key: string; name: string };
+  level: Level;
+  status: 'NOT_GENERATED' | 'ACTIVE' | 'COMPLETED';
+  /** Чи оцінено хоча б одну тему початкової діагностики. */
+  canGenerate: boolean;
+  /** Незавершені кроки за порядком виконання, далі завершені. */
+  steps: RoadmapStep[];
+}

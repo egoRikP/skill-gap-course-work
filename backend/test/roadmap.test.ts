@@ -124,10 +124,12 @@ describe('формування Roadmap', () => {
       status: 'PENDING',
       targetLevel: 4,
       confirmedLevel: 2,
+      prerequisites: [],
       priority: 0.6,
       position: 2,
       completedAt: null,
     });
+    expect(roadmap.steps[2]!.prerequisites).toEqual(['Основи JavaScript', 'Основи HTML']);
     const newSession = `sid=${await createSession(prisma, userId)}`;
     expect(roadmapOf(await get(newSession))).toEqual(roadmap);
   });
@@ -171,6 +173,20 @@ describe('перебудова Roadmap', () => {
       ['js-dom', 'DIAGNOSTIC', 'PENDING', 1],
       ['js-basics', 'LEARNING', 'PENDING', 2],
       ['html-basics', 'LEARNING', 'COMPLETED', null],
+    ]);
+  });
+
+  it('серед передумов навчання лишаються тільки незавершені', async () => {
+    await assess('html-basics', 2);
+    await assess('js-dom', 0);
+    await generate();
+    await assess('html-basics', 4);
+    await rebuild();
+    const { steps } = roadmapOf(await get());
+    expect(steps.map(({ topic, prerequisites }) => [topic.key, prerequisites])).toEqual([
+      ['js-basics', []],
+      ['js-dom', ['Основи JavaScript']],
+      ['html-basics', []],
     ]);
   });
 

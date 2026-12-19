@@ -11,6 +11,7 @@ import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { RegisterPage } from './pages/RegisterPage';
+import { RoadmapPage } from './pages/RoadmapPage';
 import { SkillGapPage } from './pages/SkillGapPage';
 
 function CrashScreen() {
@@ -45,6 +46,7 @@ export const routes: RouteObject[] = [
           { path: 'goal', element: <GoalPage /> },
           { path: 'goal/diagnostics', element: <DiagnosticsPage /> },
           { path: 'goal/skill-gap', element: <SkillGapPage /> },
+          { path: 'goal/roadmap', element: <RoadmapPage /> },
           { path: 'profile', element: <ProfilePage /> },
         ],
       },

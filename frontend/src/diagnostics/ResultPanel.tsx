@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { InitialTopic } from '../career/types';
-import { Button } from '../components/Button';
+import { Button, ButtonLink } from '../components/Button';
 import { LevelScale } from '../components/LevelScale';
 import { ErrorNotice } from '../components/Notice';
 import { Panel } from '../components/Panel';
@@ -64,6 +64,11 @@ export function ResultPanel({ attempt, topic, next, onStart, onClose, onStale }:
         <Button variant={next ? 'secondary' : 'primary'} disabled={isPending} onClick={onClose}>
           До переліку тем
         </Button>
+        {attempt.level !== null && (
+          <ButtonLink to="/goal/roadmap" variant="secondary">
+            До Roadmap
+          </ButtonLink>
+        )}
       </div>
     </Panel>
   );

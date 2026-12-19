@@ -1,0 +1,256 @@
+import { useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router';
+import { ApiError, send } from '../api';
+import { GoalPanel } from '../career/GoalPanel';
+import { NoGoalState } from '../career/NoGoalState';
+import type { Roadmap, RoadmapStep } from '../career/types';
+import { Button, ButtonLink } from '../components/Button';
+import { WRAP } from '../components/Layout';
+import { LevelScale } from '../components/LevelScale';
+import { ErrorNotice } from '../components/Notice';
+import { PageHeading } from '../components/PageHeading';
+import { Panel } from '../components/Panel';
+import { LoadingState, StateBox } from '../components/StateBox';
+import { useAttemptAction } from '../diagnostics/useAttemptAction';
+import { formatDate, formatPriority } from '../format';
+import { useApi } from '../useApi';
+
+export function RoadmapPage() {
+  return (
+    <div className={`${WRAP} py-7 sm:py-10 print:py-0`}>
+      <title>Моя Roadmap — Skill-Gap</title>
+      <PageHeading
+        title="Моя Roadmap"
+        intro="Що діагностувати й вивчати далі, щоб досягти вашої цілі."
+      />
+      <Loader />
+    </div>
+  );
+}
+
+function Loader() {
+  const state = useApi<{ roadmap: Roadmap | null }>('/career/roadmap');
+
+  if (state.status === 'loading') return <LoadingState />;
+  if (state.status === 'error') {
+    return (
+      <Panel>
+        <StateBox
+          role="alert"
+          heading="h2"
+          icon="alert"
+          title="Не вдалося завантажити Roadmap"
+          message="Перевірте підключення та повторіть спробу."
+          action={
+            <Button variant="secondary" onClick={state.retry}>
+              Спробувати ще раз
+            </Button>
+          }
+        />
+      </Panel>
+    );
+  }
+  const { roadmap } = state.data;
+  if (!roadmap) return <NoGoalState message="Кроки плану залежать від професії та рівня." />;
+  return <RoadmapView initial={roadmap} />;
+}
+
+function RoadmapView({ initial }: { initial: Roadmap }) {
+  const [roadmap, setRoadmap] = useState(initial);
+  const pending = roadmap.steps.filter(({ status }) => status === 'PENDING');
+  const completed = roadmap.steps.filter(({ status }) => status === 'COMPLETED');
+  const isGenerated = roadmap.status !== 'NOT_GENERATED';
+
+  return (
+    <div className="grid max-w-3xl gap-4">
+      <GoalPanel goal={roadmap}>
+        <ButtonLink to="/goal/skill-gap" variant="secondary">
+          Мій Skill-Gap
+        </ButtonLink>
+        {isGenerated && (
+          <Button variant="secondary" onClick={() => window.print()}>
+            Друк
+          </Button>
+        )}
+      </GoalPanel>
+
+      {!isGenerated && <NotGenerated roadmap={roadmap} onGenerated={setRoadmap} />}
+      {roadmap.status === 'COMPLETED' && (
+        <Panel>
+          <StateBox
+            heading="h2"
+            icon="checklist"
+            title="Усі вимоги виконано"
+            message="Діагностика підтвердила потрібний рівень з усіх тем вашої цілі."
+          />
+        </Panel>
+      )}
+      {pending.length > 0 && <PendingSteps steps={pending} />}
+      {completed.length > 0 && (
+        <StepGroup title="Завершені" count={completed.length}>
+          <ul className="divide-y divide-line border-t border-line">
+            {completed.map((step) => (
+              <StepRow key={step.topic.key} step={step}>
+                <p className="font-semibold">Завершено</p>
+                {step.completedAt && (
+                  <p className="text-muted">{formatDate(new Date(step.completedAt))}</p>
+                )}
+              </StepRow>
+            ))}
+          </ul>
+        </StepGroup>
+      )}
+    </div>
+  );
+}
+
+function NotGenerated({
+  roadmap,
+  onGenerated,
+}: {
+  roadmap: Roadmap;
+  onGenerated: (roadmap: Roadmap) => void;
+}) {
+  const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const generate = async () => {
+    setError(null);
+    setIsPending(true);
+    try {
+      onGenerated((await send<{ roadmap: Roadmap }>('POST', '/career/roadmap')).roadmap);
+    } catch (cause) {
+      setError(cause instanceof ApiError ? cause.message : 'Не вдалося сформувати Roadmap.');
+      setIsPending(false);
+    }
+  };
+
+  if (!roadmap.canGenerate) {
+    return (
+      <Panel>
+        <StateBox
+          heading="h2"
+          icon="route"
+          title="Спершу оцініть хоча б одну тему"
+          message="План спирається на підтверджені рівні, тому потрібна початкова діагностика."
+          action={<ButtonLink to="/goal/diagnostics">До діагностики</ButtonLink>}
+        />
+      </Panel>
+    );
+  }
+  return (
+    <>
+      {error && <ErrorNotice>{error}</ErrorNotice>}
+      <Panel>
+        <StateBox
+          heading="h2"
+          icon="route"
+          title="Roadmap ще не сформовано"
+          message="Результатів діагностики вже достатньо. Неоцінені теми увійдуть до плану як діагностика."
+          action={
+            <Button disabled={isPending} onClick={() => void generate()}>
+              {isPending ? 'Формуємо…' : 'Сформувати Roadmap'}
+            </Button>
+          }
+        />
+      </Panel>
+    </>
+  );
+}
+
+function PendingSteps({ steps }: { steps: RoadmapStep[] }) {
+  const navigate = useNavigate();
+  // Сторінка діагностики сама відкриє активну спробу, зокрема розпочату раніше.
+  const openDiagnostics = () => void navigate('/goal/diagnostics');
+  const { run, isPending, error } = useAttemptAction(openDiagnostics);
+
+  return (
+    <>
+      {error && <ErrorNotice>{error}</ErrorNotice>}
+      <StepGroup
+        title="Наступні кроки"
+        count={steps.length}
+        note="Рекомендований порядок. Пріоритет кроку враховує й важливіші теми, які від нього залежать."
+      >
+        <ol className="divide-y divide-line border-t border-line">
+          {steps.map((step, index) => (
+            <StepRow key={step.topic.key} step={step}>
+              <p className="text-muted">Пріоритет {formatPriority(step.priority)}</p>
+              {step.type === 'DIAGNOSTIC' && (
+                <Button
+                  variant={index === 0 ? 'primary' : 'secondary'}
+                  className="mt-2 w-full print:hidden"
+                  aria-label={`Почати діагностику: ${step.topic.name}`}
+                  disabled={isPending}
+                  onClick={() => void run('', { topic: step.topic.key }, openDiagnostics)}
+                >
+                  Почати
+                </Button>
+              )}
+            </StepRow>
+          ))}
+        </ol>
+      </StepGroup>
+    </>
+  );
+}
+
+function StepGroup({
+  title,
+  count,
+  note,
+  children,
+}: {
+  title: string;
+  count: number;
+  note?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Panel className="overflow-hidden">
+      <div className="break-after-avoid px-5 py-4 sm:px-6">
+        <h2 className="text-lg font-bold tracking-tight">
+          {title} <span className="font-normal text-muted">({count})</span>
+        </h2>
+        {note && <p className="mt-1 text-sm text-muted">{note}</p>}
+      </div>
+      {children}
+    </Panel>
+  );
+}
+
+function StepRow({ step, children }: { step: RoadmapStep; children: ReactNode }) {
+  const { topic, type, targetLevel, confirmedLevel, prerequisites, position } = step;
+  return (
+    <li className="grid break-inside-avoid gap-3 px-5 py-4 sm:grid-cols-[1fr_180px_140px] sm:items-center sm:gap-5 sm:px-6">
+      <div className="flex min-w-0 items-start gap-3">
+        {position !== null && (
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-tint text-sm font-semibold text-primary">
+            {position}
+          </span>
+        )}
+        <div className="min-w-0">
+          <p className="font-semibold break-words">{topic.name}</p>
+          <p className="text-sm text-muted">
+            {topic.skill}
+            {confirmedLevel === null && ` · потрібен рівень ${targetLevel}`}
+          </p>
+          <span
+            className={`mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+              type === 'LEARNING'
+                ? 'border-gap bg-tint text-primary'
+                : 'border-dashed border-control text-muted'
+            }`}
+          >
+            {type === 'LEARNING' ? 'Навчання' : 'Діагностика'}
+          </span>
+          {prerequisites.length > 0 && (
+            <p className="mt-1.5 text-sm text-muted">Спершу: {prerequisites.join(', ')}</p>
+          )}
+        </div>
+      </div>
+      <LevelScale current={confirmedLevel} required={targetLevel} />
+      <div className="text-sm">{children}</div>
+    </li>
+  );
+}

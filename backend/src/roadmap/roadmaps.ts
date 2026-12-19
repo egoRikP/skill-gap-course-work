@@ -25,6 +25,8 @@ export interface RoadmapView {
     status: RoadmapStepStatus;
     targetLevel: number;
     confirmedLevel: number | null;
+    /** Назви тем з незавершеними кроками, після яких варто починати це навчання. */
+    prerequisites: string[];
     priority: number;
     /** Місце серед незавершених кроків, від 1; null — крок завершено. */
     position: number | null;
@@ -52,7 +54,14 @@ export async function findRoadmap(
           { topicId: 'asc' },
         ],
         include: {
-          topic: { select: { key: true, name: true, skill: { select: { name: true } } } },
+          topic: {
+            select: {
+              key: true,
+              name: true,
+              skill: { select: { name: true } },
+              prerequisites: { select: { prerequisiteId: true } },
+            },
+          },
         },
       },
     },
@@ -61,6 +70,16 @@ export async function findRoadmap(
 
   const confirmedLevels = await loadConfirmedLevels(prisma, userId);
   const { generatedAt, completedAt, steps } = roadmap;
+  const pending = steps.filter(({ status }) => status === 'PENDING');
+  /** Ті самі активні залежності, що й в ALG-04, у порядку плану. */
+  const activePrerequisites = ({ type, status, topic }: (typeof steps)[number]) =>
+    type === 'LEARNING' && status === 'PENDING'
+      ? pending
+          .filter((step) =>
+            topic.prerequisites.some(({ prerequisiteId }) => prerequisiteId === step.topicId),
+          )
+          .map((step) => step.topic.name)
+      : [];
   return {
     profession: goal.profession,
     level: goal.level,
@@ -68,12 +87,13 @@ export async function findRoadmap(
     canGenerate: hasAssessedInitialTopic(goal),
     generatedAt,
     completedAt,
-    steps: steps.map(({ topicId, topic, ...step }) => ({
-      topic: { key: topic.key, name: topic.name, skill: topic.skill.name },
+    steps: steps.map((step) => ({
+      topic: { key: step.topic.key, name: step.topic.name, skill: step.topic.skill.name },
       type: step.type,
       status: step.status,
       targetLevel: step.targetLevel,
-      confirmedLevel: confirmedLevels.get(topicId) ?? null,
+      confirmedLevel: confirmedLevels.get(step.topicId) ?? null,
+      prerequisites: activePrerequisites(step),
       priority: step.priority,
       position: step.position,
       completedAt: step.completedAt,
