@@ -10,7 +10,7 @@ export function ArticleText({ children }: { children: string }) {
     .flatMap((part, index) => (index % 2 === 1 ? [part] : part.trim().split(/\n\s*\n/)))
     .filter(Boolean);
   return (
-    <div className="grid min-w-0 gap-3 break-words">
+    <div className="grid min-w-0 gap-3 wrap-anywhere">
       {blocks.map((block, index) => (
         <Block key={index} text={block} />
       ))}

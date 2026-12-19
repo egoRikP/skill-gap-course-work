@@ -42,3 +42,8 @@ export function formatPeriod({ from, to }: { from: string; to: string }): string
 function formatMonth(month: string): string {
   return `${monthFormat.format(new Date(`${month}-01T00:00:00Z`))} ${month.slice(0, 4)}`;
 }
+
+const SOURCE_NAMES: Record<string, string> = { 'djinni-recruitment-english': 'Djinni' };
+
+export const formatSources = (sources: string[]) =>
+  sources.map((source) => SOURCE_NAMES[source] ?? source).join(', ');

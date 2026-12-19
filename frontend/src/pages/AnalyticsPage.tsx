@@ -10,7 +10,7 @@ import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { Select } from '../components/Select';
 import { LoadingState, StateBox } from '../components/StateBox';
-import { formatCount, formatNumber, formatPeriod, formatVacancies } from '../format';
+import { formatCount, formatNumber, formatPeriod, formatSources, formatVacancies } from '../format';
 import { SkillsTable } from '../market/SkillsTable';
 import {
   analyticsPath,
@@ -20,8 +20,6 @@ import {
   type ProfessionOption,
 } from '../market/types';
 import { useApi } from '../useApi';
-
-const SOURCE_NAMES: Record<string, string> = { 'djinni-recruitment-english': 'Djinni' };
 
 type Professions = [ProfessionOption, ...ProfessionOption[]];
 
@@ -147,7 +145,7 @@ function Analytics({ professions }: { professions: Professions }) {
           </span>
         </Stat>
         <Stat icon="database" label="Джерело" note="Історичний набір">
-          {hasSample ? data.sources.map((item) => SOURCE_NAMES[item] ?? item).join(', ') : '—'}
+          {hasSample ? formatSources(data.sources) : '—'}
         </Stat>
         <Stat
           icon="calendar"

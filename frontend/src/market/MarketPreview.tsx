@@ -1,5 +1,5 @@
 import { Panel } from '../components/Panel';
-import { formatPeriod, formatVacancies } from '../format';
+import { formatPeriod, formatSources, formatVacancies } from '../format';
 import { useApi } from '../useApi';
 import { ShareBar, SkeletonBar } from './ShareBar';
 import { analyticsPath, type MarketAnalytics } from './types';
@@ -35,8 +35,21 @@ export function MarketPreview() {
             ))}
       </ul>
       <p className="mt-4 min-h-12 border-t border-line pt-3 text-xs text-muted">
-        {data?.period &&
-          `Частка вакансій, у яких згадано навичку. Історична вибірка: ${formatVacancies(data.sampleSize)}, ${formatPeriod(data.period)}.`}
+        {data && (
+          <>
+            Частка вакансій, у яких згадано навичку. Історична вибірка{' '}
+            {[
+              formatSources(data.sources),
+              formatVacancies(data.sampleSize),
+              data.period && formatPeriod(data.period),
+            ]
+              .filter(Boolean)
+              .join(', ')}
+            .
+            {data.sampleSize < data.minSampleSize &&
+              ' Вибірка мала, частоти можуть бути нестабільними.'}
+          </>
+        )}
       </p>
     </Panel>
   );
