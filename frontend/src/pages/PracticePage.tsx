@@ -86,7 +86,7 @@ function Loader({ topicKey, onRestart }: { topicKey: string; onRestart: () => vo
 }
 
 function PracticeTest({ practice, onRestart }: { practice: Practice; onRestart: () => void }) {
-  const { topic, questions } = practice;
+  const { topic, revision, questions } = practice;
   const [answers, setAnswers] = useState<{ questionId: number; selected: string[] }[]>([]);
   const [result, setResult] = useState<PracticeResult | null>(null);
   const [isPending, setIsPending] = useState(false);
@@ -119,6 +119,7 @@ function PracticeTest({ practice, onRestart }: { practice: Practice; onRestart: 
     setIsPending(true);
     try {
       const response = await send<{ result: PracticeResult }>('POST', apiPath(topic.key), {
+        revision,
         answers: given,
       });
       setResult(response.result);

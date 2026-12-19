@@ -13,7 +13,8 @@ import { findCurrentGoal, listCareerProfiles, selectGoal } from './goals.js';
 const goalSchema = z.strictObject({ profession: z.string().min(1), level: z.enum(Level) });
 /** Порожній selected — питання пропущено. */
 const practiceSchema = z.strictObject({
-  answers: z.array(z.strictObject({ questionId: z.int(), selected: z.array(z.string()) })).max(200),
+  revision: z.string(),
+  answers: z.array(z.strictObject({ questionId: z.int(), selected: z.array(z.string()) })),
 });
 
 export function careerRoutes({ prisma }: AppDeps): Router {
@@ -77,9 +78,9 @@ export function careerRoutes({ prisma }: AppDeps): Router {
   });
 
   router.post('/roadmap/topics/:key/practice', async (req, res) => {
-    const { answers } = parseInput(practiceSchema, req.body);
+    const { revision, answers } = parseInput(practiceSchema, req.body);
     res.json({
-      result: await checkPractice(prisma, currentUser(res).id, req.params.key, answers),
+      result: await checkPractice(prisma, currentUser(res).id, req.params.key, revision, answers),
     });
   });
 

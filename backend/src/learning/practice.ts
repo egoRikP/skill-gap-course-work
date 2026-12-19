@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { isAnswerCorrect, isSelectionValid } from '../content/check-answer.js';
 import { loadQuestionPool } from '../content/question-bank.js';
 import type { PrismaClient } from '../generated/prisma/client.js';
@@ -52,9 +53,24 @@ const toView = ({ id, format, prompt, options }: PracticeQuestion): PracticeQues
   options,
 });
 
+/**
+ * Відбиток показаного користувачу: питань і варіантів. Правильні відповіді не входять,
+ * щоб їх не можна було підібрати, а виправлений ключ діяв одразу.
+ */
+const revisionOf = (pool: PracticeQuestion[]) =>
+  createHash('sha256')
+    .update(JSON.stringify(pool.map(toView)))
+    .digest('hex');
+
 export async function findPractice(prisma: PrismaClient, userId: number, topicKey: string) {
   const practice = await loadPractice(prisma, userId, topicKey);
-  return practice && { topic: practice.topic, questions: practice.pool.map(toView) };
+  return (
+    practice && {
+      topic: practice.topic,
+      revision: revisionOf(practice.pool),
+      questions: practice.pool.map(toView),
+    }
+  );
 }
 
 /**
@@ -65,19 +81,21 @@ export async function checkPractice(
   prisma: PrismaClient,
   userId: number,
   topicKey: string,
+  revision: string,
   answers: { questionId: number; selected: string[] }[],
 ): Promise<PracticeResult> {
   const practice = await loadPractice(prisma, userId, topicKey);
   if (!practice) throw new HttpError(404, 'TOPIC_NOT_AVAILABLE', 'Цієї теми немає у вашій Roadmap');
 
   const { pool } = practice;
-  const selections = new Map(answers.map(({ questionId, selected }) => [questionId, selected]));
-  const poolIds = new Set(pool.map(({ id }) => id));
-  if (pool.length === 0 || [...selections.keys()].some((id) => !poolIds.has(id))) {
+  if (pool.length === 0 || revision !== revisionOf(pool)) {
     throw new HttpError(409, 'PRACTICE_CHANGED', 'Питання оновилися. Почніть практику знову');
   }
+  const selections = new Map(answers.map(({ questionId, selected }) => [questionId, selected]));
+  const poolIds = new Set(pool.map(({ id }) => id));
   if (
     selections.size < answers.length ||
+    answers.some(({ questionId }) => !poolIds.has(questionId)) ||
     pool.some((question) => !isSelectionValid(question, selections.get(question.id) ?? []))
   ) {
     throw new HttpError(400, 'INVALID_ANSWER', 'Некоректна відповідь');

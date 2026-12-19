@@ -18,9 +18,11 @@ const question = (id: number, format = 'SINGLE') => ({
   ],
 });
 const practice = (questions: object[]) =>
-  ok({ practice: { topic: { key: 'html-basics', name: 'Основи HTML' }, questions } });
-const reviewed = (id: number, selected: string[], correct: string[]) => ({
-  ...question(id),
+  ok({
+    practice: { topic: { key: 'html-basics', name: 'Основи HTML' }, revision: 'r1', questions },
+  });
+const reviewed = (id: number, selected: string[], correct: string[], format = 'SINGLE') => ({
+  ...question(id, format),
   selected,
   correct,
   isCorrect: selected.join() === correct.join(),
@@ -49,7 +51,7 @@ beforeEach(() => {
     result: {
       correctCount: 1,
       total: 2,
-      questions: [reviewed(1, ['b'], ['a']), reviewed(2, ['a', 'b'], ['a', 'b'])],
+      questions: [reviewed(1, ['b'], ['a']), reviewed(2, ['a', 'b'], ['a', 'b'], 'MULTIPLE')],
     },
   });
 });
@@ -66,6 +68,7 @@ describe('практика', () => {
       [
         PATH,
         {
+          revision: 'r1',
           answers: [
             { questionId: 1, selected: ['b'] },
             { questionId: 2, selected: ['a', 'b'] },
@@ -86,15 +89,23 @@ describe('практика', () => {
     expect(screen.getByText(/Підтверджений рівень не змінився/)).toBeDefined();
   });
 
-  it('«Не знаю» пропускає питання', async () => {
+  it.each([
+    ['SINGLE', 'radio'],
+    ['MULTIPLE', 'checkbox'],
+  ])('«Не знаю» пропускає питання %s попри позначений варіант', async (format, role) => {
     replies[`POST ${PATH}`] = ok({
       result: { correctCount: 0, total: 1, questions: [reviewed(1, [], ['a'])] },
     });
-    replies[PATH] = practice([question(1)]);
+    replies[PATH] = practice([question(1, format)]);
     open(PAGE);
+    // Уже позначений варіант не має потрапити у відповідь.
+    await userEvent.click(await screen.findByRole(role, { name: 'Другий' }));
     await click('Не знаю');
     expect(await screen.findByText('Пропущено')).toBeDefined();
-    expect(posted()[0]![1]).toEqual({ answers: [{ questionId: 1, selected: [] }] });
+    expect(posted()[0]![1]).toEqual({
+      revision: 'r1',
+      answers: [{ questionId: 1, selected: [] }],
+    });
   });
 
   it('після помилки надсилає ті самі відповіді ще раз', async () => {

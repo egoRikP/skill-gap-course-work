@@ -40,8 +40,13 @@ async function signIn(email: string) {
 const url = (topic: string) => `/api/career/roadmap/topics/${topic}/practice`;
 const get = (topic = 'html-basics', sid = cookie) =>
   request(app).get(url(topic)).set('Cookie', sid);
-const check = (answers: unknown, topic = 'html-basics', sid = cookie) =>
-  request(app).post(url(topic)).set('Cookie', sid).set('Origin', appOrigin).send({ answers });
+const post = (body: object, topic = 'html-basics', sid = cookie) =>
+  request(app).post(url(topic)).set('Cookie', sid).set('Origin', appOrigin).send(body);
+/** Надсилає відповіді з актуальною revision, як і сторінка одразу після завантаження. */
+async function check(answers: unknown, topic?: string, sid?: string) {
+  const revision = (await get(topic, sid)).body.practice?.revision ?? '';
+  return post({ revision, answers }, topic, sid);
+}
 const questions = async () => (await get()).body.practice.questions as PracticeQuestion[];
 
 beforeEach(async () => {
@@ -145,8 +150,53 @@ describe('практичний тест', () => {
   it('не перевіряє й не розкриває питань поза практикою теми', async () => {
     const diagnostic = await prisma.question.findUniqueOrThrow({ where: { key: 'diagnostic' } });
     const response = await check([{ questionId: diagnostic.id, selected: ['a'] }]);
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe('INVALID_ANSWER');
+  });
+
+  it.each([
+    ['додали питання', [question('added')]],
+    [
+      'переставили варіанти',
+      [
+        question('single', {
+          options: ['b', 'a', 'c'].map((text, i) => ({ key: 'abc'[i], text })),
+          correct: ['b'],
+        }),
+      ],
+    ],
+    [
+      'вимкнули одне й додали інше',
+      [question('single', { active: false }), question('replacement')],
+    ],
+  ])('не оцінює за новою версією, якщо %s', async (_name, changed) => {
+    const { revision, questions: shown } = (await get()).body.practice;
+    const answers = [{ questionId: shown[0].id, selected: ['a'] }];
+    await importContent(prisma, { ...content, questions: changed });
+    const response = await post({ revision, answers });
     expect(response.status).toBe(409);
     expect(response.body.error.code).toBe('PRACTICE_CHANGED');
+  });
+
+  it('виправлений ключ застосовує до вже показаних питань', async () => {
+    const { revision, questions: shown } = (await get()).body.practice;
+    await importContent(prisma, {
+      ...content,
+      questions: [question('single', { correct: ['b'] })],
+    });
+    const answers = [{ questionId: shown[0].id, selected: ['b'] }];
+    expect((await post({ revision, answers })).body.result.correctCount).toBe(1);
+  });
+
+  it('приймає відповіді на весь великий банк', async () => {
+    await importContent(prisma, {
+      ...content,
+      questions: Array.from({ length: 201 }, (_, i) => question(`bulk-${i}`)),
+    });
+    const answers = (await questions()).map(({ id }) => ({ questionId: id, selected: [] }));
+    const response = await check(answers);
+    expect(response.status).toBe(200);
+    expect(response.body.result.total).toBe(204);
   });
 
   it('без питань віддає порожній перелік', async () => {
