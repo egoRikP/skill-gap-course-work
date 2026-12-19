@@ -21,5 +21,787 @@
         { "topic": "css-basics", "requiredLevel": 2, "isBase": true }
       ]
     }
+  ],
+  "questions": [
+    {
+      "key": "html-basics-d1-1",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який елемент створює гіперпосилання?",
+      "options": [
+        { "key": "a", "text": "`<link>`" },
+        { "key": "b", "text": "`<a>`" },
+        { "key": "c", "text": "`<nav>`" },
+        { "key": "d", "text": "`<href>`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+    },
+    {
+      "key": "html-basics-d1-2",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який елемент позначає заголовок першого, найвищого рівня у вмісті сторінки?",
+      "options": [
+        { "key": "a", "text": "`<header>`" },
+        { "key": "b", "text": "`<head>`" },
+        { "key": "c", "text": "`<title>`" },
+        { "key": "d", "text": "`<h1>`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements"
+    },
+    {
+      "key": "html-basics-d1-3",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який атрибут `<img>` містить текст, що замінює зображення, якщо його не видно?",
+      "options": [
+        { "key": "a", "text": "`alt`" },
+        { "key": "b", "text": "`src`" },
+        { "key": "c", "text": "`title`" },
+        { "key": "d", "text": "`caption`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+    },
+    {
+      "key": "html-basics-d1-4",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які елементи створюють список? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`<ul>`" },
+        { "key": "b", "text": "`<list>`" },
+        { "key": "c", "text": "`<ol>`" },
+        { "key": "d", "text": "`<tr>`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul"
+    },
+    {
+      "key": "html-basics-d1-5",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "У якому елементі розміщують видимий вміст HTML-документа?",
+      "options": [
+        { "key": "a", "text": "`<head>`" },
+        { "key": "b", "text": "`<meta>`" },
+        { "key": "c", "text": "`<body>`" },
+        { "key": "d", "text": "`<title>`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body"
+    },
+    {
+      "key": "html-basics-d2-1",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Який код правильно описує нумерований список?",
+      "options": [
+        { "key": "a", "text": "`<ul><li>Крок</li></ul>`" },
+        { "key": "b", "text": "`<ol><p>Крок</p></ol>`" },
+        { "key": "c", "text": "`<ol><li>Крок</li></ol>`" },
+        { "key": "d", "text": "`<li><ol>Крок</ol></li>`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol"
+    },
+    {
+      "key": "html-basics-d2-2",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Поле має розмітку `<input id=\"email\">`. Який підпис буде з ним пов'язаний?",
+      "options": [
+        { "key": "a", "text": "`<label for=\"email\">Email</label>`" },
+        { "key": "b", "text": "`<label id=\"email\">Email</label>`" },
+        { "key": "c", "text": "`<label name=\"email\">Email</label>`" },
+        { "key": "d", "text": "`<label input=\"email\">Email</label>`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+    },
+    {
+      "key": "html-basics-d2-3",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Які елементи є порожніми (void), тобто не мають вмісту й закривального тега? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`<p>`" },
+        { "key": "b", "text": "`<img>`" },
+        { "key": "c", "text": "`<textarea>`" },
+        { "key": "d", "text": "`<br>`" }
+      ],
+      "correct": ["b", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Glossary/Void_element"
+    },
+    {
+      "key": "html-basics-d2-4",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Сторінка відкрита за адресою `https://example.com/docs/guide.html`. Куди веде посилання `<a href=\"faq.html\">`?",
+      "options": [
+        { "key": "a", "text": "`https://example.com/faq.html`" },
+        { "key": "b", "text": "`https://example.com/docs/faq.html`" },
+        { "key": "c", "text": "`https://example.com/docs/guide.html/faq.html`" },
+        { "key": "d", "text": "`https://example.com/guide/faq.html`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links"
+    },
+    {
+      "key": "html-basics-d2-5",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Яке посилання веде до елемента `<section id=\"contacts\">` на тій самій сторінці?",
+      "options": [
+        { "key": "a", "text": "`<a href=\".contacts\">`" },
+        { "key": "b", "text": "`<a href=\"/contacts\">`" },
+        { "key": "c", "text": "`<a href=\"id:contacts\">`" },
+        { "key": "d", "text": "`<a href=\"#contacts\">`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+    },
+    {
+      "key": "html-basics-d3-1",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Що станеться після натискання кнопки, якщо JavaScript на сторінці немає?\n\n```html\n<form action=\"/search\">\n  <input name=\"q\">\n  <button>Очистити</button>\n</form>\n```",
+      "options": [
+        { "key": "a", "text": "Поле `q` очиститься" },
+        { "key": "b", "text": "Нічого, бо кнопка не має атрибута `type`" },
+        { "key": "c", "text": "Форму буде надіслано" },
+        { "key": "d", "text": "Фокус перейде в поле `q`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button"
+    },
+    {
+      "key": "html-basics-d3-2",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Значення яких полів браузер надішле разом із формою? Оберіть усі правильні варіанти.\n\n```html\n<form action=\"/save\">\n  <input name=\"login\" value=\"anna\">\n  <input id=\"city\" value=\"Львів\">\n  <input name=\"code\" value=\"7\" disabled>\n  <input name=\"role\" value=\"user\" readonly>\n  <button>Зберегти</button>\n</form>\n```",
+      "options": [
+        { "key": "a", "text": "Поле зі значенням `anna`" },
+        { "key": "b", "text": "Поле зі значенням `Львів`" },
+        { "key": "c", "text": "Поле зі значенням `7`" },
+        { "key": "d", "text": "Поле зі значенням `user`" }
+      ],
+      "correct": ["a", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled"
+    },
+    {
+      "key": "html-basics-d3-3",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Сторінка блогу показує стрічку дописів. Кожен допис самодостатній: його можна окремо опублікувати на іншому сайті. Який елемент найточніше описує один допис?",
+      "options": [
+        { "key": "a", "text": "`<section>`" },
+        { "key": "b", "text": "`<article>`" },
+        { "key": "c", "text": "`<aside>`" },
+        { "key": "d", "text": "`<div>`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article"
+    },
+    {
+      "key": "html-basics-d3-4",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Користувач може одночасно вибрати обидва варіанти доставки, хоча потрібен лише один. У чому причина?\n\n```html\n<label><input type=\"radio\" name=\"post\" value=\"post\"> Пошта</label>\n<label><input type=\"radio\" name=\"courier\" value=\"courier\"> Кур'єр</label>\n```",
+      "options": [
+        { "key": "a", "text": "У перемикачів різні значення `name`" },
+        { "key": "b", "text": "Жоден перемикач не має атрибута `checked`" },
+        { "key": "c", "text": "Перемикачі не мають атрибута `id`" },
+        { "key": "d", "text": "Перемикачі не вкладено у `<fieldset>`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio"
+    },
+    {
+      "key": "html-basics-d3-5",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які твердження про таблиці правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Атрибут `colspan` об'єднує клітинки різних рядків" },
+        { "key": "b", "text": "Клітинки `<td>` усередині `<thead>` автоматично стають заголовками" },
+        { "key": "c", "text": "`<caption>` задає назву таблиці" },
+        { "key": "d", "text": "`<th scope=\"row\">` позначає заголовок рядка" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics"
+    },
+    {
+      "key": "html-basics-d4-1",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Поруч із текстом «Кошик» стоїть суто декоративна іконка, додана через `<img>`. Який варіант правильний для програм читання з екрана?",
+      "options": [
+        { "key": "a", "text": "Не додавати атрибут `alt`" },
+        { "key": "b", "text": "`alt=\"іконка\"`" },
+        { "key": "c", "text": "`alt=\"cart.svg\"`" },
+        { "key": "d", "text": "`alt=\"\"`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/alt"
+    },
+    {
+      "key": "html-basics-d4-2",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Як браузер побудує DOM для цього коду?\n\n```html\n<p>Початок <div>Блок</div> кінець</p>\n```",
+      "options": [
+        { "key": "a", "text": "`<div>` стане дочірнім елементом `<p>`" },
+        { "key": "b", "text": "`<p>` закриється перед `<div>`, тож `<div>` не буде в ньому" },
+        { "key": "c", "text": "Браузер вилучить `<div>` разом із текстом" },
+        { "key": "d", "text": "Браузер зупинить розбір і покаже помилку" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p"
+    },
+    {
+      "key": "html-basics-d4-3",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Коли виконається скрипт `<script src=\"app.js\" defer></script>`, розміщений у `<head>`?",
+      "options": [
+        { "key": "a", "text": "Після розбору документа, але до події `DOMContentLoaded`" },
+        { "key": "b", "text": "Одразу після завантаження файлу, навіть якщо документ ще розбирається" },
+        { "key": "c", "text": "До розбору решти документа, який зупиниться на час завантаження" },
+        { "key": "d", "text": "Після завантаження всіх зображень сторінки" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script"
+    },
+    {
+      "key": "html-basics-d4-4",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Форма містить поле `<input type=\"email\" name=\"email\">` і не має атрибута `novalidate`. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Порожнє поле не завадить надіслати форму" },
+        { "key": "b", "text": "Значення `anna` не дасть надіслати форму" },
+        { "key": "c", "text": "Значення `anna@example` не дасть надіслати форму" },
+        { "key": "d", "text": "Після такої перевірки сервер може не перевіряти email" }
+      ],
+      "correct": ["a", "b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email"
+    },
+    {
+      "key": "html-basics-d4-5",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Навіщо вказувати для `<img>` атрибути `width` і `height`, якщо розмір на екрані задає CSS?",
+      "options": [
+        { "key": "a", "text": "Щоб браузер завантажив файл меншого розміру" },
+        { "key": "b", "text": "Щоб зображення завантажилося лише поблизу видимої області" },
+        { "key": "c", "text": "Щоб браузер наперед знав пропорції й вміст не зсувався" },
+        { "key": "d", "text": "Щоб CSS не міг змінити розміри зображення" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+    },
+    {
+      "key": "html-basics-d5-1",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Елемент `<div class=\"btn\" onclick=\"save()\">Зберегти</div>` недоступний із клавіатури. Який варіант без додаткового JavaScript дає фокус, натискання клавішами Enter і пробіл та правильну роль?",
+      "options": [
+        { "key": "a", "text": "`<div role=\"button\" onclick=\"save()\">Зберегти</div>`" },
+        { "key": "b", "text": "`<div role=\"button\" tabindex=\"0\" onclick=\"save()\">Зберегти</div>`" },
+        { "key": "c", "text": "`<a onclick=\"save()\">Зберегти</a>`" },
+        { "key": "d", "text": "`<button type=\"button\" onclick=\"save()\">Зберегти</button>`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/button_role"
+    },
+    {
+      "key": "html-basics-d5-2",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Ширина viewport — 1000 CSS px, щільність екрана — 2x. Який найменший файл має достатньо пікселів, щоб зображення не довелося збільшувати?\n\n```html\n<img\n  src=\"s.jpg\"\n  srcset=\"s.jpg 400w, m.jpg 800w, l.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 50vw\"\n  alt=\"Краєвид\">\n```",
+      "options": [
+        { "key": "a", "text": "`s.jpg`" },
+        { "key": "b", "text": "`m.jpg`" },
+        { "key": "c", "text": "`l.jpg`" },
+        { "key": "d", "text": "Жоден із них" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
+    },
+    {
+      "key": "html-basics-d5-3",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Які проблеми має ця форма? Оберіть усі правильні варіанти.\n\n```html\n<form action=\"/join\">\n  <input type=\"text\" placeholder=\"Ім'я\">\n  <button><img src=\"send.svg\"></button>\n</form>\n```",
+      "options": [
+        { "key": "a", "text": "Поле не має підпису: `placeholder` не є повноцінною заміною `<label>`" },
+        { "key": "b", "text": "Кнопка не має доступної назви" },
+        { "key": "c", "text": "Кнопка не надішле форму, бо не має `type=\"submit\"`" },
+        { "key": "d", "text": "Введене ім'я не потрапить до надісланих даних" }
+      ],
+      "correct": ["a", "b", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
+    },
+    {
+      "key": "html-basics-d5-4",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Файл `b.js` значно більший за `c.js`, а `c.js` використовує код із `b.js`. Який порядок виконання гарантовано?\n\n```html\n<script src=\"a.js\" async></script>\n<script src=\"b.js\" defer></script>\n<script src=\"c.js\" defer></script>\n```",
+      "options": [
+        { "key": "a", "text": "`a.js`, потім `b.js`, потім `c.js`" },
+        { "key": "b", "text": "`b.js` виконається перед `c.js`, а `a.js` — у будь-який момент" },
+        { "key": "c", "text": "`c.js` виконається перед `b.js`, бо завантажиться швидше" },
+        { "key": "d", "text": "Порядок усіх трьох файлів залежить лише від швидкості завантаження" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script"
+    },
+    {
+      "key": "html-basics-d5-5",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "На екранах до 600px потрібно гарантовано показати інше, вертикально обрізане зображення й не завантажувати зайвий файл. Яке рішення підходить?",
+      "options": [
+        { "key": "a", "text": "`<picture>` із `<source media=\"(max-width: 600px)\">`" },
+        { "key": "b", "text": "`<img>` із двома файлами в `srcset` і дескрипторами `w`" },
+        { "key": "c", "text": "Два `<img>`, один із яких приховано через `display: none`" },
+        { "key": "d", "text": "Один `<img>` з атрибутом `sizes=\"(max-width: 600px) 100vw\"`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture"
+    },
+    {
+      "key": "css-basics-d1-1",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яка властивість задає колір тексту?",
+      "options": [
+        { "key": "a", "text": "`text-color`" },
+        { "key": "b", "text": "`font-color`" },
+        { "key": "c", "text": "`color`" },
+        { "key": "d", "text": "`background-color`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color"
+    },
+    {
+      "key": "css-basics-d1-2",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який селектор вибирає елементи з `class=\"card\"`?",
+      "options": [
+        { "key": "a", "text": "`.card`" },
+        { "key": "b", "text": "`#card`" },
+        { "key": "c", "text": "`card`" },
+        { "key": "d", "text": "`*card`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Class_selectors"
+    },
+    {
+      "key": "css-basics-d1-3",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які способи додають стилі на HTML-сторінку? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`<script src=\"style.css\"></script>`" },
+        { "key": "b", "text": "`<link rel=\"stylesheet\" href=\"style.css\">`" },
+        { "key": "c", "text": "`<css href=\"style.css\">`" },
+        { "key": "d", "text": "`<style>p { color: red; }</style>`" }
+      ],
+      "correct": ["b", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started"
+    },
+    {
+      "key": "css-basics-d2-1",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Якою буде повна ширина блока від краю до краю рамки, якщо `box-sizing` не змінювали?\n\n```css\n.box {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid;\n}\n```",
+      "options": [
+        { "key": "a", "text": "200px" },
+        { "key": "b", "text": "225px" },
+        { "key": "c", "text": "240px" },
+        { "key": "d", "text": "250px" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+    },
+    {
+      "key": "css-basics-d2-2",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Які елементи вибирає селектор `nav a`?",
+      "options": [
+        { "key": "a", "text": "Лише посилання, що є прямими дочірніми елементами `<nav>`" },
+        { "key": "b", "text": "Усі посилання всередині `<nav>` на будь-якій глибині" },
+        { "key": "c", "text": "Усі елементи `<nav>` і всі посилання на сторінці" },
+        { "key": "d", "text": "Елементи `<nav>`, розміщені всередині посилань" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator"
+    },
+    {
+      "key": "css-basics-d2-3",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Які властивості дочірні елементи типово успадковують? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`color`" },
+        { "key": "b", "text": "`margin`" },
+        { "key": "c", "text": "`font-family`" },
+        { "key": "d", "text": "`border`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Inheritance"
+    },
+    {
+      "key": "css-basics-d3-1",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Якого кольору буде текст посилання?\n\n```html\n<nav id=\"menu\" class=\"nav\">\n  <a class=\"link\" href=\"/\">Головна</a>\n</nav>\n\n<style>\n  #menu a { color: red; }\n  .nav .link { color: green; }\n  a.link { color: blue; }\n</style>\n```",
+      "options": [
+        { "key": "a", "text": "Синього" },
+        { "key": "b", "text": "Червоного" },
+        { "key": "c", "text": "Зеленого" },
+        { "key": "d", "text": "Типового для посилань у браузері" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+    },
+    {
+      "key": "css-basics-d3-2",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Чому дорівнює верхній зовнішній відступ абзацу всередині `.box`?\n\n```css\nhtml { font-size: 16px; }\n.box { font-size: 20px; }\n.box p {\n  font-size: 1.5em;\n  margin-top: 1em;\n}\n```",
+      "options": [
+        { "key": "a", "text": "30px" },
+        { "key": "b", "text": "24px" },
+        { "key": "c", "text": "20px" },
+        { "key": "d", "text": "16px" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units"
+    },
+    {
+      "key": "css-basics-d3-3",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які селектори виберуть лише пункт «Два»? Оберіть усі правильні варіанти.\n\n```html\n<ul class=\"list\">\n  <li>Один</li>\n  <li class=\"active\">Два</li>\n  <li>Три</li>\n</ul>\n```",
+      "options": [
+        { "key": "a", "text": "`.list.active`" },
+        { "key": "b", "text": "`li:not(.active)`" },
+        { "key": "c", "text": "`.list .active`" },
+        { "key": "d", "text": "`li:nth-child(2)`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child"
+    },
+    {
+      "key": "css-basics-d4-1",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Два блоки стоять один під одним у звичайному потоці, без рамок і padding. Якою буде відстань між ними?\n\n```css\n.first { margin-bottom: 30px; }\n.second { margin-top: 20px; }\n```",
+      "options": [
+        { "key": "a", "text": "10px" },
+        { "key": "b", "text": "20px" },
+        { "key": "c", "text": "30px" },
+        { "key": "d", "text": "50px" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing"
+    },
+    {
+      "key": "css-basics-d4-2",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Якого кольору буде текст?\n\n```html\n<p class=\"text\" style=\"color: red\">Привіт</p>\n\n<style>\n  .text { color: green !important; }\n  p { color: blue; }\n</style>\n```",
+      "options": [
+        { "key": "a", "text": "Зеленого" },
+        { "key": "b", "text": "Червоного" },
+        { "key": "c", "text": "Синього" },
+        { "key": "d", "text": "Успадкованого від батьківського елемента" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/important"
+    },
+    {
+      "key": "css-basics-d4-3",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які твердження про відсотки правильні для блоків у звичайному потоці з горизонтальним письмом? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`margin-top: 10%` рахується від висоти батьківського блока" },
+        { "key": "b", "text": "`padding-top: 10%` рахується від ширини батьківського блока" },
+        { "key": "c", "text": "`width: 50%` завжди рахується від ширини viewport" },
+        { "key": "d", "text": "`height: 50%` поводиться як `auto`, якщо висоту батьківського блока визначає його вміст" }
+      ],
+      "correct": ["b", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/percentage"
+    },
+    {
+      "key": "css-basics-d5-1",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Якого кольору буде текст кнопки?\n\n```html\n<button id=\"save\" class=\"btn\">Зберегти</button>\n\n<style>\n  @layer base, components;\n  @layer components { .btn { color: blue; } }\n  @layer base { #save.btn { color: red; } }\n  .btn { color: green; }\n</style>\n```",
+      "options": [
+        { "key": "a", "text": "Синього" },
+        { "key": "b", "text": "Червоного" },
+        { "key": "c", "text": "Зеленого" },
+        { "key": "d", "text": "Типового для кнопок у браузері" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer"
+    },
+    {
+      "key": "css-basics-d5-2",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Якого кольору буде текст абзацу?\n\n```html\n<div class=\"card\">\n  <p class=\"note\">Текст</p>\n</div>\n\n<style>\n  :root { --accent: blue; }\n  .card { --accent: red; }\n  .card p { color: var(--accent); }\n  .note { --accent: green; color: black; }\n</style>\n```",
+      "options": [
+        { "key": "a", "text": "Синього" },
+        { "key": "b", "text": "Червоного" },
+        { "key": "c", "text": "Чорного" },
+        { "key": "d", "text": "Зеленого" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"
+    },
+    {
+      "key": "css-basics-d5-3",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Які селектори мають вищу специфічність, ніж `.a .b`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`:is(#x, .a) .b`" },
+        { "key": "b", "text": "`.a:not(#x)`" },
+        { "key": "c", "text": "`:where(#x) .b`" },
+        { "key": "d", "text": "`main article p`" }
+      ],
+      "correct": ["a", "b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+    },
+    {
+      "key": "html-basics-p2-1",
+      "topic": "html-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Яке посилання найзрозуміліше людині, яка переглядає лише список посилань у програмі читання з екрана?",
+      "options": [
+        { "key": "a", "text": "`<a href=\"price.pdf\">Тут</a>`" },
+        { "key": "b", "text": "`<a href=\"price.pdf\">Детальніше</a>`" },
+        { "key": "c", "text": "`<a href=\"price.pdf\">Завантажити прайс-лист (PDF)</a>`" },
+        { "key": "d", "text": "`<a href=\"price.pdf\">price.pdf</a>`" }
+      ],
+      "correct": ["c"],
+      "explanation": "Текст посилання має пояснювати призначення без сусіднього речення. «Тут» і «Детальніше» без контексту нічого не означають, а назва файлу не пояснює, що в ньому й що станеться після натискання.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links"
+    },
+    {
+      "key": "html-basics-p3-1",
+      "topic": "html-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Є поле `<input id=\"phone\" type=\"tel\">`. Натискання на підпис має переводити фокус у поле, а введене значення — надсилатися з формою. Що потрібно додати? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Атрибут `name=\"phone\"` для поля" },
+        { "key": "b", "text": "Атрибут `placeholder=\"Телефон\"` для поля" },
+        { "key": "c", "text": "Атрибут `title=\"Телефон\"` для поля" },
+        { "key": "d", "text": "Елемент `<label for=\"phone\">Телефон</label>`" }
+      ],
+      "correct": ["a", "d"],
+      "explanation": "Атрибут `for` пов'язує підпис із полем за `id`, тому натискання на підпис активує поле. У дані форми потрапляють лише поля з `name`. `placeholder` і `title` дають підказку, але не розв'язують жодного з цих завдань.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+    },
+    {
+      "key": "css-basics-p2-1",
+      "topic": "css-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Скільки місця залишиться для вмісту по ширині?\n\n```css\n.box {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 20px;\n  border: 2px solid;\n}\n```",
+      "options": [
+        { "key": "a", "text": "300px" },
+        { "key": "b", "text": "256px" },
+        { "key": "c", "text": "260px" },
+        { "key": "d", "text": "344px" }
+      ],
+      "correct": ["b"],
+      "explanation": "З `border-box` ширина 300px уже містить padding і рамку. Для вмісту лишається 300 − 2·20 − 2·2 = 256px. Значення 344px вийшло б для повної ширини блока з `content-box`.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing"
+    },
+    {
+      "key": "css-basics-p3-1",
+      "topic": "css-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які селектори виберуть обидва посилання? Оберіть усі правильні варіанти.\n\n```html\n<nav class=\"menu\">\n  <a href=\"/\">Головна</a>\n  <ul>\n    <li><a href=\"/blog\">Блог</a></li>\n  </ul>\n</nav>\n```",
+      "options": [
+        { "key": "a", "text": "`.menu a`" },
+        { "key": "b", "text": "`.menu > a`" },
+        { "key": "c", "text": "`nav a`" },
+        { "key": "d", "text": "`.menu + a`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": "Пробіл вибирає нащадків на будь-якій глибині, тому `.menu a` і `nav a` охоплюють обидва посилання. `>` вибирає лише прямі дочірні елементи, тобто тільки «Головна». `+` шукає посилання одразу після `<nav>`, а такого тут немає.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Child_combinator"
+    }
+  ],
+  "materials": [
+    {
+      "key": "html-basics-article",
+      "topic": "html-basics",
+      "type": "ARTICLE",
+      "title": "Основи HTML: структура, посилання й форми",
+      "body": "HTML описує зміст і структуру сторінки. Вигляд задає CSS, тому елемент обирають за призначенням, а не за тим, як він виглядає.\n\n## Структура документа\n\nСлужбові дані, як-от `<title>` і підключення стилів, містяться в `<head>`, видимий вміст — у `<body>`. Заголовки `<h1>`–`<h6>` утворюють зміст сторінки, тому рівні не пропускають. `<header>`, `<nav>`, `<main>`, `<article>`, `<section>` і `<footer>` пояснюють роль частин сторінки браузеру та програмам читання з екрана.\n\n## Посилання й зображення\n\nВідносна адреса в `href` рахується від поточної сторінки, а `#id` веде до елемента на ній. Для `<img>` атрибут `alt` передає зміст зображення. Для декоративного вказують порожній `alt=\"\"`, і програма читання його пропустить. `width` і `height` дають браузеру пропорції ще до завантаження файлу.\n\n## Форми\n\n- `<label for=\"...\">` пов'язує підпис із полем за його `id`.\n- Надсилаються лише поля з атрибутом `name`, які не вимкнено через `disabled`.\n- Перемикачі `radio` з однаковим `name` утворюють одну групу.\n- `<button>` у формі типово надсилає її. Для інших дій потрібен `type=\"button\"`.\n\nВбудована перевірка полів допомагає користувачу, але не замінює перевірки на сервері.\n\n## Типові помилки\n\n- `<div>` замість `<button>`: втрачаються фокус і керування з клавіатури.\n- Блоковий елемент усередині `<p>`: браузер закриє абзац раніше, ніж очікувалося.\n- Скрипт у `<head>` без `defer` або `async`: розбір сторінки зупиняється на час завантаження.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+    },
+    {
+      "key": "html-basics-mdn",
+      "topic": "html-basics",
+      "type": "LINK",
+      "title": "MDN: Structuring content with HTML",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+    },
+    {
+      "key": "css-basics-article",
+      "topic": "css-basics",
+      "type": "ARTICLE",
+      "title": "Основи CSS: каскад, блокова модель та одиниці",
+      "body": "CSS-правило складається із селектора та оголошень. Селектор визначає, до яких елементів застосувати стилі: `p` — за тегом, `.card` — за класом, `#menu` — за ідентифікатором. Пробіл у `nav a` означає будь-якого нащадка, а `>` у `nav > a` — лише прямий дочірній елемент.\n\n## Каскад\n\nЯкщо кілька правил задають ту саму властивість, браузер порівнює їх за такою послідовністю:\n\n1. Важливість: `!important` переважає звичайні оголошення, навіть в атрибуті `style`.\n2. Шари: стилі поза `@layer` переважають стилі в шарах, а пізніший шар — раніший.\n3. Специфічність: ідентифікатор вагоміший за будь-яку кількість класів, клас — за будь-яку кількість тегів.\n4. Порядок: за рівної специфічності діє останнє правило.\n\nЗвичайний стиль в атрибуті `style` переважає будь-які селектори. Для оголошень з `!important` пріоритет шарів обернений.\n\n## Успадкування\n\nВластивості тексту, як-от `color` і `font-family`, передаються нащадкам. Відступи й рамки — ні. Успадковане значення слабше за будь-яке правило, що вибирає сам елемент. Змінні на зразок `--accent` теж успадковуються, а `var()` бере значення, чинне для самого елемента.\n\n## Блокова модель\n\nБлок складається з вмісту, padding, рамки та margin. Типово `width` задає ширину лише вмісту, а з `box-sizing: border-box` охоплює також padding і рамку. Вертикальні margin сусідніх блоків у звичайному потоці не додаються: діє більший із них.\n\n## Одиниці\n\n- `px` — фіксоване значення.\n- `em` — відносно розміру шрифту самого елемента, а для властивості `font-size` — батьківського.\n- `rem` — відносно розміру шрифту кореневого елемента.\n- `%` — залежить від властивості. Наприклад, вертикальні margin і padding рахуються від ширини батьківського блока.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
+    },
+    {
+      "key": "css-basics-mdn",
+      "topic": "css-basics",
+      "type": "LINK",
+      "title": "MDN: CSS styling basics",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
+    }
   ]
 }

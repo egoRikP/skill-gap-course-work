@@ -35,6 +35,60 @@ export const contentSchema = z.strictObject({
     .default([]),
 });
 
+const url = z.url({ protocol: /^https$/ });
+
+/** Питання банку. Ключі `correct` для DIAGNOSTIC не можна передавати клієнту. */
+export const questionSchema = z
+  .strictObject({
+    key,
+    topic: key,
+    purpose: z.enum(['DIAGNOSTIC', 'PRACTICE']),
+    format: z.enum(['SINGLE', 'MULTIPLE']),
+    difficulty: z.int().min(1).max(5),
+    prompt: text,
+    options: z.array(z.strictObject({ key, text })).min(2),
+    correct: z.array(key).min(1),
+    explanation: text.nullable(),
+    source: url,
+  })
+  .check(({ value: question, issues }) => {
+    const report = (path: string, message: string) =>
+      issues.push({ code: 'custom', input: question, path: [path], message });
+    const options = new Set(question.options.map((option) => option.key));
+    const correct = new Set(question.correct);
+
+    if (options.size < question.options.length) report('options', 'Ключі варіантів повторюються');
+    if (new Set(question.options.map((option) => option.text)).size < question.options.length) {
+      report('options', 'Тексти варіантів повторюються');
+    }
+    if (correct.size < question.correct.length) {
+      report('correct', 'Правильні відповіді повторюються');
+    }
+    if (question.correct.some((item) => !options.has(item))) {
+      report('correct', 'Правильної відповіді немає серед варіантів');
+    }
+    if (question.format === 'SINGLE' ? correct.size !== 1 : correct.size < 2) {
+      report('correct', 'SINGLE має одну правильну відповідь, MULTIPLE — щонайменше дві');
+    }
+    if (correct.size >= options.size) report('correct', 'Потрібен хоча б один хибний варіант');
+    if (question.purpose === 'PRACTICE' && question.explanation === null) {
+      report('explanation', 'Практичне питання потребує пояснення');
+    }
+  });
+
+/** Матеріал теми: власна коротка стаття або зовнішнє посилання. */
+export const materialSchema = z.discriminatedUnion('type', [
+  z.strictObject({
+    key,
+    topic: key,
+    type: z.literal('ARTICLE'),
+    title: text,
+    body: text,
+    source: url,
+  }),
+  z.strictObject({ key, topic: key, type: z.literal('LINK'), title: text, url }),
+]);
+
 export const vacanciesSchema = z.strictObject({
   vacancies: z.array(
     z

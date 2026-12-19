@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { ImportError, type ImportIssue } from './errors.js';
-import { contentSchema, parseJson, parsePackage, vacanciesSchema } from './schemas.js';
+import {
+  contentSchema,
+  materialSchema,
+  parseJson,
+  parsePackage,
+  questionSchema,
+  vacanciesSchema,
+} from './schemas.js';
 
 function issuesOf(action: () => unknown): ImportIssue[] {
   try {
@@ -94,5 +101,60 @@ describe('vacanciesSchema', () => {
     [{ level: 'MIDDLE' }, 'vacancies[0].level'],
   ])('відхиляє %o', (changes, path) => {
     expect(vacancyIssues(changes).map((issue) => issue.path)).toEqual([path]);
+  });
+});
+
+describe('questionSchema', () => {
+  const question = {
+    key: 'q-1',
+    topic: 'html',
+    purpose: 'DIAGNOSTIC',
+    format: 'SINGLE',
+    difficulty: 1,
+    prompt: 'Питання',
+    options: ['a', 'b', 'c'].map((key) => ({ key, text: `Варіант ${key}` })),
+    correct: ['a'],
+    explanation: null,
+    source: 'https://example.com/',
+  };
+  const paths = (changes: object) =>
+    issuesOf(() => parsePackage(questionSchema, { ...question, ...changes })).map(
+      ({ path }) => path,
+    );
+
+  it('приймає коректні питання обох форматів', () => {
+    expect(paths({})).toEqual([]);
+    expect(paths({ format: 'MULTIPLE', correct: ['a', 'c'] })).toEqual([]);
+    expect(paths({ purpose: 'PRACTICE', explanation: 'Бо так' })).toEqual([]);
+  });
+
+  it.each([
+    ['кілька ключів у SINGLE', { correct: ['a', 'b'] }, 'correct'],
+    ['один ключ у MULTIPLE', { format: 'MULTIPLE' }, 'correct'],
+    ['повтор ключа', { format: 'MULTIPLE', correct: ['a', 'a', 'b'] }, 'correct'],
+    ['невідомий ключ', { correct: ['d'] }, 'correct'],
+    ['усі варіанти правильні', { format: 'MULTIPLE', correct: ['a', 'b', 'c'] }, 'correct'],
+    [
+      'однакові тексти варіантів',
+      { options: ['a', 'b'].map((key) => ({ key, text: 'Те саме' })) },
+      'options',
+    ],
+    ['практика без пояснення', { purpose: 'PRACTICE' }, 'explanation'],
+    ['складність поза межами', { difficulty: 6 }, 'difficulty'],
+    ['небезпечне джерело', { source: 'javascript:alert(1)' }, 'source'],
+  ])('відхиляє: %s', (_name, changes, path) => {
+    expect(paths(changes)).toEqual([path]);
+  });
+});
+
+describe('materialSchema', () => {
+  const material = { key: 'm-1', topic: 'html', title: 'Матеріал' };
+  const isValid = (value: object) => materialSchema.safeParse({ ...material, ...value }).success;
+
+  it('розрізняє статтю та посилання', () => {
+    expect(isValid({ type: 'ARTICLE', body: 'Текст', source: 'https://example.com/' })).toBe(true);
+    expect(isValid({ type: 'LINK', url: 'https://example.com/' })).toBe(true);
+    expect(isValid({ type: 'LINK', body: 'Текст' })).toBe(false);
+    expect(isValid({ type: 'LINK', url: 'http://example.com/' })).toBe(false);
   });
 });
