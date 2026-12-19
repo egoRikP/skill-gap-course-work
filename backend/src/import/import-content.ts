@@ -42,7 +42,7 @@ export async function importContent(
   });
 }
 
-async function loadCatalog(tx: Prisma.TransactionClient): Promise<CatalogState> {
+export async function loadCatalog(tx: Prisma.TransactionClient): Promise<CatalogState> {
   const professions = await tx.profession.findMany();
   const skills = await tx.skill.findMany();
   const topics = await tx.topic.findMany({

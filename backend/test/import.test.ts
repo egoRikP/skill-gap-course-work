@@ -157,7 +157,9 @@ describe('importContent', () => {
 
   it('відхиляє весь пакет, якщо він змінює Published-профіль', async () => {
     await importContent(prisma, content());
-    await prisma.professionProfile.updateMany({ data: { status: 'PUBLISHED' } });
+    await prisma.professionProfile.updateMany({
+      data: { status: 'PUBLISHED', publishedAt: new Date(), sampleSize: 0 },
+    });
     const before = await snapshot();
 
     const changed = content();

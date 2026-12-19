@@ -1,6 +1,6 @@
 import type { PrismaClient } from '../generated/prisma/client.js';
 import type { Level } from '../generated/prisma/enums.js';
-import { loadVacancySample, sampleWhere } from './profile-weights.js';
+import { loadSampleScope, loadVacancySample } from './profile-weights.js';
 import { countSkillFrequencies, MIN_SAMPLE_SIZE } from './skill-weights.js';
 
 export interface ProfessionOption {
@@ -57,32 +57,22 @@ export async function getMarketAnalytics(
       publishedTo: new Date(Date.UTC(year, 11, 31)),
     }),
   };
-  const processed = { ...sampleWhere(filter), skillsProcessed: true };
 
-  const [known, vacancies, dates, sources, skills] = await Promise.all([
+  const [known, vacancies, { sources, from, to }, skills] = await Promise.all([
     prisma.profession.findUnique({ where: { key: profession }, select: { id: true } }),
     loadVacancySample(prisma, filter),
-    prisma.vacancy.aggregate({
-      where: processed,
-      _min: { publishedAt: true },
-      _max: { publishedAt: true },
-    }),
-    prisma.vacancy.groupBy({ by: ['source'], where: processed, orderBy: { source: 'asc' } }),
+    loadSampleScope(prisma, filter),
     prisma.skill.findMany({ select: { key: true, name: true } }),
   ]);
   if (!known) return null;
 
   const { sampleSize, vacancyCounts } = countSkillFrequencies(vacancies);
-  const { _min: first, _max: last } = dates;
 
   return {
     sampleSize,
     minSampleSize: MIN_SAMPLE_SIZE,
-    sources: sources.map(({ source }) => source),
-    period:
-      first.publishedAt && last.publishedAt
-        ? { from: toMonth(first.publishedAt), to: toMonth(last.publishedAt) }
-        : null,
+    sources,
+    period: from && to ? { from: toMonth(from), to: toMonth(to) } : null,
     skills: skills
       .flatMap(({ key, name }) => {
         const vacancyCount = vacancyCounts.get(key);

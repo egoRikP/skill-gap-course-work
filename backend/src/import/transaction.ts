@@ -8,7 +8,7 @@ export interface ImportCounts {
   unchanged: number;
 }
 
-/** Увесь пакет — одна транзакція; паралельні імпорти виконуються по черзі. */
+/** Одна транзакція на весь пакет; імпорти й публікації профілів виконуються по черзі. */
 export function runImport<T>(
   prisma: PrismaClient,
   action: (tx: Prisma.TransactionClient) => Promise<T>,

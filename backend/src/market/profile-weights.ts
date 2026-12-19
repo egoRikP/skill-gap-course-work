@@ -1,4 +1,4 @@
-import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
+import type { Prisma } from '../generated/prisma/client.js';
 import type { Level } from '../generated/prisma/enums.js';
 import {
   calculateSkillWeights,
@@ -36,7 +36,7 @@ export function sampleWhere({
 }
 
 export async function loadVacancySample(
-  prisma: PrismaClient,
+  prisma: Prisma.TransactionClient,
   filter: SampleFilter,
 ): Promise<SampleVacancy[]> {
   const vacancies = await prisma.vacancy.findMany({
@@ -49,9 +49,39 @@ export async function loadVacancySample(
   }));
 }
 
+export interface SampleScope {
+  sources: string[];
+  /** Найраніша й найпізніша дати публікації; null, якщо дат немає. */
+  from: Date | null;
+  to: Date | null;
+}
+
+/** Походження й період вакансій, що увійшли до N. */
+export async function loadSampleScope(
+  prisma: Prisma.TransactionClient,
+  filter: SampleFilter,
+): Promise<SampleScope> {
+  const where = { ...sampleWhere(filter), skillsProcessed: true };
+  const groups = await prisma.vacancy.groupBy({
+    by: ['source'],
+    where,
+    orderBy: { source: 'asc' },
+  });
+  const { _min, _max } = await prisma.vacancy.aggregate({
+    where,
+    _min: { publishedAt: true },
+    _max: { publishedAt: true },
+  });
+  return {
+    sources: groups.map(({ source }) => source),
+    from: _min.publishedAt,
+    to: _max.publishedAt,
+  };
+}
+
 /** Ваги навичок профілю за поточними даними БД; результат ніде не зберігається. */
 export async function calculateProfileWeights(
-  prisma: PrismaClient,
+  prisma: Prisma.TransactionClient,
   filter: SampleFilter,
 ): Promise<{ sampleSize: number; weights: SkillWeight[] }> {
   const profile = await prisma.professionProfile.findFirst({
