@@ -1,0 +1,56 @@
+import { cleanup, render } from '@testing-library/react';
+import { createMemoryRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+import { afterEach, beforeEach, vi } from 'vitest';
+import { AuthProvider } from './auth/AuthContext';
+import { routes } from './routes';
+
+export type Reply = { status: number; body?: unknown } | 'offline';
+
+export const errorReply = (
+  status: number,
+  code: string,
+  message: string,
+  issues?: unknown,
+): Reply => ({ status, body: { error: { code, message, issues } } });
+
+export const GUEST = errorReply(401, 'UNAUTHENTICATED', 'Потрібно увійти');
+
+/** Підміна backend: відповіді за адресою запиту, типово — гість без даних аналітики. */
+export function setupApi() {
+  const fetchMock = vi.fn<typeof fetch>();
+  const replies: Record<string, Reply> = {};
+
+  beforeEach(() => {
+    for (const path of Object.keys(replies)) delete replies[path];
+    replies['/api/auth/me'] = GUEST;
+    fetchMock.mockReset().mockImplementation((input) => {
+      const reply = replies[String(input)] ?? { status: 404, body: {} };
+      if (reply === 'offline') return Promise.reject(new TypeError('Failed to fetch'));
+      return Promise.resolve(
+        new Response(reply.body === undefined ? null : JSON.stringify(reply.body), {
+          status: reply.status,
+        }),
+      );
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('scrollTo', vi.fn());
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  return { fetchMock, replies };
+}
+
+export function open(path: string) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] });
+  render(
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>,
+  );
+  return router;
+}

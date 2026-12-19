@@ -3,6 +3,7 @@ import { GuestOnly, RequireUser } from './auth/guards';
 import { Button } from './components/Button';
 import { Layout } from './components/Layout';
 import { StateBox } from './components/StateBox';
+import { AnalyticsPage } from './pages/AnalyticsPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -27,6 +28,7 @@ export const routes: RouteObject[] = [
     errorElement: <CrashScreen />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: 'analytics', element: <AnalyticsPage /> },
       {
         element: <GuestOnly />,
         children: [

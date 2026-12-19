@@ -1,55 +1,12 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createMemoryRouter } from 'react-router';
-import { RouterProvider } from 'react-router/dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AuthProvider } from './auth/AuthContext';
-import { routes } from './routes';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { errorReply, open, setupApi, type Reply } from './testing';
 
 const USER = { id: 1, email: 'user@example.com', role: 'USER' };
 const PASSWORD = 'test-password-1';
 
-type Reply = { status: number; body?: unknown } | 'offline';
-
-const fetchMock = vi.fn<typeof fetch>();
-let replies: Record<string, Reply>;
-
-const errorReply = (status: number, code: string, message: string, issues?: unknown): Reply => ({
-  status,
-  body: { error: { code, message, issues } },
-});
-const GUEST = errorReply(401, 'UNAUTHENTICATED', 'Потрібно увійти');
-
-beforeEach(() => {
-  replies = { '/api/auth/me': GUEST };
-  fetchMock.mockReset().mockImplementation((input) => {
-    const reply = replies[String(input)];
-    if (!reply) throw new Error(`Неочікуваний запит ${String(input)}`);
-    if (reply === 'offline') return Promise.reject(new TypeError('Failed to fetch'));
-    return Promise.resolve(
-      new Response(reply.body === undefined ? null : JSON.stringify(reply.body), {
-        status: reply.status,
-      }),
-    );
-  });
-  vi.stubGlobal('fetch', fetchMock);
-  vi.stubGlobal('scrollTo', vi.fn());
-});
-
-afterEach(() => {
-  cleanup();
-  vi.unstubAllGlobals();
-});
-
-function open(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] });
-  render(
-    <AuthProvider>
-      <RouterProvider router={router} />
-    </AuthProvider>,
-  );
-  return router;
-}
+const { fetchMock, replies } = setupApi();
 
 async function submitForm(email: string, password: string, button: string) {
   const main = within(screen.getByRole('main'));
