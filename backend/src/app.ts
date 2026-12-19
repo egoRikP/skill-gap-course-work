@@ -2,6 +2,7 @@ import express from 'express';
 import { authRoutes } from './auth/routes.js';
 import type { PrismaClient } from './generated/prisma/client.js';
 import { checkOrigin, handleError, notFound } from './http.js';
+import { marketRoutes } from './market/routes.js';
 
 export interface AppDeps {
   prisma: PrismaClient;
@@ -20,6 +21,7 @@ export function createApp(deps: AppDeps) {
   app.use(checkOrigin(deps.appOrigin));
   app.use(express.json());
   app.use('/api/auth', authRoutes(deps));
+  app.use('/api/market', marketRoutes(deps));
 
   app.use(notFound);
   app.use(handleError);

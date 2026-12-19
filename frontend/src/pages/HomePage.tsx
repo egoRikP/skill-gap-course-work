@@ -1,7 +1,9 @@
 import { useAuth } from '../auth/AuthContext';
 import { ButtonLink } from '../components/Button';
+import { CtaBanner } from '../components/CtaBanner';
 import { Icon, type IconName } from '../components/Icon';
 import { WRAP } from '../components/Layout';
+import { MarketPreview } from '../market/MarketPreview';
 
 const STEPS: { icon: IconName; title: string; text: string }[] = [
   {
@@ -32,32 +34,42 @@ export function HomePage() {
   return (
     <>
       <title>Skill-Gap — аналіз вимог ІТ-вакансій і розвиток навичок</title>
-      <section aria-labelledby="hero-title" className={`${WRAP} py-10 sm:py-14`}>
-        <h1
-          id="hero-title"
-          className="max-w-3xl text-[clamp(1.9rem,4.4vw,3.1rem)] leading-[1.12] font-bold tracking-[-0.04em]"
-        >
-          Дізнайтеся, яких навичок вам{' '}
-          <span className="text-primary">бракує для роботи в&nbsp;ІТ</span>
-        </h1>
-        <p className="mt-4 max-w-xl text-base text-muted sm:text-[17px]">
-          Аналізуйте вимоги вакансій, визначайте прогалини у своїх знаннях та отримуйте персональну
-          дорожню карту розвитку.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-2.5">
-          {isUser ? (
-            <ButtonLink to="/profile">
-              Мій профіль <Icon name="arrow" className="size-4" />
+      <section
+        aria-labelledby="hero-title"
+        className={`${WRAP} grid items-center gap-x-12 gap-y-8 py-8 sm:py-12 lg:grid-cols-2`}
+      >
+        <div>
+          <h1
+            id="hero-title"
+            className="max-w-3xl text-[clamp(1.9rem,4.4vw,3.1rem)] leading-[1.12] font-bold tracking-[-0.04em]"
+          >
+            Дізнайтеся, яких навичок вам{' '}
+            <span className="text-primary">бракує для роботи в&nbsp;ІТ</span>
+          </h1>
+          <p className="mt-4 max-w-xl text-base text-muted sm:text-[17px]">
+            Аналізуйте вимоги вакансій, визначайте прогалини у своїх знаннях та отримуйте персональну
+            дорожню карту розвитку.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {isUser ? (
+              <ButtonLink to="/profile">
+                Мій профіль <Icon name="arrow" className="size-4" />
+              </ButtonLink>
+            ) : (
+              <ButtonLink to="/register">
+                Розпочати <Icon name="arrow" className="size-4" />
+              </ButtonLink>
+            )}
+            <ButtonLink to="/analytics" variant="secondary">
+              Переглянути аналітику
             </ButtonLink>
-          ) : (
-            <ButtonLink to="/register">
-              Розпочати <Icon name="arrow" className="size-4" />
-            </ButtonLink>
-          )}
-          <ButtonLink to="/#how-it-works" variant="secondary">
-            Як це працює
-          </ButtonLink>
+          </div>
+          <p className="mt-4 flex items-center gap-2 text-sm text-muted">
+            <Icon name="chart" className="size-4 text-primary" />
+            Ринкова аналітика доступна без реєстрації.
+          </p>
         </div>
+        <MarketPreview />
       </section>
 
       <section
@@ -89,21 +101,12 @@ export function HomePage() {
       </section>
 
       {!isUser && (
-        <section aria-labelledby="cta-title" className={`${WRAP} py-8`}>
-          <div className="flex flex-col gap-4 rounded-panel border border-gap bg-tint p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div>
-              <h2 id="cta-title" className="text-xl font-bold tracking-tight sm:text-[23px]">
-                Сформуйте свій план розвитку в&nbsp;ІТ
-              </h2>
-              <p className="mt-1.5 text-sm text-muted-strong">
-                Оберіть кар’єрну ціль, перевірте свої знання та отримайте персональну Roadmap.
-              </p>
-            </div>
-            <ButtonLink to="/register">
-              Зареєструватися <Icon name="arrow" className="size-4" />
-            </ButtonLink>
-          </div>
-        </section>
+        <div className={`${WRAP} py-8`}>
+          <CtaBanner
+            title={<>Сформуйте свій план розвитку в&nbsp;ІТ</>}
+            action="Зареєструватися"
+          />
+        </div>
       )}
     </>
   );

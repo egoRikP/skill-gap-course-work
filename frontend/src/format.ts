@@ -1,0 +1,34 @@
+const pluralRules = new Intl.PluralRules('uk');
+const numberFormat = new Intl.NumberFormat('uk');
+const percentFormat = new Intl.NumberFormat('uk', { style: 'percent' });
+const monthFormat = new Intl.DateTimeFormat('uk', { month: 'long', timeZone: 'UTC' });
+
+/** Форми іменника для 1, 2 і 5, наприклад ['навичка', 'навички', 'навичок']. */
+type NounForms = [one: string, few: string, many: string];
+
+export function formatCount(count: number, [one, few, many]: NounForms): string {
+  const rule = pluralRules.select(count);
+  return `${formatNumber(count)} ${rule === 'one' ? one : rule === 'few' ? few : many}`;
+}
+
+export function formatVacancies(count: number): string {
+  return formatCount(count, ['вакансія', 'вакансії', 'вакансій']);
+}
+
+export function formatNumber(value: number): string {
+  return numberFormat.format(value);
+}
+
+/** Частку 0–1 показує цілими відсотками. */
+export function formatShare(share: number): string {
+  return percentFormat.format(share);
+}
+
+/** Місяці РРРР-ММ: «січень 2020 – вересень 2023». */
+export function formatPeriod({ from, to }: { from: string; to: string }): string {
+  return from === to ? formatMonth(from) : `${formatMonth(from)} – ${formatMonth(to)}`;
+}
+
+function formatMonth(month: string): string {
+  return `${monthFormat.format(new Date(`${month}-01T00:00:00Z`))} ${month.slice(0, 4)}`;
+}

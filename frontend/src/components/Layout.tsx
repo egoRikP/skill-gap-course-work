@@ -25,6 +25,12 @@ function NavItems({ className }: { className: string }) {
   const { session } = useAuth();
   return (
     <>
+      <NavLink
+        to="/analytics"
+        className={({ isActive }) => `${className} ${isActive ? 'text-primary' : 'text-muted'}`}
+      >
+        Аналітика ринку
+      </NavLink>
       <Link to="/#how-it-works" className={`${className} text-muted`}>
         Як це працює
       </Link>
