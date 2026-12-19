@@ -1,0 +1,277 @@
+import { lockUser } from '../auth/users.js';
+import { isAnswerCorrect } from '../content/check-answer.js';
+import { loadQuestionPool } from '../content/question-bank.js';
+import type { Prisma, PrismaClient, TestAttempt } from '../generated/prisma/client.js';
+import type { AttemptStatus, QuestionFormat } from '../generated/prisma/enums.js';
+import { HttpError } from '../http.js';
+import { nextDiagnosticStep, type ConfirmedLevel } from './adaptive-test.js';
+
+type Tx = Prisma.TransactionClient;
+
+/**
+ * Питання спроби разом із відповіддю. Це копія, тому подальший імпорт
+ * не змінює ні показаного питання, ні історії.
+ */
+export interface AttemptItem {
+  questionId: number;
+  difficulty: number;
+  format: QuestionFormat;
+  prompt: string;
+  options: { key: string; text: string }[];
+  correct: string[];
+  /** null — поточне питання, відповіді ще немає; [] — «Не знаю». */
+  selected: string[] | null;
+  isCorrect: boolean | null;
+}
+
+/** Спроба для клієнта: без ключів, складності та правильності відповідей. */
+export interface AttemptView {
+  id: number;
+  topic: { key: string; name: string };
+  status: AttemptStatus;
+  answeredCount: number;
+  /** Поточне питання; null, якщо спробу завершено або перервано. */
+  question: (Pick<AttemptItem, 'format' | 'prompt' | 'options'> & { id: number }) | null;
+  /** Підтверджений рівень; null, якщо спроба не дала оцінки. */
+  level: number | null;
+}
+
+const withTopic = { topic: { select: { key: true, name: true } } } as const;
+type AttemptRow = TestAttempt & { topic: { key: string; name: string } };
+
+// items записує лише цей модуль, тому структура відома.
+const itemsOf = (attempt: Pick<TestAttempt, 'items'>) => attempt.items as unknown as AttemptItem[];
+const toJson = (items: AttemptItem[]) => items as unknown as Prisma.InputJsonValue;
+
+function toView(attempt: AttemptRow): AttemptView {
+  const items = itemsOf(attempt);
+  const current = attempt.status === 'ACTIVE' ? items.at(-1) : undefined;
+  return {
+    id: attempt.id,
+    topic: attempt.topic,
+    status: attempt.status,
+    answeredCount: items.filter(({ selected }) => selected !== null).length,
+    question: current
+      ? {
+          id: current.questionId,
+          format: current.format,
+          prompt: current.prompt,
+          options: current.options,
+        }
+      : null,
+    level: attempt.level,
+  };
+}
+
+/** Наступний крок за відповідями спроби; питання, яких користувач ще не бачив, ідуть першими. */
+async function nextStep(tx: Tx, userId: number, topicId: number, items: AttemptItem[]) {
+  const attempts = await tx.testAttempt.findMany({
+    where: { userId, topicId },
+    select: { items: true },
+  });
+  const seen = new Set(attempts.flatMap(itemsOf).map(({ questionId }) => questionId));
+  const pool = await loadQuestionPool(tx, topicId, 'DIAGNOSTIC');
+
+  return nextDiagnosticStep(
+    [...pool.filter(({ id }) => !seen.has(id)), ...pool.filter(({ id }) => seen.has(id))],
+    items.map(({ questionId, isCorrect }) => ({ questionId, isCorrect: isCorrect === true })),
+  );
+}
+
+type PoolQuestion = Awaited<ReturnType<typeof loadQuestionPool>>[number];
+
+const toItem = (question: PoolQuestion): AttemptItem => ({
+  questionId: question.id,
+  difficulty: question.difficulty,
+  format: question.format,
+  prompt: question.prompt,
+  options: question.options as unknown as AttemptItem['options'],
+  correct: question.correct,
+  selected: null,
+  isCorrect: null,
+});
+
+async function createAttempt(tx: Tx, userId: number, topicId: number): Promise<AttemptView> {
+  const step = await nextStep(tx, userId, topicId, []);
+  if (step.status !== 'question') {
+    throw new HttpError(409, 'QUESTIONS_UNAVAILABLE', 'Для цієї теми бракує питань');
+  }
+  const attempt = await tx.testAttempt.create({
+    data: { userId, topicId, items: toJson([toItem(step.question)]) },
+    include: withTopic,
+  });
+  return toView(attempt);
+}
+
+/** Спроба користувача, яку ще можна змінити; чужа виглядає як неіснуюча. */
+async function requireActiveAttempt(tx: Tx, userId: number, id: number): Promise<AttemptRow> {
+  const attempt = await tx.testAttempt.findFirst({ where: { id, userId }, include: withTopic });
+  if (!attempt) throw new HttpError(404, 'ATTEMPT_NOT_FOUND', 'Спробу не знайдено');
+  if (attempt.status !== 'ACTIVE') {
+    throw new HttpError(409, 'ATTEMPT_FINISHED', 'Цю спробу вже завершено');
+  }
+  return attempt;
+}
+
+/**
+ * Єдине місце, де спроба підтверджує рівень. Викликається для активної спроби
+ * в транзакції з блокуванням користувача, тому застосовується один раз.
+ * Тут же буде перебудова вже сформованої Roadmap (KAN-35).
+ */
+function completeAttempt(tx: Tx, id: number, items: AttemptItem[], level: ConfirmedLevel) {
+  return tx.testAttempt.update({
+    where: { id },
+    data: { status: 'COMPLETED', level, finishedAt: new Date(), items: toJson(items) },
+    include: withTopic,
+  });
+}
+
+/** Перервана спроба рівня не має й попереднього не змінює. */
+function abort(tx: Tx, attempt: AttemptRow, items = itemsOf(attempt)) {
+  return tx.testAttempt.update({
+    where: { id: attempt.id },
+    data: { status: 'ABORTED', finishedAt: new Date(), items: toJson(items) },
+    include: withTopic,
+  });
+}
+
+/** Зміни спроб одного користувача виконуються по черзі. */
+function changeAttempts<T>(
+  prisma: PrismaClient,
+  userId: number,
+  change: (tx: Tx) => Promise<T>,
+): Promise<T> {
+  return prisma.$transaction(async (tx) => {
+    await lockUser(tx, userId);
+    return change(tx);
+  });
+}
+
+export async function findActiveAttempt(
+  prisma: PrismaClient,
+  userId: number,
+): Promise<AttemptView | null> {
+  const attempt = await prisma.testAttempt.findFirst({
+    where: { userId, status: 'ACTIVE' },
+    include: withTopic,
+  });
+  return attempt && toView(attempt);
+}
+
+/** Починає діагностику теми поточної цілі або повертає вже розпочату спробу з цієї теми. */
+export function startAttempt(
+  prisma: PrismaClient,
+  userId: number,
+  topicKey: string,
+): Promise<AttemptView> {
+  return changeAttempts(prisma, userId, async (tx) => {
+    const active = await tx.testAttempt.findFirst({
+      where: { userId, status: 'ACTIVE' },
+      include: withTopic,
+    });
+    if (active?.topic.key === topicKey) return toView(active);
+    if (active) {
+      throw new HttpError(
+        409,
+        'ACTIVE_ATTEMPT_EXISTS',
+        `Спершу завершіть або перервіть діагностику теми «${active.topic.name}»`,
+      );
+    }
+
+    const topic = await tx.topic.findFirst({
+      where: {
+        key: topicKey,
+        profiles: { some: { profile: { roadmaps: { some: { userId, archivedAt: null } } } } },
+      },
+      select: { id: true },
+    });
+    if (!topic) {
+      throw new HttpError(404, 'TOPIC_NOT_AVAILABLE', 'Ця тема не входить до вашої поточної цілі');
+    }
+    return createAttempt(tx, userId, topic.id);
+  });
+}
+
+export function answerQuestion(
+  prisma: PrismaClient,
+  userId: number,
+  attemptId: number,
+  { questionId, selected }: { questionId: number; selected: string[] },
+): Promise<AttemptView> {
+  return changeAttempts(prisma, userId, async (tx) => {
+    const attempt = await requireActiveAttempt(tx, userId, attemptId);
+    const items = itemsOf(attempt);
+    const current = items.at(-1)!;
+
+    // Повторно надіслана відповідь не має зарахуватися наступному питанню.
+    if (current.questionId !== questionId) {
+      throw new HttpError(409, 'QUESTION_CHANGED', 'На це питання вже надано відповідь');
+    }
+    const options = new Set(current.options.map(({ key }) => key));
+    if (
+      new Set(selected).size < selected.length ||
+      selected.some((key) => !options.has(key)) ||
+      (current.format === 'SINGLE' && selected.length > 1)
+    ) {
+      throw new HttpError(400, 'INVALID_ANSWER', 'Некоректна відповідь');
+    }
+
+    const answered = [
+      ...items.slice(0, -1),
+      { ...current, selected, isCorrect: isAnswerCorrect(current.correct, selected) },
+    ];
+    const step = await nextStep(tx, userId, attempt.topicId, answered);
+    switch (step.status) {
+      case 'completed':
+        return toView(await completeAttempt(tx, attempt.id, answered, step.level));
+      case 'insufficient':
+        return toView(await abort(tx, attempt, answered));
+      case 'question':
+        return toView(
+          await tx.testAttempt.update({
+            where: { id: attempt.id },
+            data: { items: toJson([...answered, toItem(step.question)]) },
+            include: withTopic,
+          }),
+        );
+    }
+  });
+}
+
+export function abortAttempt(
+  prisma: PrismaClient,
+  userId: number,
+  attemptId: number,
+): Promise<AttemptView> {
+  return changeAttempts(prisma, userId, async (tx) =>
+    toView(await abort(tx, await requireActiveAttempt(tx, userId, attemptId))),
+  );
+}
+
+/** Перериває спробу й одразу починає нову з тієї самої теми. */
+export function restartAttempt(
+  prisma: PrismaClient,
+  userId: number,
+  attemptId: number,
+): Promise<AttemptView> {
+  return changeAttempts(prisma, userId, async (tx) => {
+    const attempt = await requireActiveAttempt(tx, userId, attemptId);
+    await abort(tx, attempt);
+    return createAttempt(tx, userId, attempt.topicId);
+  });
+}
+
+/** Останній підтверджений рівень кожної оціненої теми; невідомі теми відсутні. */
+export async function loadConfirmedLevels(
+  prisma: PrismaClient | Tx,
+  userId: number,
+): Promise<Map<number, number>> {
+  // Активна спроба одна, тому порядок ID збігається з порядком завершення.
+  const attempts = await prisma.testAttempt.findMany({
+    where: { userId, status: 'COMPLETED' },
+    orderBy: { id: 'desc' },
+    distinct: ['topicId'],
+    select: { topicId: true, level: true },
+  });
+  return new Map(attempts.map(({ topicId, level }) => [topicId, level!]));
+}
