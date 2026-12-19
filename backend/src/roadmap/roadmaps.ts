@@ -1,0 +1,159 @@
+import { lockUser } from '../auth/users.js';
+import { findCurrentGoal, type CareerGoal } from '../career/goals.js';
+import { loadConfirmedLevels } from '../diagnostics/attempts.js';
+import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
+import type { RoadmapStepStatus, RoadmapStepType } from '../generated/prisma/enums.js';
+import { HttpError } from '../http.js';
+import { loadSkillGap } from '../skill-gap/load-skill-gap.js';
+import { buildRoadmap } from './build-roadmap.js';
+
+type Tx = Prisma.TransactionClient;
+
+export interface RoadmapView {
+  profession: CareerGoal['profession'];
+  level: CareerGoal['level'];
+  /** NOT_GENERATED — ціль обрано, але плану ще немає. */
+  status: 'NOT_GENERATED' | 'ACTIVE' | 'COMPLETED';
+  /** Чи оцінено хоча б одну тему початкової діагностики: без цього план не сформувати. */
+  canGenerate: boolean;
+  generatedAt: Date | null;
+  completedAt: Date | null;
+  /** Незавершені кроки в рекомендованому порядку, далі завершені. */
+  steps: {
+    topic: { key: string; name: string; skill: string };
+    type: RoadmapStepType;
+    status: RoadmapStepStatus;
+    targetLevel: number;
+    confirmedLevel: number | null;
+    priority: number;
+    /** Місце серед незавершених кроків, від 1; null — крок завершено. */
+    position: number | null;
+    completedAt: Date | null;
+  }[];
+}
+
+const isCurrent = (userId: number) => ({ userId, archivedAt: null });
+
+/** Поточна Roadmap користувача; null, якщо ціль не обрано. */
+export async function findRoadmap(
+  prisma: PrismaClient | Tx,
+  userId: number,
+): Promise<RoadmapView | null> {
+  const goal = await findCurrentGoal(prisma, userId);
+  const roadmap = await prisma.roadmap.findFirst({
+    where: isCurrent(userId),
+    select: {
+      generatedAt: true,
+      completedAt: true,
+      steps: {
+        orderBy: [
+          { position: { sort: 'asc', nulls: 'last' } },
+          { completedAt: 'asc' },
+          { topicId: 'asc' },
+        ],
+        include: {
+          topic: { select: { key: true, name: true, skill: { select: { name: true } } } },
+        },
+      },
+    },
+  });
+  if (!goal || !roadmap) return null;
+
+  const confirmedLevels = await loadConfirmedLevels(prisma, userId);
+  const { generatedAt, completedAt, steps } = roadmap;
+  return {
+    profession: goal.profession,
+    level: goal.level,
+    status: !generatedAt ? 'NOT_GENERATED' : completedAt ? 'COMPLETED' : 'ACTIVE',
+    canGenerate: hasAssessedInitialTopic(goal),
+    generatedAt,
+    completedAt,
+    steps: steps.map(({ topicId, topic, ...step }) => ({
+      topic: { key: topic.key, name: topic.name, skill: topic.skill.name },
+      type: step.type,
+      status: step.status,
+      targetLevel: step.targetLevel,
+      confirmedLevel: confirmedLevels.get(topicId) ?? null,
+      priority: step.priority,
+      position: step.position,
+      completedAt: step.completedAt,
+    })),
+  };
+}
+
+function hasAssessedInitialTopic({ initialTopics }: CareerGoal): boolean {
+  return initialTopics.some(({ confirmedLevel }) => confirmedLevel !== null);
+}
+
+/**
+ * Формує план поточної цілі. Якщо його вже сформовано, лише перебудовує
+ * за актуальними рівнями, тому повторний запит безпечний.
+ */
+export function generateRoadmap(prisma: PrismaClient, userId: number): Promise<RoadmapView> {
+  return prisma.$transaction(async (tx) => {
+    await lockUser(tx, userId);
+    const goal = await findCurrentGoal(tx, userId);
+    if (!goal) throw new HttpError(409, 'GOAL_REQUIRED', 'Спершу оберіть професійну ціль');
+    if (!hasAssessedInitialTopic(goal)) {
+      throw new HttpError(
+        409,
+        'DIAGNOSTICS_REQUIRED',
+        'Спершу оцініть хоча б одну тему початкової діагностики',
+      );
+    }
+    await tx.roadmap.updateMany({
+      where: { ...isCurrent(userId), generatedAt: null },
+      data: { generatedAt: new Date() },
+    });
+    await rebuildRoadmap(tx, userId);
+    return (await findRoadmap(tx, userId))!;
+  });
+}
+
+/**
+ * Приводить сформований план у відповідність до підтверджених рівнів (ALG-03 і ALG-04).
+ * Викликається в транзакції з lockUser. Поки плану немає, нічого не робить;
+ * архівовані плани не змінює.
+ */
+export async function rebuildRoadmap(tx: Tx, userId: number): Promise<void> {
+  const roadmap = await tx.roadmap.findFirst({
+    where: { ...isCurrent(userId), generatedAt: { not: null } },
+    select: { id: true, completedAt: true },
+  });
+  const skillGap = roadmap && (await loadSkillGap(tx, userId));
+  if (!skillGap) return;
+
+  const now = new Date();
+  const roadmapId = roadmap.id;
+  const planned = buildRoadmap(skillGap.topics);
+
+  // На тему припадає один крок: він змінює тип, завершується або відкривається знову.
+  for (const [index, { topicId, type, requiredLevel, effectivePriority }] of planned.entries()) {
+    const step = {
+      type,
+      targetLevel: requiredLevel,
+      priority: effectivePriority,
+      position: index + 1,
+      status: 'PENDING' as const,
+      completedAt: null,
+    };
+    await tx.roadmapStep.upsert({
+      where: { roadmapId_topicId: { roadmapId, topicId } },
+      create: { roadmapId, topicId, ...step },
+      update: step,
+    });
+  }
+  // Незавершений крок, який більше не потрібен, означає виконану вимогу.
+  await tx.roadmapStep.updateMany({
+    where: {
+      roadmapId,
+      status: 'PENDING',
+      topicId: { notIn: planned.map(({ topicId }) => topicId) },
+    },
+    data: { status: 'COMPLETED', completedAt: now, position: null },
+  });
+  await tx.roadmap.update({
+    where: { id: roadmapId },
+    data: { completedAt: planned.length > 0 ? null : (roadmap.completedAt ?? now) },
+  });
+}
