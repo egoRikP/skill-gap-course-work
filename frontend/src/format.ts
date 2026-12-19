@@ -20,6 +20,11 @@ export function formatNumber(value: number): string {
   return numberFormat.format(value);
 }
 
+/** Пріоритет теми або кроку, до сотих. */
+export function formatPriority(priority: number): string {
+  return formatNumber(Math.round(priority * 100) / 100);
+}
+
 /** Частку 0–1 показує цілими відсотками. */
 export function formatShare(share: number): string {
   return percentFormat.format(share);

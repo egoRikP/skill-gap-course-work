@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { GoalPanel } from '../career/GoalPanel';
 import { NoGoalState } from '../career/NoGoalState';
 import type { SkillGap, SkillGapTopic } from '../career/types';
 import { Button, ButtonLink } from '../components/Button';
@@ -7,9 +8,8 @@ import { LevelScale } from '../components/LevelScale';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { LoadingState, StateBox } from '../components/StateBox';
-import { formatCount, formatDate, formatNumber } from '../format';
+import { formatCount, formatPriority } from '../format';
 import { ShareBar } from '../market/ShareBar';
-import { LEVEL_NAMES } from '../market/types';
 import { useApi } from '../useApi';
 
 export function SkillGapPage() {
@@ -53,7 +53,7 @@ function Loader() {
 }
 
 function Report({ skillGap }: { skillGap: SkillGap }) {
-  const { profession, level, coverage, confirmedMatch, topics } = skillGap;
+  const { coverage, confirmedMatch, topics } = skillGap;
   const gaps = topics.filter(({ gap }) => gap !== null && gap > 0);
   const unknown = topics.filter(({ gap }) => gap === null);
   const satisfied = topics.filter(({ gap }) => gap === 0);
@@ -61,30 +61,16 @@ function Report({ skillGap }: { skillGap: SkillGap }) {
 
   return (
     <div className="grid max-w-3xl gap-4">
-      <Panel
-        aria-labelledby="goal-title"
-        className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
-      >
-        <div>
-          <p className="text-sm text-muted">Ціль</p>
-          <h2 id="goal-title" className="mt-0.5 text-xl font-bold tracking-tight sm:text-[23px]">
-            {profession.name} · {LEVEL_NAMES[level]}
-          </h2>
-          <p className="mt-1 hidden text-sm text-muted print:block">
-            Звіт сформовано {formatDate(new Date())}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2.5 print:hidden">
-          <ButtonLink to="/goal/diagnostics" variant={hasAssessments ? 'secondary' : 'primary'}>
-            До діагностики
-          </ButtonLink>
-          {hasAssessments && (
-            <Button variant="secondary" onClick={() => window.print()}>
-              Друк
-            </Button>
-          )}
-        </div>
-      </Panel>
+      <GoalPanel goal={skillGap}>
+        <ButtonLink to="/goal/diagnostics" variant={hasAssessments ? 'secondary' : 'primary'}>
+          До діагностики
+        </ButtonLink>
+        {hasAssessments && (
+          <Button variant="secondary" onClick={() => window.print()}>
+            Друк
+          </Button>
+        )}
+      </GoalPanel>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Metric title="Підтверджена відповідність цілі" share={confirmedMatch}>
@@ -178,7 +164,7 @@ function TopicRow({ topic }: { topic: SkillGapTopic }) {
               Бракує {formatCount(gap, ['рівень', 'рівні', 'рівнів'])}
             </p>
           )}
-          <p className="text-muted">Пріоритет {formatNumber(Math.round(priority * 100) / 100)}</p>
+          <p className="text-muted">Пріоритет {formatPriority(priority)}</p>
         </div>
       )}
     </li>
