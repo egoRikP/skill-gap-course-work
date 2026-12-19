@@ -8,6 +8,7 @@
 - `backend/` — Node.js, Express, TypeScript, Prisma
 - `data/` — підготовлені JSON-дані
 - `scripts/` — допоміжні скрипти
+- `docs/design/DESIGN_SYSTEM.md` — правила інтерфейсу
 
 ## Вимоги
 
@@ -62,7 +63,7 @@ npm run dev --prefix backend
 npm run dev --prefix frontend
 ```
 
-Відкрийте <http://localhost:5173>: сторінка має показати «Сервер доступний».
+Відкрийте <http://localhost:5173>: має відкритися головна сторінка, а після реєстрації — профіль.
 Перевірка API напряму: <http://localhost:3000/api/health>.
 
 ## База даних
@@ -121,7 +122,7 @@ npm run check --prefix backend
 npm run check --prefix frontend
 ```
 
-`check` послідовно виконує `typecheck`, `lint`, тести (лише backend) і `build`; кожну команду можна запустити й окремо.
+`check` послідовно виконує `typecheck`, `lint`, тести і `build`; кожну команду можна запустити й окремо.
 
 Ті самі перевірки виконує GitHub Actions (`.github/workflows/ci.yml`) для кожного Pull Request до `main` і кожного push до `main`. Тести з БД у CI працюють із тимчасовим PostgreSQL.
 
@@ -135,3 +136,7 @@ npm run check --prefix frontend
 | `npm run test:all --prefix backend` | усі тести |
 
 Тести з БД потребують запущеного PostgreSQL. Вони працюють лише з окремою БД із `TEST_DATABASE_URL`: команда сама створює її, застосовує міграції та очищує дані. Якщо назва БД не закінчується на `_test`, тести не запустяться.
+
+### Тести frontend
+
+`npm test --prefix frontend` запускає тести інтерфейсу в jsdom; backend для них не потрібен, відповіді API підмінюються.
