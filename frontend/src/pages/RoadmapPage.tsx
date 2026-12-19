@@ -178,6 +178,16 @@ function Steps({ steps }: { steps: RoadmapStep[] }) {
             {pending.map((step, index) => (
               <StepRow key={step.topic.key} step={step}>
                 <p className="text-muted">Пріоритет {formatPriority(step.priority)}</p>
+                {step.type === 'LEARNING' && (
+                  <ButtonLink
+                    to={`/goal/topics/${step.topic.key}`}
+                    variant={index === 0 ? 'primary' : 'secondary'}
+                    className="mt-2 w-full print:hidden"
+                    aria-label={`Вивчати: ${step.topic.name}`}
+                  >
+                    Вивчати
+                  </ButtonLink>
+                )}
                 {diagnose(step, index === 0)}
               </StepRow>
             ))}
@@ -193,6 +203,14 @@ function Steps({ steps }: { steps: RoadmapStep[] }) {
                 {step.completedAt && (
                   <p className="text-muted">{formatDate(new Date(step.completedAt))}</p>
                 )}
+                <ButtonLink
+                  to={`/goal/topics/${step.topic.key}`}
+                  variant="secondary"
+                  className="mt-2 w-full print:hidden"
+                  aria-label={`Матеріали: ${step.topic.name}`}
+                >
+                  Матеріали
+                </ButtonLink>
                 {diagnose(step)}
               </StepRow>
             ))}

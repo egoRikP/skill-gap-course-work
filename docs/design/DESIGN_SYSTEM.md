@@ -24,7 +24,7 @@
 
 ## Компоненти
 
-`frontend/src/components/`: `Layout` (шапка, меню, футер; `WRAP` — ширина вмісту), `Button` / `ButtonLink`, `Field`, `Select`, `Panel`, `PageHeading`, `CtaBanner`, `WarningNotice`, `ErrorNotice`, `StateBox`, `LoadingState`, `LevelScale`, `CodeText` (текст питань із кодом), `Icon`.
+`frontend/src/components/`: `Layout` (шапка, меню, футер; `WRAP` — ширина вмісту), `Button` / `ButtonLink`, `Field`, `Select`, `Panel`, `PageHeading`, `CtaBanner`, `WarningNotice`, `ErrorNotice`, `StateBox`, `LoadingState`, `LevelScale`, `CodeText` (текст питань із кодом), `ArticleText` (текст навчальних статей), `Icon`.
 
 - На екрані одна головна (`primary`) дія на блок; решта — `secondary` або `quiet`.
 - Новий спільний компонент створюємо, коли він потрібен удруге. Іконку додаємо до `Icon.tsx` у тому ж контурному стилі.
