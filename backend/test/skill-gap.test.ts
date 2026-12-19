@@ -1,5 +1,8 @@
 import { readFileSync } from 'node:fs';
+import request from 'supertest';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { createApp } from '../src/app.js';
+import { createSession } from '../src/auth/sessions.js';
 import { createUser } from '../src/auth/users.js';
 import { selectGoal } from '../src/career/goals.js';
 import { prisma } from '../src/db.js';
@@ -9,6 +12,7 @@ import { loadSkillGap } from '../src/skill-gap/load-skill-gap.js';
 const content = JSON.parse(
   readFileSync(new URL('./fixtures/content.json', import.meta.url), 'utf8'),
 );
+const app = createApp({ prisma, appOrigin: 'http://localhost:5173' });
 let userId: number;
 
 const newUser = async (email: string) =>
@@ -75,5 +79,57 @@ describe('loadSkillGap', () => {
     expect(byKey.get('js-dom')).toMatchObject({ confirmedLevel: null, gap: null, priority: 0.6 });
     expect(result.coverage).toBeCloseTo(0.7);
     expect(result.confirmedMatch).toBeCloseTo(0.2);
+  });
+});
+
+describe('GET /api/career/skill-gap', () => {
+  const get = async (owner: number) =>
+    request(app)
+      .get('/api/career/skill-gap')
+      .set('Cookie', `sid=${await createSession(prisma, owner)}`);
+
+  it('доступний лише після входу', async () => {
+    expect((await request(app).get('/api/career/skill-gap')).status).toBe(401);
+  });
+
+  it('віддає теми за спаданням пріоритету без внутрішніх полів', async () => {
+    await selectGoal(prisma, userId, { profession: 'frontend', level: 'JUNIOR' });
+    await addAttempt('html-basics', 4);
+    await addAttempt('js-basics', 3);
+
+    const response = await get(userId);
+    expect(response.headers['cache-control']).toBe('no-store');
+    const { skillGap } = response.body;
+    expect(Object.keys(skillGap).sort()).toEqual([
+      'confirmedMatch',
+      'coverage',
+      'level',
+      'profession',
+      'topics',
+    ]);
+    expect(skillGap.topics.map((topic: { key: string }) => topic.key)).toEqual([
+      'js-dom',
+      'js-basics',
+      'html-basics',
+    ]);
+    expect(skillGap.topics[0]).toEqual({
+      key: 'js-dom',
+      name: 'DOM',
+      skill: 'JavaScript',
+      requiredLevel: 3,
+      confirmedLevel: null,
+      gap: null,
+      priority: 0.6,
+    });
+  });
+
+  it('кожен користувач бачить лише власний результат', async () => {
+    await selectGoal(prisma, userId, { profession: 'frontend', level: 'JUNIOR' });
+    await addAttempt('html-basics', 4);
+    const other = await newUser('other@example.com');
+    expect((await get(other)).body).toEqual({ skillGap: null });
+
+    await selectGoal(prisma, other, { profession: 'frontend', level: 'JUNIOR' });
+    expect((await get(other)).body.skillGap).toMatchObject({ coverage: 0, confirmedMatch: 0 });
   });
 });

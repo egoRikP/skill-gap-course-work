@@ -16,6 +16,23 @@ export interface InitialTopic {
   confirmedLevel: number | null;
 }
 
+export interface SkillGapTopic extends InitialTopic {
+  /** null — розрив невідомий, бо тему не оцінено. */
+  gap: number | null;
+  priority: number;
+}
+
+export interface SkillGap {
+  profession: { key: string; name: string };
+  level: Level;
+  /** Q — частка ваги оцінених тем, 0–1. */
+  coverage: number;
+  /** C_min — підтверджена відповідність усьому профілю, 0–1. */
+  confirmedMatch: number;
+  /** За спаданням пріоритету. */
+  topics: SkillGapTopic[];
+}
+
 export interface CareerGoal {
   profession: { key: string; name: string };
   level: Level;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { InitialTopic } from '../career/types';
-import { Button } from '../components/Button';
+import { Button, ButtonLink } from '../components/Button';
 import { LevelScale } from '../components/LevelScale';
 import { ErrorNotice } from '../components/Notice';
 import { Panel } from '../components/Panel';
@@ -44,6 +44,11 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
               ? 'Щоб сформувати Roadmap, достатньо оцінити хоча б одну тему.'
               : 'Для Roadmap цього вже достатньо. Що більше тем оцінено, то точнішим буде план.'}
         </p>
+        {assessed.length > 0 && (
+          <ButtonLink to="/goal/skill-gap" variant="secondary" className="mt-4">
+            Переглянути Skill-Gap
+          </ButtonLink>
+        )}
       </Panel>
       {error && <ErrorNotice>{error}</ErrorNotice>}
       {unknown.length > 0 && (

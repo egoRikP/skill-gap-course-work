@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { NoGoalState } from '../career/NoGoalState';
 import type { CareerGoal } from '../career/types';
-import { Button, ButtonLink } from '../components/Button';
+import { Button } from '../components/Button';
 import { WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
@@ -50,17 +51,7 @@ function Loader({ onStale }: { onStale: () => void }) {
   }
   if (goal.status === 'loading' || active.status === 'loading') return <LoadingState />;
   if (!goal.data.goal) {
-    return (
-      <Panel>
-        <StateBox
-          heading="h2"
-          icon="checklist"
-          title="Спершу оберіть ціль"
-          message="Теми для діагностики залежать від професії та рівня."
-          action={<ButtonLink to="/goal">Обрати ціль</ButtonLink>}
-        />
-      </Panel>
-    );
+    return <NoGoalState message="Теми для діагностики залежать від професії та рівня." />;
   }
   return (
     <Diagnostics

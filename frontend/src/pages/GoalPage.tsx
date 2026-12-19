@@ -110,8 +110,11 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
             <TopicRow key={topic.key} topic={topic} position={index + 1} />
           ))}
         </ol>
-        <div className="border-t border-line px-5 py-4 sm:px-6">
+        <div className="flex flex-wrap gap-2.5 border-t border-line px-5 py-4 sm:px-6">
           <ButtonLink to="/goal/diagnostics">Перейти до діагностики</ButtonLink>
+          <ButtonLink to="/goal/skill-gap" variant="secondary">
+            Мій Skill-Gap
+          </ButtonLink>
         </div>
       </Panel>
     </div>
