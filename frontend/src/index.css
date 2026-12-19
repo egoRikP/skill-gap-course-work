@@ -63,3 +63,21 @@
     }
   }
 }
+
+/* Друк персональних звітів: навігацію та кнопки ховає клас print:hidden. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: none;
+    font-size: 13px;
+  }
+
+  /* Шкали й смуги — це дані, тому їхнє тло друкуємо. */
+  * {
+    print-color-adjust: exact;
+  }
+}

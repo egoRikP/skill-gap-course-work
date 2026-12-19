@@ -3,6 +3,7 @@ import type { AppDeps } from '../app.js';
 import { currentUser, requireUser } from '../auth/middleware.js';
 import { Level } from '../generated/prisma/enums.js';
 import { HttpError, parseInput } from '../http.js';
+import { loadSkillGap } from '../skill-gap/load-skill-gap.js';
 import { z } from '../validation.js';
 import { findCurrentGoal, listCareerProfiles, selectGoal } from './goals.js';
 
@@ -29,6 +30,27 @@ export function careerRoutes({ prisma }: AppDeps): Router {
     const goal = await selectGoal(prisma, currentUser(res).id, parseInput(goalSchema, req.body));
     if (!goal) throw new HttpError(404, 'PROFILE_NOT_FOUND', 'Цей профіль недоступний для вибору');
     res.json({ goal });
+  });
+
+  router.get('/skill-gap', async (_req, res) => {
+    const skillGap = await loadSkillGap(prisma, currentUser(res).id);
+    res.json({
+      skillGap: skillGap && {
+        ...skillGap,
+        // За спаданням пріоритету; рівні пріоритети лишаються в порядку ID.
+        topics: skillGap.topics
+          .toSorted((a, b) => b.priority - a.priority)
+          .map(({ key, name, skill, requiredLevel, confirmedLevel, gap, priority }) => ({
+            key,
+            name,
+            skill,
+            requiredLevel,
+            confirmedLevel,
+            gap,
+            priority,
+          })),
+      },
+    });
   });
 
   return router;

@@ -89,7 +89,7 @@ function Header() {
   const account = <AccountActions onLogout={() => void logout()} isPending={isPending} />;
 
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-surface">
+    <header className="print:hidden sticky top-0 z-10 border-b border-line bg-surface">
       <div className={`${WRAP} flex min-h-16 items-center justify-between gap-6`}>
         <Brand />
         <nav aria-label="Основна навігація" className="hidden items-center gap-7 md:flex">
@@ -130,7 +130,7 @@ export function Layout() {
     <div className="flex min-h-dvh flex-col">
       <a
         href="#main"
-        className="sr-only z-20 rounded-control bg-surface px-4 py-3 font-semibold text-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="print:hidden sr-only z-20 rounded-control bg-surface px-4 py-3 font-semibold text-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         Перейти до вмісту
       </a>
@@ -138,7 +138,7 @@ export function Layout() {
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
-      <footer className="border-t border-line bg-surface">
+      <footer className="print:hidden border-t border-line bg-surface">
         <div
           className={`${WRAP} flex min-h-18 flex-wrap items-center justify-between gap-3 py-4 text-sm text-muted`}
         >
