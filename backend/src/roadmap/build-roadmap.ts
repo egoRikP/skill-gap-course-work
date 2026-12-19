@@ -99,11 +99,11 @@ export function buildRoadmap<T extends RoadmapTopic>(topics: readonly T[]): Road
   }
 
   const typeRank = { DIAGNOSTIC: 0, LEARNING: 1 };
+  // Похибка дробових обчислень (0.8 · 3 / 3 > 0.8) не має порушувати рівність пріоритетів.
+  const rank = ({ effectivePriority }: RoadmapStep<T>) => Math.round(effectivePriority * 1e9);
   return sortTopologically(activePrerequisites, (idA, idB) => {
     const a = steps.get(idA)!;
     const b = steps.get(idB)!;
-    return (
-      b.effectivePriority - a.effectivePriority || typeRank[a.type] - typeRank[b.type] || idA - idB
-    );
+    return rank(b) - rank(a) || typeRank[a.type] - typeRank[b.type] || idA - idB;
   }).map((id) => steps.get(id)!);
 }
