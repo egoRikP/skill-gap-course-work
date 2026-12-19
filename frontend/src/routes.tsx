@@ -9,6 +9,7 @@ import { GoalPage } from './pages/GoalPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { PracticePage } from './pages/PracticePage';
 import { ProfilePage } from './pages/ProfilePage';
 import { RegisterPage } from './pages/RegisterPage';
 import { RoadmapPage } from './pages/RoadmapPage';
@@ -49,6 +50,7 @@ export const routes: RouteObject[] = [
           { path: 'goal/skill-gap', element: <SkillGapPage /> },
           { path: 'goal/roadmap', element: <RoadmapPage /> },
           { path: 'goal/topics/:key', element: <TopicPage /> },
+          { path: 'goal/topics/:key/practice', element: <PracticePage /> },
           { path: 'profile', element: <ProfilePage /> },
         ],
       },

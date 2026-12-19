@@ -43,6 +43,9 @@ describe('сторінка теми', () => {
     await screen.findByRole('heading', { level: 1, name: 'Основи HTML' });
     expect(screen.getByText(/потрібен 4/)).toBeDefined();
     expect(screen.getByRole('link', { name: 'До Roadmap' })).toBeDefined();
+    expect(screen.getByRole('link', { name: 'Практика' }).getAttribute('href')).toBe(
+      '/goal/topics/html-basics/practice',
+    );
 
     const article = screen.getByRole('region', { name: 'Стаття' });
     expect(within(article).getByRole('heading', { level: 3, name: 'Форми' })).toBeDefined();

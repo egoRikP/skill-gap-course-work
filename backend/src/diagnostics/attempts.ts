@@ -1,5 +1,5 @@
 import { lockUser } from '../auth/users.js';
-import { isAnswerCorrect } from '../content/check-answer.js';
+import { isAnswerCorrect, isSelectionValid } from '../content/check-answer.js';
 import { loadQuestionPool } from '../content/question-bank.js';
 import type { Prisma, PrismaClient, TestAttempt } from '../generated/prisma/client.js';
 import type { AttemptStatus, QuestionFormat } from '../generated/prisma/enums.js';
@@ -215,12 +215,7 @@ export function answerQuestion(
     if (current.questionId !== questionId) {
       throw new HttpError(409, 'QUESTION_CHANGED', 'На це питання вже надано відповідь');
     }
-    const options = new Set(current.options.map(({ key }) => key));
-    if (
-      new Set(selected).size < selected.length ||
-      selected.some((key) => !options.has(key)) ||
-      (current.format === 'SINGLE' && selected.length > 1)
-    ) {
+    if (!isSelectionValid(current, selected)) {
       throw new HttpError(400, 'INVALID_ANSWER', 'Некоректна відповідь');
     }
 

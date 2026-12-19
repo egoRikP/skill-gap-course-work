@@ -3,6 +3,7 @@ import type { LearningTopic } from '../career/types';
 import { ArticleText } from '../components/ArticleText';
 import { Button, ButtonLink } from '../components/Button';
 import { WRAP } from '../components/Layout';
+import { ExternalLink } from '../components/ExternalLink';
 import { LevelScale } from '../components/LevelScale';
 import { ErrorNotice } from '../components/Notice';
 import { PageHeading } from '../components/PageHeading';
@@ -10,8 +11,6 @@ import { Panel } from '../components/Panel';
 import { LoadingState, StateBox } from '../components/StateBox';
 import { useAttemptAction } from '../diagnostics/useAttemptAction';
 import { useApi } from '../useApi';
-
-const LINK = 'font-semibold text-primary underline underline-offset-2 hover:text-primary-hover';
 
 export function TopicPage() {
   const { key = '' } = useParams();
@@ -78,10 +77,11 @@ function Topic({ topic }: { topic: LearningTopic }) {
             <p className="text-sm text-muted">
               {topic.step.status === 'COMPLETED'
                 ? 'Вимогу вашої цілі виконано.'
-                : 'Рівень змінює лише діагностика, а не читання матеріалів.'}
+                : 'Рівень змінює лише діагностика, а не матеріали чи практика.'}
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
+            <ButtonLink to={`/goal/topics/${topic.key}/practice`}>Практика</ButtonLink>
             <Button
               variant="secondary"
               disabled={isPending}
@@ -134,14 +134,5 @@ function Topic({ topic }: { topic: LearningTopic }) {
         )}
       </div>
     </>
-  );
-}
-
-function ExternalLink({ url, children }: { url: string; children: string }) {
-  return (
-    <a href={url} target="_blank" rel="noreferrer" className={LINK}>
-      {children}
-      <span className="sr-only"> (відкриється в новій вкладці)</span>
-    </a>
   );
 }
