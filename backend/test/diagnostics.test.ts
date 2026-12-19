@@ -6,12 +6,10 @@ import { createSession } from '../src/auth/sessions.js';
 import { createUser } from '../src/auth/users.js';
 import { selectGoal, type CareerGoal } from '../src/career/goals.js';
 import { prisma } from '../src/db.js';
-import {
-  loadConfirmedLevels,
-  type AttemptItem,
-  type AttemptView,
-} from '../src/diagnostics/attempts.js';
+import type { AttemptItem, AttemptView } from '../src/diagnostics/attempts.js';
+import { loadConfirmedLevels } from '../src/diagnostics/confirmed-levels.js';
 import { importContent } from '../src/import/import-content.js';
+import type { RoadmapView } from '../src/roadmap/roadmaps.js';
 
 const appOrigin = 'http://localhost:5173';
 const app = createApp({ prisma, appOrigin });
@@ -192,6 +190,89 @@ describe('діагностична спроба', () => {
         ['js-basics', null],
       ]),
     );
+  });
+});
+
+// Вимоги: html-basics 4, js-basics 4, js-dom 3.
+describe('оновлення Roadmap після діагностики', () => {
+  const roadmap = async (): Promise<RoadmapView> =>
+    (await request(app).get('/api/career/roadmap').set('Cookie', cookie)).body.roadmap;
+  const generate = async () => {
+    const response = await request(app)
+      .post('/api/career/roadmap')
+      .set('Cookie', cookie)
+      .set('Origin', appOrigin);
+    expect(response.status).toBe(200);
+  };
+  const stepOf = async (key: string) =>
+    (await roadmap()).steps.find(({ topic }) => topic.key === key);
+
+  it('діагностика сама не формує план', async () => {
+    await play('----', await start());
+    expect(await roadmap()).toMatchObject({ status: 'NOT_GENERATED', steps: [] });
+  });
+
+  it('первинна діагностика теми змінює її крок', async () => {
+    await play('--++', await start());
+    await generate();
+    expect(await stepOf('js-basics')).toMatchObject({ type: 'DIAGNOSTIC', confirmedLevel: null });
+    await play('----', await start('js-basics'));
+    expect(await stepOf('js-basics')).toMatchObject({
+      type: 'LEARNING',
+      status: 'PENDING',
+      confirmedLevel: 0,
+    });
+  });
+
+  it('retest завершує крок, а падіння рівня повертає його', async () => {
+    await play('--++', await start());
+    await generate();
+    expect(await stepOf('html-basics')).toMatchObject({ type: 'LEARNING', status: 'PENDING' });
+
+    await play('++++++', await start());
+    expect(await stepOf('html-basics')).toMatchObject({ status: 'COMPLETED', confirmedLevel: 5 });
+
+    await play('--++', await start());
+    expect(await stepOf('html-basics')).toMatchObject({
+      status: 'PENDING',
+      confirmedLevel: 1,
+      completedAt: null,
+    });
+    expect(await prisma.roadmapStep.count()).toBe(3);
+  });
+
+  it('незавершена й перервана спроби план не змінюють', async () => {
+    await play('--++', await start());
+    await generate();
+    const before = await roadmap();
+    const retest = await play('+++', await start());
+    expect(await roadmap()).toEqual(before);
+    await post(`/${retest.id}/abort`);
+    expect(await roadmap()).toEqual(before);
+  });
+
+  it('якщо план не вдалося оновити, результат теж не зберігається', async () => {
+    await play('--++', await start());
+    await generate();
+    const before = await roadmap();
+    const retest = await play('+++++', await start());
+    await prisma.$executeRaw`
+      ALTER TABLE roadmap_steps ADD CONSTRAINT test_failure CHECK (false) NOT VALID`;
+    try {
+      const response = await post(`/${retest.id}/answers`, {
+        questionId: retest.question!.id,
+        selected: ['a'],
+      });
+      expect(response.status).toBe(500);
+    } finally {
+      await prisma.$executeRaw`ALTER TABLE roadmap_steps DROP CONSTRAINT test_failure`;
+    }
+    expect(await roadmap()).toEqual(before);
+    expect((await getActive()).body.attempt).toMatchObject({ id: retest.id, answeredCount: 5 });
+
+    // Ту саму відповідь можна надіслати ще раз.
+    expect(await play('+', retest)).toMatchObject({ status: 'COMPLETED', level: 5 });
+    expect(await stepOf('html-basics')).toMatchObject({ status: 'COMPLETED' });
   });
 });
 

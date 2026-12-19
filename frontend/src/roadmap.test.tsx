@@ -79,6 +79,15 @@ describe('сторінка Roadmap', () => {
     expect(init!.body).toBe(JSON.stringify({ topic: 'Форми' }));
   });
 
+  it.each(['Таблиці', 'Основи'])('дає перевірити знову тему «%s»', async (name) => {
+    replies['POST /api/diagnostics/attempts'] = { status: 200, body: { attempt: {} } };
+    const router = open('/goal/roadmap');
+    await userEvent.click(await screen.findByRole('button', { name: `Перевірити знову: ${name}` }));
+    expect(router.state.location.pathname).toBe('/goal/diagnostics');
+    const [, init] = fetchMock.mock.calls.find(([, options]) => options?.method === 'POST')!;
+    expect(init!.body).toBe(JSON.stringify({ topic: name }));
+  });
+
   it('за наявності активної спроби відкриває її', async () => {
     replies['POST /api/diagnostics/attempts'] = errorReply(409, 'ACTIVE_ATTEMPT_EXISTS', 'Є');
     const router = open('/goal/roadmap');

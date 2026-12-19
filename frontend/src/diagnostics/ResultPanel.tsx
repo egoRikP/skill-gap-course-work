@@ -53,6 +53,7 @@ export function ResultPanel({ attempt, topic, next, onStart, onClose, onStale }:
       <p className="text-muted">
         {describe(attempt.level, topic?.requiredLevel)} Надано{' '}
         {formatCount(attempt.answeredCount, ['відповідь', 'відповіді', 'відповідей'])}.
+        {attempt.level !== null && ' Якщо Roadmap уже сформовано, її оновлено за цим результатом.'}
       </p>
       {error && <ErrorNotice>{error}</ErrorNotice>}
       <div className="flex flex-wrap gap-2.5">
@@ -61,14 +62,18 @@ export function ResultPanel({ attempt, topic, next, onStart, onClose, onStale }:
             Далі: {next.name}
           </Button>
         )}
-        <Button variant={next ? 'secondary' : 'primary'} disabled={isPending} onClick={onClose}>
-          До переліку тем
-        </Button>
         {attempt.level !== null && (
-          <ButtonLink to="/goal/roadmap" variant="secondary">
+          <ButtonLink to="/goal/roadmap" variant={next ? 'secondary' : 'primary'}>
             До Roadmap
           </ButtonLink>
         )}
+        <Button
+          variant={next || attempt.level !== null ? 'secondary' : 'primary'}
+          disabled={isPending}
+          onClick={onClose}
+        >
+          До переліку тем
+        </Button>
       </div>
     </Panel>
   );

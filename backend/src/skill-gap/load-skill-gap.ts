@@ -1,4 +1,4 @@
-import { loadConfirmedLevels } from '../diagnostics/attempts.js';
+import { loadConfirmedLevels } from '../diagnostics/confirmed-levels.js';
 import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
 import { assessSkillGap } from './skill-gap.js';
 

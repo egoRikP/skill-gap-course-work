@@ -1,5 +1,5 @@
 import { lockUser } from '../auth/users.js';
-import { loadConfirmedLevels } from '../diagnostics/attempts.js';
+import { loadConfirmedLevels } from '../diagnostics/confirmed-levels.js';
 import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
 import type { Level } from '../generated/prisma/enums.js';
 import { selectInitialTopics } from './initial-topics.js';
