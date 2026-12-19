@@ -51,6 +51,8 @@ describe('contentSchema', () => {
       skills,
       topics: [],
       profiles: [],
+      questions: [],
+      materials: [],
     });
   });
 
@@ -116,6 +118,7 @@ describe('questionSchema', () => {
     correct: ['a'],
     explanation: null,
     source: 'https://example.com/',
+    active: true,
   };
   const paths = (changes: object) =>
     issuesOf(() => parsePackage(questionSchema, { ...question, ...changes })).map(

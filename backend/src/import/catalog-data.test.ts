@@ -1,25 +1,23 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { contentSchema, materialSchema, parsePackage, questionSchema } from './schemas.js';
-import { z } from '../validation.js';
+import { contentSchema, parsePackage } from './schemas.js';
 import { findCycle, validateContent, type CatalogState } from './validate.js';
 
-const readData = (name: string) =>
-  JSON.parse(readFileSync(new URL(`../../../data/${name}`, import.meta.url), 'utf8')) as unknown;
-const content = parsePackage(contentSchema, readData('content.json'));
-const pilotContent = parsePackage(
-  contentSchema.extend({
-    questions: z.array(questionSchema),
-    materials: z.array(materialSchema),
-  }),
-  readData('content.pilot.json'),
-);
+const readContent = (name: string) =>
+  parsePackage(
+    contentSchema,
+    JSON.parse(readFileSync(new URL(`../../../data/${name}`, import.meta.url), 'utf8')) as unknown,
+  );
+const content = readContent('content.json');
+const pilotContent = readContent('content.pilot.json');
 const topics = new Map(content.topics.map((topic) => [topic.key, topic]));
 const emptyState: CatalogState = {
   professions: new Map(),
   skills: new Map(),
   topics: new Map(),
   profiles: new Map(),
+  questions: new Map(),
+  materials: new Map(),
 };
 
 describe('KAN-13: каталог Frontend', () => {
@@ -102,12 +100,8 @@ describe('KAN-21: пілотний банк', () => {
     }
   });
 
-  it('не має дублів і посилань на інші теми', () => {
-    const pilotTopics = new Set(pilotContent.topics.map(({ key }) => key));
-    const keys = [...questions, ...materials].map(({ key }) => key);
-    expect(new Set(keys).size).toBe(keys.length);
+  it('не має однакових питань', () => {
     expect(new Set(questions.map(({ prompt }) => prompt)).size).toBe(questions.length);
-    expect([...questions, ...materials].every(({ topic }) => pilotTopics.has(topic))).toBe(true);
   });
 
   it('містить обидва формати, а multiple choice завжди підказує про кілька відповідей', () => {

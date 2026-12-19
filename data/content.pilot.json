@@ -38,7 +38,8 @@
       ],
       "correct": ["b"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+      "active": true
     },
     {
       "key": "html-basics-d1-2",
@@ -55,7 +56,8 @@
       ],
       "correct": ["d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements",
+      "active": true
     },
     {
       "key": "html-basics-d1-3",
@@ -72,7 +74,8 @@
       ],
       "correct": ["a"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+      "active": true
     },
     {
       "key": "html-basics-d1-4",
@@ -89,7 +92,8 @@
       ],
       "correct": ["a", "c"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul",
+      "active": true
     },
     {
       "key": "html-basics-d1-5",
@@ -106,7 +110,8 @@
       ],
       "correct": ["c"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+      "active": true
     },
     {
       "key": "html-basics-d2-1",
@@ -123,7 +128,8 @@
       ],
       "correct": ["c"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol",
+      "active": true
     },
     {
       "key": "html-basics-d2-2",
@@ -140,7 +146,8 @@
       ],
       "correct": ["a"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
+      "active": true
     },
     {
       "key": "html-basics-d2-3",
@@ -157,7 +164,8 @@
       ],
       "correct": ["b", "d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Glossary/Void_element"
+      "source": "https://developer.mozilla.org/en-US/docs/Glossary/Void_element",
+      "active": true
     },
     {
       "key": "html-basics-d2-4",
@@ -174,7 +182,8 @@
       ],
       "correct": ["b"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links"
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links",
+      "active": true
     },
     {
       "key": "html-basics-d2-5",
@@ -191,7 +200,8 @@
       ],
       "correct": ["d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+      "active": true
     },
     {
       "key": "html-basics-d3-1",
@@ -208,7 +218,8 @@
       ],
       "correct": ["c"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button",
+      "active": true
     },
     {
       "key": "html-basics-d3-2",
@@ -225,7 +236,8 @@
       ],
       "correct": ["a", "d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled",
+      "active": true
     },
     {
       "key": "html-basics-d3-3",
@@ -242,7 +254,8 @@
       ],
       "correct": ["b"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+      "active": true
     },
     {
       "key": "html-basics-d3-4",
@@ -259,7 +272,8 @@
       ],
       "correct": ["a"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio",
+      "active": true
     },
     {
       "key": "html-basics-d3-5",
@@ -276,7 +290,8 @@
       ],
       "correct": ["c", "d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics"
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics",
+      "active": true
     },
     {
       "key": "html-basics-d4-1",
@@ -293,7 +308,8 @@
       ],
       "correct": ["d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/alt"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/alt",
+      "active": true
     },
     {
       "key": "html-basics-d4-2",
@@ -310,7 +326,8 @@
       ],
       "correct": ["b"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p",
+      "active": true
     },
     {
       "key": "html-basics-d4-3",
@@ -327,7 +344,8 @@
       ],
       "correct": ["a"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script",
+      "active": true
     },
     {
       "key": "html-basics-d4-4",
@@ -344,7 +362,8 @@
       ],
       "correct": ["a", "b"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email",
+      "active": true
     },
     {
       "key": "html-basics-d4-5",
@@ -361,7 +380,8 @@
       ],
       "correct": ["c"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+      "active": true
     },
     {
       "key": "html-basics-d5-1",
@@ -378,7 +398,8 @@
       ],
       "correct": ["d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/button_role"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/button_role",
+      "active": true
     },
     {
       "key": "html-basics-d5-2",
@@ -395,7 +416,8 @@
       ],
       "correct": ["c"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+      "active": true
     },
     {
       "key": "html-basics-d5-3",
@@ -412,7 +434,8 @@
       ],
       "correct": ["a", "b", "d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input",
+      "active": true
     },
     {
       "key": "html-basics-d5-4",
@@ -429,7 +452,8 @@
       ],
       "correct": ["b"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script",
+      "active": true
     },
     {
       "key": "html-basics-d5-5",
@@ -446,7 +470,8 @@
       ],
       "correct": ["a"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture",
+      "active": true
     },
     {
       "key": "css-basics-d1-1",
@@ -463,7 +488,8 @@
       ],
       "correct": ["c"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color",
+      "active": true
     },
     {
       "key": "css-basics-d1-2",
@@ -480,7 +506,8 @@
       ],
       "correct": ["a"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Class_selectors"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Class_selectors",
+      "active": true
     },
     {
       "key": "css-basics-d1-3",
@@ -497,7 +524,8 @@
       ],
       "correct": ["b", "d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started"
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started",
+      "active": true
     },
     {
       "key": "css-basics-d2-1",
@@ -514,7 +542,8 @@
       ],
       "correct": ["d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model",
+      "active": true
     },
     {
       "key": "css-basics-d2-2",
@@ -531,7 +560,8 @@
       ],
       "correct": ["b"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator",
+      "active": true
     },
     {
       "key": "css-basics-d2-3",
@@ -548,7 +578,8 @@
       ],
       "correct": ["a", "c"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Inheritance"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Inheritance",
+      "active": true
     },
     {
       "key": "css-basics-d3-1",
@@ -565,7 +596,8 @@
       ],
       "correct": ["b"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity",
+      "active": true
     },
     {
       "key": "css-basics-d3-2",
@@ -582,7 +614,8 @@
       ],
       "correct": ["a"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units"
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units",
+      "active": true
     },
     {
       "key": "css-basics-d3-3",
@@ -599,7 +632,8 @@
       ],
       "correct": ["c", "d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child",
+      "active": true
     },
     {
       "key": "css-basics-d4-1",
@@ -616,7 +650,8 @@
       ],
       "correct": ["c"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing",
+      "active": true
     },
     {
       "key": "css-basics-d4-2",
@@ -633,7 +668,8 @@
       ],
       "correct": ["a"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/important"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/important",
+      "active": true
     },
     {
       "key": "css-basics-d4-3",
@@ -650,7 +686,8 @@
       ],
       "correct": ["b", "d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/percentage"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/percentage",
+      "active": true
     },
     {
       "key": "css-basics-d5-1",
@@ -667,7 +704,8 @@
       ],
       "correct": ["c"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer",
+      "active": true
     },
     {
       "key": "css-basics-d5-2",
@@ -684,7 +722,8 @@
       ],
       "correct": ["d"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties",
+      "active": true
     },
     {
       "key": "css-basics-d5-3",
@@ -701,7 +740,8 @@
       ],
       "correct": ["a", "b"],
       "explanation": null,
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity",
+      "active": true
     },
     {
       "key": "html-basics-p2-1",
@@ -718,7 +758,8 @@
       ],
       "correct": ["c"],
       "explanation": "Текст посилання має пояснювати призначення без сусіднього речення. «Тут» і «Детальніше» без контексту нічого не означають, а назва файлу не пояснює, що в ньому й що станеться після натискання.",
-      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links"
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links",
+      "active": true
     },
     {
       "key": "html-basics-p3-1",
@@ -735,7 +776,8 @@
       ],
       "correct": ["a", "d"],
       "explanation": "Атрибут `for` пов'язує підпис із полем за `id`, тому натискання на підпис активує поле. У дані форми потрапляють лише поля з `name`. `placeholder` і `title` дають підказку, але не розв'язують жодного з цих завдань.",
-      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
+      "active": true
     },
     {
       "key": "css-basics-p2-1",
@@ -752,7 +794,8 @@
       ],
       "correct": ["b"],
       "explanation": "З `border-box` ширина 300px уже містить padding і рамку. Для вмісту лишається 300 − 2·20 − 2·2 = 256px. Значення 344px вийшло б для повної ширини блока з `content-box`.",
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing",
+      "active": true
     },
     {
       "key": "css-basics-p3-1",
@@ -769,7 +812,8 @@
       ],
       "correct": ["a", "c"],
       "explanation": "Пробіл вибирає нащадків на будь-якій глибині, тому `.menu a` і `nav a` охоплюють обидва посилання. `>` вибирає лише прямі дочірні елементи, тобто тільки «Головна». `+` шукає посилання одразу після `<nav>`, а такого тут немає.",
-      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Child_combinator"
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Child_combinator",
+      "active": true
     }
   ],
   "materials": [

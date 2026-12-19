@@ -1,6 +1,7 @@
+import { checkTopicBank } from '../content/question-bank.js';
 import type { Level, ProfileStatus } from '../generated/prisma/enums.js';
 import type { ImportIssue } from './errors.js';
-import type { ContentPackage, VacanciesPackage } from './schemas.js';
+import type { ContentPackage, Material, Question, VacanciesPackage } from './schemas.js';
 
 const MAX_BASE_TOPICS = 4;
 
@@ -22,6 +23,8 @@ export interface CatalogState {
   skills: Map<string, string>;
   topics: Map<string, TopicState>;
   profiles: Map<string, ProfileState>;
+  questions: Map<string, Question>;
+  materials: Map<string, Material>;
 }
 
 export function profileKey(profession: string, level: Level): string {
@@ -40,6 +43,20 @@ export function validateContent(content: ContentPackage, state: CatalogState): I
     ...findDuplicates(
       content.profiles.map((p) => profileKey(p.profession, p.level)),
       (i) => `profiles[${i}]`,
+    ),
+    ...findDuplicates(content.questions.map((q) => q.key), (i) => `questions[${i}].key`),
+    ...findDuplicates(content.materials.map((m) => m.key), (i) => `materials[${i}].key`),
+    ...findUnknown(
+      content.questions.map((q) => q.topic),
+      topics,
+      'тема',
+      (i) => `questions[${i}].topic`,
+    ),
+    ...findUnknown(
+      content.materials.map((m) => m.topic),
+      topics,
+      'тема',
+      (i) => `materials[${i}].topic`,
     ),
   ];
 
@@ -79,7 +96,7 @@ export function validateContent(content: ContentPackage, state: CatalogState): I
     issues.push({ path: 'topics', message: `Цикл залежностей: ${cycle.join(' → ')}` });
   }
 
-  issues.push(...findFixedProfileChanges(content, state));
+  issues.push(...findFixedProfileChanges(content, state), ...findBankShortages(content, state));
   return issues;
 }
 
@@ -158,6 +175,31 @@ function findFixedProfileChanges(content: ContentPackage, state: CatalogState): 
     }
   });
   return issues;
+}
+
+/**
+ * Пакет не може зменшити банк теми Published-профілю нижче мінімуму. Порівнюємо стан
+ * після всього пакета, тому заміну питання можна імпортувати разом із його вимкненням.
+ */
+function findBankShortages(content: ContentPackage, state: CatalogState): ImportIssue[] {
+  const questions = new Map(state.questions);
+  for (const question of content.questions) questions.set(question.key, question);
+  const materials = new Map(state.materials);
+  for (const material of content.materials) materials.set(material.key, material);
+
+  const published = [...state.profiles.values()].filter(({ status }) => status === 'PUBLISHED');
+  const topics = new Set(published.flatMap((profile) => profile.topics.map((t) => t.topic)));
+
+  return [...topics].flatMap((topic) => {
+    const before = checkTopicBank(topic, state.questions.values(), state.materials.values());
+    const after = checkTopicBank(topic, questions.values(), materials.values());
+    return after
+      .filter(({ count, min }, i) => count < min && count < before[i]!.count)
+      .map(({ list, label, count, min }) => ({
+        path: list,
+        message: `Тема "${topic}" опублікованого профілю: ${label} — залишиться ${count}, потрібно щонайменше ${min}`,
+      }));
+  });
 }
 
 function sameTopicStructure(

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { loadQuestionPool } from '../src/content/question-bank.js';
 import { prisma } from '../src/db.js';
 import { ImportError } from '../src/import/errors.js';
 import { importContent } from '../src/import/import-content.js';
@@ -29,6 +30,8 @@ const snapshot = async () => ({
     orderBy: { id: 'asc' },
     include: { skills: { orderBy: { skillId: 'asc' } }, topics: { orderBy: { topicId: 'asc' } } },
   }),
+  questions: await prisma.question.findMany({ orderBy: { id: 'asc' } }),
+  materials: await prisma.learningMaterial.findMany({ orderBy: { id: 'asc' } }),
   vacancies: await prisma.vacancy.findMany({
     orderBy: { id: 'asc' },
     include: { skills: { orderBy: { skillId: 'asc' } } },
@@ -48,6 +51,8 @@ describe('importContent', () => {
       skills: counts(2, 0, 0),
       topics: counts(3, 0, 0),
       profiles: counts(1, 0, 0),
+      questions: counts(2, 0, 0),
+      materials: counts(2, 0, 0),
     });
     const before = await snapshot();
     expect(before.dependencies).toHaveLength(2);
@@ -59,6 +64,8 @@ describe('importContent', () => {
       skills: counts(0, 0, 2),
       topics: counts(0, 0, 3),
       profiles: counts(0, 0, 1),
+      questions: counts(0, 0, 2),
+      materials: counts(0, 0, 2),
     });
     expect(await snapshot()).toEqual(before);
   });
@@ -72,11 +79,15 @@ describe('importContent', () => {
     changed.skills = [{ key: 'html', name: 'HTML5' }];
     changed.topics = [{ ...changed.topics[0]!, prerequisites: ['js-basics'] }];
     changed.profiles[0]!.topics.pop();
+    changed.questions = [];
+    changed.materials = [];
     expect(await importContent(prisma, changed)).toEqual({
       professions: counts(0, 0, 0),
       skills: counts(0, 1, 0),
       topics: counts(0, 1, 0),
       profiles: counts(0, 1, 0),
+      questions: counts(0, 0, 0),
+      materials: counts(0, 0, 0),
     });
 
     const after = await snapshot();
@@ -85,6 +96,46 @@ describe('importContent', () => {
     expect(after.dependencies).toHaveLength(1);
     expect(after.profiles[0]?.id).toBe(before.profiles[0]?.id);
     expect(after.profiles[0]?.topics).toHaveLength(2);
+    expect(after.questions).toEqual(before.questions);
+    expect(after.materials).toEqual(before.materials);
+  });
+
+  it('оновлює питання й матеріали за ключем', async () => {
+    await importContent(prisma, content());
+    const before = await snapshot();
+
+    const { questions, materials } = content();
+    const [diagnostic, practice] = questions;
+    const options = [...diagnostic!.options].reverse();
+    const link = { ...materials[1]!, key: 'html-basics-article' };
+    expect(
+      await importContent(prisma, {
+        questions: [{ ...diagnostic!, options }, practice],
+        materials: [link],
+      }),
+    ).toMatchObject({ questions: counts(0, 1, 1), materials: counts(0, 1, 0) });
+
+    const after = await snapshot();
+    expect(after.questions).toEqual([{ ...before.questions[0], options }, before.questions[1]]);
+    expect(after.materials[0]).toMatchObject({
+      id: before.materials[0]?.id,
+      type: 'LINK',
+      body: null,
+      url: 'https://example.com/reference',
+    });
+  });
+
+  it('віддає діагностичні та практичні питання окремо, без вимкнених', async () => {
+    const changed = content();
+    const [diagnostic] = changed.questions;
+    changed.questions.push({ ...diagnostic!, key: 'disabled', active: false });
+    await importContent(prisma, changed);
+
+    const topic = await prisma.topic.findUniqueOrThrow({ where: { key: 'html-basics' } });
+    const keys = async (purpose: 'DIAGNOSTIC' | 'PRACTICE') =>
+      (await loadQuestionPool(prisma, topic.id, purpose)).map(({ key }) => key);
+    expect(await keys('DIAGNOSTIC')).toEqual(['html-basics-d1-1']);
+    expect(await keys('PRACTICE')).toEqual(['html-basics-p1-1']);
   });
 
   it('некоректний пакет нічого не записує', async () => {

@@ -23,5 +23,57 @@
         { "topic": "js-dom", "requiredLevel": 3, "isBase": false }
       ]
     }
+  ],
+  "questions": [
+    {
+      "key": "html-basics-d1-1",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які елементи створюють список?",
+      "options": [
+        { "key": "a", "text": "`<ul>`" },
+        { "key": "b", "text": "`<ol>`" },
+        { "key": "c", "text": "`<p>`" }
+      ],
+      "correct": ["a", "b"],
+      "explanation": null,
+      "source": "https://example.com/lists",
+      "active": true
+    },
+    {
+      "key": "html-basics-p1-1",
+      "topic": "html-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який елемент створює абзац?",
+      "options": [
+        { "key": "a", "text": "`<p>`" },
+        { "key": "b", "text": "`<a>`" }
+      ],
+      "correct": ["a"],
+      "explanation": "`<p>` позначає абзац, а `<a>` — посилання.",
+      "source": "https://example.com/paragraphs",
+      "active": true
+    }
+  ],
+  "materials": [
+    {
+      "key": "html-basics-article",
+      "topic": "html-basics",
+      "type": "ARTICLE",
+      "title": "Основи HTML",
+      "body": "HTML описує структуру сторінки.",
+      "source": "https://example.com/html"
+    },
+    {
+      "key": "html-basics-link",
+      "topic": "html-basics",
+      "type": "LINK",
+      "title": "Довідник HTML",
+      "url": "https://example.com/reference"
+    }
   ]
 }

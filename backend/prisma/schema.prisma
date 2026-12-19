@@ -9,8 +9,8 @@ datasource db {
   provider = "postgresql"
 }
 
-// CHECK-обмеження (діапазони E і R, рівень вакансії, самопосилання тем)
-// Prisma не описує: вони задані в SQL першої міграції.
+// CHECK-обмеження (діапазони E, R і складності, рівень вакансії, самопосилання тем,
+// пояснення практики, текст статті) Prisma не описує: вони задані в SQL міграцій.
 
 enum Level {
   TRAINEE
@@ -70,17 +70,80 @@ model Skill {
 }
 
 model Topic {
-  id            Int               @id @default(autoincrement())
-  key           String            @unique
+  id            Int                @id @default(autoincrement())
+  key           String             @unique
   name          String
-  skillId       Int               @map("skill_id")
-  skill         Skill             @relation(fields: [skillId], references: [id], onDelete: Restrict)
+  skillId       Int                @map("skill_id")
+  skill         Skill              @relation(fields: [skillId], references: [id], onDelete: Restrict)
   profiles      ProfileTopic[]
-  prerequisites TopicDependency[] @relation("dependent")
-  dependents    TopicDependency[] @relation("prerequisite")
+  prerequisites TopicDependency[]  @relation("dependent")
+  dependents    TopicDependency[]  @relation("prerequisite")
+  questions     Question[]
+  materials     LearningMaterial[]
 
   @@index([skillId])
   @@map("topics")
+}
+
+enum QuestionPurpose {
+  DIAGNOSTIC
+  PRACTICE
+
+  @@map("question_purpose")
+}
+
+enum QuestionFormat {
+  SINGLE
+  MULTIPLE
+
+  @@map("question_format")
+}
+
+/// Питання не видаляють, а вимикають через active.
+model Question {
+  id          Int             @id @default(autoincrement())
+  key         String          @unique
+  topicId     Int             @map("topic_id")
+  purpose     QuestionPurpose
+  format      QuestionFormat
+  /// 1–5
+  difficulty  Int             @db.SmallInt
+  prompt      String
+  /// [{ key, text }] у порядку показу
+  options     Json
+  /// Ключі правильних варіантів; для DIAGNOSTIC не передаються клієнту
+  correct     String[]
+  /// Обов'язкове для PRACTICE
+  explanation String?
+  source      String
+  active      Boolean
+  topic       Topic           @relation(fields: [topicId], references: [id], onDelete: Restrict)
+
+  @@index([topicId, purpose, difficulty])
+  @@map("questions")
+}
+
+enum MaterialType {
+  ARTICLE
+  LINK
+
+  @@map("material_type")
+}
+
+model LearningMaterial {
+  id      Int          @id @default(autoincrement())
+  key     String       @unique
+  topicId Int          @map("topic_id")
+  type    MaterialType
+  title   String
+  /// Текст статті; null лише для LINK
+  body    String?
+  /// Джерело статті або адреса зовнішнього матеріалу
+  url     String
+  topic   Topic        @relation(fields: [topicId], references: [id], onDelete: Restrict)
+
+  @@index([topicId])
+  @@map("learning_materials")
 }
 
 model ProfileSkill {
