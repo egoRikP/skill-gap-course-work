@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalForm } from '../career/GoalForm';
 import type { CareerGoal, InitialTopic } from '../career/types';
-import { Button } from '../components/Button';
+import { Button, ButtonLink } from '../components/Button';
 import { WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
@@ -110,6 +110,9 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
             <TopicRow key={topic.key} topic={topic} position={index + 1} />
           ))}
         </ol>
+        <div className="border-t border-line px-5 py-4 sm:px-6">
+          <ButtonLink to="/goal/diagnostics">Перейти до діагностики</ButtonLink>
+        </div>
       </Panel>
     </div>
   );

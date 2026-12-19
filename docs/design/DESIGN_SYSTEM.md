@@ -24,7 +24,7 @@
 
 ## Компоненти
 
-`frontend/src/components/`: `Layout` (шапка, меню, футер; `WRAP` — ширина вмісту), `Button` / `ButtonLink`, `Field`, `Select`, `Panel`, `PageHeading`, `CtaBanner`, `WarningNotice`, `ErrorNotice`, `StateBox`, `LoadingState`, `Icon`.
+`frontend/src/components/`: `Layout` (шапка, меню, футер; `WRAP` — ширина вмісту), `Button` / `ButtonLink`, `Field`, `Select`, `Panel`, `PageHeading`, `CtaBanner`, `WarningNotice`, `ErrorNotice`, `StateBox`, `LoadingState`, `LevelScale`, `CodeText` (текст питань із кодом), `Icon`.
 
 - На екрані одна головна (`primary`) дія на блок; решта — `secondary` або `quiet`.
 - Новий спільний компонент створюємо, коли він потрібен удруге. Іконку додаємо до `Icon.tsx` у тому ж контурному стилі.
@@ -43,7 +43,7 @@
 
 ## Рівні знань
 
-- Шкала з п'яти поділок: поточний рівень — `primary`, прогалина — `gap`, поза вимогою — `track`.
+- Компонент `LevelScale`: шкала з п'яти поділок, поточний рівень — `primary`, прогалина — `gap`, поза вимогою — `track`.
 - `null` показуємо як «Не оцінено» з пунктирними поділками, ніколи як 0.
 - Колір не є єдиною ознакою: поруч завжди текст, наприклад «2 / 4».
 
