@@ -21,7 +21,13 @@ export async function loadSkillGap(
               topicId: true,
               requiredLevel: true,
               topic: {
-                select: { key: true, name: true, skillId: true, skill: { select: { name: true } } },
+                select: {
+                  key: true,
+                  name: true,
+                  skillId: true,
+                  skill: { select: { name: true } },
+                  prerequisites: { select: { prerequisiteId: true } },
+                },
               },
             },
           },
@@ -47,6 +53,7 @@ export async function loadSkillGap(
       skillWeight,
       requiredLevel,
       confirmedLevel: confirmedLevels.get(topicId) ?? null,
+      prerequisiteIds: topic.prerequisites.map(({ prerequisiteId }) => prerequisiteId),
     };
   });
   return { profession, level, ...assessSkillGap(requirements) };
