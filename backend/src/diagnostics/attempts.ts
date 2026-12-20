@@ -29,6 +29,8 @@ export interface AttemptItem {
 export interface AttemptView {
   id: number;
   topic: { key: string; name: string };
+  /** Рівень, потрібний для поточної цілі; null, якщо тема до неї не входить. */
+  requiredLevel: number | null;
   status: AttemptStatus;
   answeredCount: number;
   /** Поточне питання; null, якщо спробу завершено або перервано. */
@@ -37,8 +39,23 @@ export interface AttemptView {
   level: number | null;
 }
 
-const withTopic = { topic: { select: { key: true, name: true } } } as const;
-type AttemptRow = TestAttempt & { topic: { key: string; name: string } };
+/** Тема разом із вимогою поточної цілі користувача. */
+const withTopic = (userId: number) =>
+  ({
+    topic: {
+      select: {
+        key: true,
+        name: true,
+        profiles: {
+          where: { profile: { roadmaps: { some: { userId, archivedAt: null } } } },
+          select: { requiredLevel: true },
+        },
+      },
+    },
+  }) as const;
+type AttemptRow = TestAttempt & {
+  topic: { key: string; name: string; profiles: { requiredLevel: number }[] };
+};
 
 // items записує лише цей модуль, тому структура відома.
 const itemsOf = (attempt: Pick<TestAttempt, 'items'>) => attempt.items as unknown as AttemptItem[];
@@ -49,7 +66,8 @@ function toView(attempt: AttemptRow): AttemptView {
   const current = attempt.status === 'ACTIVE' ? items.at(-1) : undefined;
   return {
     id: attempt.id,
-    topic: attempt.topic,
+    topic: { key: attempt.topic.key, name: attempt.topic.name },
+    requiredLevel: attempt.topic.profiles[0]?.requiredLevel ?? null,
     status: attempt.status,
     answeredCount: items.filter(({ selected }) => selected !== null).length,
     question: current
@@ -99,14 +117,14 @@ async function createAttempt(tx: Tx, userId: number, topicId: number): Promise<A
   }
   const attempt = await tx.testAttempt.create({
     data: { userId, topicId, items: toJson([toItem(step.question)]) },
-    include: withTopic,
+    include: withTopic(userId),
   });
   return toView(attempt);
 }
 
 /** Спроба користувача, яку ще можна змінити; чужа виглядає як неіснуюча. */
 async function requireActiveAttempt(tx: Tx, userId: number, id: number): Promise<AttemptRow> {
-  const attempt = await tx.testAttempt.findFirst({ where: { id, userId }, include: withTopic });
+  const attempt = await tx.testAttempt.findFirst({ where: { id, userId }, include: withTopic(userId) });
   if (!attempt) throw new HttpError(404, 'ATTEMPT_NOT_FOUND', 'Спробу не знайдено');
   if (attempt.status !== 'ACTIVE') {
     throw new HttpError(409, 'ATTEMPT_FINISHED', 'Цю спробу вже завершено');
@@ -128,7 +146,7 @@ async function completeAttempt(
   const completed = await tx.testAttempt.update({
     where: { id },
     data: { status: 'COMPLETED', level, finishedAt: new Date(), items: toJson(items) },
-    include: withTopic,
+    include: withTopic(userId),
   });
   await rebuildRoadmap(tx, userId);
   return completed;
@@ -139,7 +157,7 @@ function abort(tx: Tx, attempt: AttemptRow, items = itemsOf(attempt)) {
   return tx.testAttempt.update({
     where: { id: attempt.id },
     data: { status: 'ABORTED', finishedAt: new Date(), items: toJson(items) },
-    include: withTopic,
+    include: withTopic(attempt.userId),
   });
 }
 
@@ -161,7 +179,7 @@ export async function findActiveAttempt(
 ): Promise<AttemptView | null> {
   const attempt = await prisma.testAttempt.findFirst({
     where: { userId, status: 'ACTIVE' },
-    include: withTopic,
+    include: withTopic(userId),
   });
   return attempt && toView(attempt);
 }
@@ -175,7 +193,7 @@ export function startAttempt(
   return changeAttempts(prisma, userId, async (tx) => {
     const active = await tx.testAttempt.findFirst({
       where: { userId, status: 'ACTIVE' },
-      include: withTopic,
+      include: withTopic(userId),
     });
     if (active?.topic.key === topicKey) return toView(active);
     if (active) {
@@ -234,7 +252,7 @@ export function answerQuestion(
           await tx.testAttempt.update({
             where: { id: attempt.id },
             data: { items: toJson([...answered, toItem(step.question)]) },
-            include: withTopic,
+            include: withTopic(userId),
           }),
         );
     }

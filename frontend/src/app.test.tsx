@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { errorReply, GUEST, open, setupApi, type Reply } from './testing';
@@ -76,13 +76,74 @@ describe('маршрути й сесія', () => {
   it('користувача не пускає на сторінку входу', async () => {
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
     const router = open('/login');
-    await screen.findByRole('heading', { name: 'Профіль' });
-    expect(router.state.location.pathname).toBe('/profile');
+    await screen.findByRole('heading', { name: 'Моя ціль' });
+    expect(router.state.location.pathname).toBe('/goal');
   });
 
   it('показує сторінку «не знайдено» для невідомої адреси', async () => {
     open('/unknown');
     expect(await screen.findByRole('heading', { name: 'Сторінку не знайдено' })).toBeDefined();
+  });
+});
+
+describe('кілька вкладок', () => {
+  const OTHER = { ...USER, id: USER.id + 1, email: 'other@example.com' };
+  const goalCalls = () =>
+    fetchMock.mock.calls.filter(([path]) => String(path) === '/api/career/goal').length;
+
+  beforeEach(() => {
+    replies['/api/auth/me'] = { status: 200, body: { user: USER } };
+    replies['/api/career/goal'] = { status: 200, body: { goal: null } };
+  });
+
+  it('після повернення показує акаунт, під яким увійшли деінде', async () => {
+    open('/profile');
+    await screen.findByText(USER.email);
+    replies['/api/auth/me'] = { status: 200, body: { user: OTHER } };
+    fireEvent.focus(window);
+    expect(await screen.findByText(OTHER.email)).toBeDefined();
+    expect(screen.queryByText(USER.email)).toBeNull();
+  });
+
+  it('перечитує дані лише для іншого користувача', async () => {
+    open('/goal');
+    await waitFor(() => expect(goalCalls()).toBe(1));
+    const meCalls = () =>
+      fetchMock.mock.calls.filter(([path]) => String(path) === '/api/auth/me').length;
+
+    fireEvent.focus(window);
+    await waitFor(() => expect(meCalls()).toBe(2));
+    expect(goalCalls()).toBe(1);
+
+    replies['/api/auth/me'] = { status: 200, body: { user: OTHER } };
+    fireEvent.focus(window);
+    await waitFor(() => expect(goalCalls()).toBe(2));
+  });
+
+  it('після виходу деінде веде на вхід, а без зв’язку нічого не змінює', async () => {
+    const router = open('/profile');
+    await screen.findByText(USER.email);
+    replies['/api/auth/me'] = 'offline';
+    fireEvent.focus(window);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(screen.getByText(USER.email)).toBeDefined();
+
+    replies['/api/auth/me'] = GUEST;
+    fireEvent.focus(window);
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'));
+  });
+});
+
+describe('мобільне меню', () => {
+  it('лишається закритим після переходу й повернення назад', async () => {
+    const router = open('/');
+    await userEvent.click(screen.getByRole('button', { name: 'Відкрити меню' }));
+    await act(() => router.navigate('/analytics'));
+    expect(screen.getByRole('button', { name: 'Відкрити меню' })).toBeDefined();
+    await act(() => router.navigate(-1));
+    expect(
+      screen.getByRole('button', { name: 'Відкрити меню' }).getAttribute('aria-expanded'),
+    ).toBe('false');
   });
 });
 
@@ -113,11 +174,11 @@ describe('вихід', () => {
 });
 
 describe('форми', () => {
-  it('реєструє й одразу відкриває профіль', async () => {
+  it('реєструє й одразу відкриває вибір цілі', async () => {
     replies['/api/auth/register'] = { status: 201, body: { user: USER } };
     open('/register');
     await submitForm(` ${USER.email} `, PASSWORD, 'Зареєструватися');
-    expect(await screen.findByRole('heading', { name: 'Профіль' })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Моя ціль' })).toBeDefined();
     expect(postCalls()[0]![1]!.body).toBe(
       JSON.stringify({ email: USER.email, password: PASSWORD }),
     );

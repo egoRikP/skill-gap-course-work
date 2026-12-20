@@ -55,7 +55,7 @@ export function QuestionForm({
         className="grid min-w-0 gap-2"
       >
         <p id="question-hint" className="text-sm text-muted">
-          {isMultiple ? 'Оберіть усі правильні варіанти' : 'Оберіть один варіант'}
+          {isMultiple ? 'Правильних варіантів щонайменше два' : 'Оберіть один варіант'}
         </p>
         {question.options.map(({ key, text }) => (
           <label

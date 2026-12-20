@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { ApiError, send } from '../api';
 import { GoalPanel } from '../career/GoalPanel';
@@ -12,6 +12,7 @@ import { ErrorNotice } from '../components/Notice';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { LoadError, LoadingState, StateBox } from '../components/StateBox';
+import { AttemptError } from '../diagnostics/AttemptError';
 import { useAttemptAction } from '../diagnostics/useAttemptAction';
 import { formatDate, formatPriority } from '../format';
 import { useApi } from '../useApi';
@@ -48,6 +49,14 @@ function Loader() {
 function RoadmapView({ initial }: { initial: Roadmap }) {
   const [roadmap, setRoadmap] = useState(initial);
   const isGenerated = roadmap.status !== 'NOT_GENERATED';
+  const plan = useRef<HTMLElement>(null);
+  const isFirstRender = useRef(true);
+
+  // Сформований план замінює кнопку, тому фокус переводимо на нього.
+  useEffect(() => {
+    if (!isFirstRender.current && isGenerated) plan.current?.focus({ preventScroll: true });
+    isFirstRender.current = false;
+  }, [isGenerated]);
 
   return (
     <div className="grid max-w-3xl gap-4">
@@ -63,17 +72,21 @@ function RoadmapView({ initial }: { initial: Roadmap }) {
       </GoalPanel>
 
       {!isGenerated && <NotGenerated roadmap={roadmap} onGenerated={setRoadmap} />}
-      {roadmap.status === 'COMPLETED' && (
-        <Panel>
-          <StateBox
-            heading="h2"
-            icon="checklist"
-            title="Усі вимоги виконано"
-            message="Діагностика підтвердила потрібний рівень з усіх тем вашої цілі."
-          />
-        </Panel>
+      {isGenerated && (
+        <section ref={plan} tabIndex={-1} aria-label="План" className="grid gap-4 outline-none">
+          {roadmap.status === 'COMPLETED' && (
+            <Panel>
+              <StateBox
+                heading="h2"
+                icon="checklist"
+                title="Усі вимоги виконано"
+                message="Діагностика підтвердила потрібний рівень з усіх тем вашої цілі."
+              />
+            </Panel>
+          )}
+          <Steps steps={roadmap.steps} />
+        </section>
       )}
-      <Steps steps={roadmap.steps} />
     </div>
   );
 }
@@ -136,10 +149,13 @@ function Steps({ steps }: { steps: RoadmapStep[] }) {
   const navigate = useNavigate();
   // Сторінка діагностики сама відкриє активну спробу, зокрема розпочату раніше.
   const openDiagnostics = () => void navigate('/goal/diagnostics');
-  const { run, isPending, error } = useAttemptAction(openDiagnostics);
+  const action = useAttemptAction(openDiagnostics);
+  const { run, isPending, error } = action;
   const pending = steps.filter(({ status }) => status === 'PENDING');
   const completed = steps.filter(({ status }) => status === 'COMPLETED');
 
+  const errorFor = ({ topic }: RoadmapStep) =>
+    error?.topic === topic.key && <AttemptError action={action} className="sm:col-span-full" />;
   const diagnose = ({ topic, type, status }: RoadmapStep, isNext = false) => {
     const isFirstTime = type === 'DIAGNOSTIC' && status === 'PENDING';
     return (
@@ -157,7 +173,6 @@ function Steps({ steps }: { steps: RoadmapStep[] }) {
 
   return (
     <>
-      {error && <ErrorNotice>{error}</ErrorNotice>}
       {pending.length > 0 && (
         <StepGroup
           title="Наступні кроки"
@@ -166,7 +181,7 @@ function Steps({ steps }: { steps: RoadmapStep[] }) {
         >
           <ol className="divide-y divide-line border-t border-line">
             {pending.map((step, index) => (
-              <StepRow key={step.topic.key} step={step}>
+              <StepRow key={step.topic.key} step={step} notice={errorFor(step)}>
                 <p className="text-muted">Пріоритет {formatPriority(step.priority)}</p>
                 {step.type === 'LEARNING' && (
                   <ButtonLink
@@ -188,7 +203,7 @@ function Steps({ steps }: { steps: RoadmapStep[] }) {
         <StepGroup title="Завершені" count={completed.length}>
           <ul className="divide-y divide-line border-t border-line">
             {completed.map((step) => (
-              <StepRow key={step.topic.key} step={step}>
+              <StepRow key={step.topic.key} step={step} notice={errorFor(step)}>
                 <p className="font-semibold">Завершено</p>
                 {step.completedAt && (
                   <p className="text-muted">{formatDate(new Date(step.completedAt))}</p>
@@ -235,7 +250,13 @@ function StepGroup({
   );
 }
 
-function StepRow({ step, children }: { step: RoadmapStep; children: ReactNode }) {
+interface StepRowProps {
+  step: RoadmapStep;
+  notice: ReactNode;
+  children: ReactNode;
+}
+
+function StepRow({ step, notice, children }: StepRowProps) {
   const { topic, type, targetLevel, confirmedLevel, prerequisites, position } = step;
   return (
     <li className="grid break-inside-avoid gap-3 px-5 py-4 sm:grid-cols-[1fr_180px_160px] sm:items-center sm:gap-5 sm:px-6">
@@ -263,6 +284,7 @@ function StepRow({ step, children }: { step: RoadmapStep; children: ReactNode })
       </div>
       <LevelScale current={confirmedLevel} required={targetLevel} />
       <div className="text-sm">{children}</div>
+      {notice}
     </li>
   );
 }

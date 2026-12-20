@@ -3,19 +3,31 @@ import { ApiError, send } from '../api';
 import type { Attempt } from './types';
 
 /** Стан на сервері вже інший, наприклад через другу вкладку: його треба перечитати. */
-const STALE_CODES = new Set([
-  'ACTIVE_ATTEMPT_EXISTS',
-  'ATTEMPT_FINISHED',
-  'ATTEMPT_NOT_FOUND',
-  'QUESTION_CHANGED',
-]);
+const STALE_CODES = new Set(['ATTEMPT_FINISHED', 'ATTEMPT_NOT_FOUND', 'QUESTION_CHANGED']);
 
-/** Надсилає дію зі спробою; одночасно виконується лише одна. */
-export function useAttemptAction(onStale: () => void) {
+interface ActionError {
+  message: string;
+  /** Тема, яку намагалися почати: поруч із нею показуємо помилку. */
+  topic: string | undefined;
+  /** Не завершено діагностику іншої теми. */
+  hasActiveAttempt: boolean;
+}
+
+export type AttemptAction = ReturnType<typeof useAttemptAction>;
+
+/**
+ * Надсилає дію зі спробою; одночасно виконується лише одна.
+ * openActive показує поточну спробу за даними сервера.
+ */
+export function useAttemptAction(openActive: () => void) {
   const [isPending, setIsPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ActionError | null>(null);
 
-  const run = async (path: string, data: object, onSuccess: (attempt: Attempt) => void) => {
+  const run = async (
+    path: string,
+    data: { topic?: string; questionId?: number; selected?: string[] },
+    onSuccess: (attempt: Attempt) => void,
+  ) => {
     setError(null);
     setIsPending(true);
     try {
@@ -28,10 +40,15 @@ export function useAttemptAction(onStale: () => void) {
       onSuccess(attempt);
     } catch (cause) {
       setIsPending(false);
-      if (cause instanceof ApiError && STALE_CODES.has(cause.code ?? '')) return onStale();
-      setError(cause instanceof ApiError ? cause.message : 'Не вдалося виконати дію.');
+      const code = cause instanceof ApiError ? cause.code : undefined;
+      if (code && STALE_CODES.has(code)) return openActive();
+      setError({
+        message: cause instanceof ApiError ? cause.message : 'Не вдалося виконати дію.',
+        topic: data.topic,
+        hasActiveAttempt: code === 'ACTIVE_ATTEMPT_EXISTS',
+      });
     }
   };
 
-  return { run, isPending, error };
+  return { run, isPending, error, openActive, dismiss: () => setError(null) };
 }

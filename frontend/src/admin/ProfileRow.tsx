@@ -25,6 +25,8 @@ interface ProfileRowProps {
 export function ProfileRow({ profile, minSampleSize, disabled, onPublished }: ProfileRowProps) {
   const { profession, level, status, publishedAt, sampleSize, issues } = profile;
   const [isConfirming, setIsConfirming] = useState(false);
+  // Після скасування чи помилки фокус повертаємо на кнопку, з якої почали.
+  const [hasAsked, setHasAsked] = useState(false);
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
   const name = `${profession.name} · ${LEVEL_NAMES[level]}`;
@@ -67,8 +69,12 @@ export function ProfileRow({ profile, minSampleSize, disabled, onPublished }: Pr
           <Button
             variant="secondary"
             aria-label={`Опублікувати: ${name}`}
+            autoFocus={hasAsked}
             disabled={disabled}
-            onClick={() => setIsConfirming(true)}
+            onClick={() => {
+              setHasAsked(true);
+              setIsConfirming(true);
+            }}
           >
             Опублікувати
           </Button>

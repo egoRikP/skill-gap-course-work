@@ -8,6 +8,8 @@ export interface Question {
 export interface Attempt {
   id: number;
   topic: { key: string; name: string };
+  /** Рівень, потрібний для поточної цілі; null, якщо тема до неї не входить. */
+  requiredLevel: number | null;
   status: 'ACTIVE' | 'COMPLETED' | 'ABORTED';
   answeredCount: number;
   question: Question | null;
