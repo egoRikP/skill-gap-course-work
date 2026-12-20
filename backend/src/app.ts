@@ -1,4 +1,5 @@
 import express from 'express';
+import { adminRoutes } from './admin/routes.js';
 import { authRoutes } from './auth/routes.js';
 import { careerRoutes } from './career/routes.js';
 import { diagnosticRoutes } from './diagnostics/routes.js';
@@ -21,6 +22,8 @@ export function createApp(deps: AppDeps) {
   });
 
   app.use(checkOrigin(deps.appOrigin));
+  // Адмінські запити самі читають тіло: файли імпорту більші за звичайне обмеження.
+  app.use('/api/admin', adminRoutes(deps));
   app.use(express.json());
   app.use('/api/auth', authRoutes(deps));
   app.use('/api/market', marketRoutes(deps));

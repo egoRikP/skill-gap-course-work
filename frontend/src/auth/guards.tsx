@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation, type Location } from 'react-router';
-import { Button } from '../components/Button';
+import { Button, ButtonLink } from '../components/Button';
 import { LoadingState, StateBox } from '../components/StateBox';
 import { useAuth } from './AuthContext';
 
@@ -35,6 +35,20 @@ export function RequireUser() {
     case 'user':
       return <Outlet />;
   }
+}
+
+/** Сторінки адміністратора; вкладається в RequireUser. */
+export function RequireAdmin() {
+  const { session } = useAuth();
+  if (session.status === 'user' && session.user.role === 'ADMIN') return <Outlet />;
+  return (
+    <StateBox
+      icon="alert"
+      title="Недостатньо прав"
+      message="Ця сторінка доступна лише адміністратору."
+      action={<ButtonLink to="/">На головну</ButtonLink>}
+    />
+  );
 }
 
 /** Вхід і реєстрація; після успіху повертає на сторінку, яку хотіли відкрити. */
