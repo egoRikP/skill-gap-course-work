@@ -48,14 +48,13 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
               : 'Для Roadmap цього вже достатньо. Що більше тем оцінено, то точнішим буде план.'}
         </p>
         {assessed.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            <ButtonLink to="/goal/roadmap" variant={unknown.length === 0 ? 'primary' : 'secondary'}>
-              До Roadmap
-            </ButtonLink>
-            <ButtonLink to="/goal/skill-gap" variant="secondary">
-              Мій Skill-Gap
-            </ButtonLink>
-          </div>
+          <ButtonLink
+            to="/goal/roadmap"
+            variant={unknown.length === 0 ? 'primary' : 'secondary'}
+            className="mt-4"
+          >
+            До Roadmap
+          </ButtonLink>
         )}
       </Panel>
       {unknown.length > 0 && (

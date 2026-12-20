@@ -1,4 +1,5 @@
 import { useAuth } from '../auth/AuthContext';
+import { NextStep } from '../career/NextStep';
 import { ButtonLink } from '../components/Button';
 import { CtaBanner } from '../components/CtaBanner';
 import { Icon, type IconName } from '../components/Icon';
@@ -47,15 +48,22 @@ export function HomePage() {
             <span className="text-primary">бракує для роботи в&nbsp;ІТ</span>
           </h1>
           <p className="mt-4 max-w-xl text-base text-muted sm:text-[17px]">
-            Аналізуйте вимоги вакансій, визначайте прогалини у своїх знаннях та отримуйте персональну
-            Roadmap.
+            Аналізуйте вимоги вакансій, визначайте прогалини у своїх знаннях та отримуйте
+            персональну Roadmap.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            {isUser ? (
-              <ButtonLink to="/goal">
-                Моя ціль <Icon name="arrow" className="size-4" />
-              </ButtonLink>
-            ) : (
+          {isUser && (
+            <div className="mt-6">
+              <NextStep
+                fallback={
+                  <ButtonLink to="/goal">
+                    Моя ціль <Icon name="arrow" className="size-4" />
+                  </ButtonLink>
+                }
+              />
+            </div>
+          )}
+          <div className={`${isUser ? 'mt-2.5' : 'mt-6'} flex flex-wrap gap-2.5`}>
+            {!isUser && (
               <ButtonLink to="/register">
                 Розпочати <Icon name="arrow" className="size-4" />
               </ButtonLink>
@@ -102,10 +110,7 @@ export function HomePage() {
 
       {!isUser && (
         <div className={`${WRAP} py-8`}>
-          <CtaBanner
-            title={<>Сформуйте свій план розвитку в&nbsp;ІТ</>}
-            action="Зареєструватися"
-          />
+          <CtaBanner title={<>Сформуйте свій план розвитку в&nbsp;ІТ</>} action="Зареєструватися" />
         </div>
       )}
     </>

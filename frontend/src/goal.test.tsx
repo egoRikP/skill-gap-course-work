@@ -17,6 +17,7 @@ const goal = (level: string, levels: (number | null)[] = [null, null]) => ({
       profession: frontend,
       level,
       selectedAt: '2026-12-20T10:00:00.000Z',
+      topicCount: 10,
       initialTopics: levels.map((confirmedLevel, i) => ({
         key: `topic-${i}`,
         name: `Тема ${i + 1}`,
@@ -92,6 +93,7 @@ describe('сторінка цілі', () => {
     replies[GOAL] = goal('TRAINEE', [null, 0, 3]);
     open('/goal');
     const items = await screen.findAllByRole('listitem');
+    expect(screen.getByText(/це 3 з 10 тем/)).toBeDefined();
     const labels = ['Не оцінено', 'Оцінено: рівень 0', 'Оцінено: рівень 3'];
     labels.forEach((label, i) => expect(within(items[i]!).getByText(label)).toBeDefined());
   });

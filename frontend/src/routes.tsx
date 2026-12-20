@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router';
 import { GuestOnly, RequireAdmin, RequireUser } from './auth/guards';
 import { Button } from './components/Button';
+import { GoalLayout } from './components/GoalLayout';
 import { Layout } from './components/Layout';
 import { StateBox } from './components/StateBox';
 import { AdminPage } from './pages/AdminPage';
@@ -46,12 +47,17 @@ export const routes: RouteObject[] = [
       {
         element: <RequireUser />,
         children: [
-          { path: 'goal', element: <GoalPage /> },
-          { path: 'goal/diagnostics', element: <DiagnosticsPage /> },
-          { path: 'goal/skill-gap', element: <SkillGapPage /> },
-          { path: 'goal/roadmap', element: <RoadmapPage /> },
-          { path: 'goal/topics/:key', element: <TopicPage /> },
-          { path: 'goal/topics/:key/practice', element: <PracticePage /> },
+          {
+            element: <GoalLayout />,
+            children: [
+              { path: 'goal', element: <GoalPage /> },
+              { path: 'goal/diagnostics', element: <DiagnosticsPage /> },
+              { path: 'goal/skill-gap', element: <SkillGapPage /> },
+              { path: 'goal/roadmap', element: <RoadmapPage /> },
+              { path: 'goal/topics/:key', element: <TopicPage /> },
+              { path: 'goal/topics/:key/practice', element: <PracticePage /> },
+            ],
+          },
           { path: 'profile', element: <ProfilePage /> },
           { element: <RequireAdmin />, children: [{ path: 'admin', element: <AdminPage /> }] },
         ],

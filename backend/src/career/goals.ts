@@ -16,6 +16,8 @@ export interface CareerGoal {
   profession: { key: string; name: string };
   level: Level;
   selectedAt: Date;
+  /** Скільки тем у профілі загалом. */
+  topicCount: number;
   /** Теми початкової діагностики у рекомендованому порядку. */
   initialTopics: {
     key: string;
@@ -63,6 +65,7 @@ export async function findCurrentGoal(
           level: true,
           profession,
           skills: { select: { skillId: true, weight: true } },
+          _count: { select: { topics: true } },
           topics: {
             where: { isBase: true },
             select: {
@@ -91,6 +94,7 @@ export async function findCurrentGoal(
     profession: profile.profession,
     level: profile.level,
     selectedAt: createdAt,
+    topicCount: profile._count.topics,
     initialTopics: selectInitialTopics(candidates, confirmedLevels).map(
       ({ topic, requiredLevel, confirmedLevel }) => ({
         key: topic.key,

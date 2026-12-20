@@ -37,6 +37,8 @@ export interface CareerGoal {
   profession: { key: string; name: string };
   level: Level;
   selectedAt: string;
+  /** Скільки тем у профілі загалом. */
+  topicCount: number;
   initialTopics: InitialTopic[];
 }
 

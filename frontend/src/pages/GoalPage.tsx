@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalForm } from '../career/GoalForm';
+import { NextStep } from '../career/NextStep';
 import type { CareerGoal, InitialTopic } from '../career/types';
 import { Badge } from '../components/Badge';
-import { Button, ButtonLink } from '../components/Button';
+import { Button } from '../components/Button';
 import { WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
@@ -43,9 +44,13 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
   const summary = useRef<HTMLHeadingElement>(null);
   const isFirstRender = useRef(true);
 
-  // Форма зникає разом із кнопкою, тому фокус переводимо на результат.
+  // Форма зникає разом із кнопкою, тому фокус переводимо на результат,
+  // а сторінку прокручуємо до початку: там «Наступний крок».
   useEffect(() => {
-    if (!isFirstRender.current && !isEditing) summary.current?.focus();
+    if (!isFirstRender.current && !isEditing) {
+      summary.current?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    }
     isFirstRender.current = false;
   }, [isEditing]);
 
@@ -66,6 +71,7 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
 
   return (
     <div className="grid max-w-3xl gap-4">
+      <NextStep />
       <Panel
         aria-labelledby="goal-title"
         className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
@@ -96,7 +102,8 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
             Початкова діагностика
           </h2>
           <p className="mt-1 text-sm text-muted">
-            З цих тем варто почати. Порядок визначає вага навички в професії.
+            Почніть із цих тем: це {goal.initialTopics.length} з {goal.topicCount} тем вашої цілі.
+            Порядок визначає вага навички. Решту можна оцінити з Roadmap.
           </p>
         </div>
         <ol className="divide-y divide-line border-t border-line">
@@ -104,15 +111,6 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
             <TopicRow key={topic.key} topic={topic} position={index + 1} />
           ))}
         </ol>
-        <div className="flex flex-wrap gap-2.5 border-t border-line px-5 py-4 sm:px-6">
-          <ButtonLink to="/goal/diagnostics">До діагностики</ButtonLink>
-          <ButtonLink to="/goal/skill-gap" variant="secondary">
-            Мій Skill-Gap
-          </ButtonLink>
-          <ButtonLink to="/goal/roadmap" variant="secondary">
-            Моя Roadmap
-          </ButtonLink>
-        </div>
       </Panel>
     </div>
   );

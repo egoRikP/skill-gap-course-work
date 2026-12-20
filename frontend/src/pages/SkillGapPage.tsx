@@ -51,14 +51,6 @@ function Report({ skillGap }: { skillGap: SkillGap }) {
   return (
     <div className="grid max-w-3xl gap-4">
       <GoalPanel goal={skillGap}>
-        <ButtonLink to="/goal/diagnostics" variant={hasAssessments ? 'secondary' : 'primary'}>
-          До діагностики
-        </ButtonLink>
-        {hasAssessments && (
-          <ButtonLink to="/goal/roadmap" variant="secondary">
-            Моя Roadmap
-          </ButtonLink>
-        )}
         {hasAssessments && (
           <Button variant="secondary" onClick={() => window.print()}>
             Друк
@@ -84,6 +76,7 @@ function Report({ skillGap }: { skillGap: SkillGap }) {
             icon="compare"
             title="Прогалини ще невідомі"
             message="Жодної теми не оцінено. Пройдіть діагностику хоча б однієї теми, щоб побачити перші результати."
+            action={<ButtonLink to="/goal/diagnostics">До діагностики</ButtonLink>}
           />
         </Panel>
       )}

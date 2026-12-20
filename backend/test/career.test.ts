@@ -90,6 +90,7 @@ describe('кар\'єрна ціль', () => {
       profession: { key: 'frontend', name: 'Frontend' },
       level: 'JUNIOR',
       selectedAt: expect.any(String),
+      topicCount: 3,
       initialTopics: [
         {
           key: 'js-basics',
