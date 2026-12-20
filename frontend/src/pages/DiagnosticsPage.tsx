@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { NoGoalState } from '../career/NoGoalState';
 import type { CareerGoal } from '../career/types';
-import { Button } from '../components/Button';
 import { WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
-import { LoadingState, StateBox } from '../components/StateBox';
+import { LoadError, LoadingState } from '../components/StateBox';
 import { QuestionPanel } from '../diagnostics/QuestionPanel';
 import { ResultPanel } from '../diagnostics/ResultPanel';
 import { TopicList } from '../diagnostics/TopicList';
@@ -33,18 +32,11 @@ function Loader({ onStale }: { onStale: () => void }) {
 
   if (goal.status === 'error' || active.status === 'error') {
     return (
-      <Panel>
-        <StateBox
-          role="alert"
-          heading="h2"
-          icon="alert"
+      <Panel className="max-w-3xl">
+        <LoadError
           title="Не вдалося завантажити діагностику"
-          message="Перевірте підключення та повторіть спробу. Надані відповіді збережено."
-          action={
-            <Button variant="secondary" onClick={onStale}>
-              Спробувати ще раз
-            </Button>
-          }
+          note="Надані відповіді збережено."
+          retry={onStale}
         />
       </Panel>
     );
@@ -89,12 +81,7 @@ function Diagnostics({ initialTopics, activeAttempt, onStale }: DiagnosticsProps
 
   if (!attempt) {
     return (
-      <TopicList
-        topics={topics}
-        onStart={change}
-        onStale={onStale}
-        focusOnMount={hasLeftAttempt}
-      />
+      <TopicList topics={topics} onStart={change} onStale={onStale} focusOnMount={hasLeftAttempt} />
     );
   }
   if (attempt.question) {

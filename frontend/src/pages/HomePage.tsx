@@ -13,7 +13,7 @@ const STEPS: { icon: IconName; title: string; text: string }[] = [
   },
   {
     icon: 'checklist',
-    title: 'Діагностування знань',
+    title: 'Діагностика знань',
     text: 'Пройдіть діагностику, щоб визначити поточний рівень знань пріоритетних тем.',
   },
   {
@@ -24,7 +24,7 @@ const STEPS: { icon: IconName; title: string; text: string }[] = [
   {
     icon: 'route',
     title: 'Формування Roadmap',
-    text: 'Отримайте впорядкований план навчання та діагностування потрібних тем.',
+    text: 'Отримайте впорядкований план навчання та діагностики потрібних тем.',
   },
 ];
 
@@ -48,7 +48,7 @@ export function HomePage() {
           </h1>
           <p className="mt-4 max-w-xl text-base text-muted sm:text-[17px]">
             Аналізуйте вимоги вакансій, визначайте прогалини у своїх знаннях та отримуйте персональну
-            дорожню карту розвитку.
+            Roadmap.
           </p>
           <div className="mt-6 flex flex-wrap gap-2.5">
             {isUser ? (

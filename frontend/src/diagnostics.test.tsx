@@ -79,7 +79,7 @@ describe('перелік тем', () => {
     setTopics(1, 2);
     open('/goal/diagnostics');
     expect(await screen.findByText(/не обов’язково/)).toBeDefined();
-    expect(screen.getByRole('button', { name: 'Пройти ще раз: Тема 1' })).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Перевірити знову: Тема 1' })).toBeDefined();
   });
 
   it('без цілі пропонує її обрати', async () => {

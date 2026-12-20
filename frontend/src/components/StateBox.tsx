@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Button } from './Button';
 import { Icon, type IconName } from './Icon';
 
 interface StateBoxProps {
@@ -30,6 +31,30 @@ export function StateBox({
       <p className="max-w-md text-sm text-muted">{message}</p>
       {action && <div className="mt-2">{action}</div>}
     </div>
+  );
+}
+
+interface LoadErrorProps extends Pick<StateBoxProps, 'title' | 'heading'> {
+  /** Доповнення до загальної поради. */
+  note?: string;
+  retry: () => void;
+}
+
+/** Дані не завантажилися; повтор перечитує їх без перезавантаження сторінки. */
+export function LoadError({ title, note, retry, heading = 'h2' }: LoadErrorProps) {
+  return (
+    <StateBox
+      role="alert"
+      heading={heading}
+      icon="alert"
+      title={title}
+      message={['Перевірте підключення та повторіть спробу.', note].filter(Boolean).join(' ')}
+      action={
+        <Button variant="secondary" onClick={retry}>
+          Спробувати ще раз
+        </Button>
+      }
+    />
   );
 }
 

@@ -13,7 +13,7 @@ function Brand() {
     <Link
       to="/"
       aria-label="Skill-Gap — головна"
-      className="inline-flex items-center gap-2.5 text-[17px] font-bold tracking-tight whitespace-nowrap"
+      className="inline-flex min-h-11 items-center gap-2.5 text-[17px] font-bold tracking-tight whitespace-nowrap"
     >
       <img src="/favicon.svg" alt="" className="size-6" />
       Skill-Gap

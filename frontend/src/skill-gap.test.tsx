@@ -73,6 +73,7 @@ describe('сторінка Skill-Gap', () => {
     expect(unknown).toMatch(/Форми.*потрібен рівень 4.*Не оцінено/);
     expect(unknown).not.toContain('Бракує');
     expect(group(/^Вимогу виконано/)).toEqual([expect.stringContaining('Основи')]);
+    expect(screen.getByRole('link', { name: 'Моя Roadmap' })).toBeDefined();
   });
 
   it('друкує звіт', async () => {
@@ -88,6 +89,7 @@ describe('сторінка Skill-Gap', () => {
     open('/goal/skill-gap');
     expect(await screen.findByRole('heading', { name: 'Прогалини ще невідомі' })).toBeDefined();
     expect(screen.getByRole('link', { name: 'До діагностики' })).toBeDefined();
+    expect(screen.queryByRole('link', { name: 'Моя Roadmap' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Друк' })).toBeNull();
   });
 

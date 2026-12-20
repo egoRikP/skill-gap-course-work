@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalForm } from '../career/GoalForm';
 import type { CareerGoal, InitialTopic } from '../career/types';
+import { Badge } from '../components/Badge';
 import { Button, ButtonLink } from '../components/Button';
 import { WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
-import { LoadingState, StateBox } from '../components/StateBox';
+import { LoadError, LoadingState } from '../components/StateBox';
 import { LEVEL_NAMES } from '../market/types';
 import { useApi } from '../useApi';
 
@@ -28,19 +29,8 @@ function GoalLoader() {
   if (state.status === 'loading') return <LoadingState />;
   if (state.status === 'error') {
     return (
-      <Panel>
-        <StateBox
-          role="alert"
-          heading="h2"
-          icon="alert"
-          title="Не вдалося завантажити ціль"
-          message="Перевірте підключення та повторіть спробу."
-          action={
-            <Button variant="secondary" onClick={state.retry}>
-              Спробувати ще раз
-            </Button>
-          }
-        />
+      <Panel className="max-w-3xl">
+        <LoadError title="Не вдалося завантажити ціль" retry={state.retry} />
       </Panel>
     );
   }
@@ -91,7 +81,11 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
             {goal.profession.name} · {LEVEL_NAMES[goal.level]}
           </h2>
         </div>
-        <Button variant="secondary" onClick={() => setIsEditing(true)}>
+        <Button
+          variant="secondary"
+          className="self-start sm:self-auto"
+          onClick={() => setIsEditing(true)}
+        >
           Змінити ціль
         </Button>
       </Panel>
@@ -111,7 +105,7 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
           ))}
         </ol>
         <div className="flex flex-wrap gap-2.5 border-t border-line px-5 py-4 sm:px-6">
-          <ButtonLink to="/goal/diagnostics">Перейти до діагностики</ButtonLink>
+          <ButtonLink to="/goal/diagnostics">До діагностики</ButtonLink>
           <ButtonLink to="/goal/skill-gap" variant="secondary">
             Мій Skill-Gap
           </ButtonLink>
@@ -138,18 +132,14 @@ function TopicRow({ topic, position }: { topic: InitialTopic; position: number }
         <div className="min-w-0">
           <p className="font-semibold break-words">{topic.name}</p>
           <p className="text-sm text-muted">
-            {topic.skill} · потрібен рівень {topic.requiredLevel} з 5
+            {topic.skill} · потрібен рівень {topic.requiredLevel}
           </p>
         </div>
-        <span
-          className={`self-start rounded-full border px-2.5 py-1 text-xs font-semibold whitespace-nowrap sm:self-auto ${
-            isAssessed
-              ? 'border-gap bg-tint text-primary'
-              : 'border-dashed border-control text-muted'
-          }`}
-        >
-          {isAssessed ? `Оцінено: рівень ${topic.confirmedLevel}` : 'Не оцінено'}
-        </span>
+        <div>
+          <Badge tone={isAssessed ? 'accent' : 'pending'}>
+            {isAssessed ? `Оцінено: рівень ${topic.confirmedLevel}` : 'Не оцінено'}
+          </Badge>
+        </div>
       </div>
     </li>
   );
