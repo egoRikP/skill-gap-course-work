@@ -1,14 +1,20 @@
-import { Router, type Request } from 'express';
+import { Router, type Request, type Response } from 'express';
 import type { AppDeps } from '../app.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { HttpError, parseInput } from '../http.js';
-import { clearSessionCookie, readSessionToken, setSessionCookie } from './cookie.js';
+import { issueAccessToken } from './access-token.js';
+import { clearAuthCookies, readRefreshToken, setAuthCookies } from './cookie.js';
 import { LoginLimit } from './login-limit.js';
-import { currentUser, requireUser } from './middleware.js';
-import { createSession, deleteSession } from './sessions.js';
-import { authenticate, createUser, loginSchema, registerSchema, type AuthUser } from './users.js';
+import { currentUser, requireUser, unauthenticated } from './middleware.js';
+import {
+  revokeRefreshFamily,
+  rotateRefreshToken,
+  startRefreshFamily,
+  type RefreshToken,
+} from './refresh-tokens.js';
+import { authenticate, createUser, findUser, loginSchema, registerSchema } from './users.js';
 
-export function authRoutes({ prisma, appOrigin }: AppDeps): Router {
+export function authRoutes({ prisma, appOrigin, jwtSecret }: AppDeps): Router {
   const router = Router();
   const loginLimit = new LoginLimit();
 
@@ -17,22 +23,27 @@ export function authRoutes({ prisma, appOrigin }: AppDeps): Router {
     next();
   });
 
-  /** Новий вхід завжди отримує новий токен, а попередня сесія браузера завершується. */
-  async function replaceSession(tx: Prisma.TransactionClient, req: Request, user: AuthUser) {
-    const previous = readSessionToken(req);
-    if (previous) await deleteSession(tx, previous);
-    return createSession(tx, user.id);
+  /** Новий вхід завжди починає нову родину токенів, а попередній вхід браузера завершується. */
+  async function replaceLogin(tx: Prisma.TransactionClient, req: Request, userId: number) {
+    const previous = readRefreshToken(req);
+    if (previous) await revokeRefreshFamily(tx, previous);
+    return startRefreshFamily(tx, userId);
+  }
+
+  async function signIn(res: Response, userId: number, refresh: RefreshToken) {
+    const access = await issueAccessToken(jwtSecret, userId);
+    setAuthCookies(res, { access, refresh }, appOrigin);
   }
 
   router.post('/register', async (req, res) => {
     const input = parseInput(registerSchema, req.body);
-    // Без сесії не лишаємо й акаунта, щоб невдалу реєстрацію можна було повторити.
-    const { user, token } = await prisma.$transaction(async (tx) => {
+    // Без токена не лишаємо й акаунта, щоб невдалу реєстрацію можна було повторити.
+    const { user, refresh } = await prisma.$transaction(async (tx) => {
       const user = await createUser(tx, input, 'USER');
       if (!user) throw new HttpError(409, 'EMAIL_TAKEN', 'Цей email уже зареєстровано');
-      return { user, token: await replaceSession(tx, req, user) };
+      return { user, refresh: await replaceLogin(tx, req, user.id) };
     });
-    setSessionCookie(res, token, appOrigin);
+    await signIn(res, user.id, refresh);
     res.status(201).json({ user });
   });
 
@@ -49,20 +60,36 @@ export function authRoutes({ prisma, appOrigin }: AppDeps): Router {
     const user = await authenticate(prisma, input);
     if (!user) throw new HttpError(401, 'INVALID_CREDENTIALS', 'Неправильний email або пароль');
     loginLimit.reset(limitKey);
-    const token = await prisma.$transaction((tx) => replaceSession(tx, req, user));
-    setSessionCookie(res, token, appOrigin);
+    const refresh = await prisma.$transaction((tx) => replaceLogin(tx, req, user.id));
+    await signIn(res, user.id, refresh);
     res.json({ user });
   });
 
-  router.post('/logout', async (req, res) => {
-    const token = readSessionToken(req);
-    if (token) await deleteSession(prisma, token);
-    clearSessionCookie(res, appOrigin);
+  router.post('/refresh', async (req, res) => {
+    const token = readRefreshToken(req);
+    const rotation = token ? await rotateRefreshToken(prisma, token) : null;
+    if (rotation?.status === 'conflict') {
+      throw new HttpError(409, 'ALREADY_REFRESHED', 'Вхід щойно оновлено');
+    }
+    if (rotation?.status !== 'rotated') {
+      clearAuthCookies(res, appOrigin);
+      throw unauthenticated();
+    }
+    await signIn(res, rotation.userId, rotation.refresh);
     res.status(204).end();
   });
 
-  router.get('/me', requireUser(prisma), (_req, res) => {
-    res.json({ user: currentUser(res) });
+  router.post('/logout', async (req, res) => {
+    const token = readRefreshToken(req);
+    if (token) await prisma.$transaction((tx) => revokeRefreshFamily(tx, token));
+    clearAuthCookies(res, appOrigin);
+    res.status(204).end();
+  });
+
+  router.get('/me', requireUser({ jwtSecret }), async (_req, res) => {
+    const user = await findUser(prisma, currentUser(res).id);
+    if (!user) throw unauthenticated();
+    res.json({ user });
   });
 
   return router;

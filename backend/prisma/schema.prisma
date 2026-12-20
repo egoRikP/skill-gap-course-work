@@ -241,30 +241,36 @@ enum UserRole {
 }
 
 model User {
-  id           Int           @id @default(autoincrement())
+  id            Int            @id @default(autoincrement())
   /// Нормалізований: без пробілів по краях, малими літерами
-  email        String        @unique
+  email         String         @unique
   /// Argon2id у форматі PHC
-  passwordHash String        @map("password_hash")
-  role         UserRole      @default(USER)
-  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
-  sessions     Session[]
-  roadmaps     Roadmap[]
-  attempts     TestAttempt[]
+  passwordHash  String         @map("password_hash")
+  role          UserRole       @default(USER)
+  createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  refreshTokens RefreshToken[]
+  roadmaps      Roadmap[]
+  attempts      TestAttempt[]
 
   @@map("users")
 }
 
-model Session {
+model RefreshToken {
   /// SHA-256 токена з cookie; сам токен у БД не зберігається
-  tokenHash String   @id @map("token_hash")
-  userId    Int      @map("user_id")
-  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @id @map("token_hash")
+  userId    Int       @map("user_id")
+  /// Один вхід: перший токен і всі його заміни
+  familyId  String    @map("family_id") @db.Uuid
+  /// Однаковий для всієї родини: 30 днів від входу
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  /// Коли токен замінено новим; null — токен чинний
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+  @@index([familyId])
   @@index([expiresAt])
-  @@map("sessions")
+  @@map("refresh_tokens")
 }
 
 /// Кар'єрна ціль користувача та її план. Поточна — єдина з archivedAt = null:

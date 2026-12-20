@@ -18,14 +18,14 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const publishSchema = z.object({ profession: z.string().min(1), level: z.enum(Level) });
 
 /** Права перевіряємо до читання тіла, тому файл від стороннього не обробляється. */
-export function adminRoutes({ prisma }: AppDeps): Router {
+export function adminRoutes({ prisma, jwtSecret }: AppDeps): Router {
   const router = Router();
 
   router.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store');
     next();
   });
-  router.use(requireAdmin(prisma));
+  router.use(requireAdmin({ prisma, jwtSecret }));
 
   const readFile = express.text({ type: 'application/json', limit: MAX_FILE_SIZE });
   const profiles = async () => ({

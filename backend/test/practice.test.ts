@@ -2,16 +2,16 @@ import { readFileSync } from 'node:fs';
 import request from 'supertest';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
-import { createSession } from '../src/auth/sessions.js';
 import { createUser } from '../src/auth/users.js';
 import { selectGoal } from '../src/career/goals.js';
 import { prisma } from '../src/db.js';
 import { importContent } from '../src/import/import-content.js';
 import type { PracticeQuestion } from '../src/learning/practice.js';
 import { generateRoadmap } from '../src/roadmap/roadmaps.js';
+import { accessCookie, jwtSecret } from './access.js';
 
 const appOrigin = 'http://localhost:5173';
-const app = createApp({ prisma, appOrigin });
+const app = createApp({ prisma, appOrigin, jwtSecret });
 const content = JSON.parse(
   readFileSync(new URL('./fixtures/content.json', import.meta.url), 'utf8'),
 );
@@ -35,7 +35,7 @@ let cookie: string;
 
 async function signIn(email: string) {
   const user = await createUser(prisma, { email, password: 'correct horse' }, 'USER');
-  return { id: user!.id, cookie: `sid=${await createSession(prisma, user!.id)}` };
+  return { id: user!.id, cookie: await accessCookie(user!.id) };
 }
 const url = (topic: string) => `/api/career/roadmap/topics/${topic}/practice`;
 const get = (topic = 'html-basics', sid = cookie) =>
@@ -78,8 +78,8 @@ afterAll(() => prisma.$disconnect());
 
 describe('практичний тест', () => {
   it('доступний лише після входу', async () => {
-    expect((await get('html-basics', 'sid=x')).status).toBe(401);
-    expect((await check([], 'html-basics', 'sid=x')).status).toBe(401);
+    expect((await get('html-basics', 'access_token=x')).status).toBe(401);
+    expect((await check([], 'html-basics', 'access_token=x')).status).toBe(401);
   });
 
   it('віддає лише активні практичні питання без ключів і пояснень', async () => {

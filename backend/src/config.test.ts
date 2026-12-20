@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { parseAppOrigin, parsePort, requireEnv } from './config.js';
+import { parseAppOrigin, parseJwtSecret, parsePort, requireEnv } from './config.js';
 
 describe('parsePort', () => {
   it('використовує 3000, якщо PORT не задано', () => {
@@ -45,4 +45,17 @@ describe('parseAppOrigin', () => {
       expect(() => parseAppOrigin(value)).toThrow('APP_ORIGIN');
     },
   );
+});
+
+describe('parseJwtSecret', () => {
+  it('приймає заданий ключ, а без нього створює новий для кожного запуску', () => {
+    expect(parseJwtSecret(` ${'k'.repeat(32)} `)).toBe('k'.repeat(32));
+    const generated = parseJwtSecret('');
+    expect(generated.length).toBeGreaterThanOrEqual(32);
+    expect(parseJwtSecret(undefined)).not.toBe(generated);
+  });
+
+  it('відхиляє короткий ключ і не показує його в повідомленні', () => {
+    expect(() => parseJwtSecret('short-key')).toThrow(/^JWT_SECRET має містити щонайменше 32/);
+  });
 });

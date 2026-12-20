@@ -16,7 +16,11 @@ async function submitForm(email: string, password: string, button: string) {
   await userEvent.click(main.getByRole('button', { name: button }));
 }
 
-const postCalls = () => fetchMock.mock.calls.filter(([, init]) => init?.method === 'POST');
+/** POST-запити, крім фонового оновлення входу. */
+const postCalls = () =>
+  fetchMock.mock.calls.filter(
+    ([path, init]) => init?.method === 'POST' && path !== '/api/auth/refresh',
+  );
 
 describe('маршрути й сесія', () => {
   it('гість бачить головну з посиланнями на вхід і реєстрацію', async () => {

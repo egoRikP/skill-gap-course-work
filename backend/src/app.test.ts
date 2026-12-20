@@ -5,7 +5,7 @@ import type { PrismaClient } from './generated/prisma/client.js';
 
 const appOrigin = 'http://localhost:5173';
 // Ці запити мають завершитися до звернення до БД.
-const app = createApp({ prisma: {} as PrismaClient, appOrigin });
+const app = createApp({ prisma: {} as PrismaClient, appOrigin, jwtSecret: 'x'.repeat(32) });
 
 describe('API', () => {
   it('GET /api/health повертає стан ok', async () => {

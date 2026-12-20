@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import request from 'supertest';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
-import { createSession } from '../src/auth/sessions.js';
 import { createUser } from '../src/auth/users.js';
 import { selectGoal, type CareerGoal } from '../src/career/goals.js';
 import { prisma } from '../src/db.js';
@@ -10,9 +9,10 @@ import type { AttemptItem, AttemptView } from '../src/diagnostics/attempts.js';
 import { loadConfirmedLevels } from '../src/diagnostics/confirmed-levels.js';
 import { importContent } from '../src/import/import-content.js';
 import type { RoadmapView } from '../src/roadmap/roadmaps.js';
+import { accessCookie, jwtSecret } from './access.js';
 
 const appOrigin = 'http://localhost:5173';
-const app = createApp({ prisma, appOrigin });
+const app = createApp({ prisma, appOrigin, jwtSecret });
 const content = JSON.parse(
   readFileSync(new URL('./fixtures/content.json', import.meta.url), 'utf8'),
 );
@@ -43,7 +43,7 @@ let cookie: string;
 
 async function signIn(email: string) {
   const user = await createUser(prisma, { email, password: 'correct horse' }, 'USER');
-  return { id: user!.id, cookie: `sid=${await createSession(prisma, user!.id)}` };
+  return { id: user!.id, cookie: await accessCookie(user!.id) };
 }
 const post = (path: string, body: object = {}, sid = cookie) =>
   request(app)
@@ -100,7 +100,7 @@ afterAll(() => prisma.$disconnect());
 describe('діагностична спроба', () => {
   it('доступна лише після входу', async () => {
     expect((await request(app).get('/api/diagnostics/attempts/active')).status).toBe(401);
-    expect((await post('', { topic: 'html-basics' }, 'sid=x')).status).toBe(401);
+    expect((await post('', { topic: 'html-basics' }, 'access_token=x')).status).toBe(401);
   });
 
   it('показує вимогу лише поточної цілі', async () => {

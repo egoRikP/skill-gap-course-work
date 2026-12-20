@@ -17,14 +17,14 @@ const startSchema = z.strictObject({ topic: z.string().min(1) });
 /** Порожній selected — «Не знаю». */
 const answerSchema = z.strictObject({ questionId: id, selected: z.array(z.string()) });
 
-export function diagnosticRoutes({ prisma }: AppDeps): Router {
+export function diagnosticRoutes({ prisma, jwtSecret }: AppDeps): Router {
   const router = Router();
 
   router.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store');
     next();
   });
-  router.use(requireUser(prisma));
+  router.use(requireUser({ jwtSecret }));
 
   router.get('/attempts/active', async (_req, res) => {
     res.json({ attempt: await findActiveAttempt(prisma, currentUser(res).id) });

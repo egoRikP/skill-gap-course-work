@@ -7,6 +7,7 @@ import { prisma } from '../src/db.js';
 import type { AttemptView } from '../src/diagnostics/attempts.js';
 import type { ContentPackage, VacanciesPackage } from '../src/import/schemas.js';
 import type { RoadmapView } from '../src/roadmap/roadmaps.js';
+import { jwtSecret } from './access.js';
 
 /**
  * KAN-39: увесь шлях користувача на справжніх даних і лише через API.
@@ -14,7 +15,7 @@ import type { RoadmapView } from '../src/roadmap/roadmaps.js';
  * Очікувані числа рахуємо тут за формулами ALG-01 і ALG-03, а не кодом застосунку.
  */
 const appOrigin = 'http://localhost:5173';
-const app = createApp({ prisma, appOrigin });
+const app = createApp({ prisma, appOrigin, jwtSecret });
 const readData = (name: string) =>
   readFileSync(new URL(`../../data/${name}`, import.meta.url), 'utf8');
 const contentFile = readData('content.json');

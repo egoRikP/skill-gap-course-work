@@ -27,6 +27,7 @@ export function setupApi() {
   beforeEach(() => {
     for (const path of Object.keys(replies)) delete replies[path];
     replies['/api/auth/me'] = GUEST;
+    replies['/api/auth/refresh'] = GUEST;
     fetchMock.mockReset().mockImplementation((input, init) => {
       const path = String(input);
       const reply = replies[`${init?.method ?? 'GET'} ${path}`] ?? replies[path] ?? { status: 404, body: {} };

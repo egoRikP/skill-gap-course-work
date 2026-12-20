@@ -2,14 +2,14 @@ import { readFileSync } from 'node:fs';
 import request from 'supertest';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
-import { createSession } from '../src/auth/sessions.js';
 import { createUser } from '../src/auth/users.js';
 import { selectGoal } from '../src/career/goals.js';
 import { prisma } from '../src/db.js';
 import type { ContentPackage } from '../src/import/schemas.js';
+import { accessCookie, jwtSecret } from './access.js';
 
 const appOrigin = 'http://localhost:5173';
-const app = createApp({ prisma, appOrigin });
+const app = createApp({ prisma, appOrigin, jwtSecret });
 const pilotFile = readFileSync(new URL('../../data/content.pilot.json', import.meta.url), 'utf8');
 const pilot = () => JSON.parse(pilotFile) as ContentPackage;
 const target = { profession: 'frontend-pilot', level: 'TRAINEE' } as const;
@@ -19,7 +19,7 @@ let user: { id: number; cookie: string };
 
 async function signIn(email: string, role: 'USER' | 'ADMIN') {
   const { id } = (await createUser(prisma, { email, password: 'correct horse' }, role))!;
-  return { id, cookie: `sid=${await createSession(prisma, id)}` };
+  return { id, cookie: await accessCookie(id) };
 }
 const post = (path: string, cookie = admin) =>
   request(app).post(`/api/admin/${path}`).set('Cookie', cookie).set('Origin', appOrigin);
