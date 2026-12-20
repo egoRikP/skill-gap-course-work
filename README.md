@@ -123,6 +123,7 @@ Remove-Item Env:DATABASE_URL
 
 ```powershell
 npm run profile:publish --prefix backend -- frontend TRAINEE
+npm run profile:publish --prefix backend -- frontend JUNIOR
 ```
 
 Команда перевіряє замкненість і ациклічність тем, базові теми та мінімум питань і матеріалів. Якщо чогось бракує, вона виводить усі причини, а профіль лишається Draft. Під час публікації фіксуються ваги D, E, W, кількість вакансій N, джерела й період вибірки: спершу імпортуйте вакансії. Опублікований профіль змінити не можна.
