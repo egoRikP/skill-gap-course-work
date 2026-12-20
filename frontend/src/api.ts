@@ -33,6 +33,14 @@ interface ErrorBody {
   error?: { code?: string; message?: string; issues?: ApiIssue[] };
 }
 
+const sessionEndListeners = new Set<() => void>();
+
+/** Повідомляє, коли сервер відповів, що сесії вже немає. Повертає функцію відписки. */
+export function onSessionEnd(listener: () => void): () => void {
+  sessionEndListeners.add(listener);
+  return () => void sessionEndListeners.delete(listener);
+}
+
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
@@ -47,6 +55,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok || body === null) {
     const error = (body as ErrorBody | null)?.error;
+    if (error?.code === 'UNAUTHENTICATED') sessionEndListeners.forEach((notify) => notify());
     throw new ApiError(
       error?.message ?? 'Сервер тимчасово недоступний. Спробуйте пізніше.',
       response.status,

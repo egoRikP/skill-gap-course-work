@@ -1,5 +1,5 @@
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
-import { fetchCurrentUser, type User } from '../api';
+import { fetchCurrentUser, onSessionEnd, type User } from '../api';
 
 export type Session =
   | { status: 'loading' }
@@ -35,6 +35,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
     return () => controller.abort();
   }, [attempt]);
+
+  // Сесія могла завершитися деінде: в іншій вкладці або за терміном дії.
+  useEffect(() => onSessionEnd(() => setSession({ status: 'guest' })), []);
 
   return (
     <AuthContext

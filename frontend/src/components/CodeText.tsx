@@ -23,7 +23,7 @@ export function InlineCode({ text }: { text: string }) {
     <span className="whitespace-pre-line">
       {text.split(/`([^`]+)`/).map((part, index) =>
         index % 2 === 1 ? (
-          <code key={index} className="rounded bg-track px-1 py-0.5 text-[0.93em] break-words">
+          <code key={index} className="rounded bg-track px-1 py-0.5 text-[0.93em] wrap-anywhere">
             {part}
           </code>
         ) : (

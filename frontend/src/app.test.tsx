@@ -1,7 +1,7 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { errorReply, open, setupApi, type Reply } from './testing';
+import { errorReply, GUEST, open, setupApi, type Reply } from './testing';
 
 const USER = { id: 1, email: 'user@example.com', role: 'USER' };
 const PASSWORD = 'test-password-1';
@@ -58,6 +58,21 @@ describe('маршрути й сесія', () => {
     expect(await screen.findByText(USER.email)).toBeDefined();
   });
 
+  it('якщо сесія завершилася деінде, веде на вхід і повертає назад', async () => {
+    replies['/api/auth/me'] = { status: 200, body: { user: USER } };
+    replies['/api/career/skill-gap'] = GUEST;
+    replies['/api/auth/login'] = { status: 200, body: { user: USER } };
+    const router = open('/profile');
+    await screen.findByText(USER.email);
+    await router.navigate('/goal/skill-gap');
+    expect(await screen.findByRole('heading', { name: 'Вхід' })).toBeDefined();
+    expect(router.state.location.pathname).toBe('/login');
+
+    replies['/api/career/skill-gap'] = { status: 200, body: { skillGap: null } };
+    await submitForm(USER.email, PASSWORD, 'Увійти');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/goal/skill-gap'));
+  });
+
   it('користувача не пускає на сторінку входу', async () => {
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
     const router = open('/login');
@@ -103,7 +118,9 @@ describe('форми', () => {
     open('/register');
     await submitForm(` ${USER.email} `, PASSWORD, 'Зареєструватися');
     expect(await screen.findByRole('heading', { name: 'Профіль' })).toBeDefined();
-    expect(postCalls()[0]![1]!.body).toBe(JSON.stringify({ email: USER.email, password: PASSWORD }));
+    expect(postCalls()[0]![1]!.body).toBe(
+      JSON.stringify({ email: USER.email, password: PASSWORD }),
+    );
   });
 
   it('не надсилає некоректні дані й переводить фокус на перше поле з помилкою', async () => {
@@ -138,7 +155,11 @@ describe('форми', () => {
   });
 
   it.each<[string, Reply, string]>([
-    ['неправильний пароль', errorReply(401, 'INVALID_CREDENTIALS', 'Неправильний email або пароль'), 'Неправильний email або пароль'],
+    [
+      'неправильний пароль',
+      errorReply(401, 'INVALID_CREDENTIALS', 'Неправильний email або пароль'),
+      'Неправильний email або пароль',
+    ],
     ['відповідь проксі без JSON', { status: 500 }, 'Сервер тимчасово недоступний'],
     ['відсутність з’єднання', 'offline', 'Не вдалося з’єднатися'],
   ])('показує загальну помилку входу: %s', async (_name, reply, message) => {

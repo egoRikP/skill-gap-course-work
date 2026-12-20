@@ -1,5 +1,6 @@
-import { Router, type Request, type Response } from 'express';
+import { Router, type Request } from 'express';
 import type { AppDeps } from '../app.js';
+import type { Prisma } from '../generated/prisma/client.js';
 import { HttpError, parseInput } from '../http.js';
 import { clearSessionCookie, readSessionToken, setSessionCookie } from './cookie.js';
 import { currentUser, requireUser } from './middleware.js';
@@ -15,23 +16,29 @@ export function authRoutes({ prisma, appOrigin }: AppDeps): Router {
   });
 
   /** Новий вхід завжди отримує новий токен, а попередня сесія браузера завершується. */
-  async function startSession(req: Request, res: Response, user: AuthUser) {
+  async function replaceSession(tx: Prisma.TransactionClient, req: Request, user: AuthUser) {
     const previous = readSessionToken(req);
-    if (previous) await deleteSession(prisma, previous);
-    setSessionCookie(res, await createSession(prisma, user.id), appOrigin);
+    if (previous) await deleteSession(tx, previous);
+    return createSession(tx, user.id);
   }
 
   router.post('/register', async (req, res) => {
-    const user = await createUser(prisma, parseInput(registerSchema, req.body), 'USER');
-    if (!user) throw new HttpError(409, 'EMAIL_TAKEN', 'Цей email уже зареєстровано');
-    await startSession(req, res, user);
+    const input = parseInput(registerSchema, req.body);
+    // Без сесії не лишаємо й акаунта, щоб невдалу реєстрацію можна було повторити.
+    const { user, token } = await prisma.$transaction(async (tx) => {
+      const user = await createUser(tx, input, 'USER');
+      if (!user) throw new HttpError(409, 'EMAIL_TAKEN', 'Цей email уже зареєстровано');
+      return { user, token: await replaceSession(tx, req, user) };
+    });
+    setSessionCookie(res, token, appOrigin);
     res.status(201).json({ user });
   });
 
   router.post('/login', async (req, res) => {
     const user = await authenticate(prisma, parseInput(loginSchema, req.body));
     if (!user) throw new HttpError(401, 'INVALID_CREDENTIALS', 'Неправильний email або пароль');
-    await startSession(req, res, user);
+    const token = await prisma.$transaction((tx) => replaceSession(tx, req, user));
+    setSessionCookie(res, token, appOrigin);
     res.json({ user });
   });
 

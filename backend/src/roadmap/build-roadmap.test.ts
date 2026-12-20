@@ -125,6 +125,34 @@ describe('buildRoadmap: помилки', () => {
   });
 });
 
+describe('buildRoadmap: рівність пріоритетів', () => {
+  const plan = (weights: number[], levels: (number | null)[]) =>
+    order(
+      assessSkillGap(
+        weights.map((skillWeight, i) => ({
+          ...topic(i + 1, levels[i]!, 0),
+          skillId: i + 1,
+          skillWeight,
+        })),
+      ).topics,
+    );
+
+  // 0.8 · 3 / 3 = 0.8000000000000002, 0.7 · 3 / 3 = 0.6999999999999998.
+  it.each([0.1, 0.7, 0.8])('похибка обчислень не змінює порядок для ваги %d', (weight) => {
+    expect(plan([weight, weight], [0, null])).toEqual([2, 1]);
+  });
+
+  it('за однакового типу вирішує ID', () => {
+    // 0.4 · 2 / 3 і 0.8 · 1 / 3 рівні математично.
+    expect(plan([0.4, 0.8], [1, 2])).toEqual([1, 2]);
+    expect(plan([0.8, 0.4], [2, 1])).toEqual([1, 2]);
+  });
+
+  it('справді різні близькі ваги лишаються різними', () => {
+    expect(plan([0.8, 0.800001], [null, 0])).toEqual([2, 1]);
+  });
+});
+
 describe('buildRoadmap: інваріанти на 300 графах', () => {
   /** Відтворюваний генератор (LCG), щоб невдалий випадок можна було повторити. */
   const createRandom = (seed: number) => () => {

@@ -44,10 +44,11 @@ export const handleError: ErrorRequestHandler = (error, _req, res, next) => {
     res.status(status).json({ error: { code, message, issues } });
     return;
   }
-  // Помилки розбору тіла запиту від express.json(): некоректний JSON, завеликий розмір.
-  if (error.expose === true && error.status >= 400 && error.status < 500) {
+  // Помилки розбору запиту: некоректний JSON, завеликий розмір, зіпсоване кодування адреси.
+  const isBadBody = error.expose === true && error.status >= 400 && error.status < 500;
+  if (isBadBody || error instanceof URIError) {
     res
-      .status(error.status)
+      .status(isBadBody ? error.status : 400)
       .json({ error: { code: 'BAD_REQUEST', message: 'Не вдалося прочитати запит' } });
     return;
   }

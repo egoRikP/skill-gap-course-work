@@ -33,7 +33,7 @@ export async function lockUser(tx: Prisma.TransactionClient, userId: number): Pr
 
 /** Повертає null, якщо email уже зайнято. */
 export async function createUser(
-  prisma: PrismaClient,
+  prisma: Prisma.TransactionClient,
   { email, password }: Credentials,
   role: UserRole,
 ): Promise<AuthUser | null> {

@@ -36,11 +36,17 @@ export interface RoadmapView {
 
 const isCurrent = (userId: number) => ({ userId, archivedAt: null });
 
-/** Поточна Roadmap користувача; null, якщо ціль не обрано. */
-export async function findRoadmap(
-  prisma: PrismaClient | Tx,
-  userId: number,
-): Promise<RoadmapView | null> {
+/**
+ * Поточна Roadmap користувача; null, якщо ціль не обрано. Усі читання бачать один стан БД,
+ * навіть якщо ціль або план саме змінюються.
+ */
+export function findRoadmap(prisma: PrismaClient, userId: number): Promise<RoadmapView | null> {
+  return prisma.$transaction((tx) => readRoadmap(tx, userId), {
+    isolationLevel: 'RepeatableRead',
+  });
+}
+
+async function readRoadmap(prisma: Tx, userId: number): Promise<RoadmapView | null> {
   const goal = await findCurrentGoal(prisma, userId);
   const roadmap = await prisma.roadmap.findFirst({
     where: isCurrent(userId),
@@ -126,7 +132,7 @@ export function generateRoadmap(prisma: PrismaClient, userId: number): Promise<R
       data: { generatedAt: new Date() },
     });
     await rebuildRoadmap(tx, userId);
-    return (await findRoadmap(tx, userId))!;
+    return (await readRoadmap(tx, userId))!;
   });
 }
 
