@@ -5,10 +5,10 @@ import { Button, ButtonLink } from '../components/Button';
 import { WRAP } from '../components/Layout';
 import { ExternalLink } from '../components/ExternalLink';
 import { LevelScale } from '../components/LevelScale';
-import { ErrorNotice } from '../components/Notice';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { LoadError, LoadingState, StateBox } from '../components/StateBox';
+import { AttemptError } from '../diagnostics/AttemptError';
 import { useAttemptAction } from '../diagnostics/useAttemptAction';
 import { useApi } from '../useApi';
 
@@ -49,7 +49,8 @@ function Loader({ topicKey }: { topicKey: string }) {
 function Topic({ topic }: { topic: LearningTopic }) {
   const navigate = useNavigate();
   const openDiagnostics = () => void navigate('/goal/diagnostics');
-  const { run, isPending, error } = useAttemptAction(openDiagnostics);
+  const action = useAttemptAction(openDiagnostics);
+  const { run, isPending } = action;
   const articles = topic.materials.filter(({ body }) => body !== null);
   const links = topic.materials.filter(({ body }) => body === null);
 
@@ -84,7 +85,7 @@ function Topic({ topic }: { topic: LearningTopic }) {
             </ButtonLink>
           </div>
         </Panel>
-        {error && <ErrorNotice>{error}</ErrorNotice>}
+        <AttemptError action={action} />
 
         {topic.materials.length === 0 && (
           <Panel>

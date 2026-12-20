@@ -34,6 +34,12 @@ export function QuestionPanel({
   onStale,
 }: QuestionPanelProps) {
   const [confirming, setConfirming] = useState<keyof typeof CONFIRMATIONS | null>(null);
+  // Після скасування фокус повертаємо на кнопку, з якої почали.
+  const [lastAsked, setLastAsked] = useState<keyof typeof CONFIRMATIONS | null>(null);
+  const ask = (action: keyof typeof CONFIRMATIONS) => {
+    setLastAsked(action);
+    setConfirming(action);
+  };
   const { run, isPending, error } = useAttemptAction(onStale);
 
   return (
@@ -49,7 +55,7 @@ export function QuestionPanel({
       <QuestionForm
         question={question}
         isPending={isPending}
-        error={error}
+        error={error?.message ?? null}
         onAnswer={(selected) =>
           void run(`/${attempt.id}/answers`, { questionId: question.id, selected }, onChange)
         }
@@ -84,10 +90,20 @@ export function QuestionPanel({
           </div>
         ) : (
           <div className="-mx-4 flex flex-wrap">
-            <Button variant="quiet" disabled={isPending} onClick={() => setConfirming('abort')}>
+            <Button
+              variant="quiet"
+              autoFocus={lastAsked === 'abort'}
+              disabled={isPending}
+              onClick={() => ask('abort')}
+            >
               Перервати
             </Button>
-            <Button variant="quiet" disabled={isPending} onClick={() => setConfirming('restart')}>
+            <Button
+              variant="quiet"
+              autoFocus={lastAsked === 'restart'}
+              disabled={isPending}
+              onClick={() => ask('restart')}
+            >
               Почати заново
             </Button>
           </div>

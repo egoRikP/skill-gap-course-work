@@ -2,8 +2,8 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import type { InitialTopic } from '../career/types';
 import { Button, ButtonLink } from '../components/Button';
 import { LevelScale } from '../components/LevelScale';
-import { ErrorNotice } from '../components/Notice';
 import { Panel } from '../components/Panel';
+import { AttemptError } from './AttemptError';
 import type { Attempt } from './types';
 import { useAttemptAction } from './useAttemptAction';
 
@@ -16,7 +16,8 @@ interface TopicListProps {
 }
 
 export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListProps) {
-  const { run, isPending, error } = useAttemptAction(onStale);
+  const action = useAttemptAction(onStale);
+  const { run, isPending, error } = action;
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (focusOnMount) heading.current?.focus();
@@ -24,6 +25,8 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
 
   const unknown = topics.filter(({ confirmedLevel }) => confirmedLevel === null);
   const assessed = topics.filter(({ confirmedLevel }) => confirmedLevel !== null);
+  const errorFor = (topic: InitialTopic) =>
+    error?.topic === topic.key && <AttemptError action={action} className="sm:col-span-full" />;
   const start = (topic: InitialTopic) => void run('', { topic: topic.key }, onStart);
 
   return (
@@ -55,11 +58,10 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
           </div>
         )}
       </Panel>
-      {error && <ErrorNotice>{error}</ErrorNotice>}
       {unknown.length > 0 && (
         <TopicGroup title="Ще не оцінені">
           {unknown.map((topic, index) => (
-            <TopicRow key={topic.key} topic={topic}>
+            <TopicRow key={topic.key} topic={topic} notice={errorFor(topic)}>
               <Button
                 variant={index === 0 ? 'primary' : 'secondary'}
                 aria-label={`Почати: ${topic.name}`}
@@ -75,7 +77,7 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
       {assessed.length > 0 && (
         <TopicGroup title="Оцінені">
           {assessed.map((topic) => (
-            <TopicRow key={topic.key} topic={topic}>
+            <TopicRow key={topic.key} topic={topic} notice={errorFor(topic)}>
               <Button
                 variant="secondary"
                 aria-label={`Перевірити знову: ${topic.name}`}
@@ -101,7 +103,13 @@ function TopicGroup({ title, children }: { title: string; children: ReactNode })
   );
 }
 
-function TopicRow({ topic, children }: { topic: InitialTopic; children: ReactNode }) {
+interface TopicRowProps {
+  topic: InitialTopic;
+  notice: ReactNode;
+  children: ReactNode;
+}
+
+function TopicRow({ topic, notice, children }: TopicRowProps) {
   return (
     <li className="grid gap-3 px-5 py-4 sm:grid-cols-[1fr_180px_160px] sm:items-center sm:gap-5 sm:px-6">
       <div className="min-w-0">
@@ -113,6 +121,7 @@ function TopicRow({ topic, children }: { topic: InitialTopic; children: ReactNod
       </div>
       <LevelScale current={topic.confirmedLevel} required={topic.requiredLevel} />
       <div className="grid">{children}</div>
+      {notice}
     </li>
   );
 }

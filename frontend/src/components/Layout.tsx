@@ -75,16 +75,20 @@ function AccountActions({ onLogout, isPending }: { onLogout: () => void; isPendi
 function Header() {
   const { logout, isPending, hasFailed } = useLogout();
   const location = useLocation();
-  // Меню належить сторінці, на якій його відкрили, тому після переходу закривається саме.
-  const [openedAt, setOpenedAt] = useState<string | null>(null);
-  const isOpen = openedAt === location.key;
+  const [isOpen, setIsOpen] = useState(false);
+  // Кожен перехід, зокрема «Назад», закриває меню.
+  const [shownAt, setShownAt] = useState(location.key);
+  if (shownAt !== location.key) {
+    setShownAt(location.key);
+    setIsOpen(false);
+  }
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
-      setOpenedAt(null);
+      setIsOpen(false);
       menuButton.current?.focus();
     };
     document.addEventListener('keydown', onKeyDown);
@@ -107,7 +111,7 @@ function Header() {
           aria-label={isOpen ? 'Закрити меню' : 'Відкрити меню'}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
-          onClick={() => setOpenedAt(isOpen ? null : location.key)}
+          onClick={() => setIsOpen(!isOpen)}
           className="grid size-11 place-items-center rounded-control border border-line md:hidden"
         >
           <Icon name={isOpen ? 'close' : 'menu'} />

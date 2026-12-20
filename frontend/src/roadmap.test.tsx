@@ -96,10 +96,20 @@ describe('сторінка Roadmap', () => {
     expect(screen.queryByRole('link', { name: 'Вивчати: Форми' })).toBeNull();
   });
 
-  it('за наявності активної спроби відкриває її', async () => {
-    replies['POST /api/diagnostics/attempts'] = errorReply(409, 'ACTIVE_ATTEMPT_EXISTS', 'Є');
+  it('попереджає про незавершену діагностику іншої теми й дає обрати', async () => {
+    const message = 'Спершу завершіть або перервіть діагностику теми «Основи CSS»';
+    replies['POST /api/diagnostics/attempts'] = errorReply(409, 'ACTIVE_ATTEMPT_EXISTS', message);
     const router = open('/goal/roadmap');
-    await userEvent.click(await screen.findByRole('button', { name: /Почати діагностику/ }));
+    const start = await screen.findByRole('button', { name: /Почати діагностику/ });
+    await userEvent.click(start);
+    expect((await screen.findByRole('alert')).textContent).toContain('Основи CSS');
+    expect(router.state.location.pathname).toBe('/goal/roadmap');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Залишитися тут' }));
+    expect(screen.queryByRole('alert')).toBeNull();
+
+    await userEvent.click(start);
+    await userEvent.click(await screen.findByRole('button', { name: 'Відкрити незавершену' }));
     expect(router.state.location.pathname).toBe('/goal/diagnostics');
   });
 
@@ -119,6 +129,7 @@ describe('сторінка Roadmap', () => {
     expect(screen.queryByRole('button', { name: 'Друк' })).toBeNull();
     await userEvent.click(generate);
     expect(await screen.findByRole('heading', { name: /Наступні кроки/ })).toBeDefined();
+    expect(document.activeElement).toBe(screen.getByRole('region', { name: 'План' }));
   });
 
   it('показує помилку формування і дає повторити', async () => {

@@ -103,12 +103,19 @@ describe('діагностична спроба', () => {
     expect((await post('', { topic: 'html-basics' }, 'sid=x')).status).toBe(401);
   });
 
+  it('показує вимогу лише поточної цілі', async () => {
+    expect((await start()).requiredLevel).toBe(4);
+    await prisma.roadmap.updateMany({ data: { archivedAt: new Date() } });
+    expect((await getActive()).body.attempt.requiredLevel).toBeNull();
+  });
+
   it('починається зі складності 2 і не передає клієнту ключів', async () => {
     const response = await post('', { topic: 'html-basics' });
     expect(response.headers['cache-control']).toBe('no-store');
     expect(response.body.attempt).toEqual({
       id: expect.any(Number),
       topic: { key: 'html-basics', name: 'Основи HTML' },
+      requiredLevel: 4,
       status: 'ACTIVE',
       answeredCount: 0,
       question: {
@@ -129,6 +136,7 @@ describe('діагностична спроба', () => {
       'id',
       'level',
       'question',
+      'requiredLevel',
       'status',
       'topic',
     ]);

@@ -151,8 +151,12 @@ describe('профілі', () => {
     open('/admin');
     await userEvent.click(await screen.findByRole('button', { name: /^Опублікувати: Frontend/ }));
     expect(screen.getByText(/зафіксовано назавжди/).textContent).not.toMatch('менше 30');
+    await userEvent.click(screen.getByRole('button', { name: 'Скасувати' }));
+    const publish = screen.getByRole('button', { name: /^Опублікувати: Frontend/ });
+    expect(document.activeElement).toBe(publish);
     expect(posts()).toHaveLength(0);
 
+    await userEvent.click(publish);
     await userEvent.click(screen.getByRole('button', { name: 'Так, опублікувати' }));
     expect(await screen.findByText('Published')).toBeDefined();
     expect(JSON.parse(String(posts()[0]?.[1]?.body))).toEqual({

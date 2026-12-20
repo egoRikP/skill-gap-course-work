@@ -39,6 +39,8 @@ export function setupApi() {
     });
     vi.stubGlobal('fetch', fetchMock);
     vi.stubGlobal('scrollTo', vi.fn());
+    // У jsdom цього методу немає.
+    Element.prototype.scrollIntoView = vi.fn();
   });
 
   afterEach(() => {

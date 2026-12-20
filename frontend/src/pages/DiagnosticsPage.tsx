@@ -99,7 +99,6 @@ function Diagnostics({ initialTopics, activeAttempt, onStale }: DiagnosticsProps
   return (
     <ResultPanel
       attempt={attempt}
-      topic={topics.find(({ key }) => key === attempt.topic.key)}
       next={topics.find(
         ({ key, confirmedLevel }) => confirmedLevel === null && key !== attempt.topic.key,
       )}

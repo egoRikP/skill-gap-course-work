@@ -2,15 +2,14 @@ import { useEffect, useRef } from 'react';
 import type { InitialTopic } from '../career/types';
 import { Button, ButtonLink } from '../components/Button';
 import { LevelScale } from '../components/LevelScale';
-import { ErrorNotice } from '../components/Notice';
 import { Panel } from '../components/Panel';
 import { formatCount } from '../format';
+import { AttemptError } from './AttemptError';
 import type { Attempt } from './types';
 import { useAttemptAction } from './useAttemptAction';
 
 interface ResultPanelProps {
   attempt: Attempt;
-  topic: InitialTopic | undefined;
   /** Наступна неоцінена тема. */
   next: InitialTopic | undefined;
   onStart: (attempt: Attempt) => void;
@@ -18,19 +17,20 @@ interface ResultPanelProps {
   onStale: () => void;
 }
 
-function describe(level: number | null, required: number | undefined): string {
+function describe(level: number | null, required: number | null): string {
   if (level === null) {
     return 'Для цієї теми забракло питань, тому рівень не визначено. Попередня оцінка, якщо вона була, не змінилася.';
   }
   if (level === 0) return 'Рівень 1 поки не підтверджено: з цієї теми варто почати з основ.';
-  if (required === undefined) return 'Рівень знань теми підтверджено.';
+  if (required === null) return 'Рівень знань теми підтверджено.';
   return level >= required
     ? 'Цього достатньо для вашої цілі.'
     : 'Для вашої цілі потрібен вищий рівень.';
 }
 
-export function ResultPanel({ attempt, topic, next, onStart, onClose, onStale }: ResultPanelProps) {
-  const { run, isPending, error } = useAttemptAction(onStale);
+export function ResultPanel({ attempt, next, onStart, onClose, onStale }: ResultPanelProps) {
+  const action = useAttemptAction(onStale);
+  const { run, isPending } = action;
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
 
@@ -48,14 +48,14 @@ export function ResultPanel({ attempt, topic, next, onStart, onClose, onStale }:
         </h2>
       </div>
       {attempt.level !== null && (
-        <LevelScale current={attempt.level} required={topic?.requiredLevel} />
+        <LevelScale current={attempt.level} required={attempt.requiredLevel ?? undefined} />
       )}
       <p className="text-muted">
-        {describe(attempt.level, topic?.requiredLevel)} Надано{' '}
+        {describe(attempt.level, attempt.requiredLevel)} Надано{' '}
         {formatCount(attempt.answeredCount, ['відповідь', 'відповіді', 'відповідей'])}.
         {attempt.level !== null && ' Якщо Roadmap уже сформовано, її оновлено за цим результатом.'}
       </p>
-      {error && <ErrorNotice>{error}</ErrorNotice>}
+      <AttemptError action={action} />
       <div className="flex flex-wrap gap-2.5">
         {next && (
           <Button disabled={isPending} onClick={() => void run('', { topic: next.key }, onStart)}>

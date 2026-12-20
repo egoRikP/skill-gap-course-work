@@ -31,6 +31,7 @@ const attempt = (questionId: number | null, changes: object = {}) =>
     attempt: {
       id: 7,
       topic: { key: 'topic-1', name: 'Тема 1' },
+      requiredLevel: 3,
       status: 'ACTIVE',
       answeredCount: 0,
       question: questionId && {
@@ -101,7 +102,22 @@ describe('перелік тем', () => {
     replies[ATTEMPTS] = errorReply(409, 'QUESTIONS_UNAVAILABLE', 'Для цієї теми бракує питань');
     open('/goal/diagnostics');
     await click('Почати: Тема 1');
-    expect((await screen.findByRole('alert')).textContent).toContain('бракує питань');
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('бракує питань');
+    // Помилка стоїть у рядку натиснутої теми й отримує фокус, тому її видно і на телефоні.
+    expect(alert.closest('li')!.textContent).toContain('Тема 1');
+    expect(document.activeElement?.contains(alert)).toBe(true);
+  });
+
+  it('не підміняє обрану тему незавершеною з іншої вкладки', async () => {
+    replies[ATTEMPTS] = errorReply(409, 'ACTIVE_ATTEMPT_EXISTS', 'Спершу завершіть тему «Тема 2»');
+    open('/goal/diagnostics');
+    await click('Почати: Тема 1');
+    expect((await screen.findByRole('alert')).textContent).toContain('«Тема 2»');
+
+    replies[ACTIVE] = attempt(5, { topic: { key: 'topic-2', name: 'Тема 2' } });
+    await click('Відкрити незавершену');
+    expect(await screen.findByText('Питання №5')).toBeDefined();
   });
 });
 
@@ -191,6 +207,7 @@ describe('спроба', () => {
     open('/goal/diagnostics');
     await click('Перервати');
     await click('Продовжити тему');
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Перервати' }));
     expect(posted()).toEqual([]);
     await click('Перервати');
     await click('Так, перервати');
@@ -213,6 +230,7 @@ describe('спроба', () => {
     replies[ACTIVE] = attempt(1, { topic: { key: 'extra', name: 'Додаткова' } });
     replies[`${ATTEMPTS}/7/answers`] = attempt(null, {
       topic: { key: 'extra', name: 'Додаткова' },
+      requiredLevel: 4,
       status: 'COMPLETED',
       level: 2,
       answeredCount: 4,
@@ -222,6 +240,8 @@ describe('спроба', () => {
     await click('Не знаю');
     await screen.findByRole('heading', { name: 'Підтверджений рівень: 2' });
     expect(screen.getByText(/її оновлено за цим результатом/)).toBeDefined();
+    expect(screen.getByText(/потрібен 4/)).toBeDefined();
+    expect(screen.getByText(/потрібен вищий рівень/)).toBeDefined();
     await userEvent.click(screen.getByRole('link', { name: 'До Roadmap' }));
     expect(router.state.location.pathname).toBe('/goal/roadmap');
   });

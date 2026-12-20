@@ -33,7 +33,8 @@ export function RequireUser() {
     case 'guest':
       return <Navigate to="/login" replace state={{ from: location } satisfies FromState} />;
     case 'user':
-      return <Outlet />;
+      // Новий користувач у цій самій вкладці не має бачити даних попереднього.
+      return <Outlet key={session.user.id} />;
   }
 }
 
@@ -57,6 +58,6 @@ export function GuestOnly() {
   const state = useLocation().state as FromState | null;
 
   if (session.status === 'loading') return <LoadingState />;
-  if (session.status === 'user') return <Navigate to={state?.from ?? '/profile'} replace />;
+  if (session.status === 'user') return <Navigate to={state?.from ?? '/goal'} replace />;
   return <Outlet />;
 }

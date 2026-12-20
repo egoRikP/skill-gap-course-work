@@ -7,11 +7,11 @@ import { Button, ButtonLink } from '../components/Button';
 import { CodeText } from '../components/CodeText';
 import { ExternalLink } from '../components/ExternalLink';
 import { WRAP } from '../components/Layout';
-import { ErrorNotice } from '../components/Notice';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { QuestionForm } from '../diagnostics/QuestionForm';
+import { AttemptError } from '../diagnostics/AttemptError';
 import { useAttemptAction } from '../diagnostics/useAttemptAction';
 import { formatShare } from '../format';
 import { useApi } from '../useApi';
@@ -150,7 +150,8 @@ function Result({
 }) {
   const navigate = useNavigate();
   const openDiagnostics = () => void navigate('/goal/diagnostics');
-  const { run, isPending, error } = useAttemptAction(openDiagnostics);
+  const action = useAttemptAction(openDiagnostics);
+  const { run, isPending } = action;
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
 
@@ -172,7 +173,7 @@ function Result({
         <p className="text-muted">
           Підтверджений рівень не змінився. Щоб оновити його й Roadmap, пройдіть діагностику.
         </p>
-        {error && <ErrorNotice>{error}</ErrorNotice>}
+        <AttemptError action={action} />
         <div className="flex flex-wrap gap-2.5">
           <Button
             disabled={isPending}
