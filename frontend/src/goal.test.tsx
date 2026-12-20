@@ -108,7 +108,7 @@ describe('сторінка цілі', () => {
     expect(screen.queryByText(/буде архівовано/)).toBeNull();
 
     await userEvent.selectOptions(screen.getByLabelText('Професійний рівень'), 'JUNIOR');
-    expect(screen.getByText(/буде архівовано/)).toBeDefined();
+    expect(screen.getByText(/буде архівовано.*Підтверджені рівні збережуться/)).toBeDefined();
 
     await userEvent.click(screen.getByRole('button', { name: 'Скасувати' }));
     expect(screen.getByRole('heading', { name: 'Frontend · Trainee' })).toBeDefined();

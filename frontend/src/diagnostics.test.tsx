@@ -44,6 +44,7 @@ const attempt = (questionId: number | null, changes: object = {}) =>
         ],
       },
       level: null,
+      previousLevel: null,
       ...changes,
     },
   });
@@ -145,6 +146,7 @@ describe('спроба', () => {
     const heading = await screen.findByRole('heading', { name: 'Підтверджений рівень: 2' });
     expect(document.activeElement).toBe(heading);
     expect(screen.getByText(/потрібен вищий рівень/)).toBeDefined();
+    expect(screen.queryByText(/Було/)).toBeNull();
     expect(screen.getByRole('button', { name: 'Далі: Тема 2' })).toBeDefined();
 
     await click('До переліку тем');
@@ -245,6 +247,27 @@ describe('спроба', () => {
     await userEvent.click(screen.getByRole('link', { name: 'До Roadmap' }));
     expect(router.state.location.pathname).toBe('/goal/roadmap');
   });
+
+  it.each([
+    [1, 3, 'Було 1 → стало 3', 'Вимогу вашої цілі виконано'],
+    [0, 2, 'Було 0 → стало 2', 'потрібен вищий рівень'],
+    [2, 2, 'Рівень не змінився: 2', 'потрібен вищий рівень'],
+  ])(
+    'після повторної діагностики з %i до %i порівнює рівні',
+    async (previousLevel, level, text, verdict) => {
+      replies[ACTIVE] = attempt(1);
+      replies[`${ATTEMPTS}/7/answers`] = attempt(null, {
+        status: 'COMPLETED',
+        answeredCount: 4,
+        level,
+        previousLevel,
+      });
+      open('/goal/diagnostics');
+      await click('Не знаю');
+      expect(await screen.findByText(text)).toBeDefined();
+      expect(screen.getByText(new RegExp(verdict))).toBeDefined();
+    },
+  );
 
   it('нестачу питань не показує як рівень 0', async () => {
     replies[ACTIVE] = attempt(1);

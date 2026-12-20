@@ -7,6 +7,8 @@ import { Icon } from './Icon';
 import { ErrorNotice } from './Notice';
 
 export const WRAP = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-7';
+/** Сторінки в одну колонку: особисті та адміністратора. */
+export const NARROW_WRAP = 'mx-auto w-full max-w-[824px] px-4 sm:px-6 lg:px-7';
 
 function Brand() {
   return (

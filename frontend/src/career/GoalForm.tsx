@@ -102,7 +102,8 @@ function ProfilePicker({
       </dl>
       {current && !isUnchanged && (
         <WarningNotice>
-          Поточний план буде архівовано, і для нової цілі почнеться новий.
+          Поточний план буде архівовано, і для нової цілі почнеться новий. Підтверджені рівні
+          збережуться.
         </WarningNotice>
       )}
       {error && <ErrorNotice>{error}</ErrorNotice>}

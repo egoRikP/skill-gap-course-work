@@ -30,7 +30,7 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
   const start = (topic: InitialTopic) => void run('', { topic: topic.key }, onStart);
 
   return (
-    <div className="grid max-w-3xl gap-4">
+    <div className="grid gap-4">
       <Panel aria-labelledby="progress-title" className="p-5 sm:p-6">
         <h2
           id="progress-title"

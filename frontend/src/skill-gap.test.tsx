@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { errorReply, open, setupApi } from './testing';
 
-const { replies } = setupApi();
+const { fetchMock, replies } = setupApi();
 const PATH = '/api/career/skill-gap';
 
 const topic = (
@@ -40,6 +40,9 @@ const setSkillGap = (changes: object) => {
     },
   };
 };
+const setRoadmap = (status: string) => {
+  replies['/api/career/roadmap'] = { status: 200, body: { roadmap: { status, steps: [] } } };
+};
 /** Елементи списку панелі із заголовком title. */
 const group = (title: RegExp) => {
   const panel = screen.getByRole('heading', { name: title }).closest('section')!;
@@ -54,6 +57,7 @@ beforeEach(() => {
     body: { user: { id: 1, email: 'user@example.com', role: 'USER' } },
   };
   setSkillGap({});
+  setRoadmap('ACTIVE');
 });
 
 describe('сторінка Skill-Gap', () => {
@@ -75,6 +79,28 @@ describe('сторінка Skill-Gap', () => {
     expect(group(/^Вимогу виконано/)).toEqual([expect.stringContaining('Основи')]);
   });
 
+  it('прогалина веде до навчання, неоцінена тема — до діагностики', async () => {
+    replies['POST /api/diagnostics/attempts'] = { status: 200, body: { attempt: {} } };
+    const router = open('/goal/skill-gap');
+    const learn = await screen.findByRole('link', { name: 'Вивчати: Семантика' });
+    expect(learn.getAttribute('href')).toBe('/goal/topics/Семантика');
+    expect(screen.queryByRole('link', { name: 'Вивчати: Основи' })).toBeNull();
+    expect(screen.queryByText('Roadmap ще не сформовано')).toBeNull();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Почати діагностику: Форми' }));
+    expect(router.state.location.pathname).toBe('/goal/diagnostics');
+    const [, init] = fetchMock.mock.calls.find(([, options]) => options?.method === 'POST')!;
+    expect(init!.body).toBe(JSON.stringify({ topic: 'Форми' }));
+  });
+
+  it('без Roadmap веде до її формування, а не до недоступних матеріалів', async () => {
+    setRoadmap('NOT_GENERATED');
+    open('/goal/skill-gap');
+    const panel = await screen.findByRole('region', { name: 'Roadmap ще не сформовано' });
+    expect(within(panel).getByRole('link').getAttribute('href')).toBe('/goal/roadmap');
+    expect(screen.queryByRole('link', { name: /^Вивчати/ })).toBeNull();
+  });
+
   it('друкує звіт', async () => {
     const print = vi.fn();
     vi.stubGlobal('print', print);
@@ -86,7 +112,10 @@ describe('сторінка Skill-Gap', () => {
   it('без оцінок пропонує діагностику замість друку', async () => {
     setSkillGap({ coverage: 0, confirmedMatch: 0, topics: [topic('Форми', null, null, 0.9)] });
     open('/goal/skill-gap');
-    expect(await screen.findByRole('heading', { name: 'Прогалини ще невідомі' })).toBeDefined();
+    const unknown = await screen.findByRole('heading', { name: 'Прогалини ще невідомі' });
+    // Пояснення стоїть перед показниками 0 %, щоб їх не сприйняли як оцінку.
+    const metric = screen.getByRole('heading', { name: /Підтверджена відповідність/ });
+    expect(unknown.compareDocumentPosition(metric)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(screen.getByRole('link', { name: 'До діагностики' })).toBeDefined();
     expect(screen.queryByRole('button', { name: 'Друк' })).toBeNull();
   });

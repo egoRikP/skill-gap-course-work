@@ -24,8 +24,12 @@ function describe(level: number | null, required: number | null): string {
   if (level === 0) return 'Рівень 1 поки не підтверджено: з цієї теми варто почати з основ.';
   if (required === null) return 'Рівень знань теми підтверджено.';
   return level >= required
-    ? 'Цього достатньо для вашої цілі.'
+    ? 'Вимогу вашої цілі виконано.'
     : 'Для вашої цілі потрібен вищий рівень.';
+}
+
+function compare(previous: number, level: number): string {
+  return previous === level ? `Рівень не змінився: ${level}` : `Було ${previous} → стало ${level}`;
 }
 
 export function ResultPanel({ attempt, next, onStart, onClose, onStale }: ResultPanelProps) {
@@ -35,7 +39,7 @@ export function ResultPanel({ attempt, next, onStart, onClose, onStale }: Result
   useEffect(() => heading.current?.focus(), []);
 
   return (
-    <Panel aria-labelledby="result-title" className="grid max-w-3xl gap-4 p-5 sm:p-6">
+    <Panel aria-labelledby="result-title" className="grid gap-4 p-5 sm:p-6">
       <div>
         <p className="text-sm text-muted">{attempt.topic.name}</p>
         <h2
@@ -46,6 +50,9 @@ export function ResultPanel({ attempt, next, onStart, onClose, onStale }: Result
         >
           {attempt.level === null ? 'Тему не оцінено' : `Підтверджений рівень: ${attempt.level}`}
         </h2>
+        {attempt.level !== null && attempt.previousLevel !== null && (
+          <p className="mt-1 font-semibold">{compare(attempt.previousLevel, attempt.level)}</p>
+        )}
       </div>
       {attempt.level !== null && (
         <LevelScale current={attempt.level} required={attempt.requiredLevel ?? undefined} />

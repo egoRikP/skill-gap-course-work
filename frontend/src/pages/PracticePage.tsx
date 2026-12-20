@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { ApiError, send } from '../api';
 import type { Practice, PracticeResult } from '../career/practice';
@@ -6,7 +6,7 @@ import { Badge } from '../components/Badge';
 import { Button, ButtonLink } from '../components/Button';
 import { CodeText } from '../components/CodeText';
 import { ExternalLink } from '../components/ExternalLink';
-import { WRAP } from '../components/Layout';
+import { NARROW_WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { LoadError, LoadingState, StateBox } from '../components/StateBox';
@@ -21,7 +21,7 @@ export function PracticePage() {
   // Новий key починає практику спочатку й перечитує питання.
   const [round, setRound] = useState(0);
   return (
-    <div className={`${WRAP} py-7 sm:py-10`}>
+    <div className={`${NARROW_WRAP} py-7 sm:py-10`}>
       <title>Практика — Skill-Gap</title>
       <Loader key={`${key} ${round}`} topicKey={key} onRestart={() => setRound(round + 1)} />
     </div>
@@ -56,7 +56,7 @@ function Loader({ topicKey, onRestart }: { topicKey: string; onRestart: () => vo
         intro="Перевірте себе перед діагностикою. Практика не змінює рівень і Roadmap."
       />
       {practice.questions.length === 0 ? (
-        <Panel className="max-w-3xl">
+        <Panel>
           <StateBox
             heading="h2"
             icon="inbox"
@@ -85,7 +85,7 @@ function PracticeTest({ practice, onRestart }: { practice: Practice; onRestart: 
   if (result) return <Result topic={topic} result={result} onRestart={onRestart} />;
   if (isChanged) {
     return (
-      <Panel className="max-w-3xl">
+      <Panel>
         <StateBox
           role="alert"
           heading="h2"
@@ -120,7 +120,7 @@ function PracticeTest({ practice, onRestart }: { practice: Practice; onRestart: 
   };
 
   return (
-    <Panel aria-labelledby="practice-progress" className="max-w-3xl">
+    <Panel aria-labelledby="practice-progress">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line px-5 py-4 sm:px-6">
         <h2 id="practice-progress" className="text-lg font-bold tracking-tight">
           Питання {answers.length + 1} з {questions.length}
@@ -148,15 +148,11 @@ function Result({
   result: PracticeResult;
   onRestart: () => void;
 }) {
-  const navigate = useNavigate();
-  const openDiagnostics = () => void navigate('/goal/diagnostics');
-  const action = useAttemptAction(openDiagnostics);
-  const { run, isPending } = action;
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
 
   return (
-    <div className="grid max-w-3xl gap-4">
+    <div className="grid gap-4">
       <Panel aria-labelledby="practice-result" className="grid gap-4 p-5 sm:p-6">
         <div>
           <p className="text-sm text-muted">Результат практики</p>
@@ -173,21 +169,14 @@ function Result({
         <p className="text-muted">
           Підтверджений рівень не змінився. Щоб оновити його й Roadmap, пройдіть діагностику.
         </p>
-        <AttemptError action={action} />
-        <div className="flex flex-wrap gap-2.5">
-          <Button
-            disabled={isPending}
-            onClick={() => void run('', { topic: topic.key }, openDiagnostics)}
-          >
-            Пройти діагностику
-          </Button>
-          <Button variant="secondary" disabled={isPending} onClick={onRestart}>
+        <DiagnoseAction topicKey={topic.key}>
+          <Button variant="secondary" onClick={onRestart}>
             Практика ще раз
           </Button>
           <ButtonLink to={`/goal/topics/${topic.key}`} variant="secondary">
             До матеріалів
           </ButtonLink>
-        </div>
+        </DiagnoseAction>
       </Panel>
       <ol className="grid gap-4">
         {result.questions.map((question, index) => (
@@ -196,7 +185,34 @@ function Result({
           </li>
         ))}
       </ol>
+      <Panel aria-labelledby="after-title" className="grid gap-4 p-5 sm:p-6">
+        <h2 id="after-title" className="text-lg font-bold tracking-tight">
+          Готові підтвердити рівень?
+        </h2>
+        <DiagnoseAction topicKey={topic.key} />
+      </Panel>
     </div>
+  );
+}
+
+/** Головна дія після практики; помилка з'являється під нею. */
+function DiagnoseAction({ topicKey, children }: { topicKey: string; children?: ReactNode }) {
+  const navigate = useNavigate();
+  const openDiagnostics = () => void navigate('/goal/diagnostics');
+  const action = useAttemptAction(openDiagnostics);
+  return (
+    <>
+      <div className="flex flex-wrap gap-2.5">
+        <Button
+          disabled={action.isPending}
+          onClick={() => void action.run('', { topic: topicKey }, openDiagnostics)}
+        >
+          Пройти діагностику
+        </Button>
+        {children}
+      </div>
+      <AttemptError action={action} />
+    </>
   );
 }
 

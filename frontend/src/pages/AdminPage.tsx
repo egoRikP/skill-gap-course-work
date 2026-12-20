@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ImportForm } from '../admin/ImportForm';
 import { ProfileRow } from '../admin/ProfileRow';
 import type { ImportKind, ProfileList } from '../admin/types';
-import { WRAP } from '../components/Layout';
+import { NARROW_WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { LoadError, LoadingState, StateBox } from '../components/StateBox';
@@ -20,13 +20,13 @@ export function AdminPage() {
   });
 
   return (
-    <div className={`${WRAP} py-7 sm:py-10`}>
+    <div className={`${NARROW_WRAP} py-7 sm:py-10`}>
       <title>Адміністрування — Skill-Gap</title>
       <PageHeading
         title="Адміністрування"
         intro="Імпорт перевірених даних і публікація професійних профілів."
       />
-      <div className="grid max-w-3xl gap-4">
+      <div className="grid gap-4">
         <Panel aria-labelledby="import-title" className="overflow-hidden">
           <div className="px-5 py-4 sm:px-6">
             <h2 id="import-title" className="text-lg font-bold tracking-tight">
