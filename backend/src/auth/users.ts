@@ -1,6 +1,7 @@
 import { Prisma, type PrismaClient } from '../generated/prisma/client.js';
 import type { UserRole } from '../generated/prisma/enums.js';
 import { z } from '../validation.js';
+import type { GoogleAccount } from './google.js';
 import { hashPassword, verifyPassword } from './password.js';
 
 export interface AuthUser {
@@ -48,23 +49,63 @@ export async function createUser(
       select: authUserSelect,
     });
   } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-      return null;
-    }
+    if (isUniqueViolation(error)) return null;
+    throw error;
+  }
+}
+
+const isUniqueViolation = (error: unknown) =>
+  error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
+
+/**
+ * Користувача впізнаємо лише за googleId. Якщо email уже має інший акаунт, повертає null:
+ * адресу під час реєстрації не підтверджували, тому її міг зайняти хтось інший.
+ */
+export async function findOrCreateGoogleUser(
+  prisma: PrismaClient,
+  { id: googleId, email }: GoogleAccount,
+): Promise<AuthUser | null> {
+  const user = await prisma.user.findUnique({ where: { googleId }, select: authUserSelect });
+  if (user) return user;
+  try {
+    return await prisma.user.create({
+      data: { email, googleId, role: 'USER' },
+      select: authUserSelect,
+    });
+  } catch (error) {
+    if (isUniqueViolation(error)) return null;
+    throw error;
+  }
+}
+
+/** false — цей акаунт Google має інший користувач або вже підключено інший Google. */
+export async function linkGoogle(
+  prisma: PrismaClient,
+  userId: number,
+  googleId: string,
+): Promise<boolean> {
+  try {
+    const { count } = await prisma.user.updateMany({
+      where: { id: userId, OR: [{ googleId: null }, { googleId }] },
+      data: { googleId },
+    });
+    return count === 1;
+  } catch (error) {
+    if (isUniqueViolation(error)) return false;
     throw error;
   }
 }
 
 let dummyHash: Promise<string> | undefined;
 
-/** Повертає null і для невідомого email, і для хибного пароля. */
+/** Повертає null і для невідомого email, і для хибного пароля, і для акаунта без пароля. */
 export async function authenticate(
   prisma: PrismaClient,
   { email, password }: Credentials,
 ): Promise<AuthUser | null> {
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) {
-    // Однаковий час відповіді не видає, чи зареєстровано email.
+  if (!user?.passwordHash) {
+    // Однаковий час відповіді не видає, чи зареєстровано email і чи є в акаунта пароль.
     dummyHash ??= hashPassword('dummy-password');
     await verifyPassword(await dummyHash, password);
     return null;

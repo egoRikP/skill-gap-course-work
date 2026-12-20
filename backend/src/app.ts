@@ -1,5 +1,6 @@
 import express from 'express';
 import { adminRoutes } from './admin/routes.js';
+import type { GoogleConfig } from './auth/google.js';
 import { authRoutes } from './auth/routes.js';
 import { careerRoutes } from './career/routes.js';
 import { diagnosticRoutes } from './diagnostics/routes.js';
@@ -14,8 +15,10 @@ export interface AppDeps {
   appOrigin: string;
   /** Ключ підпису access-токенів. */
   jwtSecret: string;
+  /** Без ключів Google доступний лише вхід за паролем. */
+  google?: GoogleConfig | undefined;
   /** Зібраний frontend, який віддає сам backend; у розробці його замінює Vite. */
-  frontend?: { dir: string; origin: string };
+  frontend?: { dir: string; origin: string } | undefined;
 }
 
 export function createApp(deps: AppDeps) {

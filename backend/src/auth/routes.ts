@@ -4,6 +4,7 @@ import type { Prisma } from '../generated/prisma/client.js';
 import { HttpError, parseInput } from '../http.js';
 import { issueAccessToken } from './access-token.js';
 import { clearAuthCookies, readRefreshToken, setAuthCookies } from './cookie.js';
+import { googleRoutes } from './google-routes.js';
 import { LoginLimit } from './login-limit.js';
 import { currentUser, requireUser, unauthenticated } from './middleware.js';
 import {
@@ -14,7 +15,8 @@ import {
 } from './refresh-tokens.js';
 import { authenticate, createUser, findUser, loginSchema, registerSchema } from './users.js';
 
-export function authRoutes({ prisma, appOrigin, jwtSecret }: AppDeps): Router {
+export function authRoutes(deps: AppDeps): Router {
+  const { prisma, appOrigin, jwtSecret } = deps;
   const router = Router();
   const loginLimit = new LoginLimit();
 
@@ -34,6 +36,12 @@ export function authRoutes({ prisma, appOrigin, jwtSecret }: AppDeps): Router {
     const access = await issueAccessToken(jwtSecret, userId);
     setAuthCookies(res, { access, refresh }, appOrigin);
   }
+
+  async function startLogin(req: Request, res: Response, userId: number) {
+    await signIn(res, userId, await prisma.$transaction((tx) => replaceLogin(tx, req, userId)));
+  }
+
+  router.use('/google', googleRoutes(deps, startLogin));
 
   router.post('/register', async (req, res) => {
     const input = parseInput(registerSchema, req.body);
@@ -60,8 +68,7 @@ export function authRoutes({ prisma, appOrigin, jwtSecret }: AppDeps): Router {
     const user = await authenticate(prisma, input);
     if (!user) throw new HttpError(401, 'INVALID_CREDENTIALS', 'Неправильний email або пароль');
     loginLimit.reset(limitKey);
-    const refresh = await prisma.$transaction((tx) => replaceLogin(tx, req, user.id));
-    await signIn(res, user.id, refresh);
+    await startLogin(req, res, user.id);
     res.json({ user });
   });
 

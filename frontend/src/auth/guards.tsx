@@ -4,7 +4,7 @@ import { LoadingState, StateBox } from '../components/StateBox';
 import { useAuth } from './AuthContext';
 
 /** Стан переходу на вхід: сторінка, яку хотів відкрити гість. */
-interface FromState {
+export interface FromState {
   from?: Pick<Location, 'pathname' | 'search' | 'hash'>;
 }
 

@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import type { GoogleConfig } from './auth/google.js';
 
 const DEFAULT_PORT = 3000;
 
@@ -40,4 +41,18 @@ export function parseJwtSecret(value: string | undefined): string {
     throw new Error(`JWT_SECRET має містити щонайменше ${MIN_SECRET_LENGTH} символи`);
   }
   return secret;
+}
+
+/** Вхід через Google необов'язковий, але один ключ без другого — помилка налаштування. */
+export function parseGoogleConfig(
+  id: string | undefined,
+  secret: string | undefined,
+): GoogleConfig | undefined {
+  const clientId = id?.trim();
+  const clientSecret = secret?.trim();
+  if (!clientId && !clientSecret) return undefined;
+  if (!clientId || !clientSecret) {
+    throw new Error('GOOGLE_CLIENT_ID і GOOGLE_CLIENT_SECRET потрібно задати разом');
+  }
+  return { clientId, clientSecret };
 }

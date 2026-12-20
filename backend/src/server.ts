@@ -1,12 +1,13 @@
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createApp } from './app.js';
-import { parseAppOrigin, parseJwtSecret, parsePort } from './config.js';
+import { parseAppOrigin, parseGoogleConfig, parseJwtSecret, parsePort } from './config.js';
 import { prisma } from './db.js';
 
 const port = parsePort(process.env.PORT);
 const appOrigin = parseAppOrigin(process.env.APP_ORIGIN);
 const jwtSecret = parseJwtSecret(process.env.JWT_SECRET);
+const google = parseGoogleConfig(process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_CLIENT_SECRET);
 const origin = `http://localhost:${port}`;
 const dir = fileURLToPath(new URL('../../frontend/dist', import.meta.url));
 const hasFrontend = existsSync(dir);
@@ -20,7 +21,8 @@ try {
   process.exit(1);
 }
 
-createApp({ prisma, appOrigin, jwtSecret, ...(hasFrontend && { frontend: { dir, origin } }) }).listen(port, (error) => {
+const frontend = hasFrontend ? { dir, origin } : undefined;
+createApp({ prisma, appOrigin, jwtSecret, google, frontend }).listen(port, (error) => {
   if (error) throw error;
   console.log(`${hasFrontend ? 'Застосунок' : 'Backend'}: ${origin}`);
 });

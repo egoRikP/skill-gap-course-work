@@ -6,7 +6,7 @@ const ACCESS = { name: 'access_token', path: '/api' };
 /** Refresh потрібен лише маршрутам входу, тому з іншими запитами не надсилається. */
 const REFRESH = { name: 'refresh_token', path: '/api/auth' };
 
-function readCookie(req: Request, name: string): string | null {
+export function readCookie(req: Request, name: string): string | null {
   const prefix = `${name}=`;
   const pair = req.headers.cookie
     ?.split(';')
@@ -38,6 +38,6 @@ export function clearAuthCookies(res: Response, appOrigin: string): void {
   }
 }
 
-function cookieOptions(appOrigin: string): CookieOptions {
+export function cookieOptions(appOrigin: string): CookieOptions {
   return { httpOnly: true, sameSite: 'lax', secure: appOrigin.startsWith('https:') };
 }
