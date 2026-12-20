@@ -85,6 +85,8 @@ docker compose exec app npm run admin:create -- admin@example.com
 docker compose exec app npm run demo:create -- demo@example.com
 ```
 
+Повідомлення `.env not found` тут очікуване: змінні передає Compose.
+
 Відкрийте <http://localhost:3000>. Зупинити, зберігши дані: `docker compose --profile app down`.
 
 ### Початкові дані
