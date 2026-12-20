@@ -135,7 +135,9 @@ describe('практика', () => {
     await screen.findByRole('heading', { name: 'Питання 1 з 2' });
     await finish();
     replies['POST /api/diagnostics/attempts'] = ok({ attempt: {} });
-    await click('Пройти діагностику');
+    // Діагностика доступна і біля результату, і після розбору відповідей.
+    const [, atTheEnd] = screen.getAllByRole('button', { name: 'Пройти діагностику' });
+    await userEvent.click(atTheEnd!);
     expect(router.state.location.pathname).toBe('/goal/diagnostics');
     expect(posted().at(-1)).toEqual(['/api/diagnostics/attempts', { topic: 'html-basics' }]);
   });

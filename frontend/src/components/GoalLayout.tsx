@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation } from 'react-router';
-import { WRAP } from './Layout';
+import { NARROW_WRAP } from './Layout';
 
 const TABS = [
   { to: '/goal', label: 'Огляд' },
@@ -21,7 +21,7 @@ export function GoalLayout() {
       <div className="border-b border-line bg-surface print:hidden">
         <nav
           aria-label="Розділи цілі"
-          className={`${WRAP} grid grid-cols-2 gap-1 py-2 sm:flex sm:gap-2`}
+          className={`${NARROW_WRAP} grid grid-cols-2 gap-1 py-2 sm:flex sm:gap-2`}
         >
           {TABS.map(({ to, label }) => (
             <Link

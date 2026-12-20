@@ -128,6 +128,7 @@ describe('діагностична спроба', () => {
         ],
       },
       level: null,
+      previousLevel: null,
     });
 
     const next = await play('-', response.body.attempt);
@@ -135,6 +136,7 @@ describe('діагностична спроба', () => {
       'answeredCount',
       'id',
       'level',
+      'previousLevel',
       'question',
       'requiredLevel',
       'status',
@@ -294,8 +296,8 @@ describe('переривання й повторна діагностика', ()
   });
 
   it('новий результат замінює рівень, а історія зберігається', async () => {
-    await play('++++++', await start());
-    await play('--++', await start());
+    expect((await play('++++++', await start())).previousLevel).toBeNull();
+    expect(await play('--++', await start())).toMatchObject({ level: 1, previousLevel: 5 });
     expect([...(await loadConfirmedLevels(prisma, userId)).values()]).toEqual([1]);
     const history = await prisma.testAttempt.findMany({ orderBy: { id: 'asc' } });
     expect(history.map(({ level }) => level)).toEqual([5, 1]);

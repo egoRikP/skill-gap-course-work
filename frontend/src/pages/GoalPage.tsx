@@ -4,7 +4,7 @@ import { NextStep } from '../career/NextStep';
 import type { CareerGoal, InitialTopic } from '../career/types';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
-import { WRAP } from '../components/Layout';
+import { NARROW_WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { LoadError, LoadingState } from '../components/StateBox';
@@ -13,7 +13,7 @@ import { useApi } from '../useApi';
 
 export function GoalPage() {
   return (
-    <div className={`${WRAP} py-7 sm:py-10`}>
+    <div className={`${NARROW_WRAP} py-7 sm:py-10`}>
       <title>Моя ціль — Skill-Gap</title>
       <PageHeading
         title="Моя ціль"
@@ -30,7 +30,7 @@ function GoalLoader() {
   if (state.status === 'loading') return <LoadingState />;
   if (state.status === 'error') {
     return (
-      <Panel className="max-w-3xl">
+      <Panel>
         <LoadError title="Не вдалося завантажити ціль" retry={state.retry} />
       </Panel>
     );
@@ -56,7 +56,7 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
 
   if (isEditing || !goal) {
     return (
-      <Panel className="max-w-3xl">
+      <Panel>
         <GoalForm
           current={goal}
           onCancel={() => setIsEditing(false)}
@@ -70,7 +70,7 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
   }
 
   return (
-    <div className="grid max-w-3xl gap-4">
+    <div className="grid gap-4">
       <NextStep />
       <Panel
         aria-labelledby="goal-title"

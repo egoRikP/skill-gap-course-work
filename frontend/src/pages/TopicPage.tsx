@@ -2,7 +2,7 @@ import { useNavigate, useParams } from 'react-router';
 import type { LearningTopic } from '../career/types';
 import { ArticleText } from '../components/ArticleText';
 import { Button, ButtonLink } from '../components/Button';
-import { WRAP } from '../components/Layout';
+import { NARROW_WRAP } from '../components/Layout';
 import { ExternalLink } from '../components/ExternalLink';
 import { LevelScale } from '../components/LevelScale';
 import { PageHeading } from '../components/PageHeading';
@@ -15,7 +15,7 @@ import { useApi } from '../useApi';
 export function TopicPage() {
   const { key = '' } = useParams();
   return (
-    <div className={`${WRAP} py-7 sm:py-10`}>
+    <div className={`${NARROW_WRAP} py-7 sm:py-10`}>
       <Loader key={key} topicKey={key} />
     </div>
   );
@@ -58,7 +58,7 @@ function Topic({ topic }: { topic: LearningTopic }) {
     <>
       <title>{`${topic.name} — Skill-Gap`}</title>
       <PageHeading title={topic.name} intro={topic.skill} />
-      <div className="grid max-w-3xl gap-4">
+      <div className="grid gap-4">
         <Panel
           aria-label="Рівень знань"
           className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
@@ -118,6 +118,20 @@ function Topic({ topic }: { topic: LearningTopic }) {
                 </li>
               ))}
             </ul>
+          </Panel>
+        )}
+        {topic.materials.length > 0 && (
+          <Panel
+            aria-labelledby="after-title"
+            className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+          >
+            <div>
+              <h2 id="after-title" className="text-lg font-bold tracking-tight">
+                Опрацювали матеріали?
+              </h2>
+              <p className="mt-1 text-sm text-muted">Перевірте себе перед діагностикою.</p>
+            </div>
+            <ButtonLink to={`/goal/topics/${topic.key}/practice`}>Практика</ButtonLink>
           </Panel>
         )}
       </div>

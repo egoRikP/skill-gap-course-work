@@ -15,4 +15,6 @@ export interface Attempt {
   question: Question | null;
   /** null — спроба не дала оцінки; 0 — рівень 1 не підтверджено. */
   level: number | null;
+  /** У результаті повторної діагностики — рівень до неї; інакше null. */
+  previousLevel: number | null;
 }

@@ -58,16 +58,29 @@ describe('сторінка Roadmap', () => {
   it('показує кроки в порядку сервера, їхні типи, рівні, передумови та стан', async () => {
     open('/goal/roadmap');
     await screen.findByRole('heading', { name: 'Frontend · Junior' });
-    const [diagnostic, learning] = group(/^Наступні кроки \(2\)/);
-    expect(diagnostic).toMatch(
-      /^1Форми.*потрібен рівень 4.*Діагностика.*Не оцінено.*Пріоритет 0,9/,
+    const first = screen.getByRole('region', { name: 'Форми' });
+    expect(first.textContent).toMatch(
+      /^Наступний крокДіагностикаФорми.*потрібен рівень 4.*Не оцінено/,
     );
-    expect(learning).toMatch(
-      /^2Таблиці.*Навчання.*Спершу: Форми.*Рівень 1 \/ потрібен 4.*Пріоритет 0,33/,
-    );
-    expect(group(/^Завершені/)).toEqual([
-      expect.stringMatching(/^Основи.*Рівень 5.*Завершено.*20 грудня 2026/),
+    expect(group(/^Далі за планом \(1\)/)).toEqual([
+      expect.stringMatching(/^2Таблиці.*Навчання.*Рівень 1 \/ потрібен 4.*Спершу: Форми/),
     ]);
+    expect(group(/^Завершені/)).toEqual([
+      expect.stringMatching(/^Основи.*Рівень 5 \/ потрібен 4.*Завершено.*20 грудня 2026/),
+    ]);
+  });
+
+  it('числа пріоритету показує лише в деталях і друкованому звіті', async () => {
+    open('/goal/roadmap');
+    const details = (await screen.findByText('Чому такий порядок')).closest('details')!;
+    expect(details.open).toBe(false);
+    expect([...details.querySelectorAll('dl > div')].map((row) => row.textContent)).toEqual([
+      'Форми0,9',
+      'Таблиці0,33',
+    ]);
+    const printed = screen.getAllByText(/^Пріоритет \d/);
+    expect(printed).toHaveLength(2);
+    for (const note of printed) expect(note.className).toContain('hidden');
   });
 
   it('починає діагностику теми з плану', async () => {
@@ -128,7 +141,7 @@ describe('сторінка Roadmap', () => {
     const generate = await screen.findByRole('button', { name: 'Сформувати Roadmap' });
     expect(screen.queryByRole('button', { name: 'Друк' })).toBeNull();
     await userEvent.click(generate);
-    expect(await screen.findByRole('heading', { name: /Наступні кроки/ })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Форми' })).toBeDefined();
     expect(document.activeElement).toBe(screen.getByRole('region', { name: 'План' }));
   });
 
@@ -167,6 +180,6 @@ describe('сторінка Roadmap', () => {
     const retry = await screen.findByRole('button', { name: 'Спробувати ще раз' });
     replies[PATH] = roadmap();
     await userEvent.click(retry);
-    expect(await screen.findByRole('heading', { name: /Наступні кроки/ })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Форми' })).toBeDefined();
   });
 });

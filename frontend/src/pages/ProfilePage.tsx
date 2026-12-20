@@ -1,6 +1,6 @@
 import { useAuth } from '../auth/AuthContext';
 import { ButtonLink } from '../components/Button';
-import { WRAP } from '../components/Layout';
+import { NARROW_WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 
@@ -11,10 +11,10 @@ export function ProfilePage() {
   if (session.status !== 'user') return null;
 
   return (
-    <div className={`${WRAP} py-7 sm:py-10`}>
+    <div className={`${NARROW_WRAP} py-7 sm:py-10`}>
       <title>Профіль — Skill-Gap</title>
       <PageHeading title="Профіль" />
-      <Panel aria-labelledby="account-title" className="max-w-3xl p-5 sm:p-6">
+      <Panel aria-labelledby="account-title" className="p-5 sm:p-6">
         <h2 id="account-title" className="text-xl font-bold tracking-tight">
           Обліковий запис
         </h2>
@@ -25,7 +25,7 @@ export function ProfilePage() {
           <dd className="font-semibold">{ROLES[session.user.role]}</dd>
         </dl>
       </Panel>
-      <Panel aria-labelledby="goal-title" className="mt-4 max-w-3xl p-5 sm:p-6">
+      <Panel aria-labelledby="goal-title" className="mt-4 p-5 sm:p-6">
         <h2 id="goal-title" className="text-xl font-bold tracking-tight">
           Кар’єрна ціль
         </h2>

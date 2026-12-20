@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NoGoalState } from '../career/NoGoalState';
 import type { CareerGoal } from '../career/types';
-import { WRAP } from '../components/Layout';
+import { NARROW_WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { LoadError, LoadingState } from '../components/StateBox';
@@ -15,7 +15,7 @@ export function DiagnosticsPage() {
   // Новий key перечитує ціль і спробу, коли стан на сервері змінився без цієї сторінки.
   const [version, setVersion] = useState(0);
   return (
-    <div className={`${WRAP} py-7 sm:py-10`}>
+    <div className={`${NARROW_WRAP} py-7 sm:py-10`}>
       <title>Діагностика — Skill-Gap</title>
       <PageHeading
         title="Діагностика"
@@ -32,7 +32,7 @@ function Loader({ onStale }: { onStale: () => void }) {
 
   if (goal.status === 'error' || active.status === 'error') {
     return (
-      <Panel className="max-w-3xl">
+      <Panel>
         <LoadError
           title="Не вдалося завантажити діагностику"
           note="Надані відповіді збережено."

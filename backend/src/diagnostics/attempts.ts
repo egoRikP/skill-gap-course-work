@@ -6,6 +6,7 @@ import type { AttemptStatus, QuestionFormat } from '../generated/prisma/enums.js
 import { HttpError } from '../http.js';
 import { rebuildRoadmap } from '../roadmap/roadmaps.js';
 import { nextDiagnosticStep, type ConfirmedLevel } from './adaptive-test.js';
+import { loadConfirmedLevels } from './confirmed-levels.js';
 
 type Tx = Prisma.TransactionClient;
 
@@ -37,6 +38,8 @@ export interface AttemptView {
   question: (Pick<AttemptItem, 'format' | 'prompt' | 'options'> & { id: number }) | null;
   /** Підтверджений рівень; null, якщо спроба не дала оцінки. */
   level: number | null;
+  /** У результаті повторної діагностики — рівень до неї; інакше null. */
+  previousLevel: number | null;
 }
 
 /** Тема разом із вимогою поточної цілі користувача. */
@@ -61,7 +64,7 @@ type AttemptRow = TestAttempt & {
 const itemsOf = (attempt: Pick<TestAttempt, 'items'>) => attempt.items as unknown as AttemptItem[];
 const toJson = (items: AttemptItem[]) => items as unknown as Prisma.InputJsonValue;
 
-function toView(attempt: AttemptRow): AttemptView {
+function toView(attempt: AttemptRow, previousLevel: number | null = null): AttemptView {
   const items = itemsOf(attempt);
   const current = attempt.status === 'ACTIVE' ? items.at(-1) : undefined;
   return {
@@ -79,6 +82,7 @@ function toView(attempt: AttemptRow): AttemptView {
         }
       : null,
     level: attempt.level,
+    previousLevel,
   };
 }
 
@@ -243,8 +247,10 @@ export function answerQuestion(
     ];
     const step = await nextStep(tx, userId, attempt.topicId, answered);
     switch (step.status) {
-      case 'completed':
-        return toView(await completeAttempt(tx, attempt, answered, step.level));
+      case 'completed': {
+        const previous = (await loadConfirmedLevels(tx, userId)).get(attempt.topicId) ?? null;
+        return toView(await completeAttempt(tx, attempt, answered, step.level), previous);
+      }
       case 'insufficient':
         return toView(await abort(tx, attempt, answered));
       case 'question':
