@@ -130,6 +130,16 @@ describe('вхід', () => {
     expect(setCookie(wrongPassword)).toBe('');
   });
 
+  it('після десяти невдалих спроб відхиляє навіть правильний пароль', async () => {
+    const limited = request(createApp({ prisma, appOrigin }));
+    const login = (password: string) =>
+      limited.post('/api/auth/login').set('Origin', appOrigin).send({ ...credentials, password });
+    for (let i = 0; i < 10; i++) expect((await login('wrong password')).status).toBe(401);
+    const blocked = await login(credentials.password);
+    expect(blocked.status).toBe(429);
+    expect(blocked.body.error.code).toBe('TOO_MANY_ATTEMPTS');
+  });
+
   it('повторний вхід змінює токен і завершує попередню сесію браузера', async () => {
     const first = cookieOf(await post('login', credentials));
     const second = cookieOf(await post('login', credentials, first));

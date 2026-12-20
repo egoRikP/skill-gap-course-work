@@ -3,12 +3,14 @@ import type { AppDeps } from '../app.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { HttpError, parseInput } from '../http.js';
 import { clearSessionCookie, readSessionToken, setSessionCookie } from './cookie.js';
+import { LoginLimit } from './login-limit.js';
 import { currentUser, requireUser } from './middleware.js';
 import { createSession, deleteSession } from './sessions.js';
 import { authenticate, createUser, loginSchema, registerSchema, type AuthUser } from './users.js';
 
 export function authRoutes({ prisma, appOrigin }: AppDeps): Router {
   const router = Router();
+  const loginLimit = new LoginLimit();
 
   router.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store');
@@ -35,8 +37,18 @@ export function authRoutes({ prisma, appOrigin }: AppDeps): Router {
   });
 
   router.post('/login', async (req, res) => {
-    const user = await authenticate(prisma, parseInput(loginSchema, req.body));
+    const input = parseInput(loginSchema, req.body);
+    const limitKey = `${req.ip} ${input.email}`;
+    if (!loginLimit.allow(limitKey)) {
+      throw new HttpError(
+        429,
+        'TOO_MANY_ATTEMPTS',
+        'Забагато спроб входу. Спробуйте ще раз через 15 хвилин.',
+      );
+    }
+    const user = await authenticate(prisma, input);
     if (!user) throw new HttpError(401, 'INVALID_CREDENTIALS', 'Неправильний email або пароль');
+    loginLimit.reset(limitKey);
     const token = await prisma.$transaction((tx) => replaceSession(tx, req, user));
     setSessionCookie(res, token, appOrigin);
     res.json({ user });
