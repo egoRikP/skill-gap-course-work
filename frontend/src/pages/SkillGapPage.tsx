@@ -7,7 +7,7 @@ import { WRAP } from '../components/Layout';
 import { LevelScale } from '../components/LevelScale';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
-import { LoadingState, StateBox } from '../components/StateBox';
+import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { formatCount, formatPriority } from '../format';
 import { ShareBar } from '../market/ShareBar';
 import { useApi } from '../useApi';
@@ -31,19 +31,8 @@ function Loader() {
   if (state.status === 'loading') return <LoadingState />;
   if (state.status === 'error') {
     return (
-      <Panel>
-        <StateBox
-          role="alert"
-          heading="h2"
-          icon="alert"
-          title="Не вдалося завантажити аналіз"
-          message="Перевірте підключення та повторіть спробу."
-          action={
-            <Button variant="secondary" onClick={state.retry}>
-              Спробувати ще раз
-            </Button>
-          }
-        />
+      <Panel className="max-w-3xl">
+        <LoadError title="Не вдалося завантажити аналіз" retry={state.retry} />
       </Panel>
     );
   }
@@ -65,6 +54,11 @@ function Report({ skillGap }: { skillGap: SkillGap }) {
         <ButtonLink to="/goal/diagnostics" variant={hasAssessments ? 'secondary' : 'primary'}>
           До діагностики
         </ButtonLink>
+        {hasAssessments && (
+          <ButtonLink to="/goal/roadmap" variant="secondary">
+            Моя Roadmap
+          </ButtonLink>
+        )}
         {hasAssessments && (
           <Button variant="secondary" onClick={() => window.print()}>
             Друк

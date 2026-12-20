@@ -9,7 +9,7 @@ import { WarningNotice } from '../components/Notice';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { Select } from '../components/Select';
-import { LoadingState, StateBox } from '../components/StateBox';
+import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { formatCount, formatNumber, formatPeriod, formatSources, formatVacancies } from '../format';
 import { SkillsTable } from '../market/SkillsTable';
 import {
@@ -50,7 +50,7 @@ function AnalyticsLoader() {
   if (state.status === 'error') {
     return (
       <Panel>
-        <LoadError retry={state.retry} />
+        <LoadError title="Не вдалося завантажити аналітику" retry={state.retry} />
       </Panel>
     );
   }
@@ -176,7 +176,9 @@ function Analytics({ professions }: { professions: Professions }) {
           </p>
         </div>
 
-        {state.status === 'error' && <LoadError retry={state.retry} />}
+        {state.status === 'error' && (
+          <LoadError title="Не вдалося завантажити аналітику" retry={state.retry} />
+        )}
         {state.status === 'loading' && <SkillsTable />}
         {data && !hasSample && (
           <StateBox
@@ -237,22 +239,5 @@ function Stat({ icon, label, note, className = '', children }: StatProps) {
         <p className="mt-1 text-xs text-muted">{note}</p>
       </div>
     </div>
-  );
-}
-
-function LoadError({ retry }: { retry: () => void }) {
-  return (
-    <StateBox
-      role="alert"
-      heading="h2"
-      icon="alert"
-      title="Не вдалося завантажити аналітику"
-      message="Перевірте підключення та повторіть спробу."
-      action={
-        <Button variant="secondary" onClick={retry}>
-          Спробувати ще раз
-        </Button>
-      }
-    />
   );
 }

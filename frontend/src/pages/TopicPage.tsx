@@ -8,7 +8,7 @@ import { LevelScale } from '../components/LevelScale';
 import { ErrorNotice } from '../components/Notice';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
-import { LoadingState, StateBox } from '../components/StateBox';
+import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { useAttemptAction } from '../diagnostics/useAttemptAction';
 import { useApi } from '../useApi';
 
@@ -32,17 +32,7 @@ function Loader({ topicKey }: { topicKey: string }) {
       <title>Навчальна тема — Skill-Gap</title>
       {state.status === 'loading' && <LoadingState />}
       {state.status === 'error' && (
-        <StateBox
-          role="alert"
-          icon="alert"
-          title="Не вдалося завантажити тему"
-          message="Перевірте підключення та повторіть спробу."
-          action={
-            <Button variant="secondary" onClick={state.retry}>
-              Спробувати ще раз
-            </Button>
-          }
-        />
+        <LoadError heading="h1" title="Не вдалося завантажити тему" retry={state.retry} />
       )}
       {state.status === 'success' && (
         <StateBox

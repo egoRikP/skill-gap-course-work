@@ -3,7 +3,7 @@ import { ApiError, send } from '../api';
 import { Button } from '../components/Button';
 import { ErrorNotice, WarningNotice } from '../components/Notice';
 import { Select } from '../components/Select';
-import { LoadingState, StateBox } from '../components/StateBox';
+import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { formatCount } from '../format';
 import { LEVEL_NAMES } from '../market/types';
 import { useApi } from '../useApi';
@@ -21,20 +21,7 @@ export function GoalForm(props: GoalFormProps) {
 
   if (state.status === 'loading') return <LoadingState />;
   if (state.status === 'error') {
-    return (
-      <StateBox
-        role="alert"
-        heading="h2"
-        icon="alert"
-        title="Не вдалося завантажити професії"
-        message="Перевірте підключення та повторіть спробу."
-        action={
-          <Button variant="secondary" onClick={state.retry}>
-            Спробувати ще раз
-          </Button>
-        }
-      />
-    );
+    return <LoadError title="Не вдалося завантажити професії" retry={state.retry} />;
   }
   const { profiles } = state.data;
   if (profiles.length === 0) {
@@ -111,9 +98,7 @@ function ProfilePicker({
       </div>
       <dl className="grid gap-x-6 gap-y-1 border-t border-line pt-4 text-sm sm:grid-cols-[120px_1fr] sm:gap-y-2">
         <Detail term="Навички">{selected.skills.join(', ')}</Detail>
-        <Detail term="Обсяг">
-          {formatCount(selected.topicCount, ['тема', 'теми', 'тем'])}
-        </Detail>
+        <Detail term="Обсяг">{formatCount(selected.topicCount, ['тема', 'теми', 'тем'])}</Detail>
       </dl>
       {current && !isUnchanged && (
         <WarningNotice>

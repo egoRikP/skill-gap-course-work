@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ApiError, send } from '../api';
+import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
 import { ErrorNotice, WarningNotice } from '../components/Notice';
 import { formatDate, formatVacancies } from '../format';
@@ -8,10 +9,10 @@ import { IssueList } from './IssueList';
 import type { AdminProfile, ProfileList } from './types';
 
 const STATUSES = {
-  DRAFT: { label: 'Draft', style: 'border-dashed border-control text-muted' },
-  PUBLISHED: { label: 'Published', style: 'border-gap bg-tint text-primary' },
-  ARCHIVED: { label: 'Archived', style: 'border-line text-muted' },
-};
+  DRAFT: { label: 'Draft', tone: 'pending' },
+  PUBLISHED: { label: 'Published', tone: 'accent' },
+  ARCHIVED: { label: 'Archived', tone: 'neutral' },
+} as const;
 
 interface ProfileRowProps {
   profile: AdminProfile;
@@ -58,11 +59,9 @@ export function ProfileRow({ profile, minSampleSize, disabled, onPublished }: Pr
             {publishedAt && `Опубліковано ${formatDate(new Date(publishedAt))} · `}
             {formatVacancies(sampleSize)} у вибірці
           </p>
-          <span
-            className={`mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${STATUSES[status].style}`}
-          >
-            {STATUSES[status].label}
-          </span>
+          <p className="mt-1.5">
+            <Badge tone={STATUSES[status].tone}>{STATUSES[status].label}</Badge>
+          </p>
         </div>
         {isReady && !isConfirming && (
           <Button

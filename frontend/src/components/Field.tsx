@@ -33,7 +33,7 @@ export function Field({ label, hint, error, type, ...props }: FieldProps) {
             type="button"
             aria-label={isRevealed ? 'Сховати пароль' : 'Показати пароль'}
             onClick={() => setIsRevealed(!isRevealed)}
-            className="absolute inset-y-1 right-1 rounded-md px-2.5 text-sm font-medium text-primary hover:bg-tint"
+            className="absolute inset-y-0 right-0 rounded-md px-2.5 text-sm font-medium text-primary hover:bg-tint"
           >
             {isRevealed ? 'Сховати' : 'Показати'}
           </button>

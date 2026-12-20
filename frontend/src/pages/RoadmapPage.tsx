@@ -4,13 +4,14 @@ import { ApiError, send } from '../api';
 import { GoalPanel } from '../career/GoalPanel';
 import { NoGoalState } from '../career/NoGoalState';
 import type { Roadmap, RoadmapStep } from '../career/types';
+import { Badge } from '../components/Badge';
 import { Button, ButtonLink } from '../components/Button';
 import { WRAP } from '../components/Layout';
 import { LevelScale } from '../components/LevelScale';
 import { ErrorNotice } from '../components/Notice';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
-import { LoadingState, StateBox } from '../components/StateBox';
+import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { useAttemptAction } from '../diagnostics/useAttemptAction';
 import { formatDate, formatPriority } from '../format';
 import { useApi } from '../useApi';
@@ -34,19 +35,8 @@ function Loader() {
   if (state.status === 'loading') return <LoadingState />;
   if (state.status === 'error') {
     return (
-      <Panel>
-        <StateBox
-          role="alert"
-          heading="h2"
-          icon="alert"
-          title="Не вдалося завантажити Roadmap"
-          message="Перевірте підключення та повторіть спробу."
-          action={
-            <Button variant="secondary" onClick={state.retry}>
-              Спробувати ще раз
-            </Button>
-          }
-        />
+      <Panel className="max-w-3xl">
+        <LoadError title="Не вдалося завантажити Roadmap" retry={state.retry} />
       </Panel>
     );
   }
@@ -261,15 +251,11 @@ function StepRow({ step, children }: { step: RoadmapStep; children: ReactNode })
             {topic.skill}
             {confirmedLevel === null && ` · потрібен рівень ${targetLevel}`}
           </p>
-          <span
-            className={`mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
-              type === 'LEARNING'
-                ? 'border-gap bg-tint text-primary'
-                : 'border-dashed border-control text-muted'
-            }`}
-          >
-            {type === 'LEARNING' ? 'Навчання' : 'Діагностика'}
-          </span>
+          <p className="mt-1.5">
+            <Badge tone={type === 'LEARNING' ? 'accent' : 'pending'}>
+              {type === 'LEARNING' ? 'Навчання' : 'Діагностика'}
+            </Badge>
+          </p>
           {prerequisites.length > 0 && (
             <p className="mt-1.5 text-sm text-muted">Спершу: {prerequisites.join(', ')}</p>
           )}

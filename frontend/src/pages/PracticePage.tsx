@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { ApiError, send } from '../api';
 import type { Practice, PracticeResult } from '../career/practice';
+import { Badge } from '../components/Badge';
 import { Button, ButtonLink } from '../components/Button';
 import { CodeText } from '../components/CodeText';
 import { ExternalLink } from '../components/ExternalLink';
@@ -9,7 +10,7 @@ import { WRAP } from '../components/Layout';
 import { ErrorNotice } from '../components/Notice';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
-import { LoadingState, StateBox } from '../components/StateBox';
+import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { QuestionForm } from '../diagnostics/QuestionForm';
 import { useAttemptAction } from '../diagnostics/useAttemptAction';
 import { formatShare } from '../format';
@@ -35,19 +36,7 @@ function Loader({ topicKey, onRestart }: { topicKey: string; onRestart: () => vo
 
   if (state.status === 'loading') return <LoadingState />;
   if (state.status === 'error') {
-    return (
-      <StateBox
-        role="alert"
-        icon="alert"
-        title="Не вдалося завантажити практику"
-        message="Перевірте підключення та повторіть спробу."
-        action={
-          <Button variant="secondary" onClick={state.retry}>
-            Спробувати ще раз
-          </Button>
-        }
-      />
-    );
+    return <LoadError heading="h1" title="Не вдалося завантажити практику" retry={state.retry} />;
   }
   const { practice } = state.data;
   if (!practice) {
@@ -223,15 +212,7 @@ function QuestionReview({
     <Panel aria-label={`Питання ${position}`} className="grid gap-3 p-5 sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-muted">Питання {position}</p>
-        <span
-          className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${
-            isCorrect
-              ? 'border-gap bg-tint text-primary'
-              : 'border-danger-line bg-danger-tint text-danger'
-          }`}
-        >
-          {verdict}
-        </span>
+        <Badge tone={isCorrect ? 'accent' : 'danger'}>{verdict}</Badge>
       </div>
       <div className="min-w-0 font-semibold break-words">
         <CodeText>{prompt}</CodeText>

@@ -2,11 +2,10 @@ import { useState } from 'react';
 import { ImportForm } from '../admin/ImportForm';
 import { ProfileRow } from '../admin/ProfileRow';
 import type { ImportKind, ProfileList } from '../admin/types';
-import { Button } from '../components/Button';
 import { WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
-import { LoadingState, StateBox } from '../components/StateBox';
+import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { useApi } from '../useApi';
 
 export function AdminPage() {
@@ -71,20 +70,7 @@ function Profiles({ disabled }: { disabled: boolean }) {
 
   if (state.status === 'loading') return <LoadingState />;
   if (state.status === 'error') {
-    return (
-      <StateBox
-        role="alert"
-        heading="h2"
-        icon="alert"
-        title="Не вдалося завантажити профілі"
-        message="Перевірте підключення та повторіть спробу."
-        action={
-          <Button variant="secondary" onClick={state.retry}>
-            Спробувати ще раз
-          </Button>
-        }
-      />
-    );
+    return <LoadError title="Не вдалося завантажити профілі" retry={state.retry} />;
   }
   const { profiles, minSampleSize } = updated ?? state.data;
   if (profiles.length === 0) {

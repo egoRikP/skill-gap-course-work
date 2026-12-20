@@ -47,10 +47,10 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
         {assessed.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2.5">
             <ButtonLink to="/goal/roadmap" variant={unknown.length === 0 ? 'primary' : 'secondary'}>
-              Перейти до Roadmap
+              До Roadmap
             </ButtonLink>
             <ButtonLink to="/goal/skill-gap" variant="secondary">
-              Переглянути Skill-Gap
+              Мій Skill-Gap
             </ButtonLink>
           </div>
         )}
@@ -78,11 +78,11 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
             <TopicRow key={topic.key} topic={topic}>
               <Button
                 variant="secondary"
-                aria-label={`Пройти ще раз: ${topic.name}`}
+                aria-label={`Перевірити знову: ${topic.name}`}
                 disabled={isPending}
                 onClick={() => start(topic)}
               >
-                Пройти ще раз
+                Перевірити знову
               </Button>
             </TopicRow>
           ))}
@@ -103,7 +103,7 @@ function TopicGroup({ title, children }: { title: string; children: ReactNode })
 
 function TopicRow({ topic, children }: { topic: InitialTopic; children: ReactNode }) {
   return (
-    <li className="grid gap-3 px-5 py-4 sm:grid-cols-[1fr_180px_140px] sm:items-center sm:gap-5 sm:px-6">
+    <li className="grid gap-3 px-5 py-4 sm:grid-cols-[1fr_180px_160px] sm:items-center sm:gap-5 sm:px-6">
       <div className="min-w-0">
         <p className="font-semibold break-words">{topic.name}</p>
         <p className="text-sm text-muted">
