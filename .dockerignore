@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/*.log
+**/*.tsbuildinfo
+backend/src/generated
+.git
+.claude
+.design-reference
+.report-assets
+docs

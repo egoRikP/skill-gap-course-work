@@ -23,9 +23,9 @@ export function parseInput<T extends z.ZodType>(schema: T, input: unknown): z.in
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 /** Захист від CSRF: запити, що змінюють стан, приймаємо лише зі сторінок застосунку. */
-export function checkOrigin(appOrigin: string): RequestHandler {
+export function checkOrigin(origins: readonly string[]): RequestHandler {
   return (req, _res, next) => {
-    if (!SAFE_METHODS.has(req.method) && req.get('origin') !== appOrigin) {
+    if (!SAFE_METHODS.has(req.method) && !origins.includes(req.get('origin') ?? '')) {
       throw new HttpError(403, 'INVALID_ORIGIN', 'Запит із недозволеного джерела');
     }
     next();

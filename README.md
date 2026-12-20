@@ -8,15 +8,25 @@
 - `backend/` — Node.js, Express, TypeScript, Prisma
 - `data/` — підготовлені JSON-дані
 - `scripts/` — допоміжні скрипти
+- `Dockerfile`, `compose.yaml` — запуск у Docker
 - `docs/design/DESIGN_SYSTEM.md` — правила інтерфейсу
 
-## Вимоги
+## Системні вимоги
 
-Node.js 22.12 або новіший, npm та Docker з Docker Compose.
+| Що | Мінімум |
+| --- | --- |
+| ОС | Windows 10/11, macOS або Linux із підтримкою Docker |
+| Процесор і пам'ять | 2 ядра, 4 ГБ RAM; для Docker Desktop — 8 ГБ |
+| Диск | 5 ГБ вільного місця (образ застосунку — 1,5 ГБ, PostgreSQL — 0,5 ГБ) |
+| Мережа | лише для встановлення пакетів та образів; зовнішні API застосунок не використовує |
+| Програми | Docker із Docker Compose 2; для запуску без контейнера ще Node.js 22.12 або новіший і npm |
+| Браузер | актуальна версія Chrome, Edge, Firefox або Safari |
 
-## Встановлення
+## Запуск
 
-Команди виконуються з кореня репозиторію.
+Команди виконуються з кореня репозиторію. Є два способи, обидва використовують ту саму базу даних.
+
+### Спосіб 1. Node.js і PostgreSQL у Docker
 
 1. Створіть файли змінних середовища:
 
@@ -29,22 +39,92 @@ Copy-Item frontend/.env.example frontend/.env
 2. Встановіть пакети:
 
 ```powershell
-npm ci --prefix backend
-npm ci --prefix frontend
+npm run setup
 ```
 
-3. Запустіть PostgreSQL і застосуйте міграції:
+3. Зберіть застосунок:
+
+```powershell
+npm run build
+```
+
+4. Запустіть PostgreSQL і застосуйте міграції:
 
 ```powershell
 docker compose up -d --wait
 npm run db:deploy --prefix backend
 ```
 
+5. Завантажте [початкові дані](#початкові-дані).
+
+6. Запустіть сервер:
+
+```powershell
+npm start
+```
+
+Відкрийте <http://localhost:3000>. Сервер віддає і API, і зібраний frontend.
+
+### Спосіб 2. Усе в Docker Compose
+
+Node.js не потрібен. Порт 3000 має бути вільним; інший задають через `APP_PORT` у `.env`. Міграції застосовуються під час старту контейнера.
+
+```powershell
+Copy-Item .env.example .env
+docker compose --profile app up -d --build --wait
+```
+
+Завантажте дані та створіть облікові записи:
+
+```powershell
+docker compose exec app npm run import:content -- ../data/content.json
+docker compose exec app npm run import:vacancies -- ../data/vacancies.json
+docker compose exec app npm run profile:publish -- frontend TRAINEE
+docker compose exec app npm run profile:publish -- frontend JUNIOR
+docker compose exec app npm run admin:create -- admin@example.com
+docker compose exec app npm run demo:create -- demo@example.com
+```
+
+Відкрийте <http://localhost:3000>. Зупинити, зберігши дані: `docker compose --profile app down`.
+
+### Початкові дані
+
+Ваги навичок фіксуються під час публікації, тому вакансії імпортують раніше.
+
+```powershell
+npm run import:content --prefix backend -- data/content.json
+npm run import:vacancies --prefix backend -- data/vacancies.json
+npm run profile:publish --prefix backend -- frontend TRAINEE
+npm run profile:publish --prefix backend -- frontend JUNIOR
+```
+
+Після цього доступні аналітика, вибір цілі, діагностика й навчання. Опублікований профіль змінити не можна, тому спершу перегляньте питання в `data/question-bank.md`.
+
+### Демонстраційні облікові записи
+
+Пароль (від 8 символів) команди запитують під час запуску; готових паролів у репозиторії немає.
+
+```powershell
+npm run admin:create --prefix backend -- admin@example.com
+npm run demo:create --prefix backend -- demo@example.com
+```
+
+`demo:create` створює користувача з ціллю Frontend Junior, який пройшов діагностику трьох тем і має сформовану Roadmap. Команда лише відповідає на питання: рівні, прогалини та план обчислюють ті самі алгоритми, що й для звичайного користувача.
+
+Приклад повторної діагностики:
+
+1. Увійдіть як `demo@example.com` і відкрийте «Моя ціль» → «Моя Roadmap». «Основи CSS» мають рівень 1 із потрібних 3.
+2. Натисніть «Перевірити знову» біля цієї теми. Правильні відповіді є в `data/question-bank.md`.
+3. Після рівня 3 або вищого крок перейде до завершених, а Skill-Gap оновиться.
+
+## Змінні середовища
+
 | Файл | Змінна | Призначення |
 | --- | --- | --- |
+| `.env` | `APP_PORT` | порт застосунку в Docker, типово `3000` |
 | `.env` | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT` | параметри контейнера PostgreSQL |
 | `backend/.env` | `PORT` | порт backend, типово `3000` |
-| `backend/.env` | `APP_ORIGIN` | адреса frontend, типово `http://localhost:5173`; запити, що змінюють стан, з інших адрес відхиляються |
+| `backend/.env` | `APP_ORIGIN` | адреса frontend у розробці, типово `http://localhost:5173`; запити, що змінюють стан, приймаються лише з неї та з адреси самого сервера |
 | `backend/.env` | `DATABASE_URL` | підключення до БД, обов'язкова |
 | `backend/.env` | `TEST_DATABASE_URL` | окрема БД для `test:db`, назва має закінчуватися на `_test` |
 | `frontend/.env` | `BACKEND_URL` | адреса backend для dev-проксі, типово `http://localhost:3000` |
@@ -64,7 +144,7 @@ npm run dev --prefix frontend
 ```
 
 Відкрийте <http://localhost:5173>: має відкритися головна сторінка, а після реєстрації — профіль.
-Аналітика ринку показує дані лише після [імпорту](#імпорт-даних) каталогу й вакансій.
+Без [початкових даних](#початкові-дані) аналітика й вибір цілі порожні.
 Перевірка API напряму: <http://localhost:3000/api/health>.
 
 ## База даних
@@ -131,15 +211,6 @@ npm run profile:publish --prefix backend -- frontend JUNIOR
 Команда перевіряє замкненість і ациклічність тем, базові теми та мінімум питань і матеріалів. Якщо чогось бракує, вона виводить усі причини, а профіль лишається Draft. Під час публікації фіксуються ваги D, E, W, кількість вакансій N, джерела й період вибірки: спершу імпортуйте вакансії. Опублікований профіль змінити не можна.
 
 Пілотний профіль публікують так само (`frontend-pilot TRAINEE`), але лише в окремій БД.
-
-## Збірка
-
-```powershell
-npm run build --prefix backend
-npm run build --prefix frontend
-```
-
-Зібраний backend запускається командою `npm start --prefix backend`.
 
 ## Перевірки
 
