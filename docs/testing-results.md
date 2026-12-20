@@ -73,7 +73,7 @@
 
 ## Дефекти
 
-Під час цієї перевірки нових дефектів застосунку не виявлено. Раніше аудит знайшов дев'ять, усі виправлено до початку KAN-39 у [PR 22](https://github.com/egoRikP/skill-gap/pull/22) і [PR 23](https://github.com/egoRikP/skill-gap/pull/23).
+Під час цієї перевірки нових дефектів застосунку не виявлено. Раніше аудит знайшов дев'ять, усі виправлено до початку KAN-39 у [PR 22](https://github.com/egoRikP/skill-gap-course-work/pull/22) і [PR 23](https://github.com/egoRikP/skill-gap-course-work/pull/23).
 
 | Дефект | Статус |
 |---|---|
