@@ -98,6 +98,8 @@ npm run import:content --prefix backend -- data/content.json
 npm run import:vacancies --prefix backend -- data/vacancies.json
 ```
 
+Те саме, а також публікацію профілів, адміністратор може зробити на сторінці `/admin` (файли JSON до 10 МБ). Вона використовує ті самі перевірки, що й команди.
+
 Приклади форматів — у `backend/test/fixtures/`, повний опис полів — у `backend/src/import/schemas.ts`.
 
 - Файл імпортується однією транзакцією: якщо є хоча б одна помилка, дані не змінюються, а команда виводить усі знайдені помилки.

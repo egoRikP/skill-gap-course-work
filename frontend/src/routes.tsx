@@ -1,8 +1,9 @@
 import type { RouteObject } from 'react-router';
-import { GuestOnly, RequireUser } from './auth/guards';
+import { GuestOnly, RequireAdmin, RequireUser } from './auth/guards';
 import { Button } from './components/Button';
 import { Layout } from './components/Layout';
 import { StateBox } from './components/StateBox';
+import { AdminPage } from './pages/AdminPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { DiagnosticsPage } from './pages/DiagnosticsPage';
 import { GoalPage } from './pages/GoalPage';
@@ -52,6 +53,7 @@ export const routes: RouteObject[] = [
           { path: 'goal/topics/:key', element: <TopicPage /> },
           { path: 'goal/topics/:key/practice', element: <PracticePage /> },
           { path: 'profile', element: <ProfilePage /> },
+          { element: <RequireAdmin />, children: [{ path: 'admin', element: <AdminPage /> }] },
         ],
       },
       { path: '*', element: <NotFoundPage /> },

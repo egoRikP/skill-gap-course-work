@@ -41,6 +41,11 @@ function NavItems({ className }: { className: string }) {
           <NavLink to="/profile" className={linkClass}>
             Профіль
           </NavLink>
+          {session.user.role === 'ADMIN' && (
+            <NavLink to="/admin" className={linkClass}>
+              Адмін
+            </NavLink>
+          )}
         </>
       )}
     </>
@@ -92,7 +97,7 @@ function Header() {
     <header className="print:hidden sticky top-0 z-10 border-b border-line bg-surface">
       <div className={`${WRAP} flex min-h-16 items-center justify-between gap-6`}>
         <Brand />
-        <nav aria-label="Основна навігація" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Основна навігація" className="hidden items-center gap-4 whitespace-nowrap md:flex lg:gap-7">
           <NavItems className="py-2.5 text-sm font-medium hover:text-primary aria-[current=page]:font-semibold" />
         </nav>
         <div className="hidden min-h-11 items-center gap-2.5 md:flex">{account}</div>
