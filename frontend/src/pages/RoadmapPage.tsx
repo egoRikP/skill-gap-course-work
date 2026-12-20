@@ -61,9 +61,6 @@ function RoadmapView({ initial }: { initial: Roadmap }) {
   return (
     <div className="grid max-w-3xl gap-4">
       <GoalPanel goal={roadmap}>
-        <ButtonLink to="/goal/skill-gap" variant="secondary">
-          Мій Skill-Gap
-        </ButtonLink>
         {isGenerated && (
           <Button variant="secondary" onClick={() => window.print()}>
             Друк

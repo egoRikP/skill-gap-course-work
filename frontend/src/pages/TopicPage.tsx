@@ -80,9 +80,6 @@ function Topic({ topic }: { topic: LearningTopic }) {
             >
               {topic.confirmedLevel === null ? 'Почати діагностику' : 'Перевірити знову'}
             </Button>
-            <ButtonLink to="/goal/roadmap" variant="secondary">
-              До Roadmap
-            </ButtonLink>
           </div>
         </Panel>
         <AttemptError action={action} />
