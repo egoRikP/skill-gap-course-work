@@ -244,8 +244,10 @@ model User {
   id            Int            @id @default(autoincrement())
   /// Нормалізований: без пробілів по краях, малими літерами
   email         String         @unique
-  /// Argon2id у форматі PHC
-  passwordHash  String         @map("password_hash")
+  /// Argon2id у форматі PHC; null — вхід лише через Google
+  passwordHash  String?        @map("password_hash")
+  /// Постійний ідентифікатор акаунта Google (sub); null — не підключено
+  googleId      String?        @unique @map("google_id")
   role          UserRole       @default(USER)
   createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
   refreshTokens RefreshToken[]

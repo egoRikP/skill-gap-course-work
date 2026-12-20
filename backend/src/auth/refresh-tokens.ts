@@ -71,6 +71,17 @@ export function rotateRefreshToken(prisma: PrismaClient, token: string): Promise
   });
 }
 
+/** Користувач, чий вхід ще триває. */
+export async function findRefreshUserId(
+  prisma: PrismaClient,
+  token: string,
+): Promise<number | null> {
+  const current = await prisma.refreshToken.findFirst({
+    where: { tokenHash: hashToken(token), expiresAt: { gt: new Date() } },
+  });
+  return current?.userId ?? null;
+}
+
 /** Завершує вхід, до якого належить токен; інші пристрої лишаються в системі. */
 export async function revokeRefreshFamily(tx: Tx, token: string): Promise<void> {
   const owner = await tx.refreshToken.findUnique({ where: { tokenHash: hashToken(token) } });

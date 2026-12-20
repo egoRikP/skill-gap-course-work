@@ -1,10 +1,15 @@
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useLocation, useSearchParams } from 'react-router';
 import { ApiError, type Credentials, type User } from '../api';
 import { Button } from '../components/Button';
 import { Field } from '../components/Field';
 import { ErrorNotice } from '../components/Notice';
 import { Panel } from '../components/Panel';
+import { useApi } from '../useApi';
 import { useAuth } from './AuthContext';
+import { googleError, openGoogle } from './google';
+import { GoogleButton } from './GoogleButton';
+import type { FromState } from './guards';
 
 type FieldErrors = Partial<Record<keyof Credentials, string>>;
 
@@ -58,8 +63,12 @@ export function AuthForm({
   const { setUser } = useAuth();
   const form = useRef<HTMLFormElement>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const [formError, setFormError] = useState<string>();
+  const [params] = useSearchParams();
+  const [formError, setFormError] = useState(googleError(params));
   const [isPending, setIsPending] = useState(false);
+  const { from } = (useLocation().state as FromState | null) ?? {};
+  // Якщо відповіді немає або вхід не налаштовано, лишається форма з паролем.
+  const google = useApi<{ available: boolean }>('/auth/google');
 
   function showErrors(fields: FieldErrors, message?: string) {
     setFieldErrors(fields);
@@ -121,6 +130,22 @@ export function AuthForm({
             {isPending ? 'Зачекайте…' : submitLabel}
           </Button>
         </form>
+        {google.status === 'success' && google.data.available && (
+          <>
+            <p className="my-4 flex items-center gap-3 text-sm text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
+              або
+            </p>
+            <GoogleButton
+              label="Увійти через Google"
+              className="w-full"
+              open={() =>
+                openGoogle('login', {
+                  from: from ? `${from.pathname}${from.search}${from.hash}` : '/goal',
+                })
+              }
+            />
+          </>
+        )}
         <p className="mt-5 border-t border-line pt-4 text-center text-sm text-muted">{footer}</p>
       </Panel>
     </div>

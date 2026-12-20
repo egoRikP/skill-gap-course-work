@@ -119,6 +119,18 @@ npm run demo:create --prefix backend -- demo@example.com
 2. Натисніть «Перевірити знову» біля цієї теми. Правильні відповіді є в `data/content.json` у полі `correct`.
 3. Після рівня 3 або вищого крок перейде до завершених, а Skill-Gap оновиться.
 
+### Вхід через Google
+
+Необов'язковий крок. Потрібен OAuth-клієнт у [Google Cloud Console](https://console.cloud.google.com/):
+
+1. Створіть проєкт і заповніть екран згоди (Google Auth Platform): тип аудиторії — External, області доступу — лише `openid` та `email`. Поки застосунок у режимі Testing, додайте потрібні адреси до Test users.
+2. Створіть OAuth-клієнт типу Web application. У **Authorized redirect URIs** додайте адреси, з яких відкриваєте застосунок:
+   - `http://localhost:3000/api/auth/google/callback` — зібраний застосунок або Docker;
+   - `http://localhost:5173/api/auth/google/callback` — розробка через Vite.
+3. Запишіть Client ID і Client secret у `GOOGLE_CLIENT_ID` та `GOOGLE_CLIENT_SECRET` (`backend/.env`, для Docker — `.env`) і перезапустіть сервер.
+
+Якщо email уже зареєстровано за паролем, акаунти не об'єднуються самі: увійдіть за паролем і підключіть Google у профілі.
+
 ## Змінні середовища
 
 | Файл | Змінна | Призначення |
@@ -129,6 +141,7 @@ npm run demo:create --prefix backend -- demo@example.com
 | `backend/.env` | `APP_ORIGIN` | адреса frontend у розробці, типово `http://localhost:5173`; запити, що змінюють стан, приймаються лише з неї та з адреси самого сервера |
 | `backend/.env` | `DATABASE_URL` | підключення до БД, обов'язкова |
 | `backend/.env` або `.env` для Docker | `JWT_SECRET` | ключ підпису access-токенів, від 32 символів; якщо не задано, сервер створює новий під час запуску, а вхід користувачів зберігається |
+| `backend/.env` або `.env` для Docker | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | [вхід через Google](#вхід-через-google); без них кнопки немає, вхід за паролем працює |
 | `backend/.env` | `TEST_DATABASE_URL` | окрема БД для `test:db`, назва має закінчуватися на `_test` |
 | `frontend/.env` | `BACKEND_URL` | адреса backend для dev-проксі, типово `http://localhost:3000` |
 

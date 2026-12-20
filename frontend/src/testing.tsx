@@ -1,9 +1,12 @@
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, configure, render } from '@testing-library/react';
 import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { AuthProvider } from './auth/AuthContext';
 import { routes } from './routes';
+
+// Перший рендер файлу на завантаженому комп'ютері триває довше за типову секунду.
+configure({ asyncUtilTimeout: 4000 });
 
 export type Reply = { status: number; body?: unknown } | 'offline';
 

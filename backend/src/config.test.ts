@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { parseAppOrigin, parseJwtSecret, parsePort, requireEnv } from './config.js';
+import { parseAppOrigin, parseGoogleConfig, parseJwtSecret, parsePort, requireEnv } from './config.js';
 
 describe('parsePort', () => {
   it('використовує 3000, якщо PORT не задано', () => {
@@ -57,5 +57,14 @@ describe('parseJwtSecret', () => {
 
   it('відхиляє короткий ключ і не показує його в повідомленні', () => {
     expect(() => parseJwtSecret('short-key')).toThrow(/^JWT_SECRET має містити щонайменше 32/);
+  });
+});
+
+describe('parseGoogleConfig', () => {
+  it('вхід через Google необов’язковий, але потребує обох ключів', () => {
+    expect(parseGoogleConfig(undefined, ' ')).toBeUndefined();
+    expect(parseGoogleConfig(' id ', 'secret')).toEqual({ clientId: 'id', clientSecret: 'secret' });
+    expect(() => parseGoogleConfig('id', '')).toThrow('GOOGLE_CLIENT_SECRET');
+    expect(() => parseGoogleConfig('', 'secret')).toThrow('GOOGLE_CLIENT_ID');
   });
 });
