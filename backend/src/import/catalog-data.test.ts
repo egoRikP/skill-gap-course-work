@@ -77,8 +77,12 @@ describe('KAN-13: каталог Frontend', () => {
   });
 });
 
-describe('KAN-21: пілотний банк', () => {
-  const { questions, materials } = pilotContent;
+const tenTopics = content.topics.map(({ key }) => [key, key === 'html-basics' ? 5 : 3] as const);
+
+describe.each([
+  ['KAN-21: пілотний банк', pilotContent, tenTopics.slice(0, 2)],
+  ['KAN-24: повний банк', content, tenTopics],
+])('%s', (_name, { questions, materials }, bankTopics) => {
   const count = (topic: string, purpose: string, difficulty?: number) =>
     questions.filter(
       (question) =>
@@ -87,17 +91,12 @@ describe('KAN-21: пілотний банк', () => {
         (difficulty === undefined || question.difficulty === difficulty),
     ).length;
 
-  it('має достатньо питань і матеріалів для кожної теми', () => {
-    for (const [topic, perLevel] of [
-      ['html-basics', 5],
-      ['css-basics', 3],
-    ] as const) {
-      expect([1, 2, 3, 4, 5].map((level) => count(topic, 'DIAGNOSTIC', level))).toEqual(
-        Array(5).fill(perLevel),
-      );
-      expect(count(topic, 'PRACTICE')).toBeGreaterThanOrEqual(2);
-      expect(materials.some((material) => material.topic === topic)).toBe(true);
-    }
+  it.each(bankTopics)('%s має достатньо питань і матеріалів', (topic, perLevel) => {
+    expect([1, 2, 3, 4, 5].map((level) => count(topic, 'DIAGNOSTIC', level))).toEqual(
+      Array(5).fill(perLevel),
+    );
+    expect(count(topic, 'PRACTICE')).toBeGreaterThanOrEqual(2);
+    expect(materials.some((material) => material.topic === topic && material.type === 'ARTICLE')).toBe(true);
   });
 
   it('не має однакових питань', () => {
@@ -111,4 +110,12 @@ describe('KAN-21: пілотний банк', () => {
       expect(hasHint(prompt), key).toBe(format === 'MULTIPLE');
     }
   });
+});
+
+it('KAN-24: HTML і CSS у повному банку збігаються з пілотними', () => {
+  const pilot = new Set(pilotContent.topics.map(({ key }) => key));
+  const ofPilot = <T extends { key: string; topic: string }>(items: T[]) =>
+    new Map(items.filter(({ topic }) => pilot.has(topic)).map((item) => [item.key, item]));
+  expect(ofPilot(content.questions)).toEqual(ofPilot(pilotContent.questions));
+  expect(ofPilot(content.materials)).toEqual(ofPilot(pilotContent.materials));
 });

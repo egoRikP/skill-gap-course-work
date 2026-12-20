@@ -75,5 +75,3543 @@
         { "topic": "react-state", "requiredLevel": 3, "isBase": false }
       ]
     }
+  ],
+  "questions": [
+    {
+      "key": "html-basics-d1-1",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який елемент створює гіперпосилання?",
+      "options": [
+        { "key": "a", "text": "`<link>`" },
+        { "key": "b", "text": "`<a>`" },
+        { "key": "c", "text": "`<nav>`" },
+        { "key": "d", "text": "`<href>`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+      "active": true
+    },
+    {
+      "key": "html-basics-d1-2",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який елемент позначає заголовок першого, найвищого рівня у вмісті сторінки?",
+      "options": [
+        { "key": "a", "text": "`<header>`" },
+        { "key": "b", "text": "`<head>`" },
+        { "key": "c", "text": "`<title>`" },
+        { "key": "d", "text": "`<h1>`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements",
+      "active": true
+    },
+    {
+      "key": "html-basics-d1-3",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який атрибут `<img>` містить текст, що замінює зображення, якщо його не видно?",
+      "options": [
+        { "key": "a", "text": "`alt`" },
+        { "key": "b", "text": "`src`" },
+        { "key": "c", "text": "`title`" },
+        { "key": "d", "text": "`caption`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+      "active": true
+    },
+    {
+      "key": "html-basics-d1-4",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які елементи створюють список? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`<ul>`" },
+        { "key": "b", "text": "`<list>`" },
+        { "key": "c", "text": "`<ol>`" },
+        { "key": "d", "text": "`<tr>`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul",
+      "active": true
+    },
+    {
+      "key": "html-basics-d1-5",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "У якому елементі розміщують видимий вміст HTML-документа?",
+      "options": [
+        { "key": "a", "text": "`<head>`" },
+        { "key": "b", "text": "`<meta>`" },
+        { "key": "c", "text": "`<body>`" },
+        { "key": "d", "text": "`<title>`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+      "active": true
+    },
+    {
+      "key": "html-basics-d2-1",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Який код правильно описує нумерований список?",
+      "options": [
+        { "key": "a", "text": "`<ul><li>Крок</li></ul>`" },
+        { "key": "b", "text": "`<ol><p>Крок</p></ol>`" },
+        { "key": "c", "text": "`<ol><li>Крок</li></ol>`" },
+        { "key": "d", "text": "`<li><ol>Крок</ol></li>`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol",
+      "active": true
+    },
+    {
+      "key": "html-basics-d2-2",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Поле має розмітку `<input id=\"email\">`. Який підпис буде з ним пов'язаний?",
+      "options": [
+        { "key": "a", "text": "`<label for=\"email\">Email</label>`" },
+        { "key": "b", "text": "`<label id=\"email\">Email</label>`" },
+        { "key": "c", "text": "`<label name=\"email\">Email</label>`" },
+        { "key": "d", "text": "`<label input=\"email\">Email</label>`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
+      "active": true
+    },
+    {
+      "key": "html-basics-d2-3",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Які елементи є порожніми (void), тобто не мають вмісту й закривального тега? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`<p>`" },
+        { "key": "b", "text": "`<img>`" },
+        { "key": "c", "text": "`<textarea>`" },
+        { "key": "d", "text": "`<br>`" }
+      ],
+      "correct": ["b", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Glossary/Void_element",
+      "active": true
+    },
+    {
+      "key": "html-basics-d2-4",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Сторінка відкрита за адресою `https://example.com/docs/guide.html`. Куди веде посилання `<a href=\"faq.html\">`?",
+      "options": [
+        { "key": "a", "text": "`https://example.com/faq.html`" },
+        { "key": "b", "text": "`https://example.com/docs/faq.html`" },
+        { "key": "c", "text": "`https://example.com/docs/guide.html/faq.html`" },
+        { "key": "d", "text": "`https://example.com/guide/faq.html`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links",
+      "active": true
+    },
+    {
+      "key": "html-basics-d2-5",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Яке посилання веде до елемента `<section id=\"contacts\">` на тій самій сторінці?",
+      "options": [
+        { "key": "a", "text": "`<a href=\".contacts\">`" },
+        { "key": "b", "text": "`<a href=\"/contacts\">`" },
+        { "key": "c", "text": "`<a href=\"id:contacts\">`" },
+        { "key": "d", "text": "`<a href=\"#contacts\">`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+      "active": true
+    },
+    {
+      "key": "html-basics-d3-1",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Що станеться після натискання кнопки, якщо JavaScript на сторінці немає?\n\n```html\n<form action=\"/search\">\n  <input name=\"q\">\n  <button>Очистити</button>\n</form>\n```",
+      "options": [
+        { "key": "a", "text": "Поле `q` очиститься" },
+        { "key": "b", "text": "Нічого, бо кнопка не має атрибута `type`" },
+        { "key": "c", "text": "Форму буде надіслано" },
+        { "key": "d", "text": "Фокус перейде в поле `q`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button",
+      "active": true
+    },
+    {
+      "key": "html-basics-d3-2",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Значення яких полів браузер надішле разом із формою? Оберіть усі правильні варіанти.\n\n```html\n<form action=\"/save\">\n  <input name=\"login\" value=\"anna\">\n  <input id=\"city\" value=\"Львів\">\n  <input name=\"code\" value=\"7\" disabled>\n  <input name=\"role\" value=\"user\" readonly>\n  <button>Зберегти</button>\n</form>\n```",
+      "options": [
+        { "key": "a", "text": "Поле зі значенням `anna`" },
+        { "key": "b", "text": "Поле зі значенням `Львів`" },
+        { "key": "c", "text": "Поле зі значенням `7`" },
+        { "key": "d", "text": "Поле зі значенням `user`" }
+      ],
+      "correct": ["a", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled",
+      "active": true
+    },
+    {
+      "key": "html-basics-d3-3",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Сторінка блогу показує стрічку дописів. Кожен допис самодостатній: його можна окремо опублікувати на іншому сайті. Який елемент найточніше описує один допис?",
+      "options": [
+        { "key": "a", "text": "`<section>`" },
+        { "key": "b", "text": "`<article>`" },
+        { "key": "c", "text": "`<aside>`" },
+        { "key": "d", "text": "`<div>`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+      "active": true
+    },
+    {
+      "key": "html-basics-d3-4",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Користувач може одночасно вибрати обидва варіанти доставки, хоча потрібен лише один. У чому причина?\n\n```html\n<label><input type=\"radio\" name=\"post\" value=\"post\"> Пошта</label>\n<label><input type=\"radio\" name=\"courier\" value=\"courier\"> Кур'єр</label>\n```",
+      "options": [
+        { "key": "a", "text": "У перемикачів різні значення `name`" },
+        { "key": "b", "text": "Жоден перемикач не має атрибута `checked`" },
+        { "key": "c", "text": "Перемикачі не мають атрибута `id`" },
+        { "key": "d", "text": "Перемикачі не вкладено у `<fieldset>`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio",
+      "active": true
+    },
+    {
+      "key": "html-basics-d3-5",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які твердження про таблиці правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Атрибут `colspan` об'єднує клітинки різних рядків" },
+        { "key": "b", "text": "Клітинки `<td>` усередині `<thead>` автоматично стають заголовками" },
+        { "key": "c", "text": "`<caption>` задає назву таблиці" },
+        { "key": "d", "text": "`<th scope=\"row\">` позначає заголовок рядка" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics",
+      "active": true
+    },
+    {
+      "key": "html-basics-d4-1",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Поруч із текстом «Кошик» стоїть суто декоративна іконка, додана через `<img>`. Який варіант правильний для програм читання з екрана?",
+      "options": [
+        { "key": "a", "text": "Не додавати атрибут `alt`" },
+        { "key": "b", "text": "`alt=\"іконка\"`" },
+        { "key": "c", "text": "`alt=\"cart.svg\"`" },
+        { "key": "d", "text": "`alt=\"\"`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/alt",
+      "active": true
+    },
+    {
+      "key": "html-basics-d4-2",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Як браузер побудує DOM для цього коду?\n\n```html\n<p>Початок <div>Блок</div> кінець</p>\n```",
+      "options": [
+        { "key": "a", "text": "`<div>` стане дочірнім елементом `<p>`" },
+        { "key": "b", "text": "`<p>` закриється перед `<div>`, тож `<div>` не буде в ньому" },
+        { "key": "c", "text": "Браузер вилучить `<div>` разом із текстом" },
+        { "key": "d", "text": "Браузер зупинить розбір і покаже помилку" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p",
+      "active": true
+    },
+    {
+      "key": "html-basics-d4-3",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Коли виконається скрипт `<script src=\"app.js\" defer></script>`, розміщений у `<head>`?",
+      "options": [
+        { "key": "a", "text": "Після розбору документа, але до події `DOMContentLoaded`" },
+        { "key": "b", "text": "Одразу після завантаження файлу, навіть якщо документ ще розбирається" },
+        { "key": "c", "text": "До розбору решти документа, який зупиниться на час завантаження" },
+        { "key": "d", "text": "Після завантаження всіх зображень сторінки" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script",
+      "active": true
+    },
+    {
+      "key": "html-basics-d4-4",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Форма містить поле `<input type=\"email\" name=\"email\">` і не має атрибута `novalidate`. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Порожнє поле не завадить надіслати форму" },
+        { "key": "b", "text": "Значення `anna` не дасть надіслати форму" },
+        { "key": "c", "text": "Значення `anna@example` не дасть надіслати форму" },
+        { "key": "d", "text": "Після такої перевірки сервер може не перевіряти email" }
+      ],
+      "correct": ["a", "b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email",
+      "active": true
+    },
+    {
+      "key": "html-basics-d4-5",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Навіщо вказувати для `<img>` атрибути `width` і `height`, якщо розмір на екрані задає CSS?",
+      "options": [
+        { "key": "a", "text": "Щоб браузер завантажив файл меншого розміру" },
+        { "key": "b", "text": "Щоб зображення завантажилося лише поблизу видимої області" },
+        { "key": "c", "text": "Щоб браузер наперед знав пропорції й вміст не зсувався" },
+        { "key": "d", "text": "Щоб CSS не міг змінити розміри зображення" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+      "active": true
+    },
+    {
+      "key": "html-basics-d5-1",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Елемент `<div class=\"btn\" onclick=\"save()\">Зберегти</div>` недоступний із клавіатури. Який варіант без додаткового JavaScript дає фокус, натискання клавішами Enter і пробіл та правильну роль?",
+      "options": [
+        { "key": "a", "text": "`<div role=\"button\" onclick=\"save()\">Зберегти</div>`" },
+        { "key": "b", "text": "`<div role=\"button\" tabindex=\"0\" onclick=\"save()\">Зберегти</div>`" },
+        { "key": "c", "text": "`<a onclick=\"save()\">Зберегти</a>`" },
+        { "key": "d", "text": "`<button type=\"button\" onclick=\"save()\">Зберегти</button>`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/button_role",
+      "active": true
+    },
+    {
+      "key": "html-basics-d5-2",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Ширина viewport — 1000 CSS px, щільність екрана — 2x. Який найменший файл має достатньо пікселів, щоб зображення не довелося збільшувати?\n\n```html\n<img\n  src=\"s.jpg\"\n  srcset=\"s.jpg 400w, m.jpg 800w, l.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 50vw\"\n  alt=\"Краєвид\">\n```",
+      "options": [
+        { "key": "a", "text": "`s.jpg`" },
+        { "key": "b", "text": "`m.jpg`" },
+        { "key": "c", "text": "`l.jpg`" },
+        { "key": "d", "text": "Жоден із них" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+      "active": true
+    },
+    {
+      "key": "html-basics-d5-3",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Які проблеми має ця форма? Оберіть усі правильні варіанти.\n\n```html\n<form action=\"/join\">\n  <input type=\"text\" placeholder=\"Ім'я\">\n  <button><img src=\"send.svg\"></button>\n</form>\n```",
+      "options": [
+        { "key": "a", "text": "Поле не має підпису: `placeholder` не є повноцінною заміною `<label>`" },
+        { "key": "b", "text": "Кнопка не має доступної назви" },
+        { "key": "c", "text": "Кнопка не надішле форму, бо не має `type=\"submit\"`" },
+        { "key": "d", "text": "Введене ім'я не потрапить до надісланих даних" }
+      ],
+      "correct": ["a", "b", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input",
+      "active": true
+    },
+    {
+      "key": "html-basics-d5-4",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Файл `b.js` значно більший за `c.js`, а `c.js` використовує код із `b.js`. Який порядок виконання гарантовано?\n\n```html\n<script src=\"a.js\" async></script>\n<script src=\"b.js\" defer></script>\n<script src=\"c.js\" defer></script>\n```",
+      "options": [
+        { "key": "a", "text": "`a.js`, потім `b.js`, потім `c.js`" },
+        { "key": "b", "text": "`b.js` виконається перед `c.js`, а `a.js` — у будь-який момент" },
+        { "key": "c", "text": "`c.js` виконається перед `b.js`, бо завантажиться швидше" },
+        { "key": "d", "text": "Порядок усіх трьох файлів залежить лише від швидкості завантаження" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script",
+      "active": true
+    },
+    {
+      "key": "html-basics-d5-5",
+      "topic": "html-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "На екранах до 600px потрібно гарантовано показати інше, вертикально обрізане зображення й не завантажувати зайвий файл. Яке рішення підходить?",
+      "options": [
+        { "key": "a", "text": "`<picture>` із `<source media=\"(max-width: 600px)\">`" },
+        { "key": "b", "text": "`<img>` із двома файлами в `srcset` і дескрипторами `w`" },
+        { "key": "c", "text": "Два `<img>`, один із яких приховано через `display: none`" },
+        { "key": "d", "text": "Один `<img>` з атрибутом `sizes=\"(max-width: 600px) 100vw\"`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture",
+      "active": true
+    },
+    {
+      "key": "html-basics-p2-1",
+      "topic": "html-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Яке посилання найзрозуміліше людині, яка переглядає лише список посилань у програмі читання з екрана?",
+      "options": [
+        { "key": "a", "text": "`<a href=\"price.pdf\">Тут</a>`" },
+        { "key": "b", "text": "`<a href=\"price.pdf\">Детальніше</a>`" },
+        { "key": "c", "text": "`<a href=\"price.pdf\">Завантажити прайс-лист (PDF)</a>`" },
+        { "key": "d", "text": "`<a href=\"price.pdf\">price.pdf</a>`" }
+      ],
+      "correct": ["c"],
+      "explanation": "Текст посилання має пояснювати призначення без сусіднього речення. «Тут» і «Детальніше» без контексту нічого не означають, а назва файлу не пояснює, що в ньому й що станеться після натискання.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links",
+      "active": true
+    },
+    {
+      "key": "html-basics-p3-1",
+      "topic": "html-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Є поле `<input id=\"phone\" type=\"tel\">`. Натискання на підпис має переводити фокус у поле, а введене значення — надсилатися з формою. Що потрібно додати? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Атрибут `name=\"phone\"` для поля" },
+        { "key": "b", "text": "Атрибут `placeholder=\"Телефон\"` для поля" },
+        { "key": "c", "text": "Атрибут `title=\"Телефон\"` для поля" },
+        { "key": "d", "text": "Елемент `<label for=\"phone\">Телефон</label>`" }
+      ],
+      "correct": ["a", "d"],
+      "explanation": "Атрибут `for` пов'язує підпис із полем за `id`, тому натискання на підпис активує поле. У дані форми потрапляють лише поля з `name`. `placeholder` і `title` дають підказку, але не розв'язують жодного з цих завдань.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
+      "active": true
+    },
+    {
+      "key": "css-basics-d1-1",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яка властивість задає колір тексту?",
+      "options": [
+        { "key": "a", "text": "`text-color`" },
+        { "key": "b", "text": "`font-color`" },
+        { "key": "c", "text": "`color`" },
+        { "key": "d", "text": "`background-color`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color",
+      "active": true
+    },
+    {
+      "key": "css-basics-d1-2",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який селектор вибирає елементи з `class=\"card\"`?",
+      "options": [
+        { "key": "a", "text": "`.card`" },
+        { "key": "b", "text": "`#card`" },
+        { "key": "c", "text": "`card`" },
+        { "key": "d", "text": "`*card`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Class_selectors",
+      "active": true
+    },
+    {
+      "key": "css-basics-d1-3",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які способи додають стилі на HTML-сторінку? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`<script src=\"style.css\"></script>`" },
+        { "key": "b", "text": "`<link rel=\"stylesheet\" href=\"style.css\">`" },
+        { "key": "c", "text": "`<css href=\"style.css\">`" },
+        { "key": "d", "text": "`<style>p { color: red; }</style>`" }
+      ],
+      "correct": ["b", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started",
+      "active": true
+    },
+    {
+      "key": "css-basics-d2-1",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Якою буде повна ширина блока від краю до краю рамки, якщо `box-sizing` не змінювали?\n\n```css\n.box {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid;\n}\n```",
+      "options": [
+        { "key": "a", "text": "200px" },
+        { "key": "b", "text": "225px" },
+        { "key": "c", "text": "240px" },
+        { "key": "d", "text": "250px" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model",
+      "active": true
+    },
+    {
+      "key": "css-basics-d2-2",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Які елементи вибирає селектор `nav a`?",
+      "options": [
+        { "key": "a", "text": "Лише посилання, що є прямими дочірніми елементами `<nav>`" },
+        { "key": "b", "text": "Усі посилання всередині `<nav>` на будь-якій глибині" },
+        { "key": "c", "text": "Усі елементи `<nav>` і всі посилання на сторінці" },
+        { "key": "d", "text": "Елементи `<nav>`, розміщені всередині посилань" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator",
+      "active": true
+    },
+    {
+      "key": "css-basics-d2-3",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Які властивості дочірні елементи типово успадковують? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`color`" },
+        { "key": "b", "text": "`margin`" },
+        { "key": "c", "text": "`font-family`" },
+        { "key": "d", "text": "`border`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Inheritance",
+      "active": true
+    },
+    {
+      "key": "css-basics-d3-1",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Якого кольору буде текст посилання?\n\n```html\n<nav id=\"menu\" class=\"nav\">\n  <a class=\"link\" href=\"/\">Головна</a>\n</nav>\n\n<style>\n  #menu a { color: red; }\n  .nav .link { color: green; }\n  a.link { color: blue; }\n</style>\n```",
+      "options": [
+        { "key": "a", "text": "Синього" },
+        { "key": "b", "text": "Червоного" },
+        { "key": "c", "text": "Зеленого" },
+        { "key": "d", "text": "Типового для посилань у браузері" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity",
+      "active": true
+    },
+    {
+      "key": "css-basics-d3-2",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Чому дорівнює верхній зовнішній відступ абзацу всередині `.box`?\n\n```css\nhtml { font-size: 16px; }\n.box { font-size: 20px; }\n.box p {\n  font-size: 1.5em;\n  margin-top: 1em;\n}\n```",
+      "options": [
+        { "key": "a", "text": "30px" },
+        { "key": "b", "text": "24px" },
+        { "key": "c", "text": "20px" },
+        { "key": "d", "text": "16px" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units",
+      "active": true
+    },
+    {
+      "key": "css-basics-d3-3",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які селектори виберуть лише пункт «Два»? Оберіть усі правильні варіанти.\n\n```html\n<ul class=\"list\">\n  <li>Один</li>\n  <li class=\"active\">Два</li>\n  <li>Три</li>\n</ul>\n```",
+      "options": [
+        { "key": "a", "text": "`.list.active`" },
+        { "key": "b", "text": "`li:not(.active)`" },
+        { "key": "c", "text": "`.list .active`" },
+        { "key": "d", "text": "`li:nth-child(2)`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child",
+      "active": true
+    },
+    {
+      "key": "css-basics-d4-1",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Два блоки стоять один під одним у звичайному потоці, без рамок і padding. Якою буде відстань між ними?\n\n```css\n.first { margin-bottom: 30px; }\n.second { margin-top: 20px; }\n```",
+      "options": [
+        { "key": "a", "text": "10px" },
+        { "key": "b", "text": "20px" },
+        { "key": "c", "text": "30px" },
+        { "key": "d", "text": "50px" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing",
+      "active": true
+    },
+    {
+      "key": "css-basics-d4-2",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Якого кольору буде текст?\n\n```html\n<p class=\"text\" style=\"color: red\">Привіт</p>\n\n<style>\n  .text { color: green !important; }\n  p { color: blue; }\n</style>\n```",
+      "options": [
+        { "key": "a", "text": "Зеленого" },
+        { "key": "b", "text": "Червоного" },
+        { "key": "c", "text": "Синього" },
+        { "key": "d", "text": "Успадкованого від батьківського елемента" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/important",
+      "active": true
+    },
+    {
+      "key": "css-basics-d4-3",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які твердження про відсотки правильні для блоків у звичайному потоці з горизонтальним письмом? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`margin-top: 10%` рахується від висоти батьківського блока" },
+        { "key": "b", "text": "`padding-top: 10%` рахується від ширини батьківського блока" },
+        { "key": "c", "text": "`width: 50%` завжди рахується від ширини viewport" },
+        { "key": "d", "text": "`height: 50%` поводиться як `auto`, якщо висоту батьківського блока визначає його вміст" }
+      ],
+      "correct": ["b", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/percentage",
+      "active": true
+    },
+    {
+      "key": "css-basics-d5-1",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Якого кольору буде текст кнопки?\n\n```html\n<button id=\"save\" class=\"btn\">Зберегти</button>\n\n<style>\n  @layer base, components;\n  @layer components { .btn { color: blue; } }\n  @layer base { #save.btn { color: red; } }\n  .btn { color: green; }\n</style>\n```",
+      "options": [
+        { "key": "a", "text": "Синього" },
+        { "key": "b", "text": "Червоного" },
+        { "key": "c", "text": "Зеленого" },
+        { "key": "d", "text": "Типового для кнопок у браузері" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer",
+      "active": true
+    },
+    {
+      "key": "css-basics-d5-2",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Якого кольору буде текст абзацу?\n\n```html\n<div class=\"card\">\n  <p class=\"note\">Текст</p>\n</div>\n\n<style>\n  :root { --accent: blue; }\n  .card { --accent: red; }\n  .card p { color: var(--accent); }\n  .note { --accent: green; color: black; }\n</style>\n```",
+      "options": [
+        { "key": "a", "text": "Синього" },
+        { "key": "b", "text": "Червоного" },
+        { "key": "c", "text": "Чорного" },
+        { "key": "d", "text": "Зеленого" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties",
+      "active": true
+    },
+    {
+      "key": "css-basics-d5-3",
+      "topic": "css-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Які селектори мають вищу специфічність, ніж `.a .b`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`:is(#x, .a) .b`" },
+        { "key": "b", "text": "`.a:not(#x)`" },
+        { "key": "c", "text": "`:where(#x) .b`" },
+        { "key": "d", "text": "`main article p`" }
+      ],
+      "correct": ["a", "b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity",
+      "active": true
+    },
+    {
+      "key": "css-basics-p2-1",
+      "topic": "css-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Скільки місця залишиться для вмісту по ширині?\n\n```css\n.box {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 20px;\n  border: 2px solid;\n}\n```",
+      "options": [
+        { "key": "a", "text": "300px" },
+        { "key": "b", "text": "256px" },
+        { "key": "c", "text": "260px" },
+        { "key": "d", "text": "344px" }
+      ],
+      "correct": ["b"],
+      "explanation": "З `border-box` ширина 300px уже містить padding і рамку. Для вмісту лишається 300 − 2·20 − 2·2 = 256px. Значення 344px вийшло б для повної ширини блока з `content-box`.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing",
+      "active": true
+    },
+    {
+      "key": "css-basics-p3-1",
+      "topic": "css-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які селектори виберуть обидва посилання? Оберіть усі правильні варіанти.\n\n```html\n<nav class=\"menu\">\n  <a href=\"/\">Головна</a>\n  <ul>\n    <li><a href=\"/blog\">Блог</a></li>\n  </ul>\n</nav>\n```",
+      "options": [
+        { "key": "a", "text": "`.menu a`" },
+        { "key": "b", "text": "`.menu > a`" },
+        { "key": "c", "text": "`nav a`" },
+        { "key": "d", "text": "`.menu + a`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": "Пробіл вибирає нащадків на будь-якій глибині, тому `.menu a` і `nav a` охоплюють обидва посилання. `>` вибирає лише прямі дочірні елементи, тобто тільки «Головна». `+` шукає посилання одразу після `<nav>`, а такого тут немає.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Child_combinator",
+      "active": true
+    },
+    {
+      "key": "js-basics-d1-1",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яке ключове слово оголошує змінну, якій не можна присвоїти нове значення?",
+      "options": [
+        { "key": "a", "text": "`const`" },
+        { "key": "b", "text": "`static`" },
+        { "key": "c", "text": "`let`" },
+        { "key": "d", "text": "`var`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const",
+      "active": true
+    },
+    {
+      "key": "js-basics-d1-2",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Що поверне вираз `typeof 'ok'`?",
+      "options": [
+        { "key": "a", "text": "`'object'`" },
+        { "key": "b", "text": "`'string'`" },
+        { "key": "c", "text": "`'text'`" },
+        { "key": "d", "text": "`'ok'`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof",
+      "active": true
+    },
+    {
+      "key": "js-basics-d1-3",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які рядки коду оголошують функцію? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`const sum = (a, b) => a + b;`" },
+        { "key": "b", "text": "`const sum = [a, b] => a + b;`" },
+        { "key": "c", "text": "`function sum(a, b) { return a + b; }`" },
+        { "key": "d", "text": "`func sum(a, b) { return a + b; }`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+      "active": true
+    },
+    {
+      "key": "js-basics-d2-1",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Який результат виразу `'5' + 3`?",
+      "options": [
+        { "key": "a", "text": "`8`" },
+        { "key": "b", "text": "`'8'`" },
+        { "key": "c", "text": "`NaN`" },
+        { "key": "d", "text": "`'53'`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition",
+      "active": true
+    },
+    {
+      "key": "js-basics-d2-2",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Що виведе код?\n\n```js\nlet sum = 0;\nfor (let i = 1; i < 4; i++) {\n  sum += i;\n}\nconsole.log(sum);\n```",
+      "options": [
+        { "key": "a", "text": "`3`" },
+        { "key": "b", "text": "`6`" },
+        { "key": "c", "text": "`10`" },
+        { "key": "d", "text": "`4`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for",
+      "active": true
+    },
+    {
+      "key": "js-basics-d2-3",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Які значення умова `if` вважає хибними? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`''`" },
+        { "key": "b", "text": "`'0'`" },
+        { "key": "c", "text": "`0`" },
+        { "key": "d", "text": "`[]`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Glossary/Falsy",
+      "active": true
+    },
+    {
+      "key": "js-basics-d3-1",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Що виведе код?\n\n```js\nconst result = [3, 8, 5].map((n) => n * 2).filter((n) => n > 9);\nconsole.log(result.length);\n```",
+      "options": [
+        { "key": "a", "text": "`0`" },
+        { "key": "b", "text": "`1`" },
+        { "key": "c", "text": "`2`" },
+        { "key": "d", "text": "`3`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "active": true
+    },
+    {
+      "key": "js-basics-d3-2",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Що виведе код?\n\n```js\nconst first = { count: 1 };\nconst second = first;\nsecond.count = 5;\nconsole.log(first.count);\n```",
+      "options": [
+        { "key": "a", "text": "`5`" },
+        { "key": "b", "text": "Помилку, бо `second` оголошено через `const`" },
+        { "key": "c", "text": "`undefined`" },
+        { "key": "d", "text": "`1`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+      "active": true
+    },
+    {
+      "key": "js-basics-d3-3",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Є масив `const items = [1, 2, 3]`. Які виклики повертають новий масив і не змінюють `items`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`items.reverse()`" },
+        { "key": "b", "text": "`items.push(4)`" },
+        { "key": "c", "text": "`items.map((n) => n + 1)`" },
+        { "key": "d", "text": "`items.concat(4)`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+      "active": true
+    },
+    {
+      "key": "js-basics-d4-1",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Що виведе код?\n\n```js\nfunction createCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst a = createCounter();\nconst b = createCounter();\na();\na();\nconsole.log(b());\n```",
+      "options": [
+        { "key": "a", "text": "`0`" },
+        { "key": "b", "text": "`1`" },
+        { "key": "c", "text": "`2`" },
+        { "key": "d", "text": "`3`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+      "active": true
+    },
+    {
+      "key": "js-basics-d4-2",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Що поверне вираз `[2, 10, 1].sort()`?",
+      "options": [
+        { "key": "a", "text": "`[1, 2, 10]`" },
+        { "key": "b", "text": "`[10, 2, 1]`" },
+        { "key": "c", "text": "`[1, 10, 2]`" },
+        { "key": "d", "text": "`[2, 10, 1]`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "active": true
+    },
+    {
+      "key": "js-basics-d4-3",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які твердження про оголошення правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`const` забороняє змінювати властивості об'єкта" },
+        { "key": "b", "text": "Звернення до `let`-змінної в блоці до її оголошення спричиняє `ReferenceError`" },
+        { "key": "c", "text": "Функцію, оголошену через `function`, можна викликати вище її оголошення" },
+        { "key": "d", "text": "`let`-змінна, оголошена в блоці `if`, доступна після нього" }
+      ],
+      "correct": ["b", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let",
+      "active": true
+    },
+    {
+      "key": "js-basics-d5-1",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Що виведе цей код у JavaScript-модулі?\n\n```js\nconst user = {\n  name: 'Анна',\n  getName() {\n    return this?.name;\n  },\n};\nconst getName = user.getName;\nconsole.log(getName());\n```",
+      "options": [
+        { "key": "a", "text": "`'Анна'`" },
+        { "key": "b", "text": "`undefined`" },
+        { "key": "c", "text": "`'getName'`" },
+        { "key": "d", "text": "Помилку `TypeError`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this",
+      "active": true
+    },
+    {
+      "key": "js-basics-d5-2",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Що виведе код?\n\n```js\nconst tasks = [];\nfor (var i = 0; i < 3; i++) {\n  tasks.push(() => i);\n}\nconsole.log(tasks.map((task) => task()));\n```",
+      "options": [
+        { "key": "a", "text": "`[3, 3, 3]`" },
+        { "key": "b", "text": "`[undefined, undefined, undefined]`" },
+        { "key": "c", "text": "`[2, 2, 2]`" },
+        { "key": "d", "text": "`[0, 1, 2]`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+      "active": true
+    },
+    {
+      "key": "js-basics-d5-3",
+      "topic": "js-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Є об'єкт `const settings = { volume: 0, title: '', theme: null }`. Які вирази повернуть запасне значення, записане справа? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`settings.volume ?? 5`" },
+        { "key": "b", "text": "`settings.theme ?? 'light'`" },
+        { "key": "c", "text": "`settings.volume || 5`" },
+        { "key": "d", "text": "`settings.title ?? 'Без назви'`" }
+      ],
+      "correct": ["b", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+      "active": true
+    },
+    {
+      "key": "js-basics-p2-1",
+      "topic": "js-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Що виведе `console.log(1 === '1', 1 == '1')`?",
+      "options": [
+        { "key": "a", "text": "`false false`" },
+        { "key": "b", "text": "`false true`" },
+        { "key": "c", "text": "`true false`" },
+        { "key": "d", "text": "`true true`" }
+      ],
+      "correct": ["b"],
+      "explanation": "Оператор `===` порівнює без перетворення типів, тому число й рядок різні. `==` спершу перетворює рядок `'1'` на число, і значення стають рівними. Щоб уникнути таких перетворень, зазвичай використовують `===`.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+      "active": true
+    },
+    {
+      "key": "js-basics-p3-1",
+      "topic": "js-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Є об'єкт `const user = { name: 'Анна', age: 20 }`. Які вирази створять новий об'єкт із віком 21 і не змінять `user`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`Object.assign({}, user, { age: 21 })`" },
+        { "key": "b", "text": "`{ age: 21, ...user }`" },
+        { "key": "c", "text": "`{ ...user, age: 21 }`" },
+        { "key": "d", "text": "`Object.assign(user, { age: 21 })`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": "Пізніші властивості перезаписують попередні, тому `age: 21` має стояти після `...user`. `Object.assign` змінює свій перший аргумент: із порожнім об'єктом `user` лишається незмінним, а `Object.assign(user, ...)` змінює його.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+      "active": true
+    },
+    {
+      "key": "js-basics-p4-1",
+      "topic": "js-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Що станеться під час виконання `[].reduce((sum, n) => sum + n)`?",
+      "options": [
+        { "key": "a", "text": "Виникне помилка `TypeError`" },
+        { "key": "b", "text": "Вираз поверне `undefined`" },
+        { "key": "c", "text": "Вираз поверне `0`" },
+        { "key": "d", "text": "Вираз поверне `NaN`" }
+      ],
+      "correct": ["a"],
+      "explanation": "Без початкового значення `reduce` бере за нього перший елемент. У порожньому масиві такого елемента немає, тому виникає `TypeError`. Безпечний варіант для суми: `items.reduce((sum, n) => sum + n, 0)`.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "active": true
+    },
+    {
+      "key": "js-dom-d1-1",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який метод знаходить перший елемент сторінки за CSS-селектором?",
+      "options": [
+        { "key": "a", "text": "`document.getElementById()`" },
+        { "key": "b", "text": "`document.findElement()`" },
+        { "key": "c", "text": "`document.select()`" },
+        { "key": "d", "text": "`document.querySelector()`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector",
+      "active": true
+    },
+    {
+      "key": "js-dom-d1-2",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яка властивість задає текст елемента?",
+      "options": [
+        { "key": "a", "text": "`element.content`" },
+        { "key": "b", "text": "`element.textContent`" },
+        { "key": "c", "text": "`element.value`" },
+        { "key": "d", "text": "`element.text`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent",
+      "active": true
+    },
+    {
+      "key": "js-dom-d1-3",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які рядки коду змінюють набір класів елемента? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`element.addClass('active')`" },
+        { "key": "b", "text": "`element.class.add('active')`" },
+        { "key": "c", "text": "`element.classList.remove('active')`" },
+        { "key": "d", "text": "`element.classList.add('active')`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Element/classList",
+      "active": true
+    },
+    {
+      "key": "js-dom-d2-1",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Функція `save` нічого не повертає. Що зробить рядок `button.addEventListener('click', save())`?",
+      "options": [
+        { "key": "a", "text": "Викличе `save` лише після першого натискання" },
+        { "key": "b", "text": "Викликатиме `save` після кожного натискання" },
+        { "key": "c", "text": "Видалить попередній обробник натискання" },
+        { "key": "d", "text": "Викличе `save` один раз одразу, а натискання ігноруватиме" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+      "active": true
+    },
+    {
+      "key": "js-dom-d2-2",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Обробник події `submit` має перевірити дані без перезавантаження сторінки. Що потрібно викликати?",
+      "options": [
+        { "key": "a", "text": "`event.preventDefault()`" },
+        { "key": "b", "text": "`event.stopPropagation()`" },
+        { "key": "c", "text": "`event.stop()`" },
+        { "key": "d", "text": "`form.reset()`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault",
+      "active": true
+    },
+    {
+      "key": "js-dom-d2-3",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Змінна `item` містить новий елемент `<li>`. Який код додасть його в кінець списку `list`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`list.add(item)`" },
+        { "key": "b", "text": "`list.prepend(item)`" },
+        { "key": "c", "text": "`list.append(item)`" },
+        { "key": "d", "text": "`list.appendChild(item)`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Element/append",
+      "active": true
+    },
+    {
+      "key": "js-dom-d3-1",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Після виконання цього коду до списку додали ще один `<li>`. Що станеться, якщо натиснути на нього?\n\n```js\ndocument.querySelectorAll('li').forEach((item) => {\n  item.addEventListener('click', () => item.classList.toggle('done'));\n});\n```",
+      "options": [
+        { "key": "a", "text": "Виникне помилка `TypeError`" },
+        { "key": "b", "text": "Клас `done` перемкнеться в усіх пунктах" },
+        { "key": "c", "text": "Нічого, бо новий пункт не має обробника" },
+        { "key": "d", "text": "Клас `done` перемкнеться, як і в решти пунктів" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll",
+      "active": true
+    },
+    {
+      "key": "js-dom-d3-2",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Користувач натискає саме на слово «Видалити». Чому дорівнюють `event.target` і `event.currentTarget` в обробнику?\n\n```html\n<button id=\"remove\"><span>Видалити</span></button>\n\n<script>\n  document.querySelector('#remove').addEventListener('click', (event) => {\n    console.log(event.target, event.currentTarget);\n  });\n</script>\n```",
+      "options": [
+        { "key": "a", "text": "`<button>` і `<button>`" },
+        { "key": "b", "text": "`<span>` і `<button>`" },
+        { "key": "c", "text": "`<span>` і `<span>`" },
+        { "key": "d", "text": "`<button>` і `<span>`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget",
+      "active": true
+    },
+    {
+      "key": "js-dom-d3-3",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Змінна `comment` містить текст, який ввів інший користувач. Які способи безпечно показати його у `box`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`box.innerHTML = comment`" },
+        { "key": "b", "text": "`box.insertAdjacentHTML('beforeend', comment)`" },
+        { "key": "c", "text": "`box.textContent = comment`" },
+        { "key": "d", "text": "`box.append(comment)`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML",
+      "active": true
+    },
+    {
+      "key": "js-dom-d4-1",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Кнопка `inner` міститься в блоці `outer`. У якому порядку з'являться записи після натискання на кнопку?\n\n```js\nouter.addEventListener('click', () => console.log('A'));\nouter.addEventListener('click', () => console.log('B'), { capture: true });\ninner.addEventListener('click', () => console.log('C'));\n```",
+      "options": [
+        { "key": "a", "text": "A, B, C" },
+        { "key": "b", "text": "B, C, A" },
+        { "key": "c", "text": "C, A, B" },
+        { "key": "d", "text": "C, B, A" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling",
+      "active": true
+    },
+    {
+      "key": "js-dom-d4-2",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "На сторінці три елементи з класом `item`. Скільки їх лишиться після виконання коду?\n\n```js\nconst items = document.getElementsByClassName('item');\nfor (let i = 0; i < items.length; i++) {\n  items[i].remove();\n}\n```",
+      "options": [
+        { "key": "a", "text": "0" },
+        { "key": "b", "text": "1" },
+        { "key": "c", "text": "2" },
+        { "key": "d", "text": "3" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByClassName",
+      "active": true
+    },
+    {
+      "key": "js-dom-d4-3",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які твердження про події правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Обробник з `{ once: true }` спрацьовує після кожного натискання" },
+        { "key": "b", "text": "`stopPropagation()` не скасовує типової дії браузера" },
+        { "key": "c", "text": "Щоб видалити обробник, у `removeEventListener` передають ту саму функцію" },
+        { "key": "d", "text": "`preventDefault()` зупиняє спливання події" }
+      ],
+      "correct": ["b", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener",
+      "active": true
+    },
+    {
+      "key": "js-dom-d5-1",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Кнопка містить іконку. Натискання на саму іконку не видаляє пункт. Яка умова виправить це для будь-якого місця кнопки?\n\n```html\n<ul id=\"list\">\n  <li>Молоко <button class=\"delete\"><svg></svg></button></li>\n</ul>\n\n<script>\n  list.addEventListener('click', (event) => {\n    if (event.target.matches('.delete')) {\n      event.target.closest('li').remove();\n    }\n  });\n</script>\n```",
+      "options": [
+        { "key": "a", "text": "`event.target.classList.contains('delete')`" },
+        { "key": "b", "text": "`event.currentTarget.matches('.delete')`" },
+        { "key": "c", "text": "`event.target.closest('.delete')`" },
+        { "key": "d", "text": "`event.target.querySelector('.delete')`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Element/closest",
+      "active": true
+    },
+    {
+      "key": "js-dom-d5-2",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Цикл для сотень карток помітно гальмує сторінку. Яка основна причина?\n\n```js\nfor (const card of cards) {\n  card.style.width = card.parentElement.offsetWidth / 2 + 'px';\n}\n```",
+      "options": [
+        { "key": "a", "text": "Зміна `style` щоразу перезавантажує файли стилів" },
+        { "key": "b", "text": "`for...of` працює з DOM повільніше, ніж `forEach`" },
+        { "key": "c", "text": "Читання `offsetWidth` після зміни стилів щоразу змушує перерахувати розміри" },
+        { "key": "d", "text": "Кожна зміна `style` створює новий елемент замість наявного" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetWidth",
+      "active": true
+    },
+    {
+      "key": "js-dom-d5-3",
+      "topic": "js-dom",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Пункти списку `list` мають власні обробники й поля вводу. Що станеться після `list.innerHTML += '<li>Новий</li>'`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Обробник, доданий самому `list`, зникне" },
+        { "key": "b", "text": "Обробники, додані пунктам через `addEventListener`, зникнуть" },
+        { "key": "c", "text": "Наявні вузли пунктів збережуться, додасться лише один новий" },
+        { "key": "d", "text": "Текст, який користувач увів у поля, зникне" }
+      ],
+      "correct": ["b", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML",
+      "active": true
+    },
+    {
+      "key": "js-dom-p2-1",
+      "topic": "js-dom",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Який вираз поверне `'7'` для кнопки `<button data-user-id=\"7\">`?",
+      "options": [
+        { "key": "a", "text": "`button.userId`" },
+        { "key": "b", "text": "`button.dataset.userId`" },
+        { "key": "c", "text": "`button.data.userId`" },
+        { "key": "d", "text": "`button.dataset['user-id']`" }
+      ],
+      "correct": ["b"],
+      "explanation": "Атрибути `data-*` доступні через `dataset`. Назва втрачає префікс `data-`, а дефіси перетворюються на camelCase: `data-user-id` стає `userId`. Значення завжди рядок.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset",
+      "active": true
+    },
+    {
+      "key": "js-dom-p3-1",
+      "topic": "js-dom",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Форма має текстове поле та кнопку «Надіслати». Перевірка має спрацьовувати і після натискання кнопки, і після клавіші Enter у полі. Де найпростіше додати один обробник?",
+      "options": [
+        { "key": "a", "text": "Подія `click` кнопки" },
+        { "key": "b", "text": "Подія `keydown` документа" },
+        { "key": "c", "text": "Подія `change` поля" },
+        { "key": "d", "text": "Подія `submit` форми" }
+      ],
+      "correct": ["d"],
+      "explanation": "Браузер створює подію `submit` для будь-якого способу надсилання форми: кнопкою чи клавішею Enter. Вона виникає на самій формі, тому одного обробника достатньо.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event",
+      "active": true
+    },
+    {
+      "key": "js-dom-p4-1",
+      "topic": "js-dom",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Є `const cards = document.querySelectorAll('.card')`. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`cards.map(...)` працює" },
+        { "key": "b", "text": "`[...cards]` створить звичайний масив" },
+        { "key": "c", "text": "`cards.forEach(...)` працює" },
+        { "key": "d", "text": "Нові елементи з класом `card` з'являтимуться в `cards` автоматично" }
+      ],
+      "correct": ["b", "c"],
+      "explanation": "`querySelectorAll` повертає статичний `NodeList`: нові елементи сторінки в ньому не з'являються. Він має `forEach`, але не `map` чи `filter`. Щоб використати методи масиву, список перетворюють: `[...cards]` або `Array.from(cards)`.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/NodeList",
+      "active": true
+    },
+    {
+      "key": "react-basics-d1-1",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Компонент оголошено як `function UserCard() { ... }`. Як показати його в JSX?",
+      "options": [
+        { "key": "a", "text": "`{UserCard}`" },
+        { "key": "b", "text": "`<component name=\"UserCard\" />`" },
+        { "key": "c", "text": "`<userCard />`" },
+        { "key": "d", "text": "`<UserCard />`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://react.dev/learn/your-first-component",
+      "active": true
+    },
+    {
+      "key": "react-basics-d1-2",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Як вивести значення змінної `name` в JSX?",
+      "options": [
+        { "key": "a", "text": "`<p>{name}</p>`" },
+        { "key": "b", "text": "`<p>{{ name }}</p>`" },
+        { "key": "c", "text": "`<p>$name</p>`" },
+        { "key": "d", "text": "`<p>\"name\"</p>`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://react.dev/learn/javascript-in-jsx-with-curly-braces",
+      "active": true
+    },
+    {
+      "key": "react-basics-d1-3",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які назви атрибутів використовує JSX замість HTML-атрибутів `class` і `for`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`classList`" },
+        { "key": "b", "text": "`className`" },
+        { "key": "c", "text": "`htmlFor`" },
+        { "key": "d", "text": "`labelFor`" }
+      ],
+      "correct": ["b", "c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/writing-markup-with-jsx",
+      "active": true
+    },
+    {
+      "key": "react-basics-d2-1",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Компонент має повернути `<h1>` і `<p>` без зайвого елемента в DOM. Який запис правильний?",
+      "options": [
+        { "key": "a", "text": "`return <h1>Тема</h1><p>Текст</p>;`" },
+        { "key": "b", "text": "`return <><h1>Тема</h1><p>Текст</p></>;`" },
+        { "key": "c", "text": "`return { <h1>Тема</h1>, <p>Текст</p> };`" },
+        { "key": "d", "text": "`return [<h1>Тема</h1> + <p>Текст</p>];`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://react.dev/learn/writing-markup-with-jsx",
+      "active": true
+    },
+    {
+      "key": "react-basics-d2-2",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Як передати компоненту `Avatar` число 40 у властивості `size`?",
+      "options": [
+        { "key": "a", "text": "`<Avatar size=40 />`" },
+        { "key": "b", "text": "`<Avatar size=\"40\" />`" },
+        { "key": "c", "text": "`<Avatar size={40} />`" },
+        { "key": "d", "text": "`<Avatar {size: 40} />`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/passing-props-to-a-component",
+      "active": true
+    },
+    {
+      "key": "react-basics-d2-3",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Змінна `isReady` має тип boolean. Які записи в JSX правильно показують компонент за умовою? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`{isReady ? <Result /> : null}`" },
+        { "key": "b", "text": "`{isReady then <Result />}`" },
+        { "key": "c", "text": "`{if (isReady) <Result />}`" },
+        { "key": "d", "text": "`{isReady && <Result />}`" }
+      ],
+      "correct": ["a", "d"],
+      "explanation": null,
+      "source": "https://react.dev/learn/conditional-rendering",
+      "active": true
+    },
+    {
+      "key": "react-basics-d3-1",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Що побачить користувач, якщо `count` дорівнює 0?\n\n```jsx\n<div>{count && <p>Нових повідомлень: {count}</p>}</div>\n```",
+      "options": [
+        { "key": "a", "text": "Текст `false`" },
+        { "key": "b", "text": "Число 0" },
+        { "key": "c", "text": "Текст «Нових повідомлень: 0»" },
+        { "key": "d", "text": "Порожній блок" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://react.dev/learn/conditional-rendering",
+      "active": true
+    },
+    {
+      "key": "react-basics-d3-2",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Компонент використовують так: `<Panel><p>Текст</p></Panel>`. Як `Panel` має показати вкладений абзац?",
+      "options": [
+        { "key": "a", "text": "`function Panel() { return <section><children /></section>; }`" },
+        { "key": "b", "text": "`function Panel(children) { return <section>{children}</section>; }`" },
+        { "key": "c", "text": "`function Panel({ children }) { return <section>{children}</section>; }`" },
+        { "key": "d", "text": "`function Panel({ content }) { return <section>{content}</section>; }`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/passing-props-to-a-component",
+      "active": true
+    },
+    {
+      "key": "react-basics-d3-3",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Список користувачів можна сортувати та доповнювати. Поля `id` та `email` унікальні й не змінюються. Які значення підходять для `key`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`Math.random()`" },
+        { "key": "b", "text": "Індекс елемента в масиві" },
+        { "key": "c", "text": "`user.id`" },
+        { "key": "d", "text": "`user.email`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://react.dev/learn/rendering-lists",
+      "active": true
+    },
+    {
+      "key": "react-basics-d4-1",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Чому після кожного оновлення `Form` текст у полі зникає?\n\n```jsx\nfunction Form() {\n  const [isOpen, setIsOpen] = useState(false);\n  function NameInput() {\n    const [name, setName] = useState('');\n    return <input value={name} onChange={(e) => setName(e.target.value)} />;\n  }\n  return (\n    <>\n      <NameInput />\n      <button onClick={() => setIsOpen(!isOpen)}>Деталі</button>\n    </>\n  );\n}\n```",
+      "options": [
+        { "key": "a", "text": "`useState` не можна використовувати у вкладених компонентах" },
+        { "key": "b", "text": "Кожен рендер `Form` створює новий компонент `NameInput`, тож його стан скидається" },
+        { "key": "c", "text": "Кнопка без `type=\"button\"` очищає поле" },
+        { "key": "d", "text": "Полю потрібен атрибут `key` зі сталим значенням" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://react.dev/learn/preserving-and-resetting-state",
+      "active": true
+    },
+    {
+      "key": "react-basics-d4-2",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Список показує пункти A, B, C. Користувач увів текст у поле біля A, після чого пункт A видалили. Де опиниться введений текст?\n\n```jsx\n{items.map((item, index) => (\n  <li key={index}>\n    {item} <input />\n  </li>\n))}\n```",
+      "options": [
+        { "key": "a", "text": "Зникне разом із пунктом A" },
+        { "key": "b", "text": "Біля кожного з пунктів, що лишилися" },
+        { "key": "c", "text": "Біля пункту B" },
+        { "key": "d", "text": "Біля пункту C" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/rendering-lists",
+      "active": true
+    },
+    {
+      "key": "react-basics-d4-3",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які дії під час рендеру порушують чистоту компонента? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Присвоєння `document.title = title`" },
+        { "key": "b", "text": "Обчислення суми за значеннями `props`" },
+        { "key": "c", "text": "Зміна змінної, оголошеної поза компонентом" },
+        { "key": "d", "text": "Додавання елементів до масиву, створеного в цьому ж рендері" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/keeping-components-pure",
+      "active": true
+    },
+    {
+      "key": "react-basics-d5-1",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Застосунок працює в режимі розробки зі `StrictMode`. Що найімовірніше покаже перший рендер трьох `<Cup />`?\n\n```jsx\nlet guest = 0;\n\nfunction Cup() {\n  guest = guest + 1;\n  return <p>Гість {guest}</p>;\n}\n```",
+      "options": [
+        { "key": "a", "text": "Гості 1, 2, 3" },
+        { "key": "b", "text": "Гості 1, 1, 1" },
+        { "key": "c", "text": "Гості 2, 4, 6" },
+        { "key": "d", "text": "Гості 0, 1, 2" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/keeping-components-pure",
+      "active": true
+    },
+    {
+      "key": "react-basics-d5-2",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Після рендеру `Top` порядок у списку батьківського компонента теж змінюється. Як виправити це і далі показувати трьох користувачів із найбільшим `score`?\n\n```jsx\nfunction Top({ users }) {\n  const best = users.sort((a, b) => b.score - a.score).slice(0, 3);\n  return best.map((user) => <p key={user.id}>{user.name}</p>);\n}\n```",
+      "options": [
+        { "key": "a", "text": "Оголосити `best` через `let`" },
+        { "key": "b", "text": "Сортувати копію: `[...users].sort(...)`" },
+        { "key": "c", "text": "Викликати `slice(0, 3)` перед `sort`" },
+        { "key": "d", "text": "Використати індекс як `key`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://react.dev/learn/updating-arrays-in-state",
+      "active": true
+    },
+    {
+      "key": "react-basics-d5-3",
+      "topic": "react-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Чат показано як `<Chat key={user.id} user={user} />`. Що станеться після вибору іншого користувача? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "React створить DOM-елементи чату заново" },
+        { "key": "b", "text": "React збереже чернетку, бо компонент той самий" },
+        { "key": "c", "text": "Стан усередині `Chat` скинеться" },
+        { "key": "d", "text": "`Chat` отримає нове значення як `props.key`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/preserving-and-resetting-state",
+      "active": true
+    },
+    {
+      "key": "react-basics-p2-1",
+      "topic": "react-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Який запис задає червоний колір тексту через атрибут `style`?",
+      "options": [
+        { "key": "a", "text": "`<p style={{ color: 'red' }}>`" },
+        { "key": "b", "text": "`<p style=\"color: red\">`" },
+        { "key": "c", "text": "`<p style={color: 'red'}>`" },
+        { "key": "d", "text": "`<p style={'color: red'}>`" }
+      ],
+      "correct": ["a"],
+      "explanation": "`style` у JSX приймає об'єкт, а не рядок. Зовнішні фігурні дужки вставляють вираз JavaScript, внутрішні створюють об'єкт. Назви властивостей пишуть у camelCase, наприклад `backgroundColor`.",
+      "source": "https://react.dev/learn/javascript-in-jsx-with-curly-braces",
+      "active": true
+    },
+    {
+      "key": "react-basics-p3-1",
+      "topic": "react-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Чому список порожній, хоча в масиві `users` є дані?\n\n```jsx\n<ul>\n  {users.map((user) => {\n    <li key={user.id}>{user.name}</li>;\n  })}\n</ul>\n```",
+      "options": [
+        { "key": "a", "text": "Елементам бракує атрибута `id`" },
+        { "key": "b", "text": "`map` не можна викликати всередині JSX" },
+        { "key": "c", "text": "`key` має бути порядковим номером" },
+        { "key": "d", "text": "Функція в `map` нічого не повертає" }
+      ],
+      "correct": ["d"],
+      "explanation": "Стрілкова функція з фігурними дужками потребує явного `return`. Без нього `map` повертає масив `undefined`, а React нічого не показує. Можна додати `return` або замінити фігурні дужки на круглі.",
+      "source": "https://react.dev/learn/rendering-lists",
+      "active": true
+    },
+    {
+      "key": "react-basics-p4-1",
+      "topic": "react-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які значення React не показує, якщо вставити їх у JSX як `{value}`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`NaN`" },
+        { "key": "b", "text": "`false`" },
+        { "key": "c", "text": "`null`" },
+        { "key": "d", "text": "`0`" }
+      ],
+      "correct": ["b", "c"],
+      "explanation": "React пропускає `null`, `undefined`, `true` і `false`. Числа він показує, зокрема `0` і `NaN`. Тому замість `{count && ...}` безпечніше писати `{count > 0 && ...}`.",
+      "source": "https://react.dev/learn/conditional-rendering",
+      "active": true
+    },
+    {
+      "key": "git-basics-d1-1",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яка команда зберігає підготовлені зміни в історії репозиторію?",
+      "options": [
+        { "key": "a", "text": "`git status`" },
+        { "key": "b", "text": "`git add`" },
+        { "key": "c", "text": "`git push`" },
+        { "key": "d", "text": "`git commit`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://git-scm.com/docs/git-commit",
+      "active": true
+    },
+    {
+      "key": "git-basics-d1-2",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яка команда показує змінені, підготовлені та невідстежувані файли?",
+      "options": [
+        { "key": "a", "text": "`git log`" },
+        { "key": "b", "text": "`git status`" },
+        { "key": "c", "text": "`git branch`" },
+        { "key": "d", "text": "`git show`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://git-scm.com/docs/git-status",
+      "active": true
+    },
+    {
+      "key": "git-basics-d1-3",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які команди обмінюються даними з віддаленим репозиторієм? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`git commit`" },
+        { "key": "b", "text": "`git add`" },
+        { "key": "c", "text": "`git push`" },
+        { "key": "d", "text": "`git fetch`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes",
+      "active": true
+    },
+    {
+      "key": "git-basics-d2-1",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Яка команда створює гілку `feature` та одразу переходить на неї?",
+      "options": [
+        { "key": "a", "text": "`git switch -c feature`" },
+        { "key": "b", "text": "`git switch feature`" },
+        { "key": "c", "text": "`git branch feature`" },
+        { "key": "d", "text": "`git merge feature`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://git-scm.com/docs/git-switch",
+      "active": true
+    },
+    {
+      "key": "git-basics-d2-2",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Що робить `git pull` у звичайних налаштуваннях?",
+      "options": [
+        { "key": "a", "text": "Завантажує зміни та об'єднує їх із поточною гілкою" },
+        { "key": "b", "text": "Завантажує зміни, але не змінює поточної гілки" },
+        { "key": "c", "text": "Видаляє локальні коміти та копіює стан сервера" },
+        { "key": "d", "text": "Надсилає локальні коміти на сервер" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://git-scm.com/docs/git-pull",
+      "active": true
+    },
+    {
+      "key": "git-basics-d2-3",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "У корені репозиторію змінено відстежуваний файл `app.js`. Які команди підготують цю зміну до коміту? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`git stash`" },
+        { "key": "b", "text": "`git log app.js`" },
+        { "key": "c", "text": "`git add .`" },
+        { "key": "d", "text": "`git add app.js`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://git-scm.com/docs/git-add",
+      "active": true
+    },
+    {
+      "key": "git-basics-d3-1",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Що потрапить у коміт?\n\n```bash\necho \"один\" > note.txt\ngit add note.txt\necho \"два\" > note.txt\ngit commit -m \"Нотатка\"\n```",
+      "options": [
+        { "key": "a", "text": "Файл з обома рядками" },
+        { "key": "b", "text": "Нічого, бо файл змінено після `git add`" },
+        { "key": "c", "text": "Файл із текстом «один»" },
+        { "key": "d", "text": "Файл із текстом «два»" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+      "active": true
+    },
+    {
+      "key": "git-basics-d3-2",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Файл `config.json` уже є в комітах. Його додали до `.gitignore`. Що буде з наступними змінами цього файлу?",
+      "options": [
+        { "key": "a", "text": "Git видалить файл з усієї історії" },
+        { "key": "b", "text": "Git видалить файл із робочої папки" },
+        { "key": "c", "text": "Git перестане їх помічати" },
+        { "key": "d", "text": "Git і далі показуватиме їх, бо файл уже відстежується" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://git-scm.com/docs/gitignore",
+      "active": true
+    },
+    {
+      "key": "git-basics-d3-3",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Під час `git merge` виник конфлікт у `app.js`. Які дії потрібні, щоб завершити злиття? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Відредагувати `app.js` і прибрати позначки конфлікту" },
+        { "key": "b", "text": "Виконати `git add app.js`, а потім `git commit`" },
+        { "key": "c", "text": "Видалити гілку, яку зливають" },
+        { "key": "d", "text": "Виконати `git push --force`" }
+      ],
+      "correct": ["a", "b"],
+      "explanation": null,
+      "source": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+      "active": true
+    },
+    {
+      "key": "git-basics-d4-1",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Помилковий коміт уже є у спільній гілці `main`, з якою працює команда. Як скасувати його зміни, не переписуючи історії?",
+      "options": [
+        { "key": "a", "text": "`git reset --hard HEAD~1`" },
+        { "key": "b", "text": "`git commit --amend`" },
+        { "key": "c", "text": "`git rebase -i HEAD~2`" },
+        { "key": "d", "text": "`git revert <коміт>`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://git-scm.com/docs/git-revert",
+      "active": true
+    },
+    {
+      "key": "git-basics-d4-2",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Що станеться після `git reset --soft HEAD~1`?",
+      "options": [
+        { "key": "a", "text": "Останній коміт зникне з гілки, а його зміни лишаться підготовленими" },
+        { "key": "b", "text": "Файли повернуться до стану попереднього коміту, а гілка не зміниться" },
+        { "key": "c", "text": "З'явиться новий коміт, який скасовує останній" },
+        { "key": "d", "text": "Останній коміт зникне з гілки разом із його змінами у файлах" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://git-scm.com/docs/git-reset",
+      "active": true
+    },
+    {
+      "key": "git-basics-d4-3",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які твердження про злиття fast-forward правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Воно автоматично видаляє злиту гілку" },
+        { "key": "b", "text": "Воно можливе, якщо в цільовій гілці немає власних нових комітів" },
+        { "key": "c", "text": "Воно створює нові хеші для комітів гілки" },
+        { "key": "d", "text": "Окремий коміт злиття при цьому не створюється" }
+      ],
+      "correct": ["b", "d"],
+      "explanation": null,
+      "source": "https://git-scm.com/docs/git-merge",
+      "active": true
+    },
+    {
+      "key": "git-basics-d5-1",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Після `git reset --hard HEAD~2` виявилося, що два видалені локальні коміти потрібні. Вони не були на сервері. Що допоможе знайти їхні хеші?",
+      "options": [
+        { "key": "a", "text": "`git log`" },
+        { "key": "b", "text": "`git reflog`" },
+        { "key": "c", "text": "`git stash list`" },
+        { "key": "d", "text": "`git fetch --all`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://git-scm.com/docs/git-reflog",
+      "active": true
+    },
+    {
+      "key": "git-basics-d5-2",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Свою гілку `feature` вже надіслано на сервер. Після `git rebase main` звичайний `git push` відхилено. Яка команда оновить гілку й не затре чужих комітів, про які ви ще не знаєте?",
+      "options": [
+        { "key": "a", "text": "`git push origin main`" },
+        { "key": "b", "text": "`git push --force`" },
+        { "key": "c", "text": "`git push --force-with-lease`" },
+        { "key": "d", "text": "`git pull`, а потім `git push --force`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://git-scm.com/docs/git-push",
+      "active": true
+    },
+    {
+      "key": "git-basics-d5-3",
+      "topic": "git-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Файл із секретним ключем потрапив у коміт публічного репозиторію на сервері. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Ключ потрібно негайно відкликати або замінити" },
+        { "key": "b", "text": "Щоб прибрати файл з історії, її потрібно переписати" },
+        { "key": "c", "text": "Додавання файлу до `.gitignore` прибере його з історії" },
+        { "key": "d", "text": "Після коміту з видаленням файлу ключ уже не можна прочитати" }
+      ],
+      "correct": ["a", "b"],
+      "explanation": null,
+      "source": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+      "active": true
+    },
+    {
+      "key": "git-basics-p2-1",
+      "topic": "git-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Яка команда покаже зміни, вже додані через `git add`, але ще не закомічені?",
+      "options": [
+        { "key": "a", "text": "`git diff --staged`" },
+        { "key": "b", "text": "`git show`" },
+        { "key": "c", "text": "`git diff`" },
+        { "key": "d", "text": "`git log -p`" }
+      ],
+      "correct": ["a"],
+      "explanation": "Звичайний `git diff` порівнює робочі файли з індексом, тому підготовлених змін не показує. `git diff --staged` порівнює індекс з останнім комітом, тобто показує, що саме потрапить у наступний коміт.",
+      "source": "https://git-scm.com/docs/git-diff",
+      "active": true
+    },
+    {
+      "key": "git-basics-p3-1",
+      "topic": "git-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "У файлі `app.js` є непідготовлені зміни, які більше не потрібні. Які команди повернуть його до версії з індексу? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`git checkout -- app.js`" },
+        { "key": "b", "text": "`git rm app.js`" },
+        { "key": "c", "text": "`git restore app.js`" },
+        { "key": "d", "text": "`git restore --staged app.js`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": "`git restore app.js` і старіший запис `git checkout -- app.js` замінюють робочий файл версією з індексу. Скасувати це не можна. Параметр `--staged` лише прибирає зміни з індексу, а `git rm` видаляє файл.",
+      "source": "https://git-scm.com/docs/git-restore",
+      "active": true
+    },
+    {
+      "key": "git-basics-p4-1",
+      "topic": "git-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Ви перейшли на старий коміт через `git checkout <хеш>`, зробили новий коміт і хочете його зберегти. Що зробити перед переходом на `main`?",
+      "options": [
+        { "key": "a", "text": "Виконати `git reset --hard main`" },
+        { "key": "b", "text": "Створити гілку: `git switch -c experiment`" },
+        { "key": "c", "text": "Нічого, коміт уже належить гілці `main`" },
+        { "key": "d", "text": "Виконати `git pull`" }
+      ],
+      "correct": ["b"],
+      "explanation": "Після переходу на хеш репозиторій у стані detached HEAD: нові коміти не належать жодній гілці. Після переходу на `main` їх важко знайти, і згодом Git може їх видалити. Нова гілка зберігає посилання на ці коміти.",
+      "source": "https://git-scm.com/docs/git-checkout",
+      "active": true
+    },
+    {
+      "key": "css-layout-d1-1",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яке оголошення робить елемент flex-контейнером?",
+      "options": [
+        { "key": "a", "text": "`float: flex`" },
+        { "key": "b", "text": "`position: flex`" },
+        { "key": "c", "text": "`flex: 1`" },
+        { "key": "d", "text": "`display: flex`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox",
+      "active": true
+    },
+    {
+      "key": "css-layout-d1-2",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який запис застосовує стилі лише на екранах завширшки до 600px включно?",
+      "options": [
+        { "key": "a", "text": "`@screen (width: 600px)`" },
+        { "key": "b", "text": "`@media (max-width: 600px)`" },
+        { "key": "c", "text": "`@media (min-width: 600px)`" },
+        { "key": "d", "text": "`@media (max-height: 600px)`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using",
+      "active": true
+    },
+    {
+      "key": "css-layout-d1-3",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Між дочірніми елементами яких контейнерів властивість `gap` створює проміжки? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`display: inline`" },
+        { "key": "b", "text": "`display: grid`" },
+        { "key": "c", "text": "`display: flex`" },
+        { "key": "d", "text": "`display: none`" }
+      ],
+      "correct": ["b", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap",
+      "active": true
+    },
+    {
+      "key": "css-layout-d2-1",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Контейнер має `display: flex` без інших налаштувань. Яка властивість вирівняє елементи по горизонталі до центру?",
+      "options": [
+        { "key": "a", "text": "`justify-content: center`" },
+        { "key": "b", "text": "`align-items: center`" },
+        { "key": "c", "text": "`vertical-align: middle`" },
+        { "key": "d", "text": "`text-align: center`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/justify-content",
+      "active": true
+    },
+    {
+      "key": "css-layout-d2-2",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Який запис створює в grid-контейнері три колонки однакової ширини?",
+      "options": [
+        { "key": "a", "text": "`grid-template-columns: repeat(3, 1fr)`" },
+        { "key": "b", "text": "`grid-columns: 3`" },
+        { "key": "c", "text": "`grid-template-columns: 3fr`" },
+        { "key": "d", "text": "`grid-template-rows: repeat(3, 1fr)`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat",
+      "active": true
+    },
+    {
+      "key": "css-layout-d2-3",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Які значення `position` вилучають елемент зі звичайного потоку? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`static`" },
+        { "key": "b", "text": "`absolute`" },
+        { "key": "c", "text": "`fixed`" },
+        { "key": "d", "text": "`relative`" }
+      ],
+      "correct": ["b", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position",
+      "active": true
+    },
+    {
+      "key": "css-layout-d3-1",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Контейнер завширшки 600px містить два порожні блоки без відступів і рамок. Якою буде ширина `.b`?\n\n```css\n.container { display: flex; width: 600px; }\n.a { flex: 1; }\n.b { flex: 2; }\n```",
+      "options": [
+        { "key": "a", "text": "200px" },
+        { "key": "b", "text": "300px" },
+        { "key": "c", "text": "400px" },
+        { "key": "d", "text": "600px" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex",
+      "active": true
+    },
+    {
+      "key": "css-layout-d3-2",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Відносно якого елемента розміститься `.badge`?\n\n```html\n<main class=\"page\">\n  <section class=\"card\">\n    <div class=\"header\"><span class=\"badge\">Нове</span></div>\n  </section>\n</main>\n\n<style>\n  .card { position: relative; }\n  .badge { position: absolute; top: 0; right: 0; }\n</style>\n```",
+      "options": [
+        { "key": "a", "text": "Вікна браузера" },
+        { "key": "b", "text": "`.page`" },
+        { "key": "c", "text": "`.card`" },
+        { "key": "d", "text": "`.header`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Positioning",
+      "active": true
+    },
+    {
+      "key": "css-layout-d3-3",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Контейнер має висоту 300px та один дочірній блок. Які стилі контейнера розмістять блок у центрі за обома осями? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`display: flex; justify-content: center;`" },
+        { "key": "b", "text": "`text-align: center; vertical-align: middle;`" },
+        { "key": "c", "text": "`display: flex; justify-content: center; align-items: center;`" },
+        { "key": "d", "text": "`display: grid; place-items: center;`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Center_an_element",
+      "active": true
+    },
+    {
+      "key": "css-layout-d4-1",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Довге посилання без пробілів у `.content` розширює блок і виштовхує його за межі контейнера. Блок уже має `overflow-wrap: break-word`. Яке оголошення для `.content` дозволить йому стиснутися?\n\n```css\n.layout { display: flex; }\n.sidebar { flex: 0 0 200px; }\n.content { flex: 1; overflow-wrap: break-word; }\n```",
+      "options": [
+        { "key": "a", "text": "`max-width: none`" },
+        { "key": "b", "text": "`min-width: 0`" },
+        { "key": "c", "text": "`width: auto`" },
+        { "key": "d", "text": "`flex-shrink: 1`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/min-width",
+      "active": true
+    },
+    {
+      "key": "css-layout-d4-2",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Контейнер завширшки 700px без відступів містить 6 карток. Скільки колонок буде в сітці?\n\n```css\n.cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n```",
+      "options": [
+        { "key": "a", "text": "2" },
+        { "key": "b", "text": "3" },
+        { "key": "c", "text": "4" },
+        { "key": "d", "text": "6" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat",
+      "active": true
+    },
+    {
+      "key": "css-layout-d4-3",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Елемент із `position: sticky` прокручується разом зі сторінкою і не закріплюється вгорі. Що може бути причиною? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Не задано `top`" },
+        { "key": "b", "text": "Не задано `z-index`" },
+        { "key": "c", "text": "Предок має `overflow: hidden`" },
+        { "key": "d", "text": "Батьківський елемент має `display: block`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position",
+      "active": true
+    },
+    {
+      "key": "css-layout-d5-1",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "`.page` і `.header` — сусідні елементи. Чому шапка перекриває модальне вікно?\n\n```css\n.header { position: fixed; z-index: 2; }\n.page { position: relative; z-index: 1; }\n.page .modal { position: fixed; z-index: 9999; }\n```",
+      "options": [
+        { "key": "a", "text": "`position: fixed` скасовує `z-index` вкладеного елемента" },
+        { "key": "b", "text": "Значення `z-index` понад 999 браузер ігнорує" },
+        { "key": "c", "text": "Шапка оголошена в CSS раніше, тому лежить вище" },
+        { "key": "d", "text": "`z-index` вікна діє лише всередині контексту накладання `.page`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context",
+      "active": true
+    },
+    {
+      "key": "css-layout-d5-2",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Контейнер завширшки 300px містить два порожні блоки. Якою буде ширина `.a`?\n\n```css\n.container { display: flex; width: 300px; }\n.a { width: 200px; flex-shrink: 1; }\n.b { width: 200px; flex-shrink: 3; }\n```",
+      "options": [
+        { "key": "a", "text": "75px" },
+        { "key": "b", "text": "125px" },
+        { "key": "c", "text": "150px" },
+        { "key": "d", "text": "175px" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Controlling_flex_item_ratios",
+      "active": true
+    },
+    {
+      "key": "css-layout-d5-3",
+      "topic": "css-layout",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Картка має змінювати вигляд залежно від ширини місця, у якому її розмістили. Які твердження про `@container` правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`@container` завжди порівнює умову із шириною вікна" },
+        { "key": "b", "text": "Та сама картка може мати різний вигляд у вузькій та широкій колонках" },
+        { "key": "c", "text": "`@container` працює лише всередині grid-контейнера" },
+        { "key": "d", "text": "Предок картки повинен мати `container-type`, наприклад `inline-size`" }
+      ],
+      "correct": ["b", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries",
+      "active": true
+    },
+    {
+      "key": "css-layout-p2-1",
+      "topic": "css-layout",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Контейнер має `display: flex`, `flex-direction: column` та висоту 400px. Що робить `justify-content: center`?",
+      "options": [
+        { "key": "a", "text": "Нічого, бо працює лише для рядка" },
+        { "key": "b", "text": "Вирівнює текст усередині елементів" },
+        { "key": "c", "text": "Вирівнює елементи до центру по горизонталі" },
+        { "key": "d", "text": "Вирівнює елементи до центру по вертикалі" }
+      ],
+      "correct": ["d"],
+      "explanation": "`justify-content` вирівнює елементи вздовж головної осі. Для `column` головна вісь вертикальна, тому елементи опиняться в центрі по висоті. По горизонталі в цьому випадку вирівнює `align-items`.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-direction",
+      "active": true
+    },
+    {
+      "key": "css-layout-p3-1",
+      "topic": "css-layout",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Картки мають самі переходити на новий рядок, коли місця мало, без media queries. Які стилі контейнера підходять, якщо кожна картка має `flex-basis: 240px`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`display: flex; flex-wrap: wrap;`" },
+        { "key": "b", "text": "`display: flex; white-space: normal;`" },
+        { "key": "c", "text": "`display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));`" },
+        { "key": "d", "text": "`display: grid; grid-template-columns: repeat(4, 1fr);`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": "Типово flex-контейнер тримає всі елементи в одному рядку, перенесення вмикає `flex-wrap: wrap`. У grid кількість колонок за шириною визначає `auto-fit` разом із `minmax`. Запис `repeat(4, 1fr)` завжди створює чотири колонки.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+      "active": true
+    },
+    {
+      "key": "css-layout-p4-1",
+      "topic": "css-layout",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Якою буде ширина другої колонки, якщо вміст не розширює її?\n\n```css\n.layout {\n  display: grid;\n  width: 800px;\n  grid-template-columns: 200px 1fr;\n  gap: 20px;\n}\n```",
+      "options": [
+        { "key": "a", "text": "600px" },
+        { "key": "b", "text": "580px" },
+        { "key": "c", "text": "560px" },
+        { "key": "d", "text": "800px" }
+      ],
+      "correct": ["b"],
+      "explanation": "Одиниця `fr` ділить простір, що лишився після сталих колонок і проміжків: 800 − 200 − 20 = 580px. Між двома колонками лише один проміжок. Відсотки проміжків не враховують, тому `fr` зазвичай зручніше.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts",
+      "active": true
+    },
+    {
+      "key": "js-async-d1-1",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Що повертає виклик `fetch('/api/users')`?",
+      "options": [
+        { "key": "a", "text": "Рядок у форматі JSON" },
+        { "key": "b", "text": "`Promise`" },
+        { "key": "c", "text": "Об'єкт `XMLHttpRequest`" },
+        { "key": "d", "text": "Масив користувачів" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+      "active": true
+    },
+    {
+      "key": "js-async-d1-2",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яке ключове слово в `async`-функції чекає на результат `Promise`?",
+      "options": [
+        { "key": "a", "text": "`yield`" },
+        { "key": "b", "text": "`await`" },
+        { "key": "c", "text": "`wait`" },
+        { "key": "d", "text": "`defer`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await",
+      "active": true
+    },
+    {
+      "key": "js-async-d1-3",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які стани може мати `Promise`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`pending`" },
+        { "key": "b", "text": "`loading`" },
+        { "key": "c", "text": "`paused`" },
+        { "key": "d", "text": "`fulfilled`" }
+      ],
+      "correct": ["a", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+      "active": true
+    },
+    {
+      "key": "js-async-d2-1",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "У якому порядку з'являться записи?\n\n```js\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nconsole.log('C');\n```",
+      "options": [
+        { "key": "a", "text": "A, B, C" },
+        { "key": "b", "text": "A, C, B" },
+        { "key": "c", "text": "B, A, C" },
+        { "key": "d", "text": "A, C, а B не з'явиться" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout",
+      "active": true
+    },
+    {
+      "key": "js-async-d2-2",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Змінна `response` містить успішну відповідь `fetch`. Як отримати об'єкт із JSON у її тілі?",
+      "options": [
+        { "key": "a", "text": "`await response.json()`" },
+        { "key": "b", "text": "`response.body`" },
+        { "key": "c", "text": "`response.data`" },
+        { "key": "d", "text": "`JSON.parse(response)`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Response/json",
+      "active": true
+    },
+    {
+      "key": "js-async-d2-3",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Які твердження про `async` і `await` правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Помилку очікуваного `Promise` можна перехопити через `try...catch`" },
+        { "key": "b", "text": "`async`-функція виконується в окремому потоці" },
+        { "key": "c", "text": "`async`-функція завжди повертає `Promise`" },
+        { "key": "d", "text": "`await` зупиняє виконання всього коду сторінки" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+      "active": true
+    },
+    {
+      "key": "js-async-d3-1",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Сервер відповів на `fetch` статусом 404. Що станеться?",
+      "options": [
+        { "key": "a", "text": "`Promise` буде відхилено, і спрацює `catch`" },
+        { "key": "b", "text": "`Promise` виконається, а `response.ok` буде `false`" },
+        { "key": "c", "text": "Браузер повторить запит автоматично" },
+        { "key": "d", "text": "`Promise` виконається зі значенням `null`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Response/ok",
+      "active": true
+    },
+    {
+      "key": "js-async-d3-2",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Сервер повернув `{\"name\": \"Анна\"}`. Що виведе код?\n\n```js\nconst response = await fetch('/api/user');\nconst user = response.json();\nconsole.log(user.name);\n```",
+      "options": [
+        { "key": "a", "text": "`Анна`" },
+        { "key": "b", "text": "`null`" },
+        { "key": "c", "text": "Помилку `SyntaxError`" },
+        { "key": "d", "text": "`undefined`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Response/json",
+      "active": true
+    },
+    {
+      "key": "js-async-d3-3",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Потрібно надіслати об'єкт `user` на сервер у форматі JSON. Які параметри `fetch` для цього правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`body: user`" },
+        { "key": "b", "text": "`method: 'POST'`" },
+        { "key": "c", "text": "`body: JSON.stringify(user)`" },
+        { "key": "d", "text": "`data: user`" }
+      ],
+      "correct": ["b", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "active": true
+    },
+    {
+      "key": "js-async-d4-1",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "У якому порядку з'являться записи?\n\n```js\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');\n```",
+      "options": [
+        { "key": "a", "text": "A, B, C, D" },
+        { "key": "b", "text": "A, D, B, C" },
+        { "key": "c", "text": "A, D, C, B" },
+        { "key": "d", "text": "A, C, D, B" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+      "active": true
+    },
+    {
+      "key": "js-async-d4-2",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Кожен виклик `load` триває 1 секунду, сервер обробляє їх паралельно. Скільки приблизно триватиме цей код?\n\n```js\nconst usersPromise = load('/users');\nconst postsPromise = load('/posts');\nconst users = await usersPromise;\nconst posts = await postsPromise;\n```",
+      "options": [
+        { "key": "a", "text": "0 секунд" },
+        { "key": "b", "text": "1 секунду" },
+        { "key": "c", "text": "2 секунди" },
+        { "key": "d", "text": "3 секунди" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Promises",
+      "active": true
+    },
+    {
+      "key": "js-async-d4-3",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які твердження про `Promise.all` правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Відхилення одного `Promise` відхиляє спільний результат" },
+        { "key": "b", "text": "Після першої помилки він скасовує решту запитів" },
+        { "key": "c", "text": "Результати мають той самий порядок, що й передані `Promise`" },
+        { "key": "d", "text": "Він запускає операції по черзі, одну після одної" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+      "active": true
+    },
+    {
+      "key": "js-async-d5-1",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Кожен виклик `save` триває 100 мс. Що виведе `run()`?\n\n```js\nasync function run() {\n  [1, 2].forEach(async (id) => {\n    await save(id);\n    console.log(id);\n  });\n  console.log('Готово');\n}\n```",
+      "options": [
+        { "key": "a", "text": "1, Готово, 2" },
+        { "key": "b", "text": "Лише Готово" },
+        { "key": "c", "text": "Готово, 1, 2" },
+        { "key": "d", "text": "1, 2, Готово" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach",
+      "active": true
+    },
+    {
+      "key": "js-async-d5-2",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Що виведе код?\n\n```js\nasync function load() {\n  try {\n    return Promise.reject(new Error('Немає мережі'));\n  } catch {\n    return 'запасні дані';\n  }\n}\n\nload().then(\n  (value) => console.log(value),\n  () => console.log('помилка'),\n);\n```",
+      "options": [
+        { "key": "a", "text": "`помилка`" },
+        { "key": "b", "text": "`запасні дані`" },
+        { "key": "c", "text": "Нічого" },
+        { "key": "d", "text": "`undefined`" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+      "active": true
+    },
+    {
+      "key": "js-async-d5-3",
+      "topic": "js-async",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Пошук надсилає запит після кожної введеної літери. Іноді відповідь на старий запит приходить пізніше й замінює нові результати. Які рішення усувають цю проблему? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Додати `await` перед кожним викликом `fetch`" },
+        { "key": "b", "text": "Обгорнути запит у `try...catch`" },
+        { "key": "c", "text": "Ігнорувати відповідь, якщо текст пошуку вже змінився" },
+        { "key": "d", "text": "Скасовувати попередній запит через `AbortController`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "active": true
+    },
+    {
+      "key": "js-async-p2-1",
+      "topic": "js-async",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Індикатор завантаження треба сховати і після успішного запиту, і після помилки. Де найкраще розмістити `hideLoader()`?",
+      "options": [
+        { "key": "a", "text": "У блоці `catch`" },
+        { "key": "b", "text": "У блоці `finally`" },
+        { "key": "c", "text": "Наприкінці блока `try`" },
+        { "key": "d", "text": "Перед блоком `try`" }
+      ],
+      "correct": ["b"],
+      "explanation": "Блок `finally` виконується завжди: і після успішного `try`, і після `catch`. У кінці `try` виклик пропускається через помилку, а в `catch` не спрацює за успіху.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
+      "active": true
+    },
+    {
+      "key": "js-async-p3-1",
+      "topic": "js-async",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "У яких випадках `await fetch(url)` спричинить помилку, яку перехопить `catch`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Немає з'єднання з мережею" },
+        { "key": "b", "text": "Сервер відповів статусом 500" },
+        { "key": "c", "text": "Сервер відповів статусом 404" },
+        { "key": "d", "text": "Браузер заблокував відповідь через CORS" }
+      ],
+      "correct": ["a", "d"],
+      "explanation": "`fetch` відхиляє `Promise`, лише коли відповіді немає: через мережу, CORS або скасування запиту. Статуси 404 і 500 — це звичайні відповіді, тому їх перевіряють окремо через `response.ok`.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+      "active": true
+    },
+    {
+      "key": "js-async-p4-1",
+      "topic": "js-async",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Сторінка завантажує п'ять незалежних віджетів. Треба дочекатися всіх і показати ті, що завантажилися, навіть якщо частина запитів завершилася помилкою. Що підходить найкраще?",
+      "options": [
+        { "key": "a", "text": "`Promise.all`" },
+        { "key": "b", "text": "`Promise.race`" },
+        { "key": "c", "text": "`Promise.any`" },
+        { "key": "d", "text": "`Promise.allSettled`" }
+      ],
+      "correct": ["d"],
+      "explanation": "`Promise.allSettled` чекає на всі операції та повертає стан кожної. `Promise.all` відхиляється після першої помилки, `Promise.race` бере результат найшвидшої операції, а `Promise.any` — перший успішний.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d1-1",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який рядок правильно оголошує змінну числового типу?",
+      "options": [
+        { "key": "a", "text": "`let age = number(20);`" },
+        { "key": "b", "text": "`let age<number> = 20;`" },
+        { "key": "c", "text": "`let age: number = 20;`" },
+        { "key": "d", "text": "`number age = 20;`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d1-2",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Що стається з анотаціями типів після компіляції в JavaScript?",
+      "options": [
+        { "key": "a", "text": "Вони перетворюються на перевірки під час виконання" },
+        { "key": "b", "text": "Вони зберігаються в коментарях" },
+        { "key": "c", "text": "Вони перетворюються на класи" },
+        { "key": "d", "text": "Вони зникають" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d1-3",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які з цих типів є вбудованими примітивними типами TypeScript? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`float`" },
+        { "key": "b", "text": "`char`" },
+        { "key": "c", "text": "`boolean`" },
+        { "key": "d", "text": "`string`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d2-1",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Який об'єкт відповідає цьому інтерфейсу?\n\n```ts\ninterface User {\n  name: string;\n  age?: number;\n}\n```",
+      "options": [
+        { "key": "a", "text": "`{ name: 20 }`" },
+        { "key": "b", "text": "`{ age: 20 }`" },
+        { "key": "c", "text": "`{ name: 'Анна' }`" },
+        { "key": "d", "text": "`{ name: 'Анна', age: '20' }`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d2-2",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Є змінна `const names: string[] = ['Анна']`. Що станеться з рядком `names.push(5)`?",
+      "options": [
+        { "key": "a", "text": "Помилки не буде, бо масив оголошено через `const`" },
+        { "key": "b", "text": "Число автоматично стане рядком `'5'`" },
+        { "key": "c", "text": "Тип масиву зміниться на `(string | number)[]`" },
+        { "key": "d", "text": "Компілятор повідомить про помилку типу" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d2-3",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Увімкнено режим `strict`. Які значення можна присвоїти змінній `let id: string | number`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`null`" },
+        { "key": "b", "text": "`true`" },
+        { "key": "c", "text": "`7`" },
+        { "key": "d", "text": "`'a7'`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d3-1",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Який тип має `value` в останньому рядку функції?\n\n```ts\nfunction format(value: string | number) {\n  if (typeof value === 'string') {\n    return value.trim();\n  }\n  return value;\n}\n```",
+      "options": [
+        { "key": "a", "text": "`string | number`" },
+        { "key": "b", "text": "`string`" },
+        { "key": "c", "text": "`number`" },
+        { "key": "d", "text": "`never`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d3-2",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Параметр має тип `unknown`. Що дозволить викликати `value.trim()` без помилки компіляції та ризику під час виконання?",
+      "options": [
+        { "key": "a", "text": "Перевірити `typeof value === 'string'`" },
+        { "key": "b", "text": "Замінити тип параметра на `any`" },
+        { "key": "c", "text": "Написати `(value as string).trim()`" },
+        { "key": "d", "text": "Нічого не потрібно, `unknown` дозволяє будь-які виклики" }
+      ],
+      "correct": ["a"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d3-3",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Є тип `type Status = 'new' | 'done'`. Які фрагменти спричинять помилку компіляції? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`let text = 'new'; const status: Status = text;`" },
+        { "key": "b", "text": "`const text = 'new'; const status: Status = text;`" },
+        { "key": "c", "text": "`const status: Status = 'old';`" },
+        { "key": "d", "text": "`const status: Status = 'done';`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d4-1",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Який тип TypeScript визначить для змінної `name`?\n\n```ts\nfunction first<T>(items: T[]): T | undefined {\n  return items[0];\n}\n\nconst name = first(['Анна', 'Іван']);\n```",
+      "options": [
+        { "key": "a", "text": "`string`" },
+        { "key": "b", "text": "`unknown`" },
+        { "key": "c", "text": "`T | undefined`" },
+        { "key": "d", "text": "`string | undefined`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d4-2",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "У якому рядку компілятор повідомить про помилку?\n\n```ts\ninterface Point { x: number; y: number }\n\nconst source = { x: 1, y: 2, z: 3 };    // рядок 1\nconst a: Point = source;                // рядок 2\nconst b: Point = { x: 1, y: 2, z: 3 };  // рядок 3\n```",
+      "options": [
+        { "key": "a", "text": "У рядку 2" },
+        { "key": "b", "text": "У рядках 2 і 3" },
+        { "key": "c", "text": "У рядку 3" },
+        { "key": "d", "text": "У жодному" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d4-3",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Є `interface User { name: string; age: number }`. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`Partial<User>` робить обидві властивості необов'язковими" },
+        { "key": "b", "text": "`Pick<User, 'name'>` лишає тільки `name`" },
+        { "key": "c", "text": "`Omit<User, 'name'>` лишає тільки `name`" },
+        { "key": "d", "text": "`Readonly<User>` забороняє зміну властивостей під час виконання" }
+      ],
+      "correct": ["a", "b"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d5-1",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "До типу `Shape` додали варіант `{ kind: 'triangle'; base: number }`, а функцію не змінили. Що станеться?\n\n```ts\ntype Shape =\n  | { kind: 'circle'; radius: number }\n  | { kind: 'square'; side: number };\n\nfunction area(shape: Shape): number {\n  switch (shape.kind) {\n    case 'circle':\n      return Math.PI * shape.radius ** 2;\n    case 'square':\n      return shape.side ** 2;\n    default: {\n      const rest: never = shape;\n      return rest;\n    }\n  }\n}\n```",
+      "options": [
+        { "key": "a", "text": "Код скомпілюється, бо гілка `default` обробляє будь-який варіант" },
+        { "key": "b", "text": "Код скомпілюється, а функція поверне `undefined`" },
+        { "key": "c", "text": "Компілятор повідомить про помилку в гілці `default`" },
+        { "key": "d", "text": "Компілятор повідомить про помилку в кожному `case`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d5-2",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Який тип має змінна `result`?\n\n```ts\nfunction get<T, K extends keyof T>(source: T, key: K): T[K] {\n  return source[key];\n}\n\nconst result = get({ id: 1, name: 'Анна' }, 'name');\n```",
+      "options": [
+        { "key": "a", "text": "`string | number`" },
+        { "key": "b", "text": "`string`" },
+        { "key": "c", "text": "`'name'`" },
+        { "key": "d", "text": "`any`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-d5-3",
+      "topic": "typescript-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Програма отримує дані так: `const user = JSON.parse(text) as User`. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Компілятор перевіряє вміст рядка `text`" },
+        { "key": "b", "text": "Якщо поля не збігаються з `User`, виникне помилка під час виконання `as`" },
+        { "key": "c", "text": "Структура даних під час виконання не перевіряється" },
+        { "key": "d", "text": "`user.name` може бути `undefined`, хоча його тип — `string`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-p2-1",
+      "topic": "typescript-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Що станеться під час компіляції цього коду?\n\n```ts\nlet count = 0;\ncount = '1';\n```",
+      "options": [
+        { "key": "a", "text": "Помилки не буде, бо тип змінної не вказано" },
+        { "key": "b", "text": "Буде помилка, бо тип `number` визначено з першого значення" },
+        { "key": "c", "text": "Змінна отримає тип `any`" },
+        { "key": "d", "text": "Рядок автоматично перетвориться на число" }
+      ],
+      "correct": ["b"],
+      "explanation": "TypeScript виводить тип змінної з початкового значення, тому `count` має тип `number`, хоча анотації немає. Присвоїти їй рядок не можна. Для кількох типів потрібна явна анотація: `let count: number | string = 0`.",
+      "source": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-p3-1",
+      "topic": "typescript-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "У режимі `strict` є `const input = document.querySelector('input')`. Які способи прочитати значення компілюються й не спричинять помилки, якщо поля немає? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`input.value`" },
+        { "key": "b", "text": "`if (input) { console.log(input.value); }`" },
+        { "key": "c", "text": "`input!.value`" },
+        { "key": "d", "text": "`input?.value`" }
+      ],
+      "correct": ["b", "d"],
+      "explanation": "`querySelector` може повернути `null`. Перевірка `if` та оператор `?.` враховують це. `input.value` не скомпілюється, а `input!.value` лише прибирає помилку компіляції: якщо поля немає, код зламається під час виконання.",
+      "source": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "active": true
+    },
+    {
+      "key": "typescript-basics-p4-1",
+      "topic": "typescript-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Чому дорівнює тип `Role`?\n\n```ts\nconst roles = ['admin', 'user'] as const;\ntype Role = (typeof roles)[number];\n```",
+      "options": [
+        { "key": "a", "text": "`string[]`" },
+        { "key": "b", "text": "`string`" },
+        { "key": "c", "text": "`number`" },
+        { "key": "d", "text": "`'admin' | 'user'`" }
+      ],
+      "correct": ["d"],
+      "explanation": "`as const` зберігає точні значення елементів, тому масив має тип `readonly ['admin', 'user']`. Індекс `[number]` дає об'єднання типів усіх елементів. Без `as const` вийшов би звичайний `string`.",
+      "source": "https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html",
+      "active": true
+    },
+    {
+      "key": "react-state-d1-1",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який хук додає компоненту стан?",
+      "options": [
+        { "key": "a", "text": "`useValue`" },
+        { "key": "b", "text": "`useProps`" },
+        { "key": "c", "text": "`useData`" },
+        { "key": "d", "text": "`useState`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://react.dev/reference/react/useState",
+      "active": true
+    },
+    {
+      "key": "react-state-d1-2",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Як викликати функцію `handleClick` після натискання кнопки?",
+      "options": [
+        { "key": "a", "text": "`<button onClick={handleClick()}>`" },
+        { "key": "b", "text": "`<button click={handleClick}>`" },
+        { "key": "c", "text": "`<button onClick={handleClick}>`" },
+        { "key": "d", "text": "`<button onclick=\"handleClick\">`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/responding-to-events",
+      "active": true
+    },
+    {
+      "key": "react-state-d1-3",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Що правильно про рядок `const [count, setCount] = useState(0)`? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Під час кожного рендеру `count` знову стає 0" },
+        { "key": "b", "text": "`setCount` задає значення для наступного рендеру" },
+        { "key": "c", "text": "`count` — поточне значення стану" },
+        { "key": "d", "text": "Присвоєння `count = 1` оновлює екран" }
+      ],
+      "correct": ["b", "c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/state-a-components-memory",
+      "active": true
+    },
+    {
+      "key": "react-state-d2-1",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Стан поля зберігається в `const [name, setName] = useState('')`. Який запис робить поле керованим і дозволяє вводити текст?",
+      "options": [
+        { "key": "a", "text": "`<input value={name} onChange={setName} />`" },
+        { "key": "b", "text": "`<input value={name} />`" },
+        { "key": "c", "text": "`<input value={name} onChange={(e) => setName(e.target.value)} />`" },
+        { "key": "d", "text": "`<input defaultValue={name} />`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://react.dev/reference/react-dom/components/input",
+      "active": true
+    },
+    {
+      "key": "react-state-d2-2",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Стан `count` дорівнює 0. Що виведе обробник після першого натискання?\n\n```jsx\nfunction handleClick() {\n  setCount(count + 1);\n  console.log(count);\n}\n```",
+      "options": [
+        { "key": "a", "text": "Спершу `0`, потім `1`" },
+        { "key": "b", "text": "`0`" },
+        { "key": "c", "text": "`1`" },
+        { "key": "d", "text": "`undefined`" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://react.dev/learn/state-as-a-snapshot",
+      "active": true
+    },
+    {
+      "key": "react-state-d2-3",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Що спричиняє повторний рендер компонента? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Зміна `ref.current`" },
+        { "key": "b", "text": "Зміна звичайної локальної змінної" },
+        { "key": "c", "text": "Повторний рендер батьківського компонента, якщо `memo` не використано" },
+        { "key": "d", "text": "Нове значення його стану" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": null,
+      "source": "https://react.dev/learn/render-and-commit",
+      "active": true
+    },
+    {
+      "key": "react-state-d3-1",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Стан `count` дорівнює 0. Чому він дорівнюватиме після одного натискання?\n\n```jsx\nfunction handleClick() {\n  setCount(count + 1);\n  setCount(count + 1);\n  setCount(count + 1);\n}\n```",
+      "options": [
+        { "key": "a", "text": "0" },
+        { "key": "b", "text": "1" },
+        { "key": "c", "text": "2" },
+        { "key": "d", "text": "3" }
+      ],
+      "correct": ["b"],
+      "explanation": null,
+      "source": "https://react.dev/learn/queueing-a-series-of-state-updates",
+      "active": true
+    },
+    {
+      "key": "react-state-d3-2",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Масив `items` зберігається в стані. Який код правильно додає до нього `item`?",
+      "options": [
+        { "key": "a", "text": "`items.push(item); setItems(items);`" },
+        { "key": "b", "text": "`setItems(items + item);`" },
+        { "key": "c", "text": "`setItems(items.push(item));`" },
+        { "key": "d", "text": "`setItems([...items, item]);`" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://react.dev/learn/updating-arrays-in-state",
+      "active": true
+    },
+    {
+      "key": "react-state-d3-3",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Стан `user` має поля `name` та `email`. Які виклики змінять лише ім'я і збережуть email? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`setUser((prev) => ({ ...prev, name: 'Іван' }))`" },
+        { "key": "b", "text": "`setUser({ ...user, name: 'Іван' })`" },
+        { "key": "c", "text": "`setUser({ name: 'Іван' })`" },
+        { "key": "d", "text": "`setUser({ name: 'Іван', ...user })`" }
+      ],
+      "correct": ["a", "b"],
+      "explanation": null,
+      "source": "https://react.dev/learn/updating-objects-in-state",
+      "active": true
+    },
+    {
+      "key": "react-state-d4-1",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Стан `n` дорівнює 0. Чому він дорівнюватиме після одного натискання?\n\n```jsx\nfunction handleClick() {\n  setN(n + 5);\n  setN((value) => value + 1);\n}\n```",
+      "options": [
+        { "key": "a", "text": "1" },
+        { "key": "b", "text": "5" },
+        { "key": "c", "text": "6" },
+        { "key": "d", "text": "0" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/queueing-a-series-of-state-updates",
+      "active": true
+    },
+    {
+      "key": "react-state-d4-2",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Компонент зберігає `firstName` і `lastName` у стані. Як найкраще отримати повне ім'я для показу?",
+      "options": [
+        { "key": "a", "text": "Зберегти його в `useRef` та змінювати під час рендеру" },
+        { "key": "b", "text": "Додати стан `fullName` та оновлювати його в `useEffect`" },
+        { "key": "c", "text": "Обчислити під час рендеру: `const fullName = firstName + ' ' + lastName`" },
+        { "key": "d", "text": "Додати стан `fullName` та оновлювати його в кожному обробнику" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/you-might-not-need-an-effect",
+      "active": true
+    },
+    {
+      "key": "react-state-d4-3",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які твердження про `useEffect` правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "Ефект запускається після того, як React оновив DOM" },
+        { "key": "b", "text": "Порожній масив залежностей запускає ефект після кожного рендеру" },
+        { "key": "c", "text": "Без масиву залежностей ефект виконується лише один раз" },
+        { "key": "d", "text": "Функція очищення виконується перед повторним запуском ефекту та під час видалення компонента" }
+      ],
+      "correct": ["a", "d"],
+      "explanation": null,
+      "source": "https://react.dev/reference/react/useEffect",
+      "active": true
+    },
+    {
+      "key": "react-state-d5-1",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Що показуватиме лічильник через 5 секунд після появи компонента?\n\n```jsx\nconst [count, setCount] = useState(0);\n\nuseEffect(() => {\n  const id = setInterval(() => setCount(count + 1), 1000);\n  return () => clearInterval(id);\n}, []);\n```",
+      "options": [
+        { "key": "a", "text": "Значення зростатиме дедалі швидше" },
+        { "key": "b", "text": "0" },
+        { "key": "c", "text": "5" },
+        { "key": "d", "text": "1" }
+      ],
+      "correct": ["d"],
+      "explanation": null,
+      "source": "https://react.dev/reference/react/useEffect",
+      "active": true
+    },
+    {
+      "key": "react-state-d5-2",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Користувач збільшив лічильник Анни до 3 і перемкнув `isAnna` на `false`. Що покаже лічильник Івана?\n\n```jsx\nfunction Board({ isAnna }) {\n  return (\n    <div>\n      {isAnna ? <Counter person=\"Анна\" /> : <Counter person=\"Іван\" />}\n    </div>\n  );\n}\n```",
+      "options": [
+        { "key": "a", "text": "0, бо це інший компонент" },
+        { "key": "b", "text": "0, бо змінилися props" },
+        { "key": "c", "text": "3, бо тип і місце компонента ті самі" },
+        { "key": "d", "text": "3, бо стан спільний для всіх `Counter`" }
+      ],
+      "correct": ["c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/preserving-and-resetting-state",
+      "active": true
+    },
+    {
+      "key": "react-state-d5-3",
+      "topic": "react-state",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Ефект завантажує профіль після кожної зміни `userId`. За швидкого перемикання іноді показано дані попереднього користувача. Які рішення правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "У функції очищення позначати попередній результат як неактуальний та ігнорувати його" },
+        { "key": "b", "text": "Прибрати `userId` з масиву залежностей" },
+        { "key": "c", "text": "Скасовувати попередній запит через `AbortController` у функції очищення" },
+        { "key": "d", "text": "Оголосити функцію ефекту як `async`" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": null,
+      "source": "https://react.dev/learn/synchronizing-with-effects",
+      "active": true
+    },
+    {
+      "key": "react-state-p2-1",
+      "topic": "react-state",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Які виклики правильно оновлюють масив задач у стані? Оберіть усі правильні варіанти.",
+      "options": [
+        { "key": "a", "text": "`tasks[0].done = true; setTasks(tasks);`" },
+        { "key": "b", "text": "`tasks.splice(index, 1); setTasks(tasks);`" },
+        { "key": "c", "text": "`setTasks(tasks.filter((task) => task.id !== id))`" },
+        { "key": "d", "text": "`setTasks(tasks.map((task) => task.id === id ? { ...task, done: true } : task))`" }
+      ],
+      "correct": ["c", "d"],
+      "explanation": "React порівнює попереднє та нове значення стану. Якщо передати той самий масив, повторного рендеру може не бути. `filter` і `map` повертають новий масив, а `splice` та присвоєння змінюють наявний.",
+      "source": "https://react.dev/learn/updating-arrays-in-state",
+      "active": true
+    },
+    {
+      "key": "react-state-p3-1",
+      "topic": "react-state",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Поле пошуку та список результатів — сусідні компоненти. Обом потрібен текст запиту. Де зберігати стан?",
+      "options": [
+        { "key": "a", "text": "У DOM: список читатиме значення поля" },
+        { "key": "b", "text": "У найближчому спільному батьківському компоненті" },
+        { "key": "c", "text": "У звичайній змінній поза компонентами" },
+        { "key": "d", "text": "Окремо в кожному компоненті" }
+      ],
+      "correct": ["b"],
+      "explanation": "Стан піднімають до найближчого спільного предка. Він передає значення обом компонентам, а полю — ще й функцію для зміни. Дві копії стану могли б розійтися, а зміна звичайної змінної не спричинить рендеру.",
+      "source": "https://react.dev/learn/sharing-state-between-components",
+      "active": true
+    },
+    {
+      "key": "react-state-p4-1",
+      "topic": "react-state",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Який запис оновлення безпечний, якщо `setInterval` створено один раз і він пам'ятає старе значення `count`?",
+      "options": [
+        { "key": "a", "text": "`setCount(() => count + 1)`" },
+        { "key": "b", "text": "`setCount(count++)`" },
+        { "key": "c", "text": "`setCount(count + 1)`" },
+        { "key": "d", "text": "`setCount((value) => value + 1)`" }
+      ],
+      "correct": ["d"],
+      "explanation": "Функція оновлення отримує актуальне значення стану, тому не залежить від `count`, який запам'ятав обробник. Варіант `() => count + 1` теж функція, але вона ігнорує свій аргумент і використовує старе значення.",
+      "source": "https://react.dev/reference/react/useState",
+      "active": true
+    }
+  ],
+  "materials": [
+    {
+      "key": "html-basics-article",
+      "topic": "html-basics",
+      "type": "ARTICLE",
+      "title": "Основи HTML: структура, посилання й форми",
+      "body": "HTML описує зміст і структуру сторінки. Вигляд задає CSS, тому елемент обирають за призначенням, а не за тим, як він виглядає.\n\n## Структура документа\n\nСлужбові дані, як-от `<title>` і підключення стилів, містяться в `<head>`, видимий вміст — у `<body>`. Заголовки `<h1>`–`<h6>` утворюють зміст сторінки, тому рівні не пропускають. `<header>`, `<nav>`, `<main>`, `<article>`, `<section>` і `<footer>` пояснюють роль частин сторінки браузеру та програмам читання з екрана.\n\n## Посилання й зображення\n\nВідносна адреса в `href` рахується від поточної сторінки, а `#id` веде до елемента на ній. Для `<img>` атрибут `alt` передає зміст зображення. Для декоративного вказують порожній `alt=\"\"`, і програма читання його пропустить. `width` і `height` дають браузеру пропорції ще до завантаження файлу.\n\n## Форми\n\n- `<label for=\"...\">` пов'язує підпис із полем за його `id`.\n- Надсилаються лише поля з атрибутом `name`, які не вимкнено через `disabled`.\n- Перемикачі `radio` з однаковим `name` утворюють одну групу.\n- `<button>` у формі типово надсилає її. Для інших дій потрібен `type=\"button\"`.\n\nВбудована перевірка полів допомагає користувачу, але не замінює перевірки на сервері.\n\n## Типові помилки\n\n- `<div>` замість `<button>`: втрачаються фокус і керування з клавіатури.\n- Блоковий елемент усередині `<p>`: браузер закриє абзац раніше, ніж очікувалося.\n- Скрипт у `<head>` без `defer` або `async`: розбір сторінки зупиняється на час завантаження.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+    },
+    {
+      "key": "html-basics-mdn",
+      "topic": "html-basics",
+      "type": "LINK",
+      "title": "MDN: Structuring content with HTML",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+    },
+    {
+      "key": "css-basics-article",
+      "topic": "css-basics",
+      "type": "ARTICLE",
+      "title": "Основи CSS: каскад, блокова модель та одиниці",
+      "body": "CSS-правило складається із селектора та оголошень. Селектор визначає, до яких елементів застосувати стилі: `p` — за тегом, `.card` — за класом, `#menu` — за ідентифікатором. Пробіл у `nav a` означає будь-якого нащадка, а `>` у `nav > a` — лише прямий дочірній елемент.\n\n## Каскад\n\nЯкщо кілька правил задають ту саму властивість, браузер порівнює їх за такою послідовністю:\n\n1. Важливість: `!important` переважає звичайні оголошення, навіть в атрибуті `style`.\n2. Шари: стилі поза `@layer` переважають стилі в шарах, а пізніший шар — раніший.\n3. Специфічність: ідентифікатор вагоміший за будь-яку кількість класів, клас — за будь-яку кількість тегів.\n4. Порядок: за рівної специфічності діє останнє правило.\n\nЗвичайний стиль в атрибуті `style` переважає будь-які селектори. Для оголошень з `!important` пріоритет шарів обернений.\n\n## Успадкування\n\nВластивості тексту, як-от `color` і `font-family`, передаються нащадкам. Відступи й рамки — ні. Успадковане значення слабше за будь-яке правило, що вибирає сам елемент. Змінні на зразок `--accent` теж успадковуються, а `var()` бере значення, чинне для самого елемента.\n\n## Блокова модель\n\nБлок складається з вмісту, padding, рамки та margin. Типово `width` задає ширину лише вмісту, а з `box-sizing: border-box` охоплює також padding і рамку. Вертикальні margin сусідніх блоків у звичайному потоці не додаються: діє більший із них.\n\n## Одиниці\n\n- `px` — фіксоване значення.\n- `em` — відносно розміру шрифту самого елемента, а для властивості `font-size` — батьківського.\n- `rem` — відносно розміру шрифту кореневого елемента.\n- `%` — залежить від властивості. Наприклад, вертикальні margin і padding рахуються від ширини батьківського блока.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
+    },
+    {
+      "key": "css-basics-mdn",
+      "topic": "css-basics",
+      "type": "LINK",
+      "title": "MDN: CSS styling basics",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
+    },
+    {
+      "key": "js-basics-article",
+      "topic": "js-basics",
+      "type": "ARTICLE",
+      "title": "Основи JavaScript: значення, функції та об'єкти",
+      "body": "JavaScript додає сторінці поведінку: обчислює, реагує на дії користувача та змінює вміст. Перш ніж працювати зі сторінкою, варто зрозуміти значення, функції та об'єкти.\n\n## Змінні й типи\n\n`const` оголошує змінну, якій не можна присвоїти нове значення, `let` — змінну, яку можна змінювати. Обидві видимі лише у своєму блоці `{}`. `var` видима в усій функції, тому в новому коді її уникають.\n\nОператор `+` із рядком перетворює другий операнд на рядок: `'5' + 3` дає `'53'`. Для порівняння використовуйте `===`, яке не змінює типів.\n\nУмова вважає хибними `false`, `0`, `''`, `null`, `undefined` і `NaN`. Порожній масив та рядок `'0'` істинні. Оператор `||` підставляє запасне значення для всіх хибних значень, а `??` — лише для `null` і `undefined`.\n\n## Функції\n\nФункцію оголошують через `function` або стрілкою: `(a, b) => a + b`. Вона пам'ятає змінні, серед яких її створено, навіть після завершення зовнішньої функції. Це називають замиканням.\n\nЗначення `this` у звичайній функції залежить від способу виклику. Якщо зберегти метод об'єкта в змінну й викликати окремо, зв'язок з об'єктом втрачається.\n\n## Масиви\n\n- `map` перетворює кожен елемент і повертає новий масив.\n- `filter` лишає елементи, для яких умова істинна.\n- `reduce` зводить масив до одного значення; початкове значення краще вказувати завжди.\n- `push`, `sort` і `reverse` змінюють наявний масив.\n\n`sort()` без функції порівняння впорядковує елементи як рядки, тому для чисел потрібно `sort((a, b) => a - b)`.\n\n## Об'єкти\n\nЗмінна зберігає посилання на об'єкт, а не його копію. Якщо дві змінні посилаються на той самий об'єкт, зміна через одну помітна через іншу. Поверхневу копію створює `{ ...user }`, а для масиву — `[...items]`.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+    },
+    {
+      "key": "js-basics-mdn",
+      "topic": "js-basics",
+      "type": "LINK",
+      "title": "MDN: Dynamic scripting with JavaScript",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+    },
+    {
+      "key": "js-dom-article",
+      "topic": "js-dom",
+      "type": "ARTICLE",
+      "title": "DOM і події: як змінювати сторінку",
+      "body": "Браузер перетворює HTML на дерево об'єктів — DOM. Через нього JavaScript читає та змінює сторінку.\n\n## Пошук і зміна елементів\n\n`document.querySelector('.card')` повертає перший відповідний елемент або `null`, а `querySelectorAll` — статичний список усіх. Колекція `getElementsByClassName` жива: вона змінюється разом зі сторінкою, тому видаляти з неї елементи у звичайному циклі небезпечно.\n\n- `textContent` задає текст, а `classList` додає та прибирає класи.\n- `document.createElement('li')` створює елемент, `list.append(item)` додає його в кінець.\n- `element.remove()` видаляє елемент.\n\nДані від користувача вставляйте через `textContent` або `append`. `innerHTML` розбирає рядок як HTML і може виконати чужий код. Крім того, `innerHTML +=` створює всі вкладені вузли заново, тож їхні обробники та введений текст зникають.\n\n## Події\n\nОбробник додає `button.addEventListener('click', save)`. Передають саму функцію, без дужок: `save()` виконалася б одразу.\n\nПодія спершу спускається до елемента (capture), а потім спливає до предків (bubble). `event.target` — елемент, на якому вона виникла, `event.currentTarget` — той, якому належить обробник.\n\n- `event.preventDefault()` скасовує типову дію, наприклад надсилання форми.\n- `event.stopPropagation()` зупиняє подальше поширення події.\n\n## Делегування\n\nЗамість обробника для кожного пункту додають один спільному предку. Він працює і для елементів, доданих пізніше. Потрібний елемент знаходять через `event.target.closest('.delete')`: так враховується й натискання на іконку всередині кнопки.\n\n## Швидкодія\n\nЧитання розмірів, як-от `offsetWidth`, після зміни стилів змушує браузер одразу перерахувати макет. У циклах спершу прочитайте всі розміри, а потім змінюйте стилі.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting"
+    },
+    {
+      "key": "js-dom-mdn",
+      "topic": "js-dom",
+      "type": "LINK",
+      "title": "MDN: DOM scripting introduction",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting"
+    },
+    {
+      "key": "react-basics-article",
+      "topic": "react-basics",
+      "type": "ARTICLE",
+      "title": "Компоненти React: JSX, props і списки",
+      "body": "React будує інтерфейс із компонентів — функцій, які повертають JSX. Компонент описує, що має бути на екрані для поточних даних, а React оновлює DOM.\n\n## JSX\n\nJSX схожий на HTML, але має кілька відмінностей:\n\n- Назва компонента починається з великої літери: `<UserCard />`.\n- Замість `class` і `for` пишуть `className` і `htmlFor`.\n- Усі теги закривають, зокрема `<img />`.\n- Кілька елементів обгортають у `<>...</>`.\n\nУ фігурних дужках записують вираз JavaScript: `{user.name}`.\n\n## Props\n\nБатьківський компонент передає дані через атрибути: `<Avatar size={40} />`. Усе між тегами компонента потрапляє в `children`. Компонент лише читає props і не змінює їх. Наприклад, `sort()` змінює отриманий масив, тому спершу роблять копію: `[...users].sort(...)`.\n\n## Умови\n\nДля умов використовують `? :` або `&&`. Якщо зліва від `&&` стоїть `0`, React покаже нуль, тому порівнюйте явно: `count > 0 && <Badge />`.\n\n## Списки\n\n`map` перетворює дані на елементи. Кожному потрібен сталий унікальний `key`, зазвичай ID із даних. Індекс підходить лише для списку, який не змінює порядку. Інакше стан одного рядка може опинитися в іншому. Зміна `key` навмисно скидає стан компонента.\n\n## Чисті компоненти\n\nЗ тими самими props і станом компонент має повертати той самий JSX і нічого не змінювати поза собою. `StrictMode` у режимі розробки викликає компоненти двічі, щоб виявити порушення. Компоненти оголошують на верхньому рівні файлу: вкладене оголошення створює новий компонент під час кожного рендеру.",
+      "source": "https://react.dev/learn/describing-the-ui"
+    },
+    {
+      "key": "react-basics-docs",
+      "topic": "react-basics",
+      "type": "LINK",
+      "title": "React: Describing the UI",
+      "url": "https://react.dev/learn/describing-the-ui"
+    },
+    {
+      "key": "git-basics-article",
+      "topic": "git-basics",
+      "type": "ARTICLE",
+      "title": "Основи Git: коміти, гілки та віддалений репозиторій",
+      "body": "Git зберігає історію проєкту як послідовність комітів. Кожен коміт — це знімок файлів з автором, датою та поясненням.\n\n## Три стани змін\n\nЗміна проходить три місця: робочу папку, індекс та історію. `git add` копіює поточну версію файлу до індексу, а `git commit` зберігає індекс в історії. Якщо змінити файл після `git add`, у коміт потрапить попередня версія.\n\n- `git status` показує, де перебувають зміни.\n- `git diff` показує непідготовлені зміни, `git diff --staged` — підготовлені.\n- `git restore app.js` повертає файл до версії з індексу.\n\nФайл `.gitignore` діє лише на невідстежувані файли. Якщо файл уже є в комітах, його спершу прибирають з індексу: `git rm --cached config.json`.\n\n## Гілки та злиття\n\n`git switch -c feature` створює гілку й переходить на неї. `git merge feature` додає її зміни до поточної. Якщо поточна гілка не має власних нових комітів, Git просто пересуває її вперед. Інакше він створює коміт злиття.\n\nКоли обидві гілки змінили ті самі рядки, виникає конфлікт. Відредагуйте файл, приберіть позначки `<<<<<<<`, `=======` і `>>>>>>>`, виконайте `git add` та `git commit`.\n\n## Віддалений репозиторій\n\n`git fetch` лише завантажує нові коміти, `git pull` ще й об'єднує їх із поточною гілкою, а `git push` надсилає ваші.\n\n## Як скасувати зміни\n\n- `git revert` створює новий коміт, який скасовує попередній. Це безпечно для спільної гілки.\n- `git reset` пересуває гілку назад, тому підходить лише для комітів, яких ще ні в кого немає.\n- `git reflog` показує попередні положення гілки й допомагає знайти втрачений коміт.\n\nСекретний ключ, що потрапив на сервер, вважайте викраденим. Спершу відкличте його, а вже потім очищуйте історію.",
+      "source": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository"
+    },
+    {
+      "key": "git-basics-docs",
+      "topic": "git-basics",
+      "type": "LINK",
+      "title": "Pro Git: Git Basics",
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository"
+    },
+    {
+      "key": "css-layout-article",
+      "topic": "css-layout",
+      "type": "ARTICLE",
+      "title": "CSS layout: Flexbox, Grid та адаптивність",
+      "body": "За замовчуванням блоки стоять один під одним, а текст іде рядками. Цей звичайний потік змінюють Flexbox, Grid і позиціонування.\n\n## Flexbox\n\nFlexbox розміщує елементи вздовж однієї осі. `display: flex` ставить їх у рядок, `flex-direction: column` — у стовпець.\n\n- `justify-content` вирівнює вздовж головної осі, `align-items` — упоперек.\n- `gap` задає проміжки, `flex-wrap: wrap` дозволяє перенесення.\n- `flex: 1` ділить вільне місце, а `flex-shrink` визначає, як елементи стискаються.\n\nFlex-елемент типово не стає вужчим за свій найдовший нерозривний вміст. Якщо довге слово розширює блок, допоможе `min-width: 0` разом із перенесенням слів.\n\n## Grid\n\nGrid керує рядками й колонками одночасно. `grid-template-columns: 200px 1fr` створює сталу й гнучку колонки. Одиниця `fr` ділить місце, що лишилося після сталих розмірів і проміжків. Запис `repeat(auto-fit, minmax(200px, 1fr))` сам добирає кількість колонок.\n\n## Позиціонування\n\n- `relative` лишає елемент у потоці та стає опорою для вкладених `absolute`.\n- `absolute` розміщує елемент відносно найближчого позиціонованого предка.\n- `fixed` зазвичай закріплює його відносно вікна.\n- `sticky` закріплює після прокручування до заданого `top`. Предок з `overflow: hidden` може цьому завадити.\n\n`z-index` порівнюють лише в межах одного контексту накладання. Тому навіть `z-index: 9999` не підніме елемент над сусідом його батьківського блока, якщо той лежить вище.\n\n## Адаптивність\n\nПочинайте з вузького екрана, а для ширших додавайте правила через `@media (min-width: ...)`. У HTML потрібен `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`. Зображенням задають `max-width: 100%`, щоб вони не виходили за межі блока.\n\nЯкщо вигляд залежить від місця компонента, а не вікна, використовуйте `@container`. Предок для цього повинен мати `container-type`.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout"
+    },
+    {
+      "key": "css-layout-mdn",
+      "topic": "css-layout",
+      "type": "LINK",
+      "title": "MDN: CSS layout",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout"
+    },
+    {
+      "key": "js-async-article",
+      "topic": "js-async",
+      "type": "ARTICLE",
+      "title": "Асинхронний JavaScript: Promise, async/await і Fetch",
+      "body": "Запит на сервер триває довго, тому JavaScript не чекає на нього, а продовжує роботу. Результат такої операції представляє `Promise`.\n\n## Promise та async/await\n\n`Promise` спершу має стан `pending`, а потім стає `fulfilled` з результатом або `rejected` з помилкою. `await` в `async`-функції чекає на результат, не блокуючи сторінку. Сама `async`-функція завжди повертає `Promise`.\n\n```js\nasync function loadUser(id) {\n  const response = await fetch(`/api/users/${id}`);\n  if (!response.ok) throw new Error('Не вдалося завантажити');\n  return response.json();\n}\n```\n\n## Помилки\n\n`fetch` відхиляє `Promise` лише тоді, коли відповіді немає, наприклад без мережі. Статуси 404 і 500 — звичайні відповіді, тому перевіряйте `response.ok`.\n\nПомилку з `await` перехоплює `try...catch`, а `finally` виконується за будь-якого результату. Якщо повернути `Promise` без `await`, його помилка не потрапить у `catch` цієї функції.\n\n## Кілька операцій\n\n- Послідовні `await` додають час очікування.\n- `Promise.all` чекає на всі операції, але відхиляється після першої помилки. Решту операцій він не скасовує.\n- `Promise.allSettled` повертає стан кожної операції.\n\n`forEach` не чекає на `async`-функції. Для послідовних дій використовуйте `for...of` з `await`.\n\n## Порядок виконання\n\nСпершу завершується поточний синхронний код, потім обробники `Promise`, а вже після них — `setTimeout`, навіть із затримкою 0.\n\n## Застарілі відповіді\n\nВідповіді можуть прийти не в тому порядку, у якому надіслано запити. Попередній запит скасовують через `AbortController` або ігнорують відповідь, яка вже неактуальна.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing"
+    },
+    {
+      "key": "js-async-mdn",
+      "topic": "js-async",
+      "type": "LINK",
+      "title": "MDN: Introducing asynchronous JavaScript",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing"
+    },
+    {
+      "key": "typescript-basics-article",
+      "topic": "typescript-basics",
+      "type": "ARTICLE",
+      "title": "Основи TypeScript: типи, звуження та узагальнення",
+      "body": "TypeScript додає до JavaScript типи й перевіряє їх до запуску коду. Після компіляції типи зникають, тому дані з мережі чи від користувача потрібно перевіряти окремо.\n\n## Базові типи\n\nТип вказують після двокрапки: `let age: number = 20`. Часто TypeScript визначає його сам із початкового значення. Масив рядків — `string[]`, а кілька можливих типів поєднує `|`: `string | number`.\n\nФорму об'єкта описує `interface` або `type`:\n\n```ts\ninterface User {\n  name: string;\n  age?: number;\n}\n```\n\nЗнак `?` робить властивість необов'язковою. У режимі `strict` значення `null` і `undefined` не можна присвоїти типу, який їх не містить.\n\n## Звуження типу\n\nПісля перевірки `typeof value === 'string'` компілятор знає, що у цій гілці `value` — рядок. Для `unknown` така перевірка обов'язкова. `any` натомість вимикає перевірки, тому його уникають.\n\nТип `'new' | 'done'` дозволяє лише ці два рядки. Для об'єктів зі спільним полем, як-от `kind`, `switch` звужує тип до потрібного варіанта. Змінна типу `never` у гілці `default` підкаже, що якийсь варіант не оброблено.\n\n## Узагальнення\n\nПараметр типу пов'язує вхідний і вихідний типи. Функція `first<T>(items: T[]): T | undefined` для масиву рядків поверне `string | undefined`.\n\nГотові типи допомагають не повторювати опис:\n\n- `Partial<User>` робить усі властивості необов'язковими.\n- `Pick<User, 'name'>` лишає вибрані властивості.\n- `Omit<User, 'name'>` прибирає вказані.\n\n## Обережно з `as`\n\n`value as User` не перетворює і не перевіряє дані. Це лише обіцянка компілятору, яка може виявитися хибною. Краще звузити тип перевіркою.",
+      "source": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+    },
+    {
+      "key": "typescript-basics-docs",
+      "topic": "typescript-basics",
+      "type": "LINK",
+      "title": "TypeScript for JavaScript Programmers",
+      "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+    },
+    {
+      "key": "react-state-article",
+      "topic": "react-state",
+      "type": "ARTICLE",
+      "title": "State в React: оновлення, форми та ефекти",
+      "body": "Стан — це пам'ять компонента між рендерами. Його створює `const [count, setCount] = useState(0)`: перше значення поточне, друге — функція, що задає значення для наступного рендеру.\n\n## Оновлення стану\n\nВиклик `setCount` не змінює `count` у вже запущеному обробнику. Тому три поспіль `setCount(count + 1)` збільшать лічильник лише на 1. Якщо нове значення залежить від попереднього, передайте функцію: `setCount((value) => value + 1)`.\n\nОб'єкти й масиви в стані не змінюють, а замінюють новими:\n\n- `setUser({ ...user, name })` змінює одне поле.\n- `setItems([...items, item])` додає елемент.\n- `setItems(items.filter(...))` видаляє елемент.\n\n## Події та форми\n\nВ обробник передають функцію: `onClick={handleClick}`, без дужок. Кероване поле отримує `value` зі стану та оновлює його в `onChange`.\n\n## Де зберігати стан\n\nЯкщо дані потрібні кільком компонентам, стан піднімають до найближчого спільного предка. Значення, яке можна обчислити з наявних даних, окремо не зберігають: його рахують під час рендеру.\n\nReact пов'язує стан із типом компонента та його місцем у дереві. Якщо обидва ті самі, стан зберігається навіть з іншими props. Щоб скинути його, змініть `key`.\n\n## Ефекти\n\n`useEffect` синхронізує компонент із чимось зовнішнім: таймером, мережею, подіями вікна. Він запускається після оновлення DOM, а повторно — коли змінюються залежності. Функція очищення прибирає попередній таймер чи запит.\n\nЕфект бачить значення того рендеру, у якому його створено. Якщо пропустити залежність, він працюватиме зі старими даними. Під час завантаження даних ігноруйте або скасовуйте попередній запит у функції очищення.",
+      "source": "https://react.dev/learn/managing-state"
+    },
+    {
+      "key": "react-state-docs",
+      "topic": "react-state",
+      "type": "LINK",
+      "title": "React: Managing State",
+      "url": "https://react.dev/learn/managing-state"
+    }
   ]
 }
