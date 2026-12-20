@@ -41,7 +41,61 @@ export function onSessionEnd(listener: () => void): () => void {
   return () => void sessionEndListeners.delete(listener);
 }
 
+/**
+ * Надсилає запит. Access-токен діє 15 хвилин, тому після 401 один раз
+ * оновлює вхід і повторює запит: користувач цього не помічає.
+ */
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  try {
+    return await requestOnce<T>(path, init);
+  } catch (error) {
+    if (!isUnauthenticated(error)) throw error;
+    if (await refreshLogin()) {
+      try {
+        return await requestOnce<T>(path, init);
+      } catch (retryError) {
+        if (isUnauthenticated(retryError)) notifySessionEnd();
+        throw retryError;
+      }
+    }
+    notifySessionEnd();
+    throw error;
+  }
+}
+
+const isUnauthenticated = (error: unknown) =>
+  error instanceof ApiError && error.code === 'UNAUTHENTICATED';
+const notifySessionEnd = () => sessionEndListeners.forEach((notify) => notify());
+
+/**
+ * Запити, що змінюють cookie входу, виконуються по черзі в усіх вкладках:
+ * інакше запізніле оновлення могло б скасувати вихід чи новий вхід.
+ */
+function exclusive<T>(run: () => Promise<T>): Promise<T> {
+  return 'locks' in navigator ? navigator.locks.request('skill-gap-auth', run) : run();
+}
+
+let refreshing: Promise<boolean> | null = null;
+
+/** Одне оновлення на всі запити сторінки; false — потрібно увійти знову. */
+function refreshLogin(): Promise<boolean> {
+  refreshing ??= exclusive(async () => {
+    try {
+      await requestOnce('/auth/refresh', { method: 'POST' });
+      return true;
+    } catch (error) {
+      if (isUnauthenticated(error)) return false;
+      // Вхід щойно оновив інший запит, нові cookie вже на місці.
+      if (error instanceof ApiError && error.code === 'ALREADY_REFRESHED') return true;
+      throw error;
+    }
+  }).finally(() => {
+    refreshing = null;
+  });
+  return refreshing;
+}
+
+async function requestOnce<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`/api${path}`, init);
@@ -55,7 +109,6 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok || body === null) {
     const error = (body as ErrorBody | null)?.error;
-    if (error?.code === 'UNAUTHENTICATED') sessionEndListeners.forEach((notify) => notify());
     throw new ApiError(
       error?.message ?? 'Сервер тимчасово недоступний. Спробуйте пізніше.',
       response.status,
@@ -66,15 +119,20 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return body as T;
 }
 
+const withJson = (method: 'POST' | 'PUT', data?: unknown): RequestInit => ({
+  method,
+  ...(data !== undefined && {
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  }),
+});
+
 export function send<T>(method: 'POST' | 'PUT', path: string, data?: unknown): Promise<T> {
-  return request<T>(path, {
-    method,
-    ...(data !== undefined && {
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    }),
-  });
+  return request<T>(path, withJson(method, data));
 }
+
+const sendAuth = <T>(path: string, data?: unknown) =>
+  exclusive(() => requestOnce<T>(path, withJson('POST', data)));
 
 /** Користувач поточної сесії або null для гостя. */
 export async function fetchCurrentUser(signal?: AbortSignal): Promise<User | null> {
@@ -87,13 +145,13 @@ export async function fetchCurrentUser(signal?: AbortSignal): Promise<User | nul
 }
 
 export async function login(credentials: Credentials): Promise<User> {
-  return (await send<{ user: User }>('POST', '/auth/login', credentials)).user;
+  return (await sendAuth<{ user: User }>('/auth/login', credentials)).user;
 }
 
 export async function register(credentials: Credentials): Promise<User> {
-  return (await send<{ user: User }>('POST', '/auth/register', credentials)).user;
+  return (await sendAuth<{ user: User }>('/auth/register', credentials)).user;
 }
 
 export function logout(): Promise<void> {
-  return send('POST', '/auth/logout');
+  return sendAuth('/auth/logout');
 }

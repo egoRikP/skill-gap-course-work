@@ -2,17 +2,17 @@ import { readFileSync } from 'node:fs';
 import request from 'supertest';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
-import { createSession } from '../src/auth/sessions.js';
 import { createUser } from '../src/auth/users.js';
 import { selectGoal } from '../src/career/goals.js';
 import { prisma } from '../src/db.js';
 import { importContent } from '../src/import/import-content.js';
 import { loadSkillGap } from '../src/skill-gap/load-skill-gap.js';
+import { accessCookie, jwtSecret } from './access.js';
 
 const content = JSON.parse(
   readFileSync(new URL('./fixtures/content.json', import.meta.url), 'utf8'),
 );
-const app = createApp({ prisma, appOrigin: 'http://localhost:5173' });
+const app = createApp({ prisma, appOrigin: 'http://localhost:5173', jwtSecret });
 let userId: number;
 
 const newUser = async (email: string) =>
@@ -86,7 +86,7 @@ describe('GET /api/career/skill-gap', () => {
   const get = async (owner: number) =>
     request(app)
       .get('/api/career/skill-gap')
-      .set('Cookie', `sid=${await createSession(prisma, owner)}`);
+      .set('Cookie', await accessCookie(owner));
 
   it('доступний лише після входу', async () => {
     expect((await request(app).get('/api/career/skill-gap')).status).toBe(401);

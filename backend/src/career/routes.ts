@@ -17,14 +17,14 @@ const practiceSchema = z.strictObject({
   answers: z.array(z.strictObject({ questionId: z.int(), selected: z.array(z.string()) })),
 });
 
-export function careerRoutes({ prisma }: AppDeps): Router {
+export function careerRoutes({ prisma, jwtSecret }: AppDeps): Router {
   const router = Router();
 
   router.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store');
     next();
   });
-  router.use(requireUser(prisma));
+  router.use(requireUser({ jwtSecret }));
 
   router.get('/profiles', async (_req, res) => {
     res.json({ profiles: await listCareerProfiles(prisma) });

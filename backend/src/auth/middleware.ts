@@ -1,37 +1,43 @@
 import type { Request, RequestHandler, Response } from 'express';
-import type { PrismaClient } from '../generated/prisma/client.js';
+import type { AppDeps } from '../app.js';
 import { HttpError } from '../http.js';
-import { readSessionToken } from './cookie.js';
-import { findSessionUser } from './sessions.js';
-import type { AuthUser } from './users.js';
+import { verifyAccessToken } from './access-token.js';
+import { readAccessToken } from './cookie.js';
+import { findUser } from './users.js';
 
-/** Пропускає лише користувачів із чинною сесією; далі доступний currentUser(res). */
-export function requireUser(prisma: PrismaClient): RequestHandler {
+export const unauthenticated = () => new HttpError(401, 'UNAUTHENTICATED', 'Потрібно увійти');
+
+/** Пропускає лише запити з чинним access-токеном; далі доступний currentUser(res). */
+export function requireUser({ jwtSecret }: Pick<AppDeps, 'jwtSecret'>): RequestHandler {
   return async (req, res, next) => {
-    res.locals.user = await authenticateRequest(prisma, req);
+    res.locals.user = { id: await authenticateRequest(jwtSecret, req) };
     next();
   };
 }
 
-/** Роль щоразу читається з БД разом із сесією, а не зберігається в cookie. */
-export function requireAdmin(prisma: PrismaClient): RequestHandler {
+/** Роль щоразу читається з БД, а не з токена: зміна прав діє одразу. */
+export function requireAdmin({
+  prisma,
+  jwtSecret,
+}: Pick<AppDeps, 'prisma' | 'jwtSecret'>): RequestHandler {
   return async (req, res, next) => {
-    const user = await authenticateRequest(prisma, req);
+    const user = await findUser(prisma, await authenticateRequest(jwtSecret, req));
+    if (!user) throw unauthenticated();
     if (user.role !== 'ADMIN') throw new HttpError(403, 'FORBIDDEN', 'Недостатньо прав');
-    res.locals.user = user;
+    res.locals.user = { id: user.id };
     next();
   };
 }
 
-async function authenticateRequest(prisma: PrismaClient, req: Request): Promise<AuthUser> {
-  const token = readSessionToken(req);
-  const user = token ? await findSessionUser(prisma, token) : null;
-  if (!user) throw new HttpError(401, 'UNAUTHENTICATED', 'Потрібно увійти');
-  return user;
+async function authenticateRequest(jwtSecret: string, req: Request): Promise<number> {
+  const token = readAccessToken(req);
+  const userId = token ? await verifyAccessToken(jwtSecret, token) : null;
+  if (userId === null) throw unauthenticated();
+  return userId;
 }
 
-export function currentUser(res: Response): AuthUser {
-  const user = res.locals.user as AuthUser | undefined;
+export function currentUser(res: Response): { id: number } {
+  const user = res.locals.user as { id: number } | undefined;
   if (!user) throw new Error('currentUser викликано без requireUser');
   return user;
 }

@@ -2,13 +2,13 @@ import { readFileSync } from 'node:fs';
 import request from 'supertest';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
-import { createSession } from '../src/auth/sessions.js';
 import { createUser } from '../src/auth/users.js';
 import { prisma } from '../src/db.js';
 import { importContent } from '../src/import/import-content.js';
+import { accessCookie, jwtSecret } from './access.js';
 
 const appOrigin = 'http://localhost:5173';
-const app = createApp({ prisma, appOrigin });
+const app = createApp({ prisma, appOrigin, jwtSecret });
 const content = JSON.parse(
   readFileSync(new URL('./fixtures/content.json', import.meta.url), 'utf8'),
 );
@@ -19,7 +19,7 @@ let cookie: string;
 
 async function signIn(email: string) {
   const user = await createUser(prisma, { email, password: 'correct horse' }, 'USER');
-  return `sid=${await createSession(prisma, user!.id)}`;
+  return await accessCookie(user!.id);
 }
 const get = (path: string, sid = cookie) =>
   request(app).get(`/api/career/${path}`).set('Cookie', sid);

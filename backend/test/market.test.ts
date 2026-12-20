@@ -6,10 +6,11 @@ import { prisma } from '../src/db.js';
 import { importContent } from '../src/import/import-content.js';
 import { importVacancies } from '../src/import/import-vacancies.js';
 import type { VacanciesPackage } from '../src/import/schemas.js';
+import { jwtSecret } from './access.js';
 
 type VacancyInput = VacanciesPackage['vacancies'][number];
 
-const app = createApp({ prisma, appOrigin: 'http://localhost:5173' });
+const app = createApp({ prisma, appOrigin: 'http://localhost:5173', jwtSecret });
 const content = JSON.parse(
   readFileSync(new URL('./fixtures/content.json', import.meta.url), 'utf8'),
 );

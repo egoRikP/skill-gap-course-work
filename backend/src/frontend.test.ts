@@ -17,6 +17,7 @@ beforeAll(() => {
   writeFileSync(join(dir, 'assets', 'app-1.js'), 'export {}');
   app = createApp({
     prisma: {} as PrismaClient,
+    jwtSecret: 'x'.repeat(32),
     appOrigin: 'http://localhost:5173',
     frontend: { dir, origin },
   });

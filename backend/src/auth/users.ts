@@ -9,7 +9,7 @@ export interface AuthUser {
   role: UserRole;
 }
 
-export const authUserSelect = { id: true, email: true, role: true } as const;
+const authUserSelect = { id: true, email: true, role: true } as const;
 
 const MAX_PASSWORD_LENGTH = 128;
 const email = z.string().trim().toLowerCase().pipe(z.email().max(254));
@@ -23,6 +23,10 @@ export const loginSchema = z.strictObject({
   email,
   password: z.string().min(1).max(MAX_PASSWORD_LENGTH),
 });
+
+export function findUser(prisma: PrismaClient, id: number): Promise<AuthUser | null> {
+  return prisma.user.findUnique({ where: { id }, select: authUserSelect });
+}
 
 type Credentials = z.infer<typeof registerSchema>;
 

@@ -128,6 +128,7 @@ npm run demo:create --prefix backend -- demo@example.com
 | `backend/.env` | `PORT` | порт backend, типово `3000` |
 | `backend/.env` | `APP_ORIGIN` | адреса frontend у розробці, типово `http://localhost:5173`; запити, що змінюють стан, приймаються лише з неї та з адреси самого сервера |
 | `backend/.env` | `DATABASE_URL` | підключення до БД, обов'язкова |
+| `backend/.env` або `.env` для Docker | `JWT_SECRET` | ключ підпису access-токенів, від 32 символів; якщо не задано, сервер створює новий під час запуску, а вхід користувачів зберігається |
 | `backend/.env` | `TEST_DATABASE_URL` | окрема БД для `test:db`, назва має закінчуватися на `_test` |
 | `frontend/.env` | `BACKEND_URL` | адреса backend для dev-проксі, типово `http://localhost:3000` |
 

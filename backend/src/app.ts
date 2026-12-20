@@ -12,6 +12,8 @@ export interface AppDeps {
   prisma: PrismaClient;
   /** Адреса frontend, наприклад http://localhost:5173. */
   appOrigin: string;
+  /** Ключ підпису access-токенів. */
+  jwtSecret: string;
   /** Зібраний frontend, який віддає сам backend; у розробці його замінює Vite. */
   frontend?: { dir: string; origin: string };
 }
