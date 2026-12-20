@@ -12,7 +12,7 @@
 | 4 | JWT з ротацією refresh (KAN-44) | Вхід завершується через 7 днів навіть в активного користувача | середній | бажано |
 | 5 | Вхід через Google | Реєстрація без нового пароля | великий | бажано |
 
-Кожен етап — окрема задача, гілка й PR. Знімки для звіту варто робити після етапу 3.
+**Усі етапи виконано:** [1](https://github.com/egoRikP/skill-gap-course-work/pull/30), [2](https://github.com/egoRikP/skill-gap-course-work/pull/31), [3](https://github.com/egoRikP/skill-gap-course-work/pull/32), [4](https://github.com/egoRikP/skill-gap-course-work/pull/33), [5](https://github.com/egoRikP/skill-gap-course-work/pull/34). Нижче — початкові вимоги до кожного з них.
 
 ## Етап 1. Виправлення дефектів
 
