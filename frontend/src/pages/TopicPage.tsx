@@ -1,6 +1,7 @@
-import { useNavigate, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import type { LearningTopic } from '../career/types';
 import { ArticleText } from '../components/ArticleText';
+import { BackLink } from '../components/BackLink';
 import { Button, ButtonLink } from '../components/Button';
 import { NARROW_WRAP } from '../components/Layout';
 import { ExternalLink } from '../components/ExternalLink';
@@ -10,6 +11,7 @@ import { Panel } from '../components/Panel';
 import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { AttemptError } from '../diagnostics/AttemptError';
 import { useAttemptAction } from '../diagnostics/useAttemptAction';
+import { useOpenDiagnostics } from '../diagnostics/useOpenDiagnostics';
 import { useApi } from '../useApi';
 
 export function TopicPage() {
@@ -37,9 +39,9 @@ function Loader({ topicKey }: { topicKey: string }) {
       {state.status === 'success' && (
         <StateBox
           icon="search"
-          title="Теми немає у вашій Roadmap"
-          message="Матеріали доступні для тем із поточної Roadmap."
-          action={<ButtonLink to="/goal/roadmap">До Roadmap</ButtonLink>}
+          title="Теми немає у вашій дорожній карті"
+          message="Матеріали доступні для тем із поточної карти."
+          action={<ButtonLink to="/goal">До мого розвитку</ButtonLink>}
         />
       )}
     </>
@@ -47,8 +49,7 @@ function Loader({ topicKey }: { topicKey: string }) {
 }
 
 function Topic({ topic }: { topic: LearningTopic }) {
-  const navigate = useNavigate();
-  const openDiagnostics = () => void navigate('/goal/diagnostics');
+  const openDiagnostics = useOpenDiagnostics();
   const action = useAttemptAction(openDiagnostics);
   const { run, isPending } = action;
   const articles = topic.materials.filter(({ body }) => body !== null);
@@ -57,6 +58,7 @@ function Topic({ topic }: { topic: LearningTopic }) {
   return (
     <>
       <title>{`${topic.name} — Skill-Gap`}</title>
+      <BackLink to="/goal">Мій розвиток</BackLink>
       <PageHeading title={topic.name} intro={topic.skill} />
       <div className="grid gap-4">
         <Panel
@@ -68,7 +70,7 @@ function Topic({ topic }: { topic: LearningTopic }) {
             <p className="text-sm text-muted">
               {topic.step.status === 'COMPLETED'
                 ? 'Вимогу вашої цілі виконано.'
-                : 'Рівень змінює лише діагностика, а не матеріали чи практика.'}
+                : 'Рівень змінює лише перевірка знань, а не матеріали чи практика.'}
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -78,7 +80,7 @@ function Topic({ topic }: { topic: LearningTopic }) {
               disabled={isPending}
               onClick={() => void run('', { topic: topic.key }, openDiagnostics)}
             >
-              {topic.confirmedLevel === null ? 'Пройти діагностику' : 'Повторити діагностику'}
+              {topic.confirmedLevel === null ? 'Перевірити знання' : 'Перевірити знання знову'}
             </Button>
           </div>
         </Panel>
@@ -129,7 +131,7 @@ function Topic({ topic }: { topic: LearningTopic }) {
               <h2 id="after-title" className="text-lg font-bold tracking-tight">
                 Опрацювали матеріали?
               </h2>
-              <p className="mt-1 text-sm text-muted">Перевірте себе перед діагностикою.</p>
+              <p className="mt-1 text-sm text-muted">Потренуйтеся перед перевіркою знань.</p>
             </div>
             <ButtonLink to={`/goal/topics/${topic.key}/practice`}>Практика</ButtonLink>
           </Panel>

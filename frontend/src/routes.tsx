@@ -1,7 +1,6 @@
-import type { RouteObject } from 'react-router';
+import { Navigate, type RouteObject } from 'react-router';
 import { GuestOnly, RequireAdmin, RequireUser } from './auth/guards';
 import { Button } from './components/Button';
-import { GoalLayout } from './components/GoalLayout';
 import { Layout } from './components/Layout';
 import { StateBox } from './components/StateBox';
 import { AdminPage } from './pages/AdminPage';
@@ -14,8 +13,6 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { PracticePage } from './pages/PracticePage';
 import { ProfilePage } from './pages/ProfilePage';
 import { RegisterPage } from './pages/RegisterPage';
-import { RoadmapPage } from './pages/RoadmapPage';
-import { SkillGapPage } from './pages/SkillGapPage';
 import { TopicPage } from './pages/TopicPage';
 
 function CrashScreen() {
@@ -47,17 +44,15 @@ export const routes: RouteObject[] = [
       {
         element: <RequireUser />,
         children: [
-          {
-            element: <GoalLayout />,
-            children: [
-              { path: 'goal', element: <GoalPage /> },
-              { path: 'goal/diagnostics', element: <DiagnosticsPage /> },
-              { path: 'goal/skill-gap', element: <SkillGapPage /> },
-              { path: 'goal/roadmap', element: <RoadmapPage /> },
-              { path: 'goal/topics/:key', element: <TopicPage /> },
-              { path: 'goal/topics/:key/practice', element: <PracticePage /> },
-            ],
-          },
+          { path: 'goal', element: <GoalPage /> },
+          { path: 'goal/diagnostics', element: <DiagnosticsPage /> },
+          { path: 'goal/topics/:key', element: <TopicPage /> },
+          { path: 'goal/topics/:key/practice', element: <PracticePage /> },
+          // Попередні сторінки розділу об'єднано: збережені посилання мають працювати.
+          ...['goal/plan', 'goal/roadmap', 'goal/skill-gap'].map((path) => ({
+            path,
+            element: <Navigate to="/goal" replace />,
+          })),
           { path: 'profile', element: <ProfilePage /> },
           { element: <RequireAdmin />, children: [{ path: 'admin', element: <AdminPage /> }] },
         ],

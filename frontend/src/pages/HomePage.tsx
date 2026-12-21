@@ -23,7 +23,7 @@ const STEPS: { icon: IconName; title: string; text: string }[] = [
   },
   {
     icon: 'route',
-    title: 'Формування Roadmap',
+    title: 'Формування плану розвитку',
     text: 'Отримайте впорядкований план навчання та діагностики потрібних тем.',
   },
 ];
@@ -48,7 +48,7 @@ export function HomePage() {
           </h1>
           <p className="mt-4 max-w-xl text-base text-muted sm:text-[17px]">
             Аналізуйте вимоги вакансій, визначайте прогалини у своїх знаннях та отримуйте
-            персональну Roadmap.
+            персональний план розвитку.
           </p>
           {isUser && (
             <div className="mt-6">

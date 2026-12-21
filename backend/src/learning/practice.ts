@@ -85,7 +85,7 @@ export async function checkPractice(
   answers: { questionId: number; selected: string[] }[],
 ): Promise<PracticeResult> {
   const practice = await loadPractice(prisma, userId, topicKey);
-  if (!practice) throw new HttpError(404, 'TOPIC_NOT_AVAILABLE', 'Цієї теми немає у вашій Roadmap');
+  if (!practice) throw new HttpError(404, 'TOPIC_NOT_AVAILABLE', 'Цієї теми немає у вашій дорожній карті');
 
   const { pool } = practice;
   if (pool.length === 0 || revision !== revisionOf(pool)) {

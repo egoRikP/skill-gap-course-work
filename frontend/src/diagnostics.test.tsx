@@ -1,12 +1,13 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { errorReply, open, setupApi } from './testing';
 
 const { fetchMock, replies } = setupApi();
 
 const ACTIVE = '/api/diagnostics/attempts/active';
 const ATTEMPTS = '/api/diagnostics/attempts';
+const PAGE = '/goal/diagnostics';
 const ok = (body: unknown) => ({ status: 200, body });
 
 const topic = (n: number, confirmedLevel: number | null) => ({
@@ -58,76 +59,63 @@ const posted = () =>
 const click = async (name: string | RegExp) =>
   userEvent.click(await screen.findByRole('button', { name }));
 
+/** Відкриває діагностику так, ніби її почали на сторінці from. */
+const openFrom = (from: string) => {
+  const router = open('/analytics');
+  void router.navigate(PAGE, { state: { from } });
+  return router;
+};
+const setPlan = (status: string) => {
+  replies['/api/career/roadmap'] = ok({ roadmap: { status, steps: [] } });
+};
+const links = () =>
+  within(screen.getByRole('region', { name: /рівень|Рівень|Тему/ }))
+    .getAllByRole('link')
+    .map((link) => [link.textContent, link.getAttribute('href')]);
+
 beforeEach(() => {
   replies['/api/auth/me'] = ok({ user: { id: 1, email: 'user@example.com', role: 'USER' } });
   replies[ACTIVE] = ok({ attempt: null });
   setTopics(null, null);
+  setPlan('NOT_GENERATED');
 });
 
-describe('перелік тем', () => {
-  it('окремо показує невідомі теми й оцінені, зокрема з рівнем 0', async () => {
-    setTopics(null, 0, 4);
-    open('/goal/diagnostics');
-    await screen.findByRole('heading', { name: 'Початкові теми: оцінено 2 з 3' });
-    const [unknown, assessed] = screen.getAllByRole('list');
-    expect(within(unknown!).getByText('Не оцінено')).toBeDefined();
-    expect(within(unknown!).getAllByRole('listitem')).toHaveLength(1);
-    expect(within(assessed!).getByText('Рівень 0')).toBeDefined();
-    expect(within(assessed!).getByText('Рівень 4')).toBeDefined();
-    expect(screen.getByText(/Для Roadmap цього вже достатньо/)).toBeDefined();
+describe('екран діагностики', () => {
+  it('без активної спроби переводить до «Мій розвиток»', async () => {
+    const router = open(PAGE);
+    await vi.waitFor(() => expect(router.state.location.pathname).toBe('/goal'));
   });
 
-  it('коли все оцінено, повтор необов’язковий', async () => {
-    setTopics(1, 2);
-    open('/goal/diagnostics');
-    expect(await screen.findByText(/не обов’язково/)).toBeDefined();
-    expect(screen.getByRole('button', { name: 'Повторити діагностику: Тема 1' })).toBeDefined();
+  it('дає вийти без втрати відповідей', async () => {
+    replies[ACTIVE] = attempt(1);
+    const router = openFrom('/goal');
+    await screen.findByText('Питання №1');
+    await userEvent.click(screen.getByRole('link', { name: 'Продовжити пізніше' }));
+    expect(router.state.location.pathname).toBe('/goal');
+    expect(posted()).toEqual([]);
   });
 
   it('без цілі пропонує її обрати', async () => {
     replies['/api/career/goal'] = ok({ goal: null });
-    open('/goal/diagnostics');
+    open(PAGE);
     expect(await screen.findByRole('link', { name: 'Обрати ціль' })).toBeDefined();
   });
 
   it('після помилки завантаження дає повторити', async () => {
     replies[ACTIVE] = 'offline';
-    open('/goal/diagnostics');
+    open(PAGE);
     const retry = await screen.findByRole('button', { name: 'Спробувати ще раз' });
-    replies[ACTIVE] = ok({ attempt: null });
+    replies[ACTIVE] = attempt(1);
     await userEvent.click(retry);
-    expect(await screen.findByRole('heading', { name: 'Початкові теми: оцінено 0 з 2' })).toBeDefined();
-  });
-
-  it('пояснює, чому тему не можна почати', async () => {
-    replies[ATTEMPTS] = errorReply(409, 'QUESTIONS_UNAVAILABLE', 'Для цієї теми бракує питань');
-    open('/goal/diagnostics');
-    await click('Пройти діагностику: Тема 1');
-    const alert = await screen.findByRole('alert');
-    expect(alert.textContent).toContain('бракує питань');
-    // Помилка стоїть у рядку натиснутої теми й отримує фокус, тому її видно і на телефоні.
-    expect(alert.closest('li')!.textContent).toContain('Тема 1');
-    expect(document.activeElement?.contains(alert)).toBe(true);
-  });
-
-  it('не підміняє обрану тему незавершеною з іншої вкладки', async () => {
-    replies[ATTEMPTS] = errorReply(409, 'ACTIVE_ATTEMPT_EXISTS', 'Спершу завершіть тему «Тема 2»');
-    open('/goal/diagnostics');
-    await click('Пройти діагностику: Тема 1');
-    expect((await screen.findByRole('alert')).textContent).toContain('«Тема 2»');
-
-    replies[ACTIVE] = attempt(5, { topic: { key: 'topic-2', name: 'Тема 2' } });
-    await click('Відкрити незавершену');
-    expect(await screen.findByText('Питання №5')).toBeDefined();
+    expect(await screen.findByText('Питання №1')).toBeDefined();
   });
 });
 
 describe('спроба', () => {
   it('проходить від старту до результату й наступної теми', async () => {
-    replies[ATTEMPTS] = attempt(1);
+    replies[ACTIVE] = attempt(1);
     replies[`${ATTEMPTS}/7/answers`] = attempt(2, { answeredCount: 1 });
-    open('/goal/diagnostics');
-    await click('Пройти діагностику: Тема 1');
+    open(PAGE);
     await screen.findByText('Питання №1');
     expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Відповісти' }).disabled).toBe(
       true,
@@ -143,18 +131,22 @@ describe('спроба', () => {
 
     replies[`${ATTEMPTS}/7/answers`] = finished(2);
     await click('Не знаю');
-    const heading = await screen.findByRole('heading', { name: 'Підтверджений рівень знань: 2' });
+    const heading = await screen.findByRole('heading', { name: 'Ваш рівень: 2' });
     expect(document.activeElement).toBe(heading);
     expect(screen.getByText(/потрібен вищий рівень/)).toBeDefined();
     expect(screen.queryByText(/Було/)).toBeNull();
-    expect(screen.getByRole('button', { name: 'Далі: Тема 2' })).toBeDefined();
+    expect(screen.getByText(/достатньо, щоб сформувати дорожню карту/)).toBeDefined();
+    expect(links()).toEqual([
+      ['До мого розвитку', '/goal'],
+    ]);
 
-    await click('До переліку тем');
-    expect(screen.getByRole('heading', { name: 'Початкові теми: оцінено 1 з 2' })).toBeDefined();
+    replies[ATTEMPTS] = attempt(4, { id: 8, topic: { key: 'topic-2', name: 'Тема 2' } });
+    await click('Далі: Тема 2');
+    expect(await screen.findByText('Питання №4')).toBeDefined();
     expect(posted()).toEqual([
-      ['', { topic: 'topic-1' }],
       ['/7/answers', { questionId: 1, selected: ['b'] }],
       ['/7/answers', { questionId: 2, selected: [] }],
+      ['', { topic: 'topic-2' }],
     ]);
   });
 
@@ -164,7 +156,7 @@ describe('спроба', () => {
       attempt: { ...base, question: { ...base.question, format: 'MULTIPLE' } },
     });
     replies[`${ATTEMPTS}/7/answers`] = finished(0);
-    open('/goal/diagnostics');
+    open(PAGE);
     await userEvent.click(await screen.findByRole('checkbox', { name: 'Другий' }));
     await userEvent.click(screen.getByRole('checkbox', { name: 'Перший' }));
     await userEvent.click(screen.getByRole('checkbox', { name: 'Другий' }));
@@ -177,7 +169,7 @@ describe('спроба', () => {
     const { attempt: base } = attempt(1).body as { attempt: { question: object } };
     const prompt = 'Що робить `<a>`?\n\n```html\n<a href="/">Дім</a>\n```';
     replies[ACTIVE] = ok({ attempt: { ...base, question: { ...base.question, prompt } } });
-    open('/goal/diagnostics');
+    open(PAGE);
     expect((await screen.findByText('<a>')).tagName).toBe('CODE');
     expect(screen.getByText('<a href="/">Дім</a>').closest('pre')).not.toBeNull();
     expect(screen.queryByRole('link', { name: 'Дім' })).toBeNull();
@@ -186,7 +178,7 @@ describe('спроба', () => {
   it('після помилки лишає вибрану відповідь', async () => {
     replies[ACTIVE] = attempt(1);
     replies[`${ATTEMPTS}/7/answers`] = 'offline';
-    open('/goal/diagnostics');
+    open(PAGE);
     await userEvent.click(await screen.findByRole('radio', { name: 'Перший' }));
     await click('Відповісти');
     expect((await screen.findByRole('alert')).textContent).toContain('Не вдалося з’єднатися');
@@ -196,7 +188,7 @@ describe('спроба', () => {
   it('якщо на питання вже відповіли в іншій вкладці, показує поточне', async () => {
     replies[ACTIVE] = attempt(1);
     replies[`${ATTEMPTS}/7/answers`] = errorReply(409, 'QUESTION_CHANGED', 'Вже надано');
-    open('/goal/diagnostics');
+    open(PAGE);
     await screen.findByText('Питання №1');
     replies[ACTIVE] = attempt(2, { answeredCount: 1 });
     await click('Не знаю');
@@ -206,46 +198,64 @@ describe('спроба', () => {
   it('перериває лише після підтвердження', async () => {
     replies[ACTIVE] = attempt(1);
     replies[`${ATTEMPTS}/7/abort`] = finished(null);
-    open('/goal/diagnostics');
+    const router = openFrom('/goal');
     await click('Перервати без результату');
-    await click('Продовжити тему');
+    await click('Продовжити перевірку');
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Перервати без результату' }));
     expect(posted()).toEqual([]);
     await click('Перервати без результату');
     await click('Так, перервати');
-    const heading = await screen.findByRole('heading', { name: 'Початкові теми: оцінено 0 з 2' });
-    expect(document.activeElement).toBe(heading);
+    await vi.waitFor(() => expect(router.state.location.pathname).toBe('/goal'));
   });
 
   it('починає тему заново', async () => {
     replies[ACTIVE] = attempt(1, { answeredCount: 2 });
     replies[`${ATTEMPTS}/7/restart`] = attempt(3, { id: 8 });
-    open('/goal/diagnostics');
+    open(PAGE);
     await click('Почати заново');
     await click('Так, почати заново');
     expect(await screen.findByText('Питання №3')).toBeDefined();
     expect(screen.getByText(/^Питання 1 ·/)).toBeDefined();
   });
 
-  it('після теми поза початковими веде до оновленої Roadmap', async () => {
-    setTopics(3, 3);
+  it.each([
+    ['/goal', 2, ['До мого розвитку']],
+    ['/', 2, ['До мого розвитку']],
+    ['/goal/topics/topic-1', 2, ['Вивчити тему', 'До мого розвитку']],
+    ['/goal/topics/topic-1', 3, ['До мого розвитку']],
+    // Відкрили незавершену діагностику зовсім іншої теми.
+    ['/goal/topics/other', 2, ['До мого розвитку']],
+  ])('коли план є, з %s після рівня %i веде до %j', async (from, level, labels) => {
+    setPlan('ACTIVE');
+    replies[ACTIVE] = attempt(1);
+    replies[`${ATTEMPTS}/7/answers`] = finished(level);
+    const router = openFrom(from);
+    await click('Не знаю');
+    await screen.findByRole('heading', { name: `Ваш рівень: ${level}` });
+    expect(screen.getByText(/Дорожню карту вже оновлено/)).toBeDefined();
+    expect(links().map(([label]) => label)).toEqual(labels);
+    // Наступний крок визначає план, а не перелік початкових тем.
+    expect(screen.queryByRole('button', { name: /^Далі/ })).toBeNull();
+    await userEvent.click(screen.getByRole('link', { name: labels[0]! }));
+    expect(router.state.location.pathname).not.toBe(PAGE);
+    // «Назад» не повертає на екран завершеної спроби.
+    await router.navigate(-1);
+    expect(router.state.location.pathname).toBe('/analytics');
+  });
+
+  it('тема поза початковими не дає сформувати план', async () => {
     replies[ACTIVE] = attempt(1, { topic: { key: 'extra', name: 'Додаткова' } });
     replies[`${ATTEMPTS}/7/answers`] = attempt(null, {
       topic: { key: 'extra', name: 'Додаткова' },
-      requiredLevel: 4,
       status: 'COMPLETED',
       level: 2,
       answeredCount: 4,
     });
-    replies['/api/career/roadmap'] = ok({ roadmap: null });
-    const router = open('/goal/diagnostics');
+    open(PAGE);
     await click('Не знаю');
-    await screen.findByRole('heading', { name: 'Підтверджений рівень знань: 2' });
-    expect(screen.getByText(/Roadmap враховує цей результат/)).toBeDefined();
-    expect(screen.getByText(/потрібен 4/)).toBeDefined();
-    expect(screen.getByText(/потрібен вищий рівень/)).toBeDefined();
-    await userEvent.click(screen.getByRole('link', { name: 'До Roadmap' }));
-    expect(router.state.location.pathname).toBe('/goal/roadmap');
+    expect(await screen.findByText(/перевірте ще хоча б одну початкову тему/)).toBeDefined();
+    expect(links()).toEqual([['До мого розвитку', '/goal']]);
+    expect(screen.getByRole('button', { name: 'Далі: Тема 1' })).toBeDefined();
   });
 
   it.each([
@@ -262,7 +272,7 @@ describe('спроба', () => {
         level,
         previousLevel,
       });
-      open('/goal/diagnostics');
+      open(PAGE);
       await click('Не знаю');
       expect(await screen.findByText(text)).toBeDefined();
       expect(screen.getByText(new RegExp(verdict))).toBeDefined();
@@ -272,10 +282,10 @@ describe('спроба', () => {
   it('нестачу питань не показує як рівень 0', async () => {
     replies[ACTIVE] = attempt(1);
     replies[`${ATTEMPTS}/7/answers`] = finished(null);
-    open('/goal/diagnostics');
+    open(PAGE);
     await click('Не знаю');
     expect(await screen.findByRole('heading', { name: 'Тему не оцінено' })).toBeDefined();
-    await click('До переліку тем');
-    expect(screen.getByRole('heading', { name: 'Початкові теми: оцінено 0 з 2' })).toBeDefined();
+    expect(screen.queryByText(/сформувати дорожню/)).toBeNull();
+    expect(links()).toEqual([['До мого розвитку', '/goal']]);
   });
 });

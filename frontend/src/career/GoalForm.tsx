@@ -82,6 +82,11 @@ function ProfilePicker({
       <h2 className="text-xl font-bold tracking-tight">
         {current ? 'Змінити ціль' : 'Оберіть професію та рівень'}
       </h2>
+      {!current && (
+        <p className="-mt-2 text-muted">
+          Ми покажемо, які знання для цього потрібні, і допоможемо перевірити свої.
+        </p>
+      )}
       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
         <Select
           label="Професія"
@@ -102,7 +107,7 @@ function ProfilePicker({
       </dl>
       {current && !isUnchanged && (
         <WarningNotice>
-          Поточна Roadmap стане недоступною, для нової цілі її потрібно буде сформувати знову.
+          Поточна дорожня карта стане недоступною, для нової цілі її потрібно буде сформувати знову.
           Підтверджені рівні збережуться.
         </WarningNotice>
       )}

@@ -1,23 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalForm } from '../career/GoalForm';
-import { NextStep } from '../career/NextStep';
+import { Development } from '../career/Development';
 import type { CareerGoal } from '../career/types';
-import { Button } from '../components/Button';
-import { NARROW_WRAP } from '../components/Layout';
+import { WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { LoadError, LoadingState } from '../components/StateBox';
-import { LEVEL_NAMES } from '../market/types';
 import { useApi } from '../useApi';
 
 export function GoalPage() {
   return (
-    <div className={`${NARROW_WRAP} py-7 sm:py-10`}>
-      <title>Огляд розвитку — Skill-Gap</title>
-      <PageHeading
-        title="Огляд розвитку"
-        intro="Професія та рівень, до яких ви готуєтеся. Одночасно може бути одна ціль."
-      />
+    <div className={`${WRAP} py-7 sm:py-10 print:py-0`}>
+      <title>Мій розвиток — Skill-Gap</title>
+      <PageHeading title="Мій розвиток" />
       <GoalLoader />
     </div>
   );
@@ -44,7 +39,7 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
   const isFirstRender = useRef(true);
 
   // Форма зникає разом із кнопкою, тому фокус переводимо на результат,
-  // а сторінку прокручуємо до початку: там «Наступний крок».
+  // а сторінку прокручуємо до початку: там нова ціль.
   useEffect(() => {
     if (!isFirstRender.current && !isEditing) {
       summary.current?.focus({ preventScroll: true });
@@ -69,31 +64,6 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
   }
 
   return (
-    <div className="grid gap-4">
-      <NextStep />
-      <Panel
-        aria-labelledby="goal-title"
-        className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
-      >
-        <div>
-          <p className="text-sm text-muted">Поточна ціль</p>
-          <h2
-            id="goal-title"
-            ref={summary}
-            tabIndex={-1}
-            className="mt-0.5 text-xl font-bold tracking-tight outline-none sm:text-[23px]"
-          >
-            {goal.profession.name} · {LEVEL_NAMES[goal.level]}
-          </h2>
-        </div>
-        <Button
-          variant="secondary"
-          className="self-start sm:self-auto"
-          onClick={() => setIsEditing(true)}
-        >
-          Змінити ціль
-        </Button>
-      </Panel>
-    </div>
+    <Development goal={goal} headingRef={summary} onChangeGoal={() => setIsEditing(true)} />
   );
 }

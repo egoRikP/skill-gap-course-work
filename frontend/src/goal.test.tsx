@@ -79,7 +79,7 @@ describe('сторінка цілі', () => {
     expect(value('Професійний рівень')).toBe('TRAINEE');
   });
 
-  it('попереджає про втрату Roadmap лише за зміни цілі та дозволяє скасувати', async () => {
+  it('попереджає про втрату дорожньої карти лише за зміни цілі та дозволяє скасувати', async () => {
     replies[GOAL] = goal('TRAINEE');
     open('/goal');
     await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
@@ -94,6 +94,20 @@ describe('сторінка цілі', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Скасувати' }));
     expect(screen.getByRole('heading', { name: 'Frontend · Trainee' })).toBeDefined();
     expect(saved()).toHaveLength(0);
+  });
+
+  it('після зміни цілі перечитує прогрес і план', async () => {
+    replies[GOAL] = goal('TRAINEE');
+    replies[`PUT ${GOAL}`] = goal('JUNIOR');
+    open('/goal');
+    await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
+    await userEvent.selectOptions(await screen.findByLabelText('Професійний рівень'), 'JUNIOR');
+    const reads = () =>
+      fetchMock.mock.calls.filter(([path]) => String(path) === '/api/career/skill-gap').length;
+    const before = reads();
+    await userEvent.click(screen.getByRole('button', { name: 'Зберегти ціль' }));
+    await screen.findByRole('heading', { name: 'Frontend · Junior' });
+    expect(reads()).toBe(before + 1);
   });
 
   it('після помилки збереження лишає вибір і показує причину', async () => {

@@ -64,23 +64,23 @@ describe('маршрути й сесія', () => {
 
   it('якщо сесія завершилася деінде, веде на вхід і повертає назад', async () => {
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
-    replies['/api/career/skill-gap'] = GUEST;
+    replies['/api/career/goal'] = GUEST;
     replies['/api/auth/login'] = { status: 200, body: { user: USER } };
     const router = open('/profile');
     await screen.findByText(USER.email, { selector: 'dd' });
-    await router.navigate('/goal/skill-gap');
+    await router.navigate('/goal');
     expect(await screen.findByRole('heading', { name: 'Вхід' })).toBeDefined();
     expect(router.state.location.pathname).toBe('/login');
 
-    replies['/api/career/skill-gap'] = { status: 200, body: { skillGap: null } };
+    replies['/api/career/goal'] = { status: 200, body: { goal: null } };
     await submitForm(USER.email, PASSWORD, 'Увійти');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/goal/skill-gap'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/goal'));
   });
 
   it('користувача не пускає на сторінку входу', async () => {
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
     const router = open('/login');
-    await screen.findByRole('heading', { name: 'Огляд розвитку' });
+    await screen.findByRole('heading', { name: 'Мій розвиток' });
     expect(router.state.location.pathname).toBe('/goal');
   });
 
@@ -193,7 +193,7 @@ describe('форми', () => {
     replies['/api/auth/register'] = { status: 201, body: { user: USER } };
     open('/register');
     await submitForm(` ${USER.email} `, PASSWORD, 'Зареєструватися');
-    expect(await screen.findByRole('heading', { name: 'Огляд розвитку' })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Мій розвиток' })).toBeDefined();
     expect(postCalls()[0]![1]!.body).toBe(
       JSON.stringify({ email: USER.email, password: PASSWORD }),
     );

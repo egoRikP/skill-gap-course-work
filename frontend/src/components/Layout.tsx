@@ -166,7 +166,7 @@ export function Layout() {
         <div
           className={`${WRAP} flex min-h-18 flex-wrap items-center justify-between gap-3 py-4 text-sm text-muted`}
         >
-          <span>Skill-Gap — аналіз вимог вакансій і персональна Roadmap</span>
+          <span>Skill-Gap — аналіз вимог вакансій і персональний план розвитку</span>
           <span>© 2026</span>
         </div>
       </footer>

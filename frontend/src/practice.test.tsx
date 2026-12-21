@@ -86,7 +86,7 @@ describe('практика', () => {
     expect(
       within(screen.getByRole('region', { name: 'Питання 2' })).getByText('Правильно'),
     ).toBeDefined();
-    expect(screen.getByText(/Підтверджений рівень не змінився/)).toBeDefined();
+    expect(screen.getByText(/Ваш рівень не змінився/)).toBeDefined();
   });
 
   it.each([
@@ -128,17 +128,18 @@ describe('практика', () => {
     expect(await screen.findByRole('heading', { name: 'Питання 1 з 2' })).toBeDefined();
   });
 
-  it('дає повторити практику або перейти до діагностики', async () => {
+  it('дає повторити практику або перевірити знання', async () => {
     const router = open(PAGE);
     await finish();
     await click('Практика ще раз');
     await screen.findByRole('heading', { name: 'Питання 1 з 2' });
     await finish();
     replies['POST /api/diagnostics/attempts'] = ok({ attempt: {} });
-    // Діагностика доступна і біля результату, і після розбору відповідей.
-    const [, atTheEnd] = screen.getAllByRole('button', { name: 'Пройти діагностику' });
+    // Перевірка доступна і біля результату, і після розбору відповідей.
+    const [, atTheEnd] = screen.getAllByRole('button', { name: 'Перевірити знання' });
     await userEvent.click(atTheEnd!);
     expect(router.state.location.pathname).toBe('/goal/diagnostics');
+    expect(router.state.location.state).toEqual({ from: '/goal/topics/html-basics' });
     expect(posted().at(-1)).toEqual(['/api/diagnostics/attempts', { topic: 'html-basics' }]);
   });
 
@@ -151,11 +152,11 @@ describe('практика', () => {
     );
   });
 
-  it('тема поза Roadmap недоступна', async () => {
+  it('тема поза картою недоступна', async () => {
     replies[PATH] = ok({ practice: null });
     open(PAGE);
     expect(
-      await screen.findByRole('heading', { name: 'Теми немає у вашій Roadmap' }),
+      await screen.findByRole('heading', { name: 'Теми немає у вашій дорожній карті' }),
     ).toBeDefined();
   });
 });

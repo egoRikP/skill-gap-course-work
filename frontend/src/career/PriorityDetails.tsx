@@ -1,21 +1,21 @@
-import type { ReactNode } from 'react';
 import { formatPriority } from '../format';
 
 interface PriorityDetailsProps {
   topics: { key: string; name: string; priority: number }[];
-  /** Що враховує пріоритет. */
-  children: ReactNode;
 }
 
-/** Числа пріоритету для тих, кому цікаво, звідки порядок; у друці вони стоять біля тем. */
-export function PriorityDetails({ topics, children }: PriorityDetailsProps) {
+/** Звідки порядок карти; числа — лише для тих, хто відкрив пояснення. */
+export function PriorityDetails({ topics }: PriorityDetailsProps) {
   return (
-    <details className="border-t border-line text-sm print:hidden">
-      <summary className="cursor-pointer px-5 py-3 font-semibold hover:text-primary sm:px-6">
-        Чому такий порядок
+    <details className="text-sm text-muted print:hidden">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold hover:text-primary">
+        Чому такий порядок?
       </summary>
-      <div className="grid gap-3 px-5 pb-4 sm:px-6">
-        <p className="text-muted">{children}</p>
+      <div className="grid gap-3">
+        <p className="max-w-2xl">
+          Першими стоять теми, важливіші для вашої цілі, та більші прогалини. Тему, на яку
+          спираються інші, ставимо раніше за них. Що більше число, то вищий пріоритет теми.
+        </p>
         <dl className="grid max-w-md grid-cols-[1fr_auto] gap-x-6 gap-y-1">
           {topics.map(({ key, name, priority }) => (
             <div key={key} className="contents">
