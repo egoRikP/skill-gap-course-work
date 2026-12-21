@@ -93,7 +93,7 @@ describe('аватар', () => {
   it('без фото показує літеру, а колір залежить від ID, а не від пошти', () => {
     const avatar = (id: number, email: string) => {
       const { container } = render(
-        <Avatar user={{ id, email, role: 'USER' }} className="size-9" />,
+        <Avatar user={{ id, email, role: 'USER', name: null, avatarUrl: null }} className="size-9" />,
       );
       return container.firstElementChild!;
     };

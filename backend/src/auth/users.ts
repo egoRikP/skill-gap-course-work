@@ -8,9 +8,17 @@ export interface AuthUser {
   id: number;
   email: string;
   role: UserRole;
+  name: string | null;
+  avatarUrl: string | null;
 }
 
-const authUserSelect = { id: true, email: true, role: true } as const;
+const authUserSelect = {
+  id: true,
+  email: true,
+  role: true,
+  name: true,
+  avatarUrl: true,
+} as const;
 
 const MAX_PASSWORD_LENGTH = 128;
 const email = z
@@ -101,7 +109,7 @@ export function resolveGoogleUser(
   account: GoogleAccount,
   { create }: { create: boolean },
 ): Promise<AuthUser | 'missing' | 'email-taken'> {
-  const { id: googleId, email } = account;
+  const { id: googleId, email, name, picture } = account;
   return prisma.$transaction(async (tx) => {
     await lockGoogleAccount(tx, account);
     const user = await tx.user.findUnique({ where: { googleId }, select: authUserSelect });
@@ -109,26 +117,44 @@ export function resolveGoogleUser(
     if (user) {
       // Пошту в Google могли змінити; на вхід це не впливає.
       if (!isTaken) await tx.user.updateMany({ where: { googleId }, data: { googleEmail: email } });
+      if (picture) await tx.user.updateMany({ where: { googleId }, data: { avatarUrl: picture } });
+      await fillName(tx, user.id, name);
       return user;
     }
     if (isTaken) return 'email-taken';
     if (!create) return 'missing';
     return tx.user.create({
-      data: { email, googleId, googleEmail: email, role: 'USER' },
+      data: {
+        email,
+        googleId,
+        googleEmail: email,
+        role: 'USER',
+        name: name ?? null,
+        avatarUrl: picture ?? null,
+      },
       select: authUserSelect,
     });
   });
 }
 
+/** Ім'я з Google лише заповнює порожнє: наявні дані профілю не змінюються. */
+async function fillName(
+  tx: Prisma.TransactionClient,
+  userId: number,
+  name: string | undefined,
+): Promise<void> {
+  if (name) await tx.user.updateMany({ where: { id: userId, name: null }, data: { name } });
+}
+
 export type LinkResult = 'linked' | 'already-linked' | 'account-taken' | 'link-email-taken';
 
-/** Підключає Google до профілю, не змінюючи основної пошти. */
+/** Підключає Google до профілю, не змінюючи основної пошти й наявного імені. */
 export function linkGoogle(
   prisma: PrismaClient,
   userId: number,
   account: GoogleAccount,
 ): Promise<LinkResult> {
-  const { id: googleId, email } = account;
+  const { id: googleId, email, name, picture } = account;
   return prisma.$transaction(async (tx) => {
     await lockGoogleAccount(tx, account);
     await lockUser(tx, userId);
@@ -137,17 +163,19 @@ export function linkGoogle(
     if (await isEmailTaken(tx, email, userId)) return 'link-email-taken';
     const { count } = await tx.user.updateMany({
       where: { id: userId, OR: [{ googleId: null }, { googleId }] },
-      data: { googleId, googleEmail: email },
+      data: { googleId, googleEmail: email, avatarUrl: picture ?? null },
     });
-    return count === 1 ? 'linked' : 'already-linked';
+    if (count !== 1) return 'already-linked';
+    await fillName(tx, userId, name);
+    return 'linked';
   });
 }
 
-/** false — Google є єдиним способом входу, тому його не від'єднано. */
+/** Прибирає й фото Google, а ім'я лишає. false — Google є єдиним способом входу, тому його не від'єднано. */
 export async function unlinkGoogle(prisma: PrismaClient, userId: number): Promise<boolean> {
   const { count } = await prisma.user.updateMany({
     where: { id: userId, passwordHash: { not: null } },
-    data: { googleId: null, googleEmail: null },
+    data: { googleId: null, googleEmail: null, avatarUrl: null },
   });
   return count === 1;
 }
@@ -159,13 +187,16 @@ export async function authenticate(
   prisma: PrismaClient,
   { email, password }: Credentials,
 ): Promise<AuthUser | null> {
-  const user = await prisma.user.findUnique({ where: { email } });
+  const user = await prisma.user.findUnique({
+    where: { email },
+    select: { ...authUserSelect, passwordHash: true },
+  });
   if (!user?.passwordHash) {
     // Однаковий час відповіді не видає, чи зареєстровано email і чи є в акаунта пароль.
     dummyHash ??= hashPassword('dummy-password');
     await verifyPassword(await dummyHash, password);
     return null;
   }
-  if (!(await verifyPassword(user.passwordHash, password))) return null;
-  return { id: user.id, email: user.email, role: user.role };
+  const { passwordHash, ...authUser } = user;
+  return (await verifyPassword(passwordHash, password)) ? authUser : null;
 }

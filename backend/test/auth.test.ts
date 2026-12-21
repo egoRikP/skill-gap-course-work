@@ -44,7 +44,9 @@ describe('реєстрація', () => {
   it('створює USER, нормалізує email і виконує вхід', async () => {
     const response = await post('register', { ...credentials, email: '  User@Example.COM ' });
     expect(response.status).toBe(201);
-    expect(response.body).toEqual({ user: { id: 1, email: 'user@example.com', role: 'USER' } });
+    expect(response.body).toEqual({
+      user: { id: 1, email: 'user@example.com', role: 'USER', name: null, avatarUrl: null },
+    });
     expect((await me(cookieOf(response))).body).toEqual(response.body);
   });
 

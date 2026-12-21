@@ -70,7 +70,9 @@ describe('вхід через Google', () => {
     const first = await signUp(user, ACCOUNT, { from: '/goal/roadmap?a=1#b' });
     expect(first.status).toBe(303);
     expect(first.get('Location')).toBe('/goal/roadmap?a=1#b');
-    const expected = { user: { id: 1, email: 'user@example.com', role: 'USER' } };
+    const expected = {
+      user: { id: 1, email: 'user@example.com', role: 'USER', name: null, avatarUrl: null },
+    };
     expect((await user('get', 'me')).body).toEqual(expected);
     expect((await user('post', 'refresh')).status).toBe(204);
 
@@ -104,7 +106,7 @@ describe('вхід через Google', () => {
       client_id: google.config.clientId,
       redirect_uri: `${appOrigin}/api/auth/google/callback`,
       response_type: 'code',
-      scope: 'openid email',
+      scope: 'openid email profile',
       code_challenge_method: 'S256',
     });
     for (const name of ['state', 'nonce', 'code_challenge']) {
@@ -189,7 +191,7 @@ describe('підтвердження створення акаунта', () => {
     const confirmed = await confirm(user);
     expect(confirmed.status).toBe(201);
     expect(confirmed.body).toEqual({ from: '/goal/roadmap' });
-    expect((await user('get', 'me')).body.user).toEqual({
+    expect((await user('get', 'me')).body.user).toMatchObject({
       id: 1,
       email: 'user@example.com',
       role: 'USER',
@@ -383,6 +385,74 @@ describe('підключення Google у профілі', () => {
       .post('/api/auth/google/link')
       .set('Origin', 'https://evil.example');
     expect((await foreign).status).toBe(403);
+  });
+});
+
+describe('ім’я та фото Google', () => {
+  const PHOTO = 'https://lh3.googleusercontent.com/a/photo';
+  const withProfile = (claims: object) => ({ ...ACCOUNT, claims: { ...claims } });
+  const FULL = withProfile({ name: ' Ігор Палига ', picture: PHOTO });
+  const shown = async (user: Browser) => {
+    const { name, avatarUrl } = (await user('get', 'me')).body.user;
+    return { name, avatarUrl };
+  };
+
+  it.each<[string, (user: Browser) => Promise<unknown>]>([
+    ['реєстрація', (user) => signUp(user, FULL)],
+    [
+      'підтвердження після входу',
+      async (user) => {
+        await signIn(user, FULL);
+        await user('post', 'google/signup');
+      },
+    ],
+  ])('зберігає їх: %s', async (_name, enter) => {
+    const user = browser();
+    await enter(user);
+    expect(await shown(user)).toEqual({ name: 'Ігор Палига', avatarUrl: PHOTO });
+  });
+
+  it('вхід доповнює порожнє й оновлює фото, але не змінює наявного імені', async () => {
+    const user = browser();
+    await signUp(user);
+    await signIn(user, FULL);
+    expect(await shown(user)).toEqual({ name: 'Ігор Палига', avatarUrl: PHOTO });
+
+    await signIn(user, withProfile({ name: 'Інше Ім’я', picture: `${PHOTO}-2` }));
+    const expected = { name: 'Ігор Палига', avatarUrl: `${PHOTO}-2` };
+    expect(await shown(user)).toEqual(expected);
+    // Google не гарантує цих полів у кожній відповіді.
+    await signIn(user);
+    expect(await shown(user)).toEqual(expected);
+  });
+
+  it('підключення не змінює імені, а від’єднання прибирає лише фото', async () => {
+    const user = await registered();
+    await prisma.user.update({ where: { id: 1 }, data: { name: 'Моє ім’я' } });
+    await link(user, FULL);
+    expect(await shown(user)).toEqual({ name: 'Моє ім’я', avatarUrl: PHOTO });
+    const login = await browser()('post', 'login', credentials);
+    expect(login.body.user).toMatchObject({ name: 'Моє ім’я', avatarUrl: PHOTO });
+    expect(login.body.user).not.toHaveProperty('passwordHash');
+
+    await user('post', 'google/unlink', password);
+    expect(await shown(user)).toEqual({ name: 'Моє ім’я', avatarUrl: null });
+  });
+
+  it('підключення заповнює порожнє ім’я', async () => {
+    const user = await registered();
+    await link(user, FULL);
+    expect(await shown(user)).toEqual({ name: 'Ігор Палига', avatarUrl: PHOTO });
+  });
+
+  it.each([
+    ['http://example.com/photo.jpg', ' '],
+    ['javascript:alert(1)', 'x'.repeat(201)],
+    [42, 42],
+  ])('непридатні значення не заважають входу: %s', async (picture, name) => {
+    const user = browser();
+    expect((await signUp(user, withProfile({ picture, name }))).get('Location')).toBe('/goal');
+    expect(await shown(user)).toEqual({ name: null, avatarUrl: null });
   });
 });
 

@@ -23,12 +23,17 @@ const claimsSchema = z.object({
   nonce: z.string(),
   email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
   email_verified: z.literal(true),
+  // Лише для показу, тому непридатне значення не заважає входу.
+  name: z.string().trim().min(1).max(200).optional().catch(undefined),
+  picture: z.url({ protocol: /^https$/ }).max(2048).optional().catch(undefined),
 });
 
 export interface GoogleAccount {
   /** Постійний ідентифікатор акаунта Google; email може змінитися. */
   id: string;
   email: string;
+  name?: string | undefined;
+  picture?: string | undefined;
 }
 
 /** Authorization Code Flow із PKCE. Токени Google застосунок не зберігає. */
@@ -48,7 +53,7 @@ export function createGoogleClient({ clientId, clientSecret, ...config }: Google
         client_id: clientId,
         redirect_uri: flow.redirectUri,
         response_type: 'code',
-        scope: 'openid email',
+        scope: 'openid email profile',
         state: flow.state,
         nonce: flow.nonce,
         code_challenge: createHash('sha256').update(flow.verifier).digest('base64url'),
@@ -88,7 +93,12 @@ export function createGoogleClient({ clientId, clientSecret, ...config }: Google
       });
       const claims = claimsSchema.parse(payload);
       if (claims.nonce !== flow.nonce) throw new Error('ID-токен видано для іншого входу');
-      return { id: claims.sub, email: claims.email };
+      return {
+        id: claims.sub,
+        email: claims.email,
+        name: claims.name,
+        picture: claims.picture,
+      };
     },
   };
 }

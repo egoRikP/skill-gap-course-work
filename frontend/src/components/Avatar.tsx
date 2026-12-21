@@ -15,13 +15,14 @@ export function Avatar({ user, className }: { user: User; className: string }) {
   const [failedUrl, setFailedUrl] = useState<string>();
   const shape = `shrink-0 rounded-full ${className}`;
 
-  if (user.avatarUrl && user.avatarUrl !== failedUrl) {
+  const url = user.avatarUrl;
+  if (url && url !== failedUrl) {
     return (
       <img
-        src={user.avatarUrl}
+        src={url}
         alt=""
         referrerPolicy="no-referrer"
-        onError={() => setFailedUrl(user.avatarUrl ?? undefined)}
+        onError={() => setFailedUrl(url)}
         className={`object-cover ${shape}`}
       />
     );

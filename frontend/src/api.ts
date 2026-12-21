@@ -2,9 +2,9 @@ export interface User {
   id: number;
   email: string;
   role: 'USER' | 'ADMIN';
-  /** Ім'я та фото Google, якщо сервер їх повертає. */
-  name?: string | null;
-  avatarUrl?: string | null;
+  name: string | null;
+  /** Фото підключеного Google. */
+  avatarUrl: string | null;
 }
 
 export interface Credentials {
