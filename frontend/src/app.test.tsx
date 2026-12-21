@@ -10,7 +10,7 @@ const { fetchMock, replies } = setupApi();
 
 async function submitForm(email: string, password: string, button: string) {
   const main = within(screen.getByRole('main'));
-  const emailInput = await main.findByLabelText('Email');
+  const emailInput = await main.findByLabelText('Електронна пошта');
   if (email) await userEvent.type(emailInput, email);
   if (password) await userEvent.type(main.getByLabelText('Пароль'), password);
   await userEvent.click(main.getByRole('button', { name: button }));
@@ -178,6 +178,17 @@ describe('вихід', () => {
 });
 
 describe('форми', () => {
+  it.each([
+    ['/register', 'Створіть пароль', true],
+    ['/login', 'Введіть пароль', false],
+  ])('показує підказки полів: %s', async (path, placeholder, hasHint) => {
+    open(path);
+    const email = await screen.findByLabelText<HTMLInputElement>('Електронна пошта');
+    expect(email.placeholder).toBe('name@example.com');
+    expect(screen.getByLabelText<HTMLInputElement>('Пароль').placeholder).toBe(placeholder);
+    expect(screen.queryByText('Щонайменше 8 символів') !== null).toBe(hasHint);
+  });
+
   it('реєструє й одразу відкриває вибір цілі', async () => {
     replies['/api/auth/register'] = { status: 201, body: { user: USER } };
     open('/register');
@@ -196,9 +207,9 @@ describe('форми', () => {
     expect(document.activeElement).toBe(password);
     expect(screen.getByText('Пароль має містити щонайменше 8 символів')).toBeDefined();
 
-    await userEvent.clear(screen.getByLabelText('Email'));
+    await userEvent.clear(screen.getByLabelText('Електронна пошта'));
     await userEvent.click(screen.getByRole('button', { name: 'Зареєструватися' }));
-    expect(screen.getByText('Введіть email')).toBeDefined();
+    expect(screen.getByText('Введіть електронну пошту')).toBeDefined();
     expect(postCalls()).toHaveLength(0);
   });
 
@@ -207,7 +218,7 @@ describe('форми', () => {
     open('/register');
     await submitForm(USER.email, PASSWORD, 'Зареєструватися');
     await screen.findByText('Цей email уже зареєстровано');
-    expect(screen.getByLabelText('Email').getAttribute('aria-invalid')).toBe('true');
+    expect(screen.getByLabelText('Електронна пошта').getAttribute('aria-invalid')).toBe('true');
   });
 
   it('показує помилки валідації сервера біля полів', async () => {
@@ -232,6 +243,6 @@ describe('форми', () => {
     open('/login');
     await submitForm(USER.email, PASSWORD, 'Увійти');
     expect((await screen.findByRole('alert')).textContent).toContain(message);
-    expect(screen.getByLabelText<HTMLInputElement>('Email').value).toBe(USER.email);
+    expect(screen.getByLabelText<HTMLInputElement>('Електронна пошта').value).toBe(USER.email);
   });
 });
