@@ -38,14 +38,15 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
           tabIndex={-1}
           className="text-xl font-bold tracking-tight outline-none"
         >
-          Оцінено {assessed.length} з {topics.length}
+          Початкові теми: оцінено {assessed.length} з {topics.length}
         </h2>
         <p className="mt-1 text-muted">
           {unknown.length === 0
-            ? 'Усі початкові теми оцінено. Проходити їх ще раз не обов’язково.'
+            ? 'Проходити їх ще раз не обов’язково.'
             : assessed.length === 0
               ? 'Щоб сформувати Roadmap, достатньо оцінити хоча б одну тему.'
-              : 'Для Roadmap цього вже достатньо. Що більше тем оцінено, то точнішим буде план.'}
+              : 'Для Roadmap цього вже достатньо. Що більше тем оцінено, то точнішою вона буде.'}{' '}
+          Усі теми цілі та їхній стан — на вкладці Skill-Gap.
         </p>
         {assessed.length > 0 && (
           <ButtonLink

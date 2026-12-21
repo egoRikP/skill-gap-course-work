@@ -71,7 +71,7 @@ describe('наступний крок', () => {
     open('/goal');
     const panel = await block(title);
     expect(panel.getByRole('link').getAttribute('href')).toBe(href);
-    expect(panel.getByText(/Оцінено 2 з 3 тем · вимогу виконано для 1/)).toBeDefined();
+    expect(panel.getByText(/Оцінено 2 з 3 тем · вимоги виконано: 1 з 3/)).toBeDefined();
   });
 
   it('формує Roadmap і відкриває її', async () => {

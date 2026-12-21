@@ -17,11 +17,16 @@ interface ResultPanelProps {
   onStale: () => void;
 }
 
+function titleOf(level: number | null): string {
+  if (level === null) return 'Тему не оцінено';
+  return level === 0 ? 'Рівень 1 поки не підтверджено' : `Підтверджений рівень знань: ${level}`;
+}
+
 function describe(level: number | null, required: number | null): string {
   if (level === null) {
     return 'Для цієї теми забракло питань, тому рівень не визначено. Попередня оцінка, якщо вона була, не змінилася.';
   }
-  if (level === 0) return 'Рівень 1 поки не підтверджено: з цієї теми варто почати з основ.';
+  if (level === 0) return 'Варто почати цю тему з основ.';
   if (required === null) return 'Рівень знань теми підтверджено.';
   return level >= required
     ? 'Вимогу вашої цілі виконано.'
@@ -48,7 +53,7 @@ export function ResultPanel({ attempt, next, onStart, onClose, onStale }: Result
           tabIndex={-1}
           className="mt-0.5 text-xl font-bold tracking-tight outline-none sm:text-[23px]"
         >
-          {attempt.level === null ? 'Тему не оцінено' : `Підтверджений рівень: ${attempt.level}`}
+          {titleOf(attempt.level)}
         </h2>
         {attempt.level !== null && attempt.previousLevel !== null && (
           <p className="mt-1 font-semibold">{compare(attempt.previousLevel, attempt.level)}</p>
@@ -60,7 +65,7 @@ export function ResultPanel({ attempt, next, onStart, onClose, onStale }: Result
       <p className="text-muted">
         {describe(attempt.level, attempt.requiredLevel)} Надано{' '}
         {formatCount(attempt.answeredCount, ['відповідь', 'відповіді', 'відповідей'])}.
-        {attempt.level !== null && ' Якщо Roadmap уже сформовано, її оновлено за цим результатом.'}
+        {attempt.level !== null && ' Roadmap враховує цей результат автоматично.'}
       </p>
       <AttemptError action={action} />
       <div className="flex flex-wrap gap-2.5">

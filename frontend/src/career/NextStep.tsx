@@ -55,8 +55,8 @@ function Loader({ fallback, onRetry }: { fallback: ReactNode; onRetry: () => voi
     <Panel aria-labelledby="next-step-title" className="grid gap-4 p-5 sm:p-6">
       <Step roadmap={roadmap.data.roadmap} attempt={active.data.attempt} />
       <p className="border-t border-line pt-4 text-sm text-muted">
-        Оцінено {assessed} з {formatCount(topics.length, ['теми', 'тем', 'тем'])} · вимогу виконано
-        для {satisfied}
+        Оцінено {assessed} з {formatCount(topics.length, ['теми', 'тем', 'тем'])} · вимоги виконано:{' '}
+        {satisfied} з {topics.length}
       </p>
     </Panel>
   );

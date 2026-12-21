@@ -68,7 +68,7 @@ describe('перелік тем', () => {
   it('окремо показує невідомі теми й оцінені, зокрема з рівнем 0', async () => {
     setTopics(null, 0, 4);
     open('/goal/diagnostics');
-    await screen.findByRole('heading', { name: 'Оцінено 2 з 3' });
+    await screen.findByRole('heading', { name: 'Початкові теми: оцінено 2 з 3' });
     const [unknown, assessed] = screen.getAllByRole('list');
     expect(within(unknown!).getByText('Не оцінено')).toBeDefined();
     expect(within(unknown!).getAllByRole('listitem')).toHaveLength(1);
@@ -96,7 +96,7 @@ describe('перелік тем', () => {
     const retry = await screen.findByRole('button', { name: 'Спробувати ще раз' });
     replies[ACTIVE] = ok({ attempt: null });
     await userEvent.click(retry);
-    expect(await screen.findByRole('heading', { name: 'Оцінено 0 з 2' })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Початкові теми: оцінено 0 з 2' })).toBeDefined();
   });
 
   it('пояснює, чому тему не можна почати', async () => {
@@ -143,14 +143,14 @@ describe('спроба', () => {
 
     replies[`${ATTEMPTS}/7/answers`] = finished(2);
     await click('Не знаю');
-    const heading = await screen.findByRole('heading', { name: 'Підтверджений рівень: 2' });
+    const heading = await screen.findByRole('heading', { name: 'Підтверджений рівень знань: 2' });
     expect(document.activeElement).toBe(heading);
     expect(screen.getByText(/потрібен вищий рівень/)).toBeDefined();
     expect(screen.queryByText(/Було/)).toBeNull();
     expect(screen.getByRole('button', { name: 'Далі: Тема 2' })).toBeDefined();
 
     await click('До переліку тем');
-    expect(screen.getByRole('heading', { name: 'Оцінено 1 з 2' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'Початкові теми: оцінено 1 з 2' })).toBeDefined();
     expect(posted()).toEqual([
       ['', { topic: 'topic-1' }],
       ['/7/answers', { questionId: 1, selected: ['b'] }],
@@ -169,7 +169,7 @@ describe('спроба', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: 'Перший' }));
     await userEvent.click(screen.getByRole('checkbox', { name: 'Другий' }));
     await click('Відповісти');
-    expect(await screen.findByRole('heading', { name: 'Підтверджений рівень: 0' })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Рівень 1 поки не підтверджено' })).toBeDefined();
     expect(posted()).toEqual([['/7/answers', { questionId: 1, selected: ['a'] }]]);
   });
 
@@ -213,7 +213,7 @@ describe('спроба', () => {
     expect(posted()).toEqual([]);
     await click('Перервати без результату');
     await click('Так, перервати');
-    const heading = await screen.findByRole('heading', { name: 'Оцінено 0 з 2' });
+    const heading = await screen.findByRole('heading', { name: 'Початкові теми: оцінено 0 з 2' });
     expect(document.activeElement).toBe(heading);
   });
 
@@ -240,8 +240,8 @@ describe('спроба', () => {
     replies['/api/career/roadmap'] = ok({ roadmap: null });
     const router = open('/goal/diagnostics');
     await click('Не знаю');
-    await screen.findByRole('heading', { name: 'Підтверджений рівень: 2' });
-    expect(screen.getByText(/її оновлено за цим результатом/)).toBeDefined();
+    await screen.findByRole('heading', { name: 'Підтверджений рівень знань: 2' });
+    expect(screen.getByText(/Roadmap враховує цей результат/)).toBeDefined();
     expect(screen.getByText(/потрібен 4/)).toBeDefined();
     expect(screen.getByText(/потрібен вищий рівень/)).toBeDefined();
     await userEvent.click(screen.getByRole('link', { name: 'До Roadmap' }));
@@ -276,6 +276,6 @@ describe('спроба', () => {
     await click('Не знаю');
     expect(await screen.findByRole('heading', { name: 'Тему не оцінено' })).toBeDefined();
     await click('До переліку тем');
-    expect(screen.getByRole('heading', { name: 'Оцінено 0 з 2' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'Початкові теми: оцінено 0 з 2' })).toBeDefined();
   });
 });
