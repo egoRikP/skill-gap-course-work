@@ -55,7 +55,7 @@ export function HomePage() {
               <NextStep
                 fallback={
                   <ButtonLink to="/goal">
-                    Моя ціль <Icon name="arrow" className="size-4" />
+                    Мій розвиток <Icon name="arrow" className="size-4" />
                   </ButtonLink>
                 }
               />

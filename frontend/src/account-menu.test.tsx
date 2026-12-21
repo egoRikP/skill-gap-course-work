@@ -29,7 +29,6 @@ describe('меню акаунта', () => {
     const links = within(menu()!).getAllByRole('link');
     expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
       ['Профіль', '/profile'],
-      ['Професійна ціль', '/goal'],
     ]);
     expect(screen.getByRole('button', { name: 'Вийти' })).toBeDefined();
     const [email, ...rest] = [...menu()!.previousElementSibling!.querySelectorAll('p')];

@@ -24,9 +24,9 @@ type Professions = [ProfessionOption, ...ProfessionOption[]];
 export function AnalyticsPage() {
   return (
     <div className={`${WRAP} py-7 sm:py-10`}>
-      <title>Аналітика ринку — Skill-Gap</title>
+      <title>Аналітика вакансій — Skill-Gap</title>
       <PageHeading
-        title="Аналітика ринку"
+        title="Аналітика вакансій"
         intro="Які технічні навички найчастіше згадують в історичній вибірці вакансій."
       />
       <AnalyticsLoader />

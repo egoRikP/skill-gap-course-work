@@ -4,7 +4,7 @@ import { NARROW_WRAP } from './Layout';
 const TABS = [
   { to: '/goal', label: 'Огляд' },
   { to: '/goal/diagnostics', label: 'Діагностика' },
-  { to: '/goal/skill-gap', label: 'Skill-Gap' },
+  { to: '/goal/skill-gap', label: 'Прогалини' },
   { to: '/goal/roadmap', label: 'Roadmap' },
 ];
 
@@ -20,7 +20,7 @@ export function GoalLayout() {
     <>
       <div className="border-b border-line bg-surface print:hidden">
         <nav
-          aria-label="Розділи цілі"
+          aria-label="Розділи розвитку"
           className={`${NARROW_WRAP} grid grid-cols-2 gap-1 py-2 sm:flex sm:gap-2`}
         >
           {TABS.map(({ to, label }) => (

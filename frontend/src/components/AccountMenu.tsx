@@ -72,7 +72,6 @@ export function AccountMenu({
           </div>
           <nav aria-label="Меню акаунта" className="border-t border-line py-2">
             <MenuLink to="/profile" icon="user" label="Профіль" />
-            <MenuLink to="/goal" icon="target" label="Професійна ціль" />
             {user.role === 'ADMIN' && (
               <MenuLink to="/admin" icon="settings" label="Панель адміністратора" />
             )}

@@ -80,7 +80,7 @@ describe('маршрути й сесія', () => {
   it('користувача не пускає на сторінку входу', async () => {
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
     const router = open('/login');
-    await screen.findByRole('heading', { name: 'Моя ціль' });
+    await screen.findByRole('heading', { name: 'Огляд розвитку' });
     expect(router.state.location.pathname).toBe('/goal');
   });
 
@@ -193,7 +193,7 @@ describe('форми', () => {
     replies['/api/auth/register'] = { status: 201, body: { user: USER } };
     open('/register');
     await submitForm(` ${USER.email} `, PASSWORD, 'Зареєструватися');
-    expect(await screen.findByRole('heading', { name: 'Моя ціль' })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Огляд розвитку' })).toBeDefined();
     expect(postCalls()[0]![1]!.body).toBe(
       JSON.stringify({ email: USER.email, password: PASSWORD }),
     );

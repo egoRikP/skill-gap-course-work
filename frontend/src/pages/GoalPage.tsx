@@ -13,9 +13,9 @@ import { useApi } from '../useApi';
 export function GoalPage() {
   return (
     <div className={`${NARROW_WRAP} py-7 sm:py-10`}>
-      <title>Моя ціль — Skill-Gap</title>
+      <title>Огляд розвитку — Skill-Gap</title>
       <PageHeading
-        title="Моя ціль"
+        title="Огляд розвитку"
         intro="Професія та рівень, до яких ви готуєтеся. Одночасно може бути одна ціль."
       />
       <GoalLoader />

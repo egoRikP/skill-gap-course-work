@@ -119,7 +119,7 @@ describe('наступний крок', () => {
     replies['/api/career/skill-gap'] = ok({ skillGap: null });
     open('/');
     const main = within(screen.getByRole('main'));
-    expect((await main.findByRole('link', { name: 'Моя ціль' })).getAttribute('href')).toBe(
+    expect((await main.findByRole('link', { name: 'Мій розвиток' })).getAttribute('href')).toBe(
       '/goal',
     );
   });
@@ -129,13 +129,13 @@ describe('вкладки цілі', () => {
   it.each([
     ['/goal', 'Огляд', 'page'],
     ['/goal/diagnostics', 'Діагностика', 'page'],
-    ['/goal/skill-gap', 'Skill-Gap', 'page'],
+    ['/goal/skill-gap', 'Прогалини', 'page'],
     ['/goal/roadmap', 'Roadmap', 'page'],
     ['/goal/topics/dom', 'Roadmap', 'true'],
     ['/goal/topics/dom/practice', 'Roadmap', 'true'],
   ])('на %s позначено «%s»', async (path, label, current) => {
     open(path);
-    const tabs = within(await screen.findByRole('navigation', { name: 'Розділи цілі' }));
+    const tabs = within(await screen.findByRole('navigation', { name: 'Розділи розвитку' }));
     const marked = tabs.getAllByRole('link').filter((link) => link.hasAttribute('aria-current'));
     expect(marked.map((link) => [link.textContent, link.getAttribute('aria-current')])).toEqual([
       [label, current],

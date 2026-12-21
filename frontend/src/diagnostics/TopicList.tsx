@@ -46,7 +46,7 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
             : assessed.length === 0
               ? 'Щоб сформувати Roadmap, достатньо оцінити хоча б одну тему.'
               : 'Для Roadmap цього вже достатньо. Що більше тем оцінено, то точнішою вона буде.'}{' '}
-          Усі теми цілі та їхній стан — на вкладці Skill-Gap.
+          Усі теми цілі та їхній стан — на вкладці «Прогалини».
         </p>
         {assessed.length > 0 && (
           <ButtonLink

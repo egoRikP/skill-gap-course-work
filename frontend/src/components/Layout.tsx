@@ -31,14 +31,11 @@ function NavItems({ className }: { className: string }) {
   return (
     <>
       <NavLink to="/analytics" className={linkClass}>
-        Аналітика ринку
+        Аналітика вакансій
       </NavLink>
-      <Link to="/#how-it-works" className={`${className} text-muted`}>
-        Як це працює
-      </Link>
       {session.status === 'user' && (
         <NavLink to="/goal" className={linkClass}>
-          Моя ціль
+          Мій розвиток
         </NavLink>
       )}
     </>

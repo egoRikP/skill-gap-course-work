@@ -20,9 +20,9 @@ export function SkillGapPage() {
   const [version, setVersion] = useState(0);
   return (
     <div className={`${NARROW_WRAP} py-7 sm:py-10 print:py-0`}>
-      <title>Мій Skill-Gap — Skill-Gap</title>
+      <title>Мої прогалини — Skill-Gap</title>
       <PageHeading
-        title="Мій Skill-Gap"
+        title="Мої прогалини"
         intro="Порівняння підтверджених знань із вимогами вашої цілі."
       />
       <Loader key={version} retry={() => setVersion(version + 1)} />

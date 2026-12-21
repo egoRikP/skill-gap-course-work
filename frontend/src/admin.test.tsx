@@ -42,7 +42,7 @@ describe('доступ до адміністрування', () => {
     open('/admin');
     expect(await screen.findByRole('heading', { name: 'Недостатньо прав' })).toBeDefined();
     await userEvent.click(screen.getByRole('button', { name: /^Меню акаунта/ }));
-    expect(screen.getByRole('link', { name: 'Професійна ціль' })).toBeDefined();
+    expect(screen.getByRole('link', { name: 'Профіль' })).toBeDefined();
     expect(screen.queryByRole('link', { name: 'Панель адміністратора' })).toBeNull();
     expect(fetchMock.mock.calls.some(([path]) => path === PROFILES)).toBe(false);
   });
