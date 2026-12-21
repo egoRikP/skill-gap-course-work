@@ -20,7 +20,7 @@ export function Select({ label, value, options, onChange }: SelectProps) {
           id={id}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="min-h-11 w-full cursor-pointer appearance-none truncate rounded-control border border-control bg-surface py-2 pr-9 pl-3 text-base sm:text-sm"
+          className="min-h-11 w-full cursor-pointer appearance-none truncate rounded-control border border-control bg-surface py-2 pr-9 pl-3 text-base focus-visible:border-primary focus-visible:outline-1 focus-visible:outline-offset-0 sm:text-sm"
         >
           {options.map((option) => (
             <option key={option.value} value={option.value}>
