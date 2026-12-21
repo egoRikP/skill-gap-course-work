@@ -63,7 +63,7 @@ export function authRoutes(deps: AppDeps): Router {
     // Без токена не лишаємо й акаунта, щоб невдалу реєстрацію можна було повторити.
     const { user, refresh } = await prisma.$transaction(async (tx) => {
       const user = await createUser(tx, input, 'USER');
-      if (!user) throw new HttpError(409, 'EMAIL_TAKEN', 'Цей email уже зареєстровано');
+      if (!user) throw new HttpError(409, 'EMAIL_TAKEN', 'Цю електронну пошту вже зареєстровано');
       return { user, refresh: await replaceLogin(tx, req, user.id) };
     });
     await signIn(res, user.id, refresh);
@@ -73,7 +73,7 @@ export function authRoutes(deps: AppDeps): Router {
   router.post('/login', async (req, res) => {
     const input = parseInput(loginSchema, req.body);
     const user = await checkPassword(req, input);
-    if (!user) throw new HttpError(401, 'INVALID_CREDENTIALS', 'Неправильний email або пароль');
+    if (!user) throw new HttpError(401, 'INVALID_CREDENTIALS', 'Неправильна електронна пошта або пароль');
     await startLogin(req, res, user.id);
     res.json({ user });
   });

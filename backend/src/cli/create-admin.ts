@@ -13,7 +13,7 @@ try {
     throw new Error(toIssues(input.error).map((i) => `${i.path}: ${i.message}`).join('\n'));
   }
   const admin = await createUser(prisma, input.data, 'ADMIN');
-  if (!admin) throw new Error('Цей email уже зареєстровано, роль не змінено');
+  if (!admin) throw new Error('Цю електронну пошту вже зареєстровано, роль не змінено');
   console.log(`Створено ADMIN: ${admin.email}`);
 } catch (error) {
   process.exitCode = 1;

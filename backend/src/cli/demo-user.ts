@@ -25,7 +25,7 @@ export async function createDemoUser(
     throw new Error('Спершу імпортуйте дані й опублікуйте профіль: frontend JUNIOR');
   }
   const user = await createUser(prisma, credentials, 'USER');
-  if (!user) throw new Error('Цей email уже зареєстровано, дані не змінено');
+  if (!user) throw new Error('Цю електронну пошту вже зареєстровано, дані не змінено');
 
   await selectGoal(prisma, user.id, GOAL);
   for (const [topic, level] of Object.entries(KNOWLEDGE)) {

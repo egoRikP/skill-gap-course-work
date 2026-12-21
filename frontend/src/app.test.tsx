@@ -214,27 +214,27 @@ describe('форми', () => {
   });
 
   it('показує зайнятий email біля поля', async () => {
-    replies['/api/auth/register'] = errorReply(409, 'EMAIL_TAKEN', 'Цей email уже зареєстровано');
+    replies['/api/auth/register'] = errorReply(409, 'EMAIL_TAKEN', 'Цю електронну пошту вже зареєстровано');
     open('/register');
     await submitForm(USER.email, PASSWORD, 'Зареєструватися');
-    await screen.findByText('Цей email уже зареєстровано');
+    await screen.findByText('Цю електронну пошту вже зареєстровано');
     expect(screen.getByLabelText('Електронна пошта').getAttribute('aria-invalid')).toBe('true');
   });
 
   it('показує помилки валідації сервера біля полів', async () => {
     replies['/api/auth/register'] = errorReply(400, 'VALIDATION_ERROR', 'Некоректні дані', [
-      { path: 'email', message: 'Неправильний email' },
+      { path: 'email', message: 'Неправильна адреса електронної пошти' },
     ]);
     open('/register');
     await submitForm(USER.email, PASSWORD, 'Зареєструватися');
-    expect(await screen.findByText('Неправильний email')).toBeDefined();
+    expect(await screen.findByText('Неправильна адреса електронної пошти')).toBeDefined();
   });
 
   it.each<[string, Reply, string]>([
     [
       'неправильний пароль',
-      errorReply(401, 'INVALID_CREDENTIALS', 'Неправильний email або пароль'),
-      'Неправильний email або пароль',
+      errorReply(401, 'INVALID_CREDENTIALS', 'Неправильна електронна пошта або пароль'),
+      'Неправильна електронна пошта або пароль',
     ],
     ['відповідь проксі без JSON', { status: 500 }, 'Сервер тимчасово недоступний'],
     ['відсутність з’єднання', 'offline', 'Не вдалося з’єднатися'],

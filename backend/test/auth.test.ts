@@ -98,6 +98,11 @@ describe('реєстрація', () => {
     expect(await prisma.user.count()).toBe(0);
   });
 
+  it('пояснює помилку пошти українською', async () => {
+    const response = await post('register', { ...credentials, email: 'not-an-email' });
+    expect(response.body.error.issues[0].message).toBe('Неправильна адреса електронної пошти');
+  });
+
   it.each([
     [{ ...credentials, email: 'not-an-email' }, 'email'],
     [{ ...credentials, password: '1234567' }, 'password'],

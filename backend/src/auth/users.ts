@@ -13,7 +13,11 @@ export interface AuthUser {
 const authUserSelect = { id: true, email: true, role: true } as const;
 
 const MAX_PASSWORD_LENGTH = 128;
-const email = z.string().trim().toLowerCase().pipe(z.email().max(254));
+const email = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .pipe(z.email('Неправильна адреса електронної пошти').max(254));
 
 // strictObject: зайві поля, зокрема role, відхиляються.
 export const registerSchema = z.strictObject({

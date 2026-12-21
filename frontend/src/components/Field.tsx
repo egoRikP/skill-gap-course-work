@@ -31,11 +31,11 @@ export function Field({ label, hint, error, type, ...props }: FieldProps) {
         {isPassword && (
           <button
             type="button"
-            aria-label={isRevealed ? 'Сховати пароль' : 'Показати пароль'}
+            aria-label={isRevealed ? 'Приховати пароль' : 'Показати пароль'}
             onClick={() => setIsRevealed(!isRevealed)}
             className="absolute inset-y-px right-px rounded-r-[calc(var(--radius-control)-1px)] px-2.5 -outline-offset-3 text-sm font-medium text-primary hover:bg-tint"
           >
-            {isRevealed ? 'Сховати' : 'Показати'}
+            {isRevealed ? 'Приховати' : 'Показати'}
           </button>
         )}
       </div>
