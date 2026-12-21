@@ -63,11 +63,11 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
             <TopicRow key={topic.key} topic={topic} notice={errorFor(topic)}>
               <Button
                 variant={index === 0 ? 'primary' : 'secondary'}
-                aria-label={`Почати: ${topic.name}`}
+                aria-label={`Пройти діагностику: ${topic.name}`}
                 disabled={isPending}
                 onClick={() => start(topic)}
               >
-                Почати
+                Пройти діагностику
               </Button>
             </TopicRow>
           ))}
@@ -79,11 +79,11 @@ export function TopicList({ topics, onStart, onStale, focusOnMount }: TopicListP
             <TopicRow key={topic.key} topic={topic} notice={errorFor(topic)}>
               <Button
                 variant="secondary"
-                aria-label={`Перевірити знову: ${topic.name}`}
+                aria-label={`Повторити діагностику: ${topic.name}`}
                 disabled={isPending}
                 onClick={() => start(topic)}
               >
-                Перевірити знову
+                Повторити діагностику
               </Button>
             </TopicRow>
           ))}
@@ -110,7 +110,7 @@ interface TopicRowProps {
 
 function TopicRow({ topic, notice, children }: TopicRowProps) {
   return (
-    <li className="grid gap-3 px-5 py-4 sm:grid-cols-[1fr_180px_160px] sm:items-center sm:gap-5 sm:px-6">
+    <li className="grid gap-3 px-5 py-4 sm:grid-cols-[1fr_150px_auto] sm:items-center sm:gap-5 sm:px-6">
       <div className="min-w-0">
         <p className="font-semibold break-words">{topic.name}</p>
         <p className="text-sm text-muted">
@@ -119,7 +119,7 @@ function TopicRow({ topic, notice, children }: TopicRowProps) {
         </p>
       </div>
       <LevelScale current={topic.confirmedLevel} required={topic.requiredLevel} />
-      <div className="grid">{children}</div>
+      <div className="grid sm:w-51">{children}</div>
       {notice}
     </li>
   );

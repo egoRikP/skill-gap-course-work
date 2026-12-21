@@ -63,7 +63,7 @@ describe('сторінка цілі', () => {
     await userEvent.selectOptions(await screen.findByLabelText('Професійний рівень'), 'JUNIOR');
     expect(screen.getByText('10 тем')).toBeDefined();
     expect(screen.queryByRole('button', { name: 'Скасувати' })).toBeNull();
-    await userEvent.click(screen.getByRole('button', { name: 'Зберегти ціль' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Обрати ціль' }));
 
     const heading = await screen.findByRole('heading', { name: 'Frontend · Junior' });
     expect(document.activeElement).toBe(heading);
@@ -79,17 +79,17 @@ describe('сторінка цілі', () => {
     expect(value('Професійний рівень')).toBe('TRAINEE');
   });
 
-  it('попереджає про архівування лише за зміни цілі та дозволяє скасувати', async () => {
+  it('попереджає про втрату Roadmap лише за зміни цілі та дозволяє скасувати', async () => {
     replies[GOAL] = goal('TRAINEE');
     open('/goal');
     await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
     const save = await screen.findByRole<HTMLButtonElement>('button', { name: 'Зберегти ціль' });
     expect(value('Професійний рівень')).toBe('TRAINEE');
     expect(save.disabled).toBe(true);
-    expect(screen.queryByText(/буде архівовано/)).toBeNull();
+    expect(screen.queryByText(/стане недоступною/)).toBeNull();
 
     await userEvent.selectOptions(screen.getByLabelText('Професійний рівень'), 'JUNIOR');
-    expect(screen.getByText(/буде архівовано.*Підтверджені рівні збережуться/)).toBeDefined();
+    expect(screen.getByText(/стане недоступною.*Підтверджені рівні збережуться/)).toBeDefined();
 
     await userEvent.click(screen.getByRole('button', { name: 'Скасувати' }));
     expect(screen.getByRole('heading', { name: 'Frontend · Trainee' })).toBeDefined();
@@ -100,7 +100,7 @@ describe('сторінка цілі', () => {
     replies[`PUT ${GOAL}`] = errorReply(404, 'PROFILE_NOT_FOUND', 'Профіль недоступний');
     open('/goal');
     await userEvent.selectOptions(await screen.findByLabelText('Професійний рівень'), 'JUNIOR');
-    await userEvent.click(screen.getByRole('button', { name: 'Зберегти ціль' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Обрати ціль' }));
     expect((await screen.findByRole('alert')).textContent).toContain('Профіль недоступний');
     expect(value('Професійний рівень')).toBe('JUNIOR');
   });

@@ -102,14 +102,14 @@ function ProfilePicker({
       </dl>
       {current && !isUnchanged && (
         <WarningNotice>
-          Поточний план буде архівовано, і для нової цілі почнеться новий. Підтверджені рівні
-          збережуться.
+          Поточна Roadmap стане недоступною, для нової цілі її потрібно буде сформувати знову.
+          Підтверджені рівні збережуться.
         </WarningNotice>
       )}
       {error && <ErrorNotice>{error}</ErrorNotice>}
       <div className="flex flex-wrap gap-2.5">
         <Button type="submit" disabled={isPending || isUnchanged}>
-          {isPending ? 'Збереження…' : 'Зберегти ціль'}
+          {isPending ? 'Збереження…' : current ? 'Зберегти ціль' : 'Обрати ціль'}
         </Button>
         {current && (
           <Button variant="quiet" disabled={isPending} onClick={onCancel}>

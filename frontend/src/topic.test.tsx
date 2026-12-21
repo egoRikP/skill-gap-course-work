@@ -74,7 +74,7 @@ describe('сторінка теми', () => {
   it('запускає повторну діагностику теми', async () => {
     replies['POST /api/diagnostics/attempts'] = ok({ attempt: {} });
     const router = open('/goal/topics/html-basics');
-    await userEvent.click(await screen.findByRole('button', { name: 'Перевірити знову' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Повторити діагностику' }));
     expect(router.state.location.pathname).toBe('/goal/diagnostics');
     const [, init] = fetchMock.mock.calls.find(([, options]) => options?.method === 'POST')!;
     expect(init!.body).toBe(JSON.stringify({ topic: 'html-basics' }));

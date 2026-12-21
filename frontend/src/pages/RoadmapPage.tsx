@@ -43,7 +43,7 @@ function Loader() {
     );
   }
   const { roadmap } = state.data;
-  if (!roadmap) return <NoGoalState message="Кроки плану залежать від професії та рівня." />;
+  if (!roadmap) return <NoGoalState message="Кроки Roadmap залежать від професії та рівня." />;
   return <RoadmapView initial={roadmap} />;
 }
 
@@ -71,7 +71,7 @@ function RoadmapView({ initial }: { initial: Roadmap }) {
 
       {!isGenerated && <NotGenerated roadmap={roadmap} onGenerated={setRoadmap} />}
       {isGenerated && (
-        <section ref={plan} tabIndex={-1} aria-label="План" className="grid gap-4 outline-none">
+        <section ref={plan} tabIndex={-1} aria-label="Кроки Roadmap" className="grid gap-4 outline-none">
           {roadmap.status === 'COMPLETED' && (
             <Panel>
               <StateBox
@@ -117,7 +117,7 @@ function NotGenerated({
           heading="h2"
           icon="route"
           title="Спершу оцініть хоча б одну тему"
-          message="План спирається на підтверджені рівні, тому потрібна початкова діагностика."
+          message="Roadmap спирається на підтверджені рівні, тому потрібна початкова діагностика."
           action={<ButtonLink to="/goal/diagnostics">До діагностики</ButtonLink>}
         />
       </Panel>
@@ -131,7 +131,7 @@ function NotGenerated({
           heading="h2"
           icon="route"
           title="Roadmap ще не сформовано"
-          message="Результатів діагностики вже достатньо. Неоцінені теми увійдуть до плану як діагностика."
+          message="Результатів діагностики вже достатньо. Неоцінені теми увійдуть до неї як діагностика."
           action={
             <Button disabled={isPending} onClick={() => void generate()}>
               {isPending ? 'Формуємо…' : 'Сформувати Roadmap'}
@@ -161,11 +161,11 @@ function Steps({ steps }: { steps: RoadmapStep[] }) {
   ) => (
     <Button
       variant={variant}
-      aria-label={`${type === 'DIAGNOSTIC' && status === 'PENDING' ? 'Почати діагностику' : 'Перевірити знову'}: ${topic.name}`}
+      aria-label={`${type === 'DIAGNOSTIC' && status === 'PENDING' ? 'Пройти діагностику' : 'Повторити діагностику'}: ${topic.name}`}
       disabled={isPending}
       onClick={() => void run('', { topic: topic.key }, openDiagnostics)}
     >
-      {type === 'DIAGNOSTIC' && status === 'PENDING' ? 'Почати' : 'Перевірити знову'}
+      {type === 'DIAGNOSTIC' && status === 'PENDING' ? 'Пройти діагностику' : 'Повторити діагностику'}
     </Button>
   );
   const learn = ({ topic, status }: RoadmapStep, variant: 'primary' | 'secondary') => {
@@ -190,7 +190,7 @@ function Steps({ steps }: { steps: RoadmapStep[] }) {
         </FirstStep>
       )}
       {rest.length > 0 && (
-        <StepGroup title="Далі за планом" count={rest.length}>
+        <StepGroup title="Наступні кроки" count={rest.length}>
           <ol start={2} className="divide-y divide-line border-t border-line">
             {rest.map((step) => (
               <StepRow key={step.topic.key} step={step} notice={errorFor(step)}>
@@ -288,7 +288,7 @@ function FirstStep({ step, notice, children }: StepProps) {
       <p className="text-sm text-muted">
         {type === 'LEARNING'
           ? 'Опрацюйте матеріали й практику. Крок завершить повторна діагностика.'
-          : 'Після діагностики план оновиться за її результатом.'}
+          : 'Після діагностики Roadmap оновиться за її результатом.'}
       </p>
       <div className="flex flex-wrap gap-2.5 print:hidden">{children}</div>
       {notice}

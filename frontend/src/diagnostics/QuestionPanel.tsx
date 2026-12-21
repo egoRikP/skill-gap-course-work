@@ -96,7 +96,7 @@ export function QuestionPanel({
               disabled={isPending}
               onClick={() => ask('abort')}
             >
-              Перервати
+              Перервати без результату
             </Button>
             <Button
               variant="quiet"

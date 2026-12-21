@@ -18,7 +18,7 @@ export function ProfilePage() {
       <PageHeading title="Профіль" />
       <Panel aria-labelledby="account-title" className="p-5 sm:p-6">
         <h2 id="account-title" className="text-xl font-bold tracking-tight">
-          Обліковий запис
+          Акаунт
         </h2>
         <dl className="mt-4 grid gap-x-6 gap-y-1 border-t border-line pt-4 sm:grid-cols-[120px_1fr] sm:gap-y-3">
           <dt className="text-muted">Основна пошта</dt>

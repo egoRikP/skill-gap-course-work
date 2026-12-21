@@ -81,7 +81,7 @@ describe('перелік тем', () => {
     setTopics(1, 2);
     open('/goal/diagnostics');
     expect(await screen.findByText(/не обов’язково/)).toBeDefined();
-    expect(screen.getByRole('button', { name: 'Перевірити знову: Тема 1' })).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Повторити діагностику: Тема 1' })).toBeDefined();
   });
 
   it('без цілі пропонує її обрати', async () => {
@@ -102,7 +102,7 @@ describe('перелік тем', () => {
   it('пояснює, чому тему не можна почати', async () => {
     replies[ATTEMPTS] = errorReply(409, 'QUESTIONS_UNAVAILABLE', 'Для цієї теми бракує питань');
     open('/goal/diagnostics');
-    await click('Почати: Тема 1');
+    await click('Пройти діагностику: Тема 1');
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toContain('бракує питань');
     // Помилка стоїть у рядку натиснутої теми й отримує фокус, тому її видно і на телефоні.
@@ -113,7 +113,7 @@ describe('перелік тем', () => {
   it('не підміняє обрану тему незавершеною з іншої вкладки', async () => {
     replies[ATTEMPTS] = errorReply(409, 'ACTIVE_ATTEMPT_EXISTS', 'Спершу завершіть тему «Тема 2»');
     open('/goal/diagnostics');
-    await click('Почати: Тема 1');
+    await click('Пройти діагностику: Тема 1');
     expect((await screen.findByRole('alert')).textContent).toContain('«Тема 2»');
 
     replies[ACTIVE] = attempt(5, { topic: { key: 'topic-2', name: 'Тема 2' } });
@@ -127,7 +127,7 @@ describe('спроба', () => {
     replies[ATTEMPTS] = attempt(1);
     replies[`${ATTEMPTS}/7/answers`] = attempt(2, { answeredCount: 1 });
     open('/goal/diagnostics');
-    await click('Почати: Тема 1');
+    await click('Пройти діагностику: Тема 1');
     await screen.findByText('Питання №1');
     expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Відповісти' }).disabled).toBe(
       true,
@@ -207,11 +207,11 @@ describe('спроба', () => {
     replies[ACTIVE] = attempt(1);
     replies[`${ATTEMPTS}/7/abort`] = finished(null);
     open('/goal/diagnostics');
-    await click('Перервати');
+    await click('Перервати без результату');
     await click('Продовжити тему');
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Перервати' }));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Перервати без результату' }));
     expect(posted()).toEqual([]);
-    await click('Перервати');
+    await click('Перервати без результату');
     await click('Так, перервати');
     const heading = await screen.findByRole('heading', { name: 'Оцінено 0 з 2' });
     expect(document.activeElement).toBe(heading);

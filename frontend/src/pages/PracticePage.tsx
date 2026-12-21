@@ -44,7 +44,7 @@ function Loader({ topicKey, onRestart }: { topicKey: string; onRestart: () => vo
       <StateBox
         icon="search"
         title="Теми немає у вашій Roadmap"
-        message="Практика доступна для тем із поточного плану."
+        message="Практика доступна для тем із поточної Roadmap."
         action={<ButtonLink to="/goal/roadmap">До Roadmap</ButtonLink>}
       />
     );

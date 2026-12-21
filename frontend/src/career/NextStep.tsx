@@ -122,7 +122,7 @@ function DiagnosticStep({ step: { topic, targetLevel } }: { step: RoadmapStep })
         disabled={action.isPending}
         onClick={() => void action.run('', { topic: topic.key }, openDiagnostics)}
       >
-        Почати діагностику
+        Пройти діагностику
       </Button>
     </StepText>
   );
@@ -148,7 +148,7 @@ function GenerateStep() {
   return (
     <StepText
       title="Сформуйте Roadmap"
-      text="Результатів діагностики вже достатньо. Неоцінені теми увійдуть до плану як діагностика."
+      text="Результатів діагностики вже достатньо. Неоцінені теми увійдуть до неї як діагностика."
       notice={error && <ErrorNotice>{error}</ErrorNotice>}
     >
       <Button disabled={isPending} onClick={() => void generate()}>

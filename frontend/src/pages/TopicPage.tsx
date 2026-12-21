@@ -38,7 +38,7 @@ function Loader({ topicKey }: { topicKey: string }) {
         <StateBox
           icon="search"
           title="Теми немає у вашій Roadmap"
-          message="Матеріали доступні для тем із поточного плану."
+          message="Матеріали доступні для тем із поточної Roadmap."
           action={<ButtonLink to="/goal/roadmap">До Roadmap</ButtonLink>}
         />
       )}
@@ -78,7 +78,7 @@ function Topic({ topic }: { topic: LearningTopic }) {
               disabled={isPending}
               onClick={() => void run('', { topic: topic.key }, openDiagnostics)}
             >
-              {topic.confirmedLevel === null ? 'Почати діагностику' : 'Перевірити знову'}
+              {topic.confirmedLevel === null ? 'Пройти діагностику' : 'Повторити діагностику'}
             </Button>
           </div>
         </Panel>

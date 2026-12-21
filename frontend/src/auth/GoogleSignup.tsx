@@ -35,7 +35,7 @@ export function GoogleSignup({ email, from, onCancel }: GoogleSignupProps) {
           Створити акаунт?
         </h1>
         <p className="mt-1.5 text-muted">
-          Профілю, пов’язаного з цим Google-акаунтом, ще немає:
+          Акаунта Skill-Gap із цим Google ще немає:
         </p>
         <p className="mt-3 font-semibold break-words">{email}</p>
         <div className="mt-5 grid gap-3">

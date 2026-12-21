@@ -50,12 +50,12 @@ function LoginForm({ initialError }: { initialError?: string }) {
     <AuthForm
       initialError={initialError}
       title="Вхід"
-      intro="Увійдіть, щоб продовжити роботу зі своїм профілем."
+      intro="Увійдіть, щоб продовжити роботу зі своєю ціллю."
       submitLabel="Увійти"
       submit={login}
       footer={
         <>
-          Ще не маєте облікового запису?{' '}
+          Ще не маєте акаунта?{' '}
           <Link to="/register" state={state} className="font-semibold text-primary underline">
             Зареєструватися
           </Link>

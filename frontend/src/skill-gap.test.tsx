@@ -87,7 +87,7 @@ describe('сторінка Skill-Gap', () => {
     expect(screen.queryByRole('link', { name: 'Вивчати: Основи' })).toBeNull();
     expect(screen.queryByText('Roadmap ще не сформовано')).toBeNull();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Почати діагностику: Форми' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Пройти діагностику: Форми' }));
     expect(router.state.location.pathname).toBe('/goal/diagnostics');
     const [, init] = fetchMock.mock.calls.find(([, options]) => options?.method === 'POST')!;
     expect(init!.body).toBe(JSON.stringify({ topic: 'Форми' }));

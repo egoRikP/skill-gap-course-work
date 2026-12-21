@@ -161,11 +161,11 @@ function Report({ skillGap, hasRoadmap }: { skillGap: SkillGap; hasRoadmap: bool
             <Button
               variant="secondary"
               className="w-full print:hidden"
-              aria-label={`Почати діагностику: ${topic.name}`}
+              aria-label={`Пройти діагностику: ${topic.name}`}
               disabled={action.isPending}
               onClick={() => void action.run('', { topic: topic.key }, openDiagnostics)}
             >
-              Почати
+              Пройти діагностику
             </Button>
           </TopicRow>
         ))}
@@ -222,7 +222,7 @@ interface TopicRowProps {
 function TopicRow({ topic, notice, children }: TopicRowProps) {
   const { name, skill, requiredLevel, confirmedLevel } = topic;
   return (
-    <li className="grid break-inside-avoid gap-3 px-5 py-4 sm:grid-cols-[1fr_180px_150px] sm:items-center sm:gap-5 sm:px-6">
+    <li className="grid break-inside-avoid gap-3 px-5 py-4 sm:grid-cols-[1fr_170px_180px] sm:items-center sm:gap-5 sm:px-6">
       <div className="min-w-0">
         <p className="font-semibold break-words">{name}</p>
         <p className="text-sm text-muted">

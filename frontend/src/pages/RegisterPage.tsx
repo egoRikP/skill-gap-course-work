@@ -9,13 +9,13 @@ export function RegisterPage() {
       <title>Реєстрація — Skill-Gap</title>
       <AuthForm
         title="Реєстрація"
-        intro="Створіть обліковий запис, щоб зберігати свої результати."
+        intro="Створіть акаунт, щоб зберігати свої результати."
         submitLabel="Зареєструватися"
         isNewPassword
         submit={register}
         footer={
           <>
-            Уже маєте обліковий запис?{' '}
+            Уже маєте акаунт?{' '}
             <Link to="/login" state={state} className="font-semibold text-primary underline">
               Увійти
             </Link>

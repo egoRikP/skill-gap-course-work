@@ -62,7 +62,7 @@ describe('сторінка Roadmap', () => {
     expect(first.textContent).toMatch(
       /^Наступний крокДіагностикаФорми.*потрібен рівень 4.*Не оцінено/,
     );
-    expect(group(/^Далі за планом \(1\)/)).toEqual([
+    expect(group(/^Наступні кроки \(1\)/)).toEqual([
       expect.stringMatching(/^2Таблиці.*Навчання.*Рівень 1 \/ потрібен 4.*Спершу: Форми/),
     ]);
     expect(group(/^Завершені/)).toEqual([
@@ -86,7 +86,7 @@ describe('сторінка Roadmap', () => {
   it('починає діагностику теми з плану', async () => {
     replies['POST /api/diagnostics/attempts'] = { status: 201, body: { attempt: {} } };
     const router = open('/goal/roadmap');
-    await userEvent.click(await screen.findByRole('button', { name: 'Почати діагностику: Форми' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Пройти діагностику: Форми' }));
     expect(router.state.location.pathname).toBe('/goal/diagnostics');
     const [, init] = fetchMock.mock.calls.find(([, options]) => options?.method === 'POST')!;
     expect(init!.body).toBe(JSON.stringify({ topic: 'Форми' }));
@@ -95,7 +95,7 @@ describe('сторінка Roadmap', () => {
   it.each(['Таблиці', 'Основи'])('дає перевірити знову тему «%s»', async (name) => {
     replies['POST /api/diagnostics/attempts'] = { status: 200, body: { attempt: {} } };
     const router = open('/goal/roadmap');
-    await userEvent.click(await screen.findByRole('button', { name: `Перевірити знову: ${name}` }));
+    await userEvent.click(await screen.findByRole('button', { name: `Повторити діагностику: ${name}` }));
     expect(router.state.location.pathname).toBe('/goal/diagnostics');
     const [, init] = fetchMock.mock.calls.find(([, options]) => options?.method === 'POST')!;
     expect(init!.body).toBe(JSON.stringify({ topic: name }));
@@ -113,7 +113,7 @@ describe('сторінка Roadmap', () => {
     const message = 'Спершу завершіть або перервіть діагностику теми «Основи CSS»';
     replies['POST /api/diagnostics/attempts'] = errorReply(409, 'ACTIVE_ATTEMPT_EXISTS', message);
     const router = open('/goal/roadmap');
-    const start = await screen.findByRole('button', { name: /Почати діагностику/ });
+    const start = await screen.findByRole('button', { name: /Пройти діагностику/ });
     await userEvent.click(start);
     expect((await screen.findByRole('alert')).textContent).toContain('Основи CSS');
     expect(router.state.location.pathname).toBe('/goal/roadmap');
@@ -142,7 +142,7 @@ describe('сторінка Roadmap', () => {
     expect(screen.queryByRole('button', { name: 'Друк' })).toBeNull();
     await userEvent.click(generate);
     expect(await screen.findByRole('heading', { name: 'Форми' })).toBeDefined();
-    expect(document.activeElement).toBe(screen.getByRole('region', { name: 'План' }));
+    expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Кроки Roadmap' }));
   });
 
   it('показує помилку формування і дає повторити', async () => {
