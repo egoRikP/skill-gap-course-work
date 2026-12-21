@@ -152,6 +152,11 @@ export async function register(credentials: Credentials): Promise<User> {
   return (await sendAuth<{ user: User }>('/auth/register', credentials)).user;
 }
 
+/** Створює профіль для щойно перевіреного Google і повертає сторінку, яку хотів відкрити гість. */
+export function confirmGoogleSignup(): Promise<{ from: string }> {
+  return sendAuth('/auth/google/signup');
+}
+
 export function logout(): Promise<void> {
   return sendAuth('/auth/logout');
 }

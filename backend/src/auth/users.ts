@@ -24,6 +24,8 @@ export const loginSchema = z.strictObject({
   email,
   password: z.string().min(1).max(MAX_PASSWORD_LENGTH),
 });
+/** Повторна автентифікація перед зміною способів входу. */
+export const confirmSchema = loginSchema.omit({ email: true });
 
 export function findUser(prisma: PrismaClient, id: number): Promise<AuthUser | null> {
   return prisma.user.findUnique({ where: { id }, select: authUserSelect });
@@ -43,6 +45,8 @@ export async function createUser(
   role: UserRole,
 ): Promise<AuthUser | null> {
   const passwordHash = await hashPassword(password);
+  await lockKeys(prisma, `email:${email}`);
+  if (await isEmailTaken(prisma, email)) return null;
   try {
     return await prisma.user.create({
       data: { email, passwordHash, role },
@@ -58,42 +62,90 @@ const isUniqueViolation = (error: unknown) =>
   error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
 
 /**
- * Користувача впізнаємо лише за googleId. Якщо email уже має інший акаунт, повертає null:
- * адресу під час реєстрації не підтверджували, тому її міг зайняти хтось інший.
+ * Адреса може бути основною в одному профілі й поштою Google в іншому, а унікальні індекси
+ * діють лише в межах стовпця. Тому перевірка й запис тих самих адрес виконуються по черзі.
  */
-export async function findOrCreateGoogleUser(
-  prisma: PrismaClient,
-  { id: googleId, email }: GoogleAccount,
-): Promise<AuthUser | null> {
-  const user = await prisma.user.findUnique({ where: { googleId }, select: authUserSelect });
-  if (user) return user;
-  try {
-    return await prisma.user.create({
-      data: { email, googleId, role: 'USER' },
-      select: authUserSelect,
-    });
-  } catch (error) {
-    if (isUniqueViolation(error)) return null;
-    throw error;
+async function lockKeys(tx: Prisma.TransactionClient, ...keys: string[]): Promise<void> {
+  for (const key of keys) {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${key}, 0))`;
   }
 }
 
-/** false — цей акаунт Google має інший користувач або вже підключено інший Google. */
-export async function linkGoogle(
+const lockGoogleAccount = (tx: Prisma.TransactionClient, { id, email }: GoogleAccount) =>
+  lockKeys(tx, `google:${id}`, `email:${email}`);
+
+/** Чи використовує адресу інший профіль: як основну або як пошту Google. */
+async function isEmailTaken(
+  tx: Prisma.TransactionClient,
+  email: string,
+  ownUserId?: number,
+): Promise<boolean> {
+  const users = await tx.user.findMany({
+    where: { OR: [{ email }, { googleEmail: email }] },
+    select: { id: true },
+  });
+  return users.some(({ id }) => id !== ownUserId);
+}
+
+/**
+ * Користувача впізнаємо лише за googleId. Без профілю повертає missing або, якщо create, створює
+ * його. Зайнятий email профілів не об'єднує: адресу під час реєстрації не підтверджували,
+ * тому її міг зайняти хтось інший.
+ */
+export function resolveGoogleUser(
+  prisma: PrismaClient,
+  account: GoogleAccount,
+  { create }: { create: boolean },
+): Promise<AuthUser | 'missing' | 'email-taken'> {
+  const { id: googleId, email } = account;
+  return prisma.$transaction(async (tx) => {
+    await lockGoogleAccount(tx, account);
+    const user = await tx.user.findUnique({ where: { googleId }, select: authUserSelect });
+    const isTaken = await isEmailTaken(tx, email, user?.id);
+    if (user) {
+      // Пошту в Google могли змінити; на вхід це не впливає.
+      if (!isTaken) await tx.user.updateMany({ where: { googleId }, data: { googleEmail: email } });
+      return user;
+    }
+    if (isTaken) return 'email-taken';
+    if (!create) return 'missing';
+    return tx.user.create({
+      data: { email, googleId, googleEmail: email, role: 'USER' },
+      select: authUserSelect,
+    });
+  });
+}
+
+export type LinkResult = 'linked' | 'already-linked' | 'account-taken' | 'link-email-taken';
+
+/** Підключає Google до профілю, не змінюючи основної пошти. */
+export function linkGoogle(
   prisma: PrismaClient,
   userId: number,
-  googleId: string,
-): Promise<boolean> {
-  try {
-    const { count } = await prisma.user.updateMany({
+  account: GoogleAccount,
+): Promise<LinkResult> {
+  const { id: googleId, email } = account;
+  return prisma.$transaction(async (tx) => {
+    await lockGoogleAccount(tx, account);
+    await lockUser(tx, userId);
+    const owner = await tx.user.findUnique({ where: { googleId }, select: { id: true } });
+    if (owner && owner.id !== userId) return 'account-taken';
+    if (await isEmailTaken(tx, email, userId)) return 'link-email-taken';
+    const { count } = await tx.user.updateMany({
       where: { id: userId, OR: [{ googleId: null }, { googleId }] },
-      data: { googleId },
+      data: { googleId, googleEmail: email },
     });
-    return count === 1;
-  } catch (error) {
-    if (isUniqueViolation(error)) return false;
-    throw error;
-  }
+    return count === 1 ? 'linked' : 'already-linked';
+  });
+}
+
+/** false — Google є єдиним способом входу, тому його не від'єднано. */
+export async function unlinkGoogle(prisma: PrismaClient, userId: number): Promise<boolean> {
+  const { count } = await prisma.user.updateMany({
+    where: { id: userId, passwordHash: { not: null } },
+    data: { googleId: null, googleEmail: null },
+  });
+  return count === 1;
 }
 
 let dummyHash: Promise<string> | undefined;

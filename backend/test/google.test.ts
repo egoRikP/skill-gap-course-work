@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from '../src/app.js';
+import { SIGNUP_TTL_MS } from '../src/auth/google-signup.js';
 import { createUser } from '../src/auth/users.js';
 import { prisma } from '../src/db.js';
 import { accessCookie, jwtSecret } from './access.js';
@@ -47,15 +48,26 @@ const start = async (user: Browser, path = 'login', body?: object) => {
   expect(response.status).toBe(200);
   return response.body.url as string;
 };
-const signIn = async (user: Browser, account = ACCOUNT, body?: object) =>
-  user('get', `google/callback${google.approve(await start(user, 'login', body), account)}`);
-const link = async (user: Browser, account = ACCOUNT) =>
-  user('get', `google/callback${google.approve(await start(user, 'link'), account)}`);
+const through =
+  (path: string) =>
+  async (user: Browser, account = ACCOUNT, body?: object) =>
+    user('get', `google/callback${google.approve(await start(user, path, body), account)}`);
+const signIn = through('login');
+const signUp = through('register');
+const password = { password: credentials.password };
+const link = (user: Browser, account = ACCOUNT) => through('link')(user, account, password);
+const linkStatus = (user: Browser) => user('get', 'google/link').then(({ body }) => body);
+
+async function registered(email = credentials.email) {
+  const user = browser();
+  expect((await user('post', 'register', { ...credentials, email })).status).toBe(201);
+  return user;
+}
 
 describe('вхід через Google', () => {
-  it('створює USER, а далі впізнає його за ідентифікатором, а не за email', async () => {
+  it('реєструє USER, а далі впізнає його за ідентифікатором, а не за email', async () => {
     const user = browser();
-    const first = await signIn(user, ACCOUNT, { from: '/goal/roadmap?a=1#b' });
+    const first = await signUp(user, ACCOUNT, { from: '/goal/roadmap?a=1#b' });
     expect(first.status).toBe(303);
     expect(first.get('Location')).toBe('/goal/roadmap?a=1#b');
     const expected = { user: { id: 1, email: 'user@example.com', role: 'USER' } };
@@ -66,6 +78,22 @@ describe('вхід через Google', () => {
     const second = await signIn(renamed, { ...ACCOUNT, email: 'new@example.com' });
     expect(second.get('Location')).toBe('/goal');
     expect((await renamed('get', 'me')).body).toEqual(expected);
+    expect((await linkStatus(renamed)).email).toBe('new@example.com');
+    expect(await prisma.user.count()).toBe(1);
+  });
+
+  it('реєстрація з уже підключеним Google виконує вхід', async () => {
+    await link(await registered(), { ...ACCOUNT, email: 'google@example.com' });
+    const user = browser();
+    expect((await signUp(user)).get('Location')).toBe('/goal');
+    expect((await user('get', 'me')).body.user).toMatchObject({ id: 1, email: credentials.email });
+    expect(await prisma.user.count()).toBe(1);
+  });
+
+  it('одночасна реєстрація створює один профіль', async () => {
+    const users = [browser(), browser(), browser()];
+    const responses = await Promise.all(users.map((user) => signUp(user)));
+    expect(responses.map((response) => response.get('Location'))).toEqual(Array(3).fill('/goal'));
     expect(await prisma.user.count()).toBe(1);
   });
 
@@ -86,16 +114,16 @@ describe('вхід через Google', () => {
     expect(first).not.toContain(google.config.clientSecret);
   });
 
-  it('не об’єднує акаунти з однаковим email', async () => {
+  it.each([signIn, signUp])('не об’єднує акаунти з однаковим email', async (enter) => {
     await createUser(prisma, credentials, 'ADMIN');
     const user = browser();
-    expect((await signIn(user)).get('Location')).toBe('/login?google=email-taken');
+    expect((await enter(user)).get('Location')).toBe('/login?google=email-taken');
     expect((await user('get', 'me')).status).toBe(401);
     expect((await prisma.user.findFirstOrThrow()).googleId).toBeNull();
   });
 
   it('акаунт без пароля не приймає жодного пароля', async () => {
-    await signIn(browser());
+    await signUp(browser());
     const response = await browser()('post', 'login', credentials);
     expect(response.status).toBe(401);
     expect(response.body.error.code).toBe('INVALID_CREDENTIALS');
@@ -111,8 +139,8 @@ describe('вхід через Google', () => {
   ])('відхиляє: %s', async (_name, changes) => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     const user = browser();
-    const response = await signIn(user, { ...ACCOUNT, ...changes });
-    expect(response.get('Location')).toBe('/login?google=failed');
+    const response = await signUp(user, { ...ACCOUNT, ...changes });
+    expect(response.get('Location')).toBe('/register?google=failed');
     expect((await user('get', 'me')).status).toBe(401);
     expect(await prisma.user.count()).toBe(0);
     expect(log).toHaveBeenCalledOnce();
@@ -146,22 +174,103 @@ describe('вхід через Google', () => {
   );
 });
 
-describe('підключення Google у профілі', () => {
-  async function registered(email = credentials.email) {
-    const user = browser();
-    expect((await user('post', 'register', { ...credentials, email })).status).toBe(201);
-    return user;
-  }
+describe('підтвердження створення акаунта', () => {
+  const pending = (user: Browser) => user('get', 'google/signup').then(({ body }) => body.signup);
+  const confirm = (user: Browser) => user('post', 'google/signup');
 
+  it('вхід без профілю створює його лише після згоди', async () => {
+    const user = browser();
+    const response = await signIn(user, ACCOUNT, { from: '/goal/roadmap' });
+    expect(response.get('Location')).toBe('/login?google=confirm');
+    expect(await pending(user)).toEqual({ email: 'user@example.com', from: '/goal/roadmap' });
+    expect((await user('get', 'me')).status).toBe(401);
+    expect(await prisma.user.count()).toBe(0);
+
+    const confirmed = await confirm(user);
+    expect(confirmed.status).toBe(201);
+    expect(confirmed.body).toEqual({ from: '/goal/roadmap' });
+    expect((await user('get', 'me')).body.user).toEqual({
+      id: 1,
+      email: 'user@example.com',
+      role: 'USER',
+    });
+  });
+
+  it('підтвердження одноразове навіть зі збереженою cookie', async () => {
+    const user = browser();
+    const cookies = (await signIn(user)).get('Set-Cookie')!;
+    const cookie = cookies.find((item) => item.startsWith('google_signup='))!;
+    expect(cookie).toContain('HttpOnly');
+    const replay = () =>
+      request(app)
+        .post('/api/auth/google/signup')
+        .set('Origin', appOrigin)
+        .set('Cookie', cookie.split(';')[0]!);
+    const statuses = (await Promise.all([replay(), replay()])).map(({ status }) => status);
+    expect(statuses.sort()).toEqual([201, 410]);
+    expect((await replay()).body.error.code).toBe('SIGNUP_EXPIRED');
+    expect(await prisma.user.count()).toBe(1);
+  });
+
+  it('скасування й вибір іншого акаунта відкидають попередній', async () => {
+    const user = browser();
+    await signIn(user);
+    expect((await user('post', 'google/signup/cancel')).status).toBe(204);
+    expect(await pending(user)).toBeNull();
+    expect((await confirm(user)).status).toBe(410);
+
+    await signIn(user);
+    const url = await start(user);
+    expect(new URL(url).searchParams.get('prompt')).toBe('select_account');
+    expect((await confirm(user)).status).toBe(410);
+    await user(
+      'get',
+      `google/callback${google.approve(url, { sub: 'google-2', email: 'other@example.com' })}`,
+    );
+    expect((await pending(user)).email).toBe('other@example.com');
+    expect(await prisma.user.count()).toBe(0);
+  });
+
+  it('не діє без cookie, з чужого сайту та після завершення строку', async () => {
+    expect((await confirm(browser())).status).toBe(410);
+    const foreign = request(app).post('/api/auth/google/signup').set('Origin', 'https://evil.example');
+    expect((await foreign).status).toBe(403);
+
+    const user = browser();
+    await signIn(user);
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + SIGNUP_TTL_MS);
+    try {
+      expect(await pending(user)).toBeNull();
+      expect((await confirm(user)).status).toBe(410);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('повідомляє, якщо пошту тим часом зайняли', async () => {
+    const user = browser();
+    await signIn(user);
+    await registered();
+    const response = await confirm(user);
+    expect(response.status).toBe(409);
+    expect(response.body.error.code).toBe('EMAIL_TAKEN');
+    expect(await prisma.user.count()).toBe(1);
+  });
+});
+
+describe('підключення Google у профілі', () => {
   it('підключає до поточного акаунта, після чого працюють обидва входи', async () => {
     const user = await registered();
-    const status = () => user('get', 'google/link').then(({ body }) => body);
-    expect(await status()).toEqual({ available: true, linked: false });
-    expect((await link(user)).get('Location')).toBe('/profile?google=linked');
-    expect(await status()).toEqual({ available: true, linked: true });
+    const state = { available: true, hasPassword: true };
+    expect(await linkStatus(user)).toEqual({ ...state, linked: false, email: null });
+    const account = { ...ACCOUNT, email: 'google@example.com' };
+    expect((await link(user, account)).get('Location')).toBe('/profile?google=linked');
+    expect(await linkStatus(user)).toEqual({ ...state, linked: true, email: account.email });
+    expect((await user('get', 'me')).body.user.email).toBe(credentials.email);
+    expect(await prisma.user.count()).toBe(1);
 
     const other = browser();
-    await signIn(other);
+    await signIn(other, account);
     expect((await other('get', 'me')).body.user.id).toBe(1);
     expect((await browser()('post', 'login', credentials)).status).toBe(200);
   });
@@ -169,19 +278,97 @@ describe('підключення Google у профілі', () => {
   it('не підключає зайнятий акаунт Google і не замінює вже підключений', async () => {
     await link(await registered());
     const second = await registered('second@example.com');
-    expect((await link(second)).get('Location')).toBe('/profile?google=account-taken');
+    // Email у Google змінено, тому зайнятість визначає саме sub.
+    const renamed = { ...ACCOUNT, email: 'renamed@example.com' };
+    expect((await link(second, renamed)).get('Location')).toBe('/profile?google=account-taken');
+
     await link(second, { sub: 'google-2', email: 'second@example.com' });
-    const replaced = await link(second, { sub: 'google-3', email: 'third@example.com' });
-    expect(replaced.get('Location')).toBe('/profile?google=account-taken');
+    const again = await second('post', 'google/link', password);
+    expect(again.body.error.code).toBe('GOOGLE_ALREADY_LINKED');
     const users = await prisma.user.findMany({ orderBy: { id: 'asc' } });
     expect(users.map(({ googleId }) => googleId)).toEqual(['google-1', 'google-2']);
+  });
+
+  it('не замінює Google, підключений в іншій вкладці', async () => {
+    const user = await registered();
+    const query = google.approve(await start(user, 'link', password), ACCOUNT);
+    await prisma.user.update({ where: { id: 1 }, data: { googleId: 'google-2' } });
+    const response = await user('get', `google/callback${query}`);
+    expect(response.get('Location')).toBe('/profile?google=already-linked');
+    expect((await prisma.user.findFirstOrThrow()).googleId).toBe('google-2');
+  });
+
+  it('одна адреса не належить двом профілям', async () => {
+    const user = await registered();
+    await registered('second@example.com');
+    const taken = await link(user, { ...ACCOUNT, email: 'second@example.com' });
+    expect(taken.get('Location')).toBe('/profile?google=link-email-taken');
+
+    await link(user, { ...ACCOUNT, email: 'google@example.com' });
+    const byPassword = await browser()('post', 'register', {
+      ...credentials,
+      email: 'google@example.com',
+    });
+    expect(byPassword.body.error.code).toBe('EMAIL_TAKEN');
+    const byGoogle = await signUp(browser(), { sub: 'google-2', email: 'google@example.com' });
+    expect(byGoogle.get('Location')).toBe('/login?google=email-taken');
+    expect(await prisma.user.count()).toBe(2);
+  });
+
+  it('одночасна реєстрація тієї самої адреси паролем і через Google дає один профіль', async () => {
+    await Promise.all([signUp(browser()), browser()('post', 'register', credentials)]);
+    expect(await prisma.user.count()).toBe(1);
+  });
+
+  it('зайнята нова пошта Google не заважає входу', async () => {
+    const user = await registered();
+    await link(user, { ...ACCOUNT, email: 'google@example.com' });
+    await registered('second@example.com');
+    const response = await signIn(user, { ...ACCOUNT, email: 'second@example.com' });
+    expect(response.get('Location')).toBe('/goal');
+    expect((await linkStatus(user)).email).toBe('google@example.com');
+  });
+
+  it('підключення й від’єднання потребують правильного пароля', async () => {
+    // Окрема адреса: лічильник спроб не обнуляється між тестами.
+    const user = await registered('limited@example.com');
+    for (const path of ['google/link', 'google/unlink']) {
+      expect((await user('post', path)).status).toBe(400);
+      const wrong = await user('post', path, { password: 'wrong' });
+      expect(wrong.status).toBe(403);
+      expect(wrong.body.error.code).toBe('INVALID_PASSWORD');
+    }
+    // Обмеження спроб спільне з входом.
+    for (let i = 0; i < 8; i++) await user('post', 'google/unlink', { password: 'wrong' });
+    expect((await user('post', 'google/link', password)).status).toBe(429);
+  });
+
+  it('від’єднує Google, зберігаючи профіль і вхід за паролем', async () => {
+    const user = await registered();
+    await link(user);
+    expect((await user('post', 'google/unlink', password)).status).toBe(204);
+    expect(await linkStatus(user)).toMatchObject({ linked: false, email: null });
+    expect((await user('get', 'me')).body.user.id).toBe(1);
+    expect((await browser()('post', 'login', credentials)).body.user.id).toBe(1);
+    // Google тепер вільний, але пошта профілю — ні.
+    expect((await signIn(browser())).get('Location')).toBe('/login?google=email-taken');
+  });
+
+  it('не від’єднує єдиний спосіб входу', async () => {
+    const user = browser();
+    await signUp(user);
+    expect(await linkStatus(user)).toMatchObject({ linked: true, hasPassword: false });
+    const response = await user('post', 'google/unlink', password);
+    expect(response.status).toBe(409);
+    expect(response.body.error.code).toBe('LAST_LOGIN_METHOD');
+    expect((await prisma.user.findFirstOrThrow()).googleId).toBe('google-1');
   });
 
   it('не підключає, якщо користувач тим часом вийшов або змінив акаунт', async () => {
     await registered('second@example.com');
     for (const change of ['logout', 'login']) {
       const user = await registered(`${change}@example.com`);
-      const query = google.approve(await start(user, 'link'), ACCOUNT);
+      const query = google.approve(await start(user, 'link', password), ACCOUNT);
       await user('post', change, { ...credentials, email: 'second@example.com' });
       const response = await user('get', `google/callback${query}`);
       expect(response.get('Location')).toBe('/profile?google=failed');
@@ -191,6 +378,7 @@ describe('підключення Google у профілі', () => {
 
   it('потребує входу та запиту зі сторінки застосунку', async () => {
     expect((await browser()('post', 'google/link')).status).toBe(401);
+    expect((await browser()('post', 'google/unlink')).status).toBe(401);
     const foreign = request(app)
       .post('/api/auth/google/link')
       .set('Origin', 'https://evil.example');
@@ -204,7 +392,7 @@ it('без ключів Google повідомляє, що вхід недост�
   const cookie = await accessCookie(1);
   expect((await request(plain).get('/api/auth/google')).body).toEqual({ available: false });
   const status = await request(plain).get('/api/auth/google/link').set('Cookie', cookie);
-  expect(status.body).toEqual({ available: false, linked: false });
+  expect(status.body).toMatchObject({ available: false, linked: false });
   const post = (path: string) => request(plain).post(`/api/auth/${path}`).set('Origin', appOrigin);
   expect((await post('google/login')).body.error.code).toBe('GOOGLE_UNAVAILABLE');
   expect((await post('login').send(credentials)).status).toBe(200);

@@ -19,6 +19,8 @@ interface AuthFormProps {
   submitLabel: string;
   isNewPassword?: boolean;
   submit: (credentials: Credentials) => Promise<User>;
+  /** Помилка, з якою відкрито сторінку. */
+  initialError?: string | undefined;
   footer: ReactNode;
 }
 
@@ -58,13 +60,14 @@ export function AuthForm({
   submitLabel,
   isNewPassword = false,
   submit,
+  initialError,
   footer,
 }: AuthFormProps) {
   const { setUser } = useAuth();
   const form = useRef<HTMLFormElement>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [params] = useSearchParams();
-  const [formError, setFormError] = useState(googleError(params));
+  const [formError, setFormError] = useState(initialError ?? googleError(params));
   const [isPending, setIsPending] = useState(false);
   const { from } = (useLocation().state as FromState | null) ?? {};
   // Якщо відповіді немає або вхід не налаштовано, лишається форма з паролем.
@@ -136,10 +139,10 @@ export function AuthForm({
               або
             </p>
             <GoogleButton
-              label="Увійти через Google"
+              label={isNewPassword ? 'Зареєструватися через Google' : 'Увійти через Google'}
               className="w-full"
               open={() =>
-                openGoogle('login', {
+                openGoogle(isNewPassword ? 'register' : 'login', {
                   from: from ? `${from.pathname}${from.search}${from.hash}` : '/goal',
                 })
               }
