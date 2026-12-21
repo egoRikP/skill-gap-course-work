@@ -181,7 +181,7 @@ describe('Google у профілі', () => {
   it('приховує розділ, якщо вхід не налаштовано або стан невідомий', async () => {
     replies['/api/auth/google/link'] = errorReply(500, 'INTERNAL_ERROR', 'Помилка');
     open('/profile');
-    expect(await screen.findByText(USER.email)).toBeDefined();
+    expect(await screen.findByText(USER.email, { selector: 'dd' })).toBeDefined();
     expect(screen.queryByText('Вхід через Google')).toBeNull();
   });
 });

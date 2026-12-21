@@ -40,14 +40,14 @@ describe('маршрути й сесія', () => {
 
     expect(await screen.findByRole('heading', { name: 'Профіль' })).toBeDefined();
     expect(router.state.location.search).toBe('?tab=1');
-    expect(screen.getByText(USER.email)).toBeDefined();
+    expect(screen.getByText(USER.email, { selector: 'dd' })).toBeDefined();
   });
 
   it('відновлює сесію після перезавантаження, не показуючи форму входу', async () => {
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
     const router = open('/profile');
     expect(screen.getByRole('status')).toBeDefined();
-    expect(await screen.findByText(USER.email)).toBeDefined();
+    expect(await screen.findByText(USER.email, { selector: 'dd' })).toBeDefined();
     expect(router.state.location.pathname).toBe('/profile');
   });
 
@@ -59,7 +59,7 @@ describe('маршрути й сесія', () => {
 
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
     await userEvent.click(retry);
-    expect(await screen.findByText(USER.email)).toBeDefined();
+    expect(await screen.findByText(USER.email, { selector: 'dd' })).toBeDefined();
   });
 
   it('якщо сесія завершилася деінде, веде на вхід і повертає назад', async () => {
@@ -67,7 +67,7 @@ describe('маршрути й сесія', () => {
     replies['/api/career/skill-gap'] = GUEST;
     replies['/api/auth/login'] = { status: 200, body: { user: USER } };
     const router = open('/profile');
-    await screen.findByText(USER.email);
+    await screen.findByText(USER.email, { selector: 'dd' });
     await router.navigate('/goal/skill-gap');
     expect(await screen.findByRole('heading', { name: 'Вхід' })).toBeDefined();
     expect(router.state.location.pathname).toBe('/login');
@@ -102,11 +102,11 @@ describe('кілька вкладок', () => {
 
   it('після повернення показує акаунт, під яким увійшли деінде', async () => {
     open('/profile');
-    await screen.findByText(USER.email);
+    await screen.findByText(USER.email, { selector: 'dd' });
     replies['/api/auth/me'] = { status: 200, body: { user: OTHER } };
     fireEvent.focus(window);
-    expect(await screen.findByText(OTHER.email)).toBeDefined();
-    expect(screen.queryByText(USER.email)).toBeNull();
+    expect(await screen.findByText(OTHER.email, { selector: 'dd' })).toBeDefined();
+    expect(screen.queryByText(USER.email, { selector: 'dd' })).toBeNull();
   });
 
   it('перечитує дані лише для іншого користувача', async () => {
@@ -126,11 +126,11 @@ describe('кілька вкладок', () => {
 
   it('після виходу деінде веде на вхід, а без зв’язку нічого не змінює', async () => {
     const router = open('/profile');
-    await screen.findByText(USER.email);
+    await screen.findByText(USER.email, { selector: 'dd' });
     replies['/api/auth/me'] = 'offline';
     fireEvent.focus(window);
     await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(screen.getByText(USER.email)).toBeDefined();
+    expect(screen.getByText(USER.email, { selector: 'dd' })).toBeDefined();
 
     replies['/api/auth/me'] = GUEST;
     fireEvent.focus(window);
@@ -156,8 +156,8 @@ describe('вихід', () => {
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
   });
   const clickLogout = async () => {
-    const [button] = await screen.findAllByRole('button', { name: 'Вийти' });
-    await userEvent.click(button!);
+    await userEvent.click(await screen.findByRole('button', { name: /^Меню акаунта/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Вийти' }));
   };
 
   it('завершує сесію та повертає на головну', async () => {
@@ -173,7 +173,7 @@ describe('вихід', () => {
     open('/profile');
     await clickLogout();
     expect((await screen.findByRole('alert')).textContent).toContain('Не вдалося вийти');
-    expect(screen.getByText(USER.email)).toBeDefined();
+    expect(screen.getByText(USER.email, { selector: 'dd' })).toBeDefined();
   });
 });
 

@@ -41,7 +41,9 @@ describe('доступ до адміністрування', () => {
     signIn('USER');
     open('/admin');
     expect(await screen.findByRole('heading', { name: 'Недостатньо прав' })).toBeDefined();
-    expect(screen.queryByRole('link', { name: 'Адмін' })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: /^Меню акаунта/ }));
+    expect(screen.getByRole('link', { name: 'Професійна ціль' })).toBeDefined();
+    expect(screen.queryByRole('link', { name: 'Панель адміністратора' })).toBeNull();
     expect(fetchMock.mock.calls.some(([path]) => path === PROFILES)).toBe(false);
   });
 
@@ -52,8 +54,10 @@ describe('доступ до адміністрування', () => {
   });
 
   it('адміністратор має пункт меню', async () => {
-    open('/');
-    expect((await screen.findAllByRole('link', { name: 'Адмін' })).length).toBeGreaterThan(0);
+    const router = open('/');
+    await userEvent.click(await screen.findByRole('button', { name: /^Меню акаунта/ }));
+    await userEvent.click(screen.getByRole('link', { name: 'Панель адміністратора' }));
+    expect(router.state.location.pathname).toBe('/admin');
   });
 });
 
