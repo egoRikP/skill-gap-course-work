@@ -19,7 +19,9 @@ const flowSchema = z.object({
   redirectUri: z.string(),
   /** Сторінка, яку хотів відкрити гість. */
   from: z.string(),
-  /** Користувач, який підключає Google у профілі; без нього це вхід. */
+  /** Звідки почато: від цього залежить, що робити з акаунтом Google. */
+  intent: z.enum(['login', 'register', 'link']),
+  /** Користувач, який підключає Google у профілі; лише для link. */
   linkUserId: z.number().optional(),
 });
 export type GoogleFlow = z.infer<typeof flowSchema>;
@@ -33,7 +35,7 @@ const random = () => randomBytes(32).toString('base64url');
 export async function startFlow(
   res: Response,
   { jwtSecret, appOrigin }: Deps,
-  target: Pick<GoogleFlow, 'redirectUri' | 'from' | 'linkUserId'>,
+  target: Omit<GoogleFlow, 'state' | 'nonce' | 'verifier'>,
 ): Promise<GoogleFlow> {
   const flow = { ...target, state: random(), nonce: random(), verifier: random() };
   const token = await new SignJWT(flow)
@@ -64,7 +66,7 @@ export async function finishFlow(
       issuer: ISSUER,
       requiredClaims: ['exp'],
     });
-    return flowSchema.parse(payload);
+    return flowSchema.safeParse(payload).data ?? null;
   } catch (error) {
     if (error instanceof errors.JOSEError) return null;
     throw error;

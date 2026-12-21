@@ -41,7 +41,22 @@ export function authRoutes(deps: AppDeps): Router {
     await signIn(res, userId, await prisma.$transaction((tx) => replaceLogin(tx, req, userId)));
   }
 
-  router.use('/google', googleRoutes(deps, startLogin));
+  /** Перевіряє пароль з обмеженням спроб; null — пароль неправильний. */
+  async function checkPassword(req: Request, input: { email: string; password: string }) {
+    const limitKey = `${req.ip} ${input.email}`;
+    if (!loginLimit.allow(limitKey)) {
+      throw new HttpError(
+        429,
+        'TOO_MANY_ATTEMPTS',
+        'Забагато спроб входу. Спробуйте ще раз через 15 хвилин.',
+      );
+    }
+    const user = await authenticate(prisma, input);
+    if (user) loginLimit.reset(limitKey);
+    return user;
+  }
+
+  router.use('/google', googleRoutes(deps, { startLogin, checkPassword }));
 
   router.post('/register', async (req, res) => {
     const input = parseInput(registerSchema, req.body);
@@ -57,17 +72,8 @@ export function authRoutes(deps: AppDeps): Router {
 
   router.post('/login', async (req, res) => {
     const input = parseInput(loginSchema, req.body);
-    const limitKey = `${req.ip} ${input.email}`;
-    if (!loginLimit.allow(limitKey)) {
-      throw new HttpError(
-        429,
-        'TOO_MANY_ATTEMPTS',
-        'Забагато спроб входу. Спробуйте ще раз через 15 хвилин.',
-      );
-    }
-    const user = await authenticate(prisma, input);
+    const user = await checkPassword(req, input);
     if (!user) throw new HttpError(401, 'INVALID_CREDENTIALS', 'Неправильний email або пароль');
-    loginLimit.reset(limitKey);
     await startLogin(req, res, user.id);
     res.json({ user });
   });
