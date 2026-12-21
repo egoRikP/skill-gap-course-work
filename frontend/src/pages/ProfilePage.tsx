@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '../auth/AuthContext';
 import { GooglePanel } from '../auth/GooglePanel';
-import { ButtonLink } from '../components/Button';
 import { NARROW_WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
@@ -30,15 +29,6 @@ export function ProfilePage() {
       </Panel>
       {/* Після від’єднання панель завантажує стан заново. */}
       <GooglePanel key={googleVersion} onUnlink={() => setGoogleVersion(googleVersion + 1)} />
-      <Panel aria-labelledby="goal-title" className="mt-4 p-5 sm:p-6">
-        <h2 id="goal-title" className="text-xl font-bold tracking-tight">
-          Кар’єрна ціль
-        </h2>
-        <p className="mt-1.5 mb-4 text-muted">
-          Професія та рівень, за якими добираються теми для діагностики.
-        </p>
-        <ButtonLink to="/goal">Моя ціль</ButtonLink>
-      </Panel>
     </div>
   );
 }

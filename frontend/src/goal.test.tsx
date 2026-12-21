@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { errorReply, open, setupApi } from './testing';
@@ -10,7 +10,7 @@ const PROFILES = '/api/career/profiles';
 const frontend = { key: 'frontend', name: 'Frontend' };
 const backend = { key: 'backend', name: 'Backend' };
 
-const goal = (level: string, levels: (number | null)[] = [null, null]) => ({
+const goal = (level: string) => ({
   status: 200,
   body: {
     goal: {
@@ -18,13 +18,7 @@ const goal = (level: string, levels: (number | null)[] = [null, null]) => ({
       level,
       selectedAt: '2026-12-20T10:00:00.000Z',
       topicCount: 10,
-      initialTopics: levels.map((confirmedLevel, i) => ({
-        key: `topic-${i}`,
-        name: `Тема ${i + 1}`,
-        skill: 'HTML',
-        requiredLevel: 2,
-        confirmedLevel,
-      })),
+      initialTopics: [],
     },
   },
 });
@@ -63,7 +57,7 @@ describe('сторінка цілі', () => {
     expect(router.state.location.pathname).toBe('/login');
   });
 
-  it('зберігає вибрану ціль і показує теми початкової діагностики', async () => {
+  it('зберігає вибрану ціль і переводить на неї фокус', async () => {
     replies[`PUT ${GOAL}`] = goal('JUNIOR');
     open('/goal');
     await userEvent.selectOptions(await screen.findByLabelText('Професійний рівень'), 'JUNIOR');
@@ -76,10 +70,6 @@ describe('сторінка цілі', () => {
     expect(saved()[0]![1]!.body).toBe(
       JSON.stringify({ profession: 'frontend', level: 'JUNIOR' }),
     );
-    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
-      expect.stringContaining('Тема 1'),
-      expect.stringContaining('Тема 2'),
-    ]);
   });
 
   it('після зміни професії лишає доступний для неї рівень', async () => {
@@ -87,15 +77,6 @@ describe('сторінка цілі', () => {
     await userEvent.selectOptions(await screen.findByLabelText('Професійний рівень'), 'JUNIOR');
     await userEvent.selectOptions(screen.getByLabelText('Професія'), 'backend');
     expect(value('Професійний рівень')).toBe('TRAINEE');
-  });
-
-  it('відрізняє неоцінену тему від рівня 0', async () => {
-    replies[GOAL] = goal('TRAINEE', [null, 0, 3]);
-    open('/goal');
-    const items = await screen.findAllByRole('listitem');
-    expect(screen.getByText(/це 3 з 10 тем/)).toBeDefined();
-    const labels = ['Не оцінено', 'Оцінено: рівень 0', 'Оцінено: рівень 3'];
-    labels.forEach((label, i) => expect(within(items[i]!).getByText(label)).toBeDefined());
   });
 
   it('попереджає про архівування лише за зміни цілі та дозволяє скасувати', async () => {

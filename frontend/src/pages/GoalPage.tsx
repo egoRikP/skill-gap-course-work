@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalForm } from '../career/GoalForm';
 import { NextStep } from '../career/NextStep';
-import type { CareerGoal, InitialTopic } from '../career/types';
-import { Badge } from '../components/Badge';
+import type { CareerGoal } from '../career/types';
 import { Button } from '../components/Button';
 import { NARROW_WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
@@ -95,50 +94,6 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
           Змінити ціль
         </Button>
       </Panel>
-
-      <Panel aria-labelledby="topics-title" className="overflow-hidden">
-        <div className="px-5 py-4 sm:px-6 sm:py-5">
-          <h2 id="topics-title" className="text-xl font-bold tracking-tight">
-            Початкова діагностика
-          </h2>
-          <p className="mt-1 text-sm text-muted">
-            Почніть із цих тем: це {goal.initialTopics.length} з {goal.topicCount} тем вашої цілі.
-            Порядок визначає вага навички. Решту можна оцінити з Roadmap.
-          </p>
-        </div>
-        <ol className="divide-y divide-line border-t border-line">
-          {goal.initialTopics.map((topic, index) => (
-            <TopicRow key={topic.key} topic={topic} position={index + 1} />
-          ))}
-        </ol>
-      </Panel>
     </div>
-  );
-}
-
-function TopicRow({ topic, position }: { topic: InitialTopic; position: number }) {
-  const isAssessed = topic.confirmedLevel !== null;
-  return (
-    <li className="flex items-start gap-3 px-5 py-3.5 sm:items-center sm:px-6">
-      <span
-        aria-hidden="true"
-        className="grid size-8 shrink-0 place-items-center rounded-lg bg-tint text-sm font-semibold text-primary"
-      >
-        {position}
-      </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <div className="min-w-0">
-          <p className="font-semibold break-words">{topic.name}</p>
-          <p className="text-sm text-muted">
-            {topic.skill} · потрібен рівень {topic.requiredLevel}
-          </p>
-        </div>
-        <div>
-          <Badge tone={isAssessed ? 'accent' : 'pending'}>
-            {isAssessed ? `Оцінено: рівень ${topic.confirmedLevel}` : 'Не оцінено'}
-          </Badge>
-        </div>
-      </div>
-    </li>
   );
 }
