@@ -9,9 +9,9 @@ import { IssueList } from './IssueList';
 import type { AdminProfile, ProfileList } from './types';
 
 const STATUSES = {
-  DRAFT: { label: 'Draft', tone: 'pending' },
-  PUBLISHED: { label: 'Published', tone: 'accent' },
-  ARCHIVED: { label: 'Archived', tone: 'neutral' },
+  DRAFT: { label: 'Чернетка', tone: 'pending' },
+  PUBLISHED: { label: 'Опубліковано', tone: 'accent' },
+  ARCHIVED: { label: 'В архіві', tone: 'neutral' },
 } as const;
 
 interface ProfileRowProps {

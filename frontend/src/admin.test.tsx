@@ -131,7 +131,7 @@ describe('імпорт', () => {
 });
 
 describe('профілі', () => {
-  it('показує стани й причини, публікувати дозволяє лише готовий Draft', async () => {
+  it('показує стани й причини, публікувати дозволяє лише готову чернетку', async () => {
     replies[PROFILES] = list(
       profile({ issues: ['Немає вимог до навичок'] }),
       profile({ level: 'JUNIOR', ...published }),
@@ -139,7 +139,7 @@ describe('профілі', () => {
     );
     open('/admin');
     expect(await screen.findByText('Немає вимог до навичок')).toBeDefined();
-    for (const status of ['Draft', 'Published', 'Archived']) {
+    for (const status of ['Чернетка', 'Опубліковано', 'В архіві']) {
       expect(screen.getByText(status)).toBeDefined();
     }
     expect(screen.getAllByText(/Опубліковано 20 грудня 2026.*102 вакансії/)).toHaveLength(2);
@@ -158,7 +158,7 @@ describe('профілі', () => {
 
     await userEvent.click(publish);
     await userEvent.click(screen.getByRole('button', { name: 'Так, опублікувати' }));
-    expect(await screen.findByText('Published')).toBeDefined();
+    expect(await screen.findByText('Опубліковано')).toBeDefined();
     expect(JSON.parse(String(posts()[0]?.[1]?.body))).toEqual({
       profession: 'frontend',
       level: 'TRAINEE',
@@ -185,6 +185,6 @@ describe('профілі', () => {
     const retry = await screen.findByRole('button', { name: 'Спробувати ще раз' });
     replies[PROFILES] = list(profile());
     await userEvent.click(retry);
-    expect(await screen.findByText('Draft')).toBeDefined();
+    expect(await screen.findByText('Чернетка')).toBeDefined();
   });
 });
