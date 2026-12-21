@@ -69,7 +69,7 @@ function AccountActions({ onLogout, isPending }: { onLogout: () => void; isPendi
       <ButtonLink to="/login" variant="quiet">
         Увійти
       </ButtonLink>
-      <ButtonLink to="/register">Розпочати</ButtonLink>
+      <ButtonLink to="/register">Зареєструватися</ButtonLink>
     </>
   );
 }

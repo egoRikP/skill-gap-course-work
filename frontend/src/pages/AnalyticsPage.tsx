@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
-import { useAuth } from '../auth/AuthContext';
 import { Button } from '../components/Button';
-import { CtaBanner } from '../components/CtaBanner';
 import { Icon, type IconName } from '../components/Icon';
 import { WRAP } from '../components/Layout';
 import { WarningNotice } from '../components/Notice';
@@ -24,8 +22,6 @@ import { useApi } from '../useApi';
 type Professions = [ProfessionOption, ...ProfessionOption[]];
 
 export function AnalyticsPage() {
-  const isGuest = useAuth().session.status === 'guest';
-
   return (
     <div className={`${WRAP} py-7 sm:py-10`}>
       <title>Аналітика ринку — Skill-Gap</title>
@@ -34,11 +30,6 @@ export function AnalyticsPage() {
         intro="Які технічні навички найчастіше згадують в історичній вибірці вакансій."
       />
       <AnalyticsLoader />
-      {isGuest && (
-        <div className="mt-5">
-          <CtaBanner title="А яких навичок бракує саме вам?" action="Розпочати" />
-        </div>
-      )}
     </div>
   );
 }
