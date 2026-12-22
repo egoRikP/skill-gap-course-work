@@ -44,3 +44,32 @@ describe('KAN-14: історична вибірка Frontend', () => {
     expect(counts('JUNIOR')).toEqual([1086, 702, 783, 879, 594, 483, 414]);
   });
 });
+
+describe('KAN-45: історична вибірка Backend (Node.js)', () => {
+  const backend = parsePackage(vacanciesSchema, readData('vacancies.backend-nodejs.json')).vacancies;
+  const backendAliases = readData('skill-aliases.backend-nodejs.json') as Record<string, string[]>;
+
+  it('відповідає контракту імпортера та словникам навичок', () => {
+    expect(
+      validateVacancies(
+        { vacancies: backend },
+        {
+          professions: new Set(['backend-nodejs']),
+          skills: new Set([...Object.keys(aliases), ...Object.keys(backendAliases)]),
+        },
+      ),
+    ).toEqual([]);
+    expect(backend.every((vacancy) => vacancy.skillsProcessed)).toBe(true);
+  });
+
+  it('не перетинається з вибіркою Frontend: імпорт не перезапише її записів', () => {
+    const frontend = new Set(vacancies.map(({ externalId }) => externalId));
+    expect(backend.filter(({ externalId }) => frontend.has(externalId))).toEqual([]);
+  });
+
+  it('має понад 30 вакансій кожного рівня навіть без inferred-записів', () => {
+    const explicit = (level: string) =>
+      backend.filter((v) => v.level === level && v.levelSource === 'EXPLICIT').length;
+    expect([explicit('TRAINEE'), explicit('JUNIOR')]).toEqual([31, 140]);
+  });
+});

@@ -1,11 +1,7 @@
 import type { Prisma } from '../generated/prisma/client.js';
 import type { Level } from '../generated/prisma/enums.js';
-import {
-  calculateSkillWeights,
-  countSkillFrequencies,
-  type SampleVacancy,
-  type SkillWeight,
-} from './skill-weights.js';
+import type { DatedVacancy } from './skill-trends.js';
+import { calculateSkillWeights, countSkillFrequencies, type SkillWeight } from './skill-weights.js';
 
 export interface SampleFilter {
   /** Стабільний ключ професії. */
@@ -38,12 +34,17 @@ export function sampleWhere({
 export async function loadVacancySample(
   prisma: Prisma.TransactionClient,
   filter: SampleFilter,
-): Promise<SampleVacancy[]> {
+): Promise<DatedVacancy[]> {
   const vacancies = await prisma.vacancy.findMany({
     where: sampleWhere(filter),
-    select: { skillsProcessed: true, skills: { select: { skill: { select: { key: true } } } } },
+    select: {
+      publishedAt: true,
+      skillsProcessed: true,
+      skills: { select: { skill: { select: { key: true } } } },
+    },
   });
   return vacancies.map((vacancy) => ({
+    publishedAt: vacancy.publishedAt,
     skillsProcessed: vacancy.skillsProcessed,
     skills: vacancy.skills.map(({ skill }) => skill.key),
   }));

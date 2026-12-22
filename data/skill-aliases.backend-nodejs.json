@@ -1,0 +1,5 @@
+{
+  "express": ["(?<![\\w])express[ .]?js(?![\\w])", "(?<![\\w])(?<!American )(?-i:Express)(?![\\w-])", "(?<![\\w])(?-i:express)(?=\\s*[/,)])"],
+  "sql": ["(?<![\\w])(?<!no )(?<!no-)(?:(?:ms|my|t|pl)[ -]?)?sql(?:ite)?(?![\\w])", "(?<![\\w])postgre(?:s|sql|s[ -]?sql)?(?![\\w])", "(?<![\\w])maria[ ]?db(?![\\w])"],
+  "docker": ["(?<![\\w])docker(?:file|ized|i[sz]ation)?s?(?![\\w])"]
+}

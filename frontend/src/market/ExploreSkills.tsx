@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Button } from '../components/Button';
 import { WarningNotice } from '../components/Notice';
 import { ShowAllButton } from '../components/ShowAllButton';
@@ -29,28 +29,17 @@ export function ExploreSkills({
   suggestions = [],
   path,
 }: ExploreSkillsProps) {
-  const input = useRef<HTMLInputElement>(null);
   const state = useApi<SkillSetAnalytics>(path);
   const data = path !== null && state.status === 'success' ? state.data : undefined;
 
   return (
     <>
-      <div className="mb-1.5 flex min-h-8 items-center justify-between gap-3">
-        <p className="text-sm font-semibold">Технології</p>
-        {selected.length > 0 && (
-          <Button
-            variant="quiet"
-            onClick={() => {
-              onChange([]);
-              input.current?.focus();
-            }}
-            className="-my-2 -mr-3 px-3 text-muted"
-          >
-            Очистити
-          </Button>
-        )}
-      </div>
-      <SkillSearch skills={skills} selected={selected} onChange={onChange} inputRef={input} />
+      <SkillSearch
+        skills={skills}
+        selected={selected}
+        onChange={onChange}
+        hint="Виберіть одну або кілька технологій, щоб побачити, як часто їх згадують і що згадують разом із ними."
+      />
       {path !== null && (
         <div aria-busy={state.status === 'loading'} className="mt-3">
           {state.status === 'loading' && (
