@@ -11,6 +11,31 @@
 
 Питання та статті підготовлено за допомогою AI за джерелами, вказаними в полях `source` і `url`. Перед публікацією їх перевіряє адміністратор.
 
+## Банк Backend (Node.js)
+
+`content.backend-nodejs.json` (KAN-45) містить лише нові теми. `js-basics`, `js-async`, `typescript-basics` і `git-basics` профілі беруть із `content.json`.
+
+| Тема | Діагностичні | Практичні | Матеріали |
+| --- | --- | --- | --- |
+| `node-basics`, `http-rest`, `sql-basics`, `express-basics`, `node-runtime`, `sql-design`, `api-security`, `api-testing`, `docker-basics` | по 15 (3 на рівень) | по 3 | по 2 |
+| **Разом** | **135** | **27** | **18** |
+
+Приклади змісту за темами:
+
+| Тема | Рівні 1–2 | Рівень 3 | Рівні 4–5 |
+| --- | --- | --- | --- |
+| `node-basics` | запуск, npm, імпорт, `process` | semver, `devDependencies`, рядки в `env` | робоча тека, кеш і цикли модулів, порожні змінні |
+| `http-rest` | методи, статуси, заголовки | ідемпотентність, 403, адреси REST | `ETag`, `PUT`, `If-Match`, зсув сторінок, `Cache-Control` |
+| `sql-basics` | `SELECT`, `WHERE`, `LIMIT`, `LIKE` | `LEFT JOIN`, `NULL`, `GROUP BY` | `count(*)`, `HAVING`, `NOT IN`, множення рядків |
+| `express-basics` | маршрути, `params`, `query`, `body` | `next`, порядок маршрутів, помилки | обробник помилок, Router, подвійна відповідь, зайві поля |
+| `node-runtime` | event loop, `nextTick`, події | streams, подія `error`, `try...catch` | черги, backpressure, `worker_threads`, `SIGTERM`, витік пам'яті |
+| `sql-design` | ключі, зв'язки, обмеження | зовнішні ключі, транзакції, індекси | складені індекси, втрачені зміни, блокування |
+| `api-security` | паролі, параметри SQL, cookie, JWT | доступ до об'єкта, CORS | сіль, CSRF, відкликання токенів, сортування в SQL |
+| `api-testing` | матчери, `beforeEach`, `supertest` | `Promise` у тесті, `toThrow`, `jest.fn` | стан підставних функцій, хибно успішні й нестабільні тести |
+| `docker-basics` | образи, порти, контекст | дані, мережа Compose, `.dockerignore` | кеш шарів, `depends_on`, сигнали, секрети |
+
+Приклади коду Node.js, Express і SQL виконано в Node.js 24, Express 5.3 та PostgreSQL 18, ключову поведінку Docker перевірено на контейнерах. Матчери Jest перевірено в сумісному Vitest, решту тверджень про Jest — за документацією.
+
 ## Рівні складності
 
 | Рівень | Загальний зміст |
