@@ -9,22 +9,22 @@ const STEPS: { icon: IconName; title: string; text: string }[] = [
   {
     icon: 'search',
     title: 'Аналіз вимог вакансій',
-    text: 'Перегляньте вимоги до технологій за професією та рівнем і визначте свою кар’єрну ціль.',
+    text: 'Подивіться, які технології найчастіше згадують у вакансіях вашої професії та рівня, як змінюється їхня частота і що згадують разом. Після цього оберіть свою професійну ціль.',
   },
   {
     icon: 'checklist',
     title: 'Діагностика знань',
-    text: 'Пройдіть діагностику, щоб визначити поточний рівень знань пріоритетних тем.',
+    text: 'Пройдіть короткі перевірки з тем обраної цілі. Складність питань підлаштовується під ваші відповіді, а результат показує підтверджений рівень від 0 до 5.',
   },
   {
     icon: 'compare',
     title: 'Виявлення прогалин',
-    text: 'Порівняйте підтверджені знання з вимогами обраної професії та визначте пріоритети.',
+    text: 'Порівняйте свої рівні з потрібними для професії. Ви побачите, які вимоги вже виконано, де бракує знань і що ще не оцінено.',
   },
   {
     icon: 'route',
     title: 'Формування плану розвитку',
-    text: 'Отримайте впорядкований план навчання та діагностики потрібних тем.',
+    text: 'Отримайте персональний план: що вивчати спочатку і чому. Після навчання перевірте знання знову, і план оновиться.',
   },
 ];
 
@@ -71,12 +71,6 @@ export function HomePage() {
               Переглянути аналітику
             </ButtonLink>
           </div>
-          {!isUser && (
-            <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-              <Icon name="chart" className="size-4 text-primary" />
-              Ринкова аналітика доступна без реєстрації.
-            </p>
-          )}
         </div>
         <MarketPreview />
       </section>
@@ -90,19 +84,19 @@ export function HomePage() {
           <h2 id="steps-title" className="text-2xl font-bold tracking-tight sm:text-[28px]">
             Як це працює
           </h2>
-          <ol className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+          <ol className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:gap-5">
             {STEPS.map(({ icon, title, text }, index) => (
-              <li key={title} className="rounded-panel border border-line p-4 sm:p-5">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="grid size-10 place-items-center rounded-xl bg-tint text-primary">
-                    <Icon name={icon} className="size-5.5" />
+              <li key={title} className="rounded-panel border border-line p-5 sm:p-6 lg:p-7">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="grid size-12 place-items-center rounded-xl bg-tint text-primary">
+                    <Icon name={icon} className="size-6.5" />
                   </span>
-                  <span aria-hidden="true" className="text-xs font-semibold text-muted">
+                  <span aria-hidden="true" className="text-base font-semibold text-muted">
                     0{index + 1}
                   </span>
                 </div>
-                <h3 className="font-semibold tracking-tight">{title}</h3>
-                <p className="mt-1.5 text-sm text-muted">{text}</p>
+                <h3 className="text-lg font-semibold tracking-tight sm:text-xl">{title}</h3>
+                <p className="mt-2 text-base text-muted sm:text-[17px]">{text}</p>
               </li>
             ))}
           </ol>
