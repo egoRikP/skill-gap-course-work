@@ -4,5 +4,19 @@
   "javascript": ["(?<![\\w])java[ -]?script(?![\\w])", "(?<![\\w.])js(?![\\w])", "(?<![\\w])(?:ecmascript|es6)(?![\\w])"],
   "react": ["(?<![\\w])(?:(?-i:React|REACT)(?:\\.?js)?|(?-i:react)\\.?js)(?![\\w-])(?![ -]*native)", "(?:[,/•]|\\s-|\\b(?:in|with))\\s*(?-i:react)(?![\\w-])(?![ -]*native)"],
   "git": ["(?<![\\w])git(?![\\w])"],
-  "typescript": ["(?<![\\w])type[ -]?script(?![\\w])", "(?<![\\w.])(?-i:TS)(?![\\w])"]
+  "typescript": ["(?<![\\w])type[ -]?script(?![\\w])", "(?<![\\w.])(?-i:TS)(?![\\w])"],
+  "angular": ["(?<![\\w])angular(?:[ .-]?js|[ ]?\\d+)?(?![\\w])"],
+  "vue": ["(?<![\\w])vue(?:[ .-]?js|[ ]?[23])?(?![\\w])"],
+  "nextjs": ["(?<![\\w])next[ .]?js(?![\\w])"],
+  "redux": ["(?<![\\w])redux(?![\\w])"],
+  "rxjs": ["(?<![\\w])rx[ .]?js(?![\\w])"],
+  "sass": ["(?<![\\w])(?:scss|sass)(?![\\w])"],
+  "bootstrap": ["(?<![\\w])bootstrap(?:[ ]?\\d)?(?![\\w])"],
+  "jquery": ["(?<![\\w])j[ -]?query(?![\\w])"],
+  "rest-api": ["(?<![\\w])rest(?:ful)?[ -]*(?:api|web[ -]?service|service)s?(?![\\w])", "(?<![\\w])restful(?![\\w])", "(?<![\\w])(?-i:REST)(?![\\w])"],
+  "graphql": ["(?<![\\w])graph[ ]?ql(?![\\w])"],
+  "nodejs": ["(?<![\\w])node[ .]?js(?![\\w])", "(?<![\\w])(?-i:Node|NODE)(?![ -]*(?:modules|package))(?![\\w])"],
+  "webpack": ["(?<![\\w])web[ ]?pack(?![\\w])"],
+  "jest": ["(?<![\\w])(?-i:Jest|JEST|jest)(?![\\w])"],
+  "figma": ["(?<![\\w])figma(?![\\w])"]
 }

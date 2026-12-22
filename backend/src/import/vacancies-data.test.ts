@@ -29,4 +29,18 @@ describe('KAN-14: історична вибірка Frontend', () => {
     }
     expect(vacancies.every((vacancy) => vacancy.publishedAt?.endsWith('-01'))).toBe(true);
   });
+
+  it('розширення словника не змінило вибірки та частот навичок профілів', () => {
+    const counts = (level: string) => {
+      const own = vacancies.filter((vacancy) => vacancy.level === level);
+      return [
+        own.length,
+        ...['html', 'css', 'javascript', 'react', 'git', 'typescript'].map(
+          (skill) => own.filter(({ skills }) => skills.includes(skill)).length,
+        ),
+      ];
+    };
+    expect(counts('TRAINEE')).toEqual([102, 67, 72, 88, 56, 43, 33]);
+    expect(counts('JUNIOR')).toEqual([1086, 702, 783, 879, 594, 483, 414]);
+  });
 });

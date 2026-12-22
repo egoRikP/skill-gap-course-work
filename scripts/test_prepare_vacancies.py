@@ -67,21 +67,42 @@ class VacancyRulesTest(unittest.TestCase):
 
     def test_aliases_match_technical_terms_without_substrings(self) -> None:
         aliases = load_aliases(Path("data/skill-aliases.json"))
-        self.assertEqual(
-            set(aliases), {"html", "css", "javascript", "react", "git", "typescript"}
+        self.assertLessEqual(
+            {"html", "css", "javascript", "react", "git", "typescript"}, set(aliases)
         )
         self.assertEqual(
-            detect_skills("HTML5, SCSS, JS, React.js, Git, TypeScript", aliases),
+            detect_skills("HTML5, CSS3, JS, React.js, Git, TypeScript", aliases),
             ["css", "git", "html", "javascript", "react", "typescript"],
         )
-        self.assertEqual(detect_skills("Node.js, GitHub, GitLab CI, React Native, react native", aliases), [])
+        self.assertEqual(detect_skills("GitHub, GitLab CI, React Native, react native", aliases), [])
         self.assertEqual(detect_skills("We react quickly to change", aliases), [])
-        for text in ["react.js", "REACT", "redux, react", "experience with react", "angular - react"]:
+        for text in ["react.js", "REACT", "flux, react", "experience with react", "ember - react"]:
             with self.subTest(text=text):
                 self.assertEqual(detect_skills(text, aliases), ["react"])
         self.assertEqual(detect_skills("JS/TS", aliases), ["javascript", "typescript"])
         self.assertEqual(detect_skills("requirements and tests, index.ts", aliases), [])
         self.assertEqual(detect_skills("HTML and HTML5", aliases), ["html"])
+
+    def test_analytics_only_technologies(self) -> None:
+        aliases = load_aliases(Path("data/skill-aliases.json"))
+        for text, expected in [
+            ("AngularJS", ["angular"]),
+            ("Angular 2+", ["angular"]),
+            ("SCSS", ["css", "sass"]),
+            ("Vue.js 3, VueJS", ["vue"]),
+            ("Next.js / NextJS", ["nextjs"]),
+            ("what comes next", []),
+            ("Node.js and NodeJS", ["nodejs"]),
+            ("a node in the graph, node_modules", []),
+            ("RESTful services, REST", ["rest-api"]),
+            ("the rest of the team", []),
+            ("Redux Toolkit, RxJS, GraphQL", ["graphql", "redux", "rxjs"]),
+            ("jQuery, Bootstrap 4, Webpack 5", ["bootstrap", "jquery", "webpack"]),
+            ("a bootstrapped startup", []),
+            ("Jest, Figma", ["figma", "jest"]),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(detect_skills(text, aliases), expected)
 
 
 if __name__ == "__main__":
