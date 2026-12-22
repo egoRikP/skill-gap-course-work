@@ -29,7 +29,7 @@ export function GoalSkills({ skillGap }: { skillGap: SkillGap }) {
           <h3 id={`${id}-title`} className="font-semibold">
             Попит на технології
           </h3>
-          <SampleNote sample={sample} />
+          <SampleNote sample={sample} isExpanded={isExpanded} />
         </div>
         <Button
           variant="quiet"
@@ -107,7 +107,8 @@ function TopicStates({ topics }: { topics: SkillGapTopic[] }) {
   );
 }
 
-function SampleNote({ sample }: { sample: ProfileSample }) {
+/** Обсяг і джерела вибірки — у докладному вигляді; про замалу вибірку попереджаємо завжди. */
+function SampleNote({ sample, isExpanded }: { sample: ProfileSample; isExpanded: boolean }) {
   const { size, minSize, sources, period } = sample;
   return (
     <p className="text-sm text-muted">
@@ -115,10 +116,13 @@ function SampleNote({ sample }: { sample: ProfileSample }) {
         'Під час публікації профілю вакансій не було, тож частоти невідомі.'
       ) : (
         <>
-          Частка вакансій зі згадкою ·{' '}
-          {[formatVacancies(size), formatSources(sources), period && formatPeriod(period)]
-            .filter(Boolean)
-            .join(' · ')}
+          Частка вакансій, у яких згадано технологію
+          <span className={isExpanded || size < minSize ? '' : 'hidden print:inline'}>
+            {' · '}
+            {[formatVacancies(size), formatSources(sources), period && formatPeriod(period)]
+              .filter(Boolean)
+              .join(' · ')}
+          </span>
           {size < minSize && `. Вакансій менше ${minSize}, тому частоти нестабільні.`}
         </>
       )}

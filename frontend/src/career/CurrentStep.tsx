@@ -4,7 +4,7 @@ import { Icon } from '../components/Icon';
 import { ErrorNotice } from '../components/Notice';
 import type { Attempt } from '../diagnostics/types';
 import { useDiagnosticsState } from '../diagnostics/useOpenDiagnostics';
-import { formatCount, formatShare } from '../format';
+import { formatShare } from '../format';
 import { PrintedPriority } from './PriorityDetails';
 import { stepReason } from './reason';
 import { isPostponed, prerequisiteNote, stepAction, stepGain } from './step';
@@ -82,7 +82,8 @@ export function CurrentStep(props: CurrentStepProps) {
   const arrow = <Icon name="arrow" className="size-4" />;
   const checkButton = (text: string, isPrimary: boolean) => (
     <Button
-      variant={isPrimary ? 'primary' : 'secondary'}
+      variant={isPrimary ? 'primary' : 'quiet'}
+      className={isPrimary ? '' : 'text-primary'}
       disabled={check.isPending}
       onClick={() => check.start(step.topic.key)}
     >
@@ -94,12 +95,6 @@ export function CurrentStep(props: CurrentStepProps) {
       isRow={isRow}
       label="Наступний крок"
       title={step.topic.name}
-      // Підсумок потрібен, доки повні перевірки не дали точніших даних.
-      summary={
-        roadmap.startCheck && !isAssessed
-          ? `Стартову перевірку завершено. ${describeCoverage(roadmap.startCheck.checkedTopics, skillGap.topics.length)}`
-          : undefined
-      }
       text={describeStep(step)}
       facts={
         <>
@@ -146,27 +141,22 @@ function describeGrowth(
   return `Відповідність зросте з ${formatShare(match)} до ${formatShare(match + potential!)} після підтвердження рівня ${step.targetLevel}`;
 }
 
-const describeCoverage = (checked: number, total: number) =>
-  checked === 0
-    ? 'Карту складено за темами, які ви не вивчали.'
-    : `Ви відповіли на питання з ${checked} із ${formatCount(total, ['теми', 'тем', 'тем'])}.`;
-
+/** Одне речення: чому така дія. */
 function describeStep({ signal, type }: RoadmapStep): string {
   switch (signal) {
     case 'NOT_STUDIED':
-      return 'Ви ще не вивчали цю тему. Почніть з матеріалу, а після практики підтвердьте рівень.';
+      return 'Ви ще не вивчали цю тему, почніть із матеріалу.';
     case 'WEAK':
-      return 'У стартовій перевірці ця тема викликала труднощі. Радимо почати з матеріалу, а після практики підтвердити рівень.';
+      return 'На старті тема викликала труднощі, почніть із матеріалу.';
     case 'MIXED':
-      return 'Одна з двох стартових відповідей правильна. Повна перевірка покаже, чи варто повторити тему.';
+      return 'На старті правильна одна відповідь із двох, повна перевірка уточнить рівень.';
     case 'GOOD':
-      return 'На стартові питання ви відповіли правильно. Повна перевірка підтвердить рівень.';
     case 'DEFERRED':
-      return 'Ви, схоже, знаєте цю тему. Повна перевірка підтвердить рівень.';
+      return 'Ви, схоже, знаєте цю тему, повна перевірка підтвердить рівень.';
     default:
       return type === 'LEARNING'
-        ? 'Опрацюйте матеріали й потренуйтеся, а потім перевірте знання знову.'
-        : 'Ваш рівень ще невідомий. Перевірка покаже, чи треба вивчати тему.';
+        ? 'Тут є прогалина: опрацюйте матеріал, а потім перевірте знання знову.'
+        : 'Рівень ще невідомий, перевірка покаже, чи треба вивчати тему.';
   }
 }
 
@@ -207,8 +197,6 @@ interface StepProps {
   /** Що це за дія: стан користувача, а не назва теми. */
   label: string;
   title: string;
-  /** Підсумок стартової перевірки. */
-  summary?: string;
   text: string;
   /** Чому рекомендуємо саме цю тему. */
   reason?: string[];
@@ -221,7 +209,6 @@ function Step({
   isRow = false,
   label,
   title,
-  summary,
   text,
   reason = [],
   facts,
@@ -246,19 +233,23 @@ function Step({
         >
           {title}
         </Heading>
-        <p className="mt-1 max-w-2xl text-sm text-muted">
-          {summary && `${summary} `}
-          {text}
-        </p>
-        {facts}
-        {reason.length > 0 && (
-          <details className="group -mb-2 text-sm text-muted print:hidden">
-            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 font-semibold text-primary [&::-webkit-details-marker]:hidden">
-              Чому ця тема?
-              <Icon name="down" className="size-4 group-open:rotate-180" />
-            </summary>
-            <p className="max-w-2xl pb-2">{reason.join(' ')}</p>
-          </details>
+        <p className="mt-1 max-w-2xl text-sm text-muted">{text}</p>
+        {reason.length > 0 ? (
+          <>
+            <details className="group -mb-2 text-sm text-muted print:hidden">
+              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 font-semibold text-primary [&::-webkit-details-marker]:hidden">
+                Чому ця тема?
+                <Icon name="down" className="size-4 group-open:rotate-180" />
+              </summary>
+              <div className="max-w-2xl pb-2">
+                <p>{reason.join(' ')}</p>
+                {facts}
+              </div>
+            </details>
+            <div className="hidden print:block">{facts}</div>
+          </>
+        ) : (
+          facts
         )}
       </div>
       <div className="grid gap-2 print:hidden">{action}</div>

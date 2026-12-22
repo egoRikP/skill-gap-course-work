@@ -43,7 +43,10 @@ function Loader({
   const states = [skillGapState, roadmapState, activeState];
   const isLoading = states.some(({ status }) => status === 'loading');
   const skillGap = skillGapState.status === 'success' ? skillGapState.data.skillGap : null;
-  const roadmap = roadmapState.status === 'success' ? roadmapState.data.roadmap : null;
+  // Сформована карта потрібна і підсумку знань, тому живе тут.
+  const [generated, setGenerated] = useState<Roadmap | null>(null);
+  const roadmap =
+    generated ?? (roadmapState.status === 'success' ? roadmapState.data.roadmap : null);
   const isReady = !isLoading && activeState.status === 'success' && skillGap && roadmap;
 
   return (
@@ -76,7 +79,7 @@ function Loader({
           </div>
           <div className="grid min-w-0 content-center p-5 sm:p-6">
             {isReady ? (
-              <Progress skillGap={skillGap} />
+              <Progress skillGap={skillGap} roadmap={roadmap} />
             ) : isLoading ? (
               <LoadingState />
             ) : (
@@ -92,7 +95,8 @@ function Loader({
       </Panel>
       {isReady && (
         <Path
-          initial={roadmap}
+          roadmap={roadmap}
+          setRoadmap={setGenerated}
           skillGap={skillGap}
           attempt={activeState.data.attempt}
           onChangeGoal={onChangeGoal}
@@ -104,16 +108,16 @@ function Loader({
 }
 
 interface PathProps {
-  initial: Roadmap;
+  roadmap: Roadmap;
+  setRoadmap: (roadmap: Roadmap) => void;
   skillGap: SkillGap;
   attempt: Attempt | null;
   onChangeGoal: () => void;
   reload: () => void;
 }
 
-function Path({ initial, skillGap, attempt, onChangeGoal, reload }: PathProps) {
+function Path({ roadmap, setRoadmap, skillGap, attempt, onChangeGoal, reload }: PathProps) {
   const navigate = useNavigate();
-  const [roadmap, setRoadmap] = useState(initial);
   const isGenerated = roadmap.status !== 'NOT_GENERATED';
   const map = useRef<HTMLElement>(null);
   const isFirstRender = useRef(true);

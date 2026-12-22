@@ -1,39 +1,65 @@
-import { ProgressBar } from '../components/ProgressBar';
 import { formatCount, formatShare } from '../format';
-import type { SkillGap } from './types';
+import { isPostponed } from './step';
+import type { Roadmap, SkillGap } from './types';
 
-/** Прогрес цілі: його змінює лише повна перевірка теми, а не стартова. */
-export function Progress({ skillGap }: { skillGap: SkillGap }) {
+/**
+ * Що людина вже знає: одна поділка — одна тема. Числа збігаються з вкладками карти.
+ * «Схоже, знаю» — висновок стартової перевірки, тож до підтвердженого його не додаємо.
+ */
+export function Progress({ skillGap, roadmap }: { skillGap: SkillGap; roadmap: Roadmap }) {
   const { topics, coverage, confirmedMatch } = skillGap;
-  const assessed = topics.filter(({ gap }) => gap !== null).length;
-  const satisfied = topics.filter(({ gap }) => gap === 0).length;
-  const total = formatCount(topics.length, ['теми', 'тем', 'тем']);
+  const isAssessed = topics.some(({ gap }) => gap !== null);
+  const hasMap = roadmap.status !== 'NOT_GENERATED';
+  const known = topics.filter(({ gap }) => gap === 0).length;
+  const likely = roadmap.steps.filter(
+    (step) => step.status === 'PENDING' && isPostponed(step),
+  ).length;
+  const rest = topics.length - known - likely;
+  // Без карти ще не відомо, що з неоціненого треба опрацювати.
+  const unknown = hasMap ? 0 : topics.filter(({ gap }) => gap === null).length;
+  const groups = [
+    { label: 'Знаю', count: known, color: 'bg-success' },
+    { label: 'Схоже, знаю', count: likely, color: 'bg-success-line' },
+    { label: 'Опрацювати', count: rest - unknown, color: 'bg-gap' },
+    { label: 'Не перевірено', count: unknown, color: 'bg-line' },
+  ].filter(({ label, count }) => count > 0 || label === 'Знаю');
 
-  if (assessed === 0) {
-    // 0 % сприймалися б як результат.
-    return (
-      <div>
-        <h3 className="font-semibold">Відповідність цілі ще не підтверджено</h3>
-        <p className="mt-0.5 text-sm text-muted">
-          Вона з’явиться після першої повної перевірки теми.
-        </p>
-      </div>
-    );
-  }
   return (
-    <div className="grid gap-2">
-      <div className="flex items-center justify-between gap-4">
-        <h3 className="font-semibold">Підтверджена відповідність цілі</h3>
-        <p className="text-3xl font-bold tracking-tight tabular-nums">
-          {formatShare(confirmedMatch)}
-        </p>
+    <div className="grid gap-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h3 className="font-semibold">
+          Мої знання{' '}
+          <span className="font-normal text-muted">
+            · {formatCount(topics.length, ['тема', 'теми', 'тем'])}
+          </span>
+        </h3>
+        {/* До першої повної перевірки 0 % сприймалися б як результат. */}
+        {isAssessed && (
+          <p className="text-sm text-muted">
+            Відповідність цілі{' '}
+            <span className="ml-1 text-2xl font-bold tracking-tight text-ink tabular-nums">
+              {formatShare(confirmedMatch)}
+            </span>
+          </p>
+        )}
       </div>
-      <div className="flex">
-        <ProgressBar share={confirmedMatch} />
+      <div aria-hidden="true" className="flex gap-1">
+        {groups.flatMap(({ label, count, color }) =>
+          Array.from({ length: count }, (_, index) => (
+            <span key={`${label}-${index}`} className={`h-2.5 flex-1 rounded-full ${color}`} />
+          )),
+        )}
       </div>
-      <p className="text-sm text-muted">
-        Вимогу виконано: {satisfied} з {total} · перевірено: {assessed}
-      </p>
+      <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        {groups.map(({ label, count, color }) => (
+          <li key={label} className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className={`size-2.5 rounded-full ${color}`} />
+            <span>
+              {label} <span className="font-semibold tabular-nums">{count}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
       <p className="hidden text-sm text-muted print:block">
         Зважене покриття перевірками: {formatShare(coverage)}
       </p>
