@@ -1,5 +1,7 @@
 import { loadConfirmedLevels } from '../diagnostics/confirmed-levels.js';
 import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
+import { toMonth } from '../market/analytics.js';
+import { MIN_SAMPLE_SIZE } from '../market/skill-weights.js';
 import { assessSkillGap } from './skill-gap.js';
 
 /** Skill-Gap за поточною ціллю користувача; null, якщо ціль не обрано. */
@@ -14,7 +16,24 @@ export async function loadSkillGap(
         select: {
           level: true,
           profession: { select: { key: true, name: true } },
-          skills: { select: { skillId: true, weight: true } },
+          sampleSize: true,
+          sampleSources: true,
+          sampleFrom: true,
+          sampleTo: true,
+          skills: {
+            // Вага задає порядок навичок з однаковою або невідомою частотою.
+            orderBy: [
+              { marketShare: { sort: 'desc', nulls: 'last' } },
+              { weight: 'desc' },
+              { skillId: 'asc' },
+            ],
+            select: {
+              skillId: true,
+              marketShare: true,
+              weight: true,
+              skill: { select: { key: true, name: true } },
+            },
+          },
           topics: {
             orderBy: { topicId: 'asc' },
             select: {
@@ -25,7 +44,7 @@ export async function loadSkillGap(
                   key: true,
                   name: true,
                   skillId: true,
-                  skill: { select: { name: true } },
+                  skill: { select: { key: true, name: true } },
                   prerequisites: { select: { prerequisiteId: true } },
                 },
               },
@@ -37,7 +56,7 @@ export async function loadSkillGap(
   });
   if (!roadmap) return null;
 
-  const { profession, level, skills, topics } = roadmap.profile;
+  const { profession, level, skills, topics, sampleFrom, sampleTo } = roadmap.profile;
   const weights = new Map(skills.map(({ skillId, weight }) => [skillId, weight]));
   const confirmedLevels = await loadConfirmedLevels(prisma, userId);
 
@@ -49,6 +68,7 @@ export async function loadSkillGap(
       key: topic.key,
       name: topic.name,
       skill: topic.skill.name,
+      skillKey: topic.skill.key,
       skillId: topic.skillId,
       skillWeight,
       requiredLevel,
@@ -56,5 +76,19 @@ export async function loadSkillGap(
       prerequisiteIds: topic.prerequisites.map(({ prerequisiteId }) => prerequisiteId),
     };
   });
-  return { profession, level, ...assessSkillGap(requirements) };
+  return {
+    profession,
+    level,
+    /** Вибірка, за якою зафіксовано частоти й ваги профілю; поточна аналітика може відрізнятися. */
+    sample: {
+      size: roadmap.profile.sampleSize ?? 0,
+      minSize: MIN_SAMPLE_SIZE,
+      sources: roadmap.profile.sampleSources,
+      period:
+        sampleFrom && sampleTo ? { from: toMonth(sampleFrom), to: toMonth(sampleTo) } : null,
+    },
+    /** Навички цілі за спаданням зафіксованої частоти D; null — частота невідома. */
+    skills: skills.map(({ skill, marketShare }) => ({ ...skill, marketShare })),
+    ...assessSkillGap(requirements),
+  };
 }
