@@ -155,6 +155,8 @@ describe('формування Roadmap', () => {
       status: 'PENDING',
       targetLevel: 4,
       confirmedLevel: 2,
+      signal: null,
+      deferredBy: null,
       prerequisites: [],
       priority: 0.6,
       position: 2,

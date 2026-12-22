@@ -64,6 +64,18 @@ describe('assessSkillGap', () => {
     expect(assessSkillGap(topics)).toMatchObject({ coverage: 1, confirmedMatch: 1 });
   });
 
+  it('показує, скільки відповідності ще дасть кожна тема', () => {
+    const result = assessSkillGap([
+      topic(1, 0.8, 4, 4, 1),
+      topic(2, 0.8, 4, 1, 1),
+      topic(3, 0.2, 2, null, 2),
+    ]);
+    const potentials = result.topics.map(({ potential }) => potential);
+    [0, 0.3, 0.2].forEach((value, i) => expect(potentials[i]).toBeCloseTo(value));
+    // Разом із підтвердженим це вся ціль.
+    expect(result.confirmedMatch + potentials.reduce((a, b) => a + b)).toBeCloseTo(1);
+  });
+
   it('зберігає порядок і дані тем', () => {
     const topics = [2, 1].map((id) => ({ ...topic(id, 0.5, 2, 1), name: `Тема ${id}` }));
     expect(assessSkillGap(topics).topics.map(({ name }) => name)).toEqual(['Тема 2', 'Тема 1']);

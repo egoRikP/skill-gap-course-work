@@ -123,6 +123,7 @@ describe('GET /api/career/skill-gap', () => {
       confirmedLevel: null,
       gap: null,
       priority: 0.6,
+      potential: 0.3,
     });
   });
 

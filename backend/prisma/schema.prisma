@@ -62,6 +62,7 @@ model ProfessionProfile {
   skills        ProfileSkill[]
   topics        ProfileTopic[]
   roadmaps      Roadmap[]
+  startChecks   StartCheck[]
 
   @@unique([professionId, level])
   @@map("profession_profiles")
@@ -260,6 +261,7 @@ model User {
   refreshTokens RefreshToken[]
   roadmaps      Roadmap[]
   attempts      TestAttempt[]
+  startChecks   StartCheck[]
 
   @@map("users")
 }
@@ -366,4 +368,31 @@ model TestAttempt {
   @@index([userId, topicId])
   @@index([topicId])
   @@map("test_attempts")
+}
+
+enum StartCheckStatus {
+  ACTIVE
+  COMPLETED
+
+  @@map("start_check_status")
+}
+
+/// Стартова перевірка профілю (ALG-05); одна на користувача й профіль
+model StartCheck {
+  id         Int               @id @default(autoincrement())
+  userId     Int               @map("user_id")
+  profileId  Int               @map("profile_id")
+  status     StartCheckStatus  @default(ACTIVE)
+  /// Копії показаних питань з ключами та відповідями (StartItem); останнє без відповіді — поточне
+  items      Json
+  /// ID тем, які користувач позначив «Не вивчав»
+  notStudied Int[]             @map("not_studied")
+  startedAt  DateTime          @default(now()) @map("started_at") @db.Timestamptz(3)
+  finishedAt DateTime?         @map("finished_at") @db.Timestamptz(3)
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profile    ProfessionProfile @relation(fields: [profileId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, profileId])
+  @@index([profileId])
+  @@map("start_checks")
 }

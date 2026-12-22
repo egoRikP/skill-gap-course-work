@@ -48,16 +48,29 @@ export function careerRoutes({ prisma, jwtSecret }: AppDeps): Router {
         // За спаданням пріоритету; рівні пріоритети лишаються в порядку ID.
         topics: skillGap.topics
           .toSorted((a, b) => b.priority - a.priority)
-          .map(({ key, name, skill, skillKey, requiredLevel, confirmedLevel, gap, priority }) => ({
-            key,
-            name,
-            skill,
-            skillKey,
-            requiredLevel,
-            confirmedLevel,
-            gap,
-            priority,
-          })),
+          .map(
+            ({
+              key,
+              name,
+              skill,
+              skillKey,
+              requiredLevel,
+              confirmedLevel,
+              gap,
+              priority,
+              potential,
+            }) => ({
+              key,
+              name,
+              skill,
+              skillKey,
+              requiredLevel,
+              confirmedLevel,
+              gap,
+              priority,
+              potential,
+            }),
+          ),
       },
     });
   });

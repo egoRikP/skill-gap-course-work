@@ -7,6 +7,7 @@ import { HttpError } from '../http.js';
 import { rebuildRoadmap } from '../roadmap/roadmaps.js';
 import { nextDiagnosticStep, type ConfirmedLevel } from './adaptive-test.js';
 import { loadConfirmedLevels } from './confirmed-levels.js';
+import { startItemsOf } from './start-results.js';
 
 type Tx = Prisma.TransactionClient;
 
@@ -92,7 +93,13 @@ async function nextStep(tx: Tx, userId: number, topicId: number, items: AttemptI
     where: { userId, topicId },
     select: { items: true },
   });
-  const seen = new Set(attempts.flatMap(itemsOf).map(({ questionId }) => questionId));
+  // Питання стартової перевірки користувач теж уже бачив.
+  const startChecks = await tx.startCheck.findMany({ where: { userId }, select: { items: true } });
+  const seen = new Set(
+    [...attempts.flatMap(itemsOf), ...startChecks.flatMap(startItemsOf)].map(
+      ({ questionId }) => questionId,
+    ),
+  );
   const pool = await loadQuestionPool(tx, topicId, 'DIAGNOSTIC');
 
   return nextDiagnosticStep(
@@ -128,7 +135,10 @@ async function createAttempt(tx: Tx, userId: number, topicId: number): Promise<A
 
 /** Спроба користувача, яку ще можна змінити; чужа виглядає як неіснуюча. */
 async function requireActiveAttempt(tx: Tx, userId: number, id: number): Promise<AttemptRow> {
-  const attempt = await tx.testAttempt.findFirst({ where: { id, userId }, include: withTopic(userId) });
+  const attempt = await tx.testAttempt.findFirst({
+    where: { id, userId },
+    include: withTopic(userId),
+  });
   if (!attempt) throw new HttpError(404, 'ATTEMPT_NOT_FOUND', 'Спробу не знайдено');
   if (attempt.status !== 'ACTIVE') {
     throw new HttpError(409, 'ATTEMPT_FINISHED', 'Цю спробу вже завершено');
