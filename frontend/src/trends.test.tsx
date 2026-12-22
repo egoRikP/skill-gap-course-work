@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { formatMonths } from './format';
-import { spreadLabels } from './market/TrendChart';
+import { chartScale, spreadLabels } from './market/TrendChart';
 import { open, setupApi } from './testing';
 
 const { fetchMock, replies } = setupApi();
@@ -76,6 +76,7 @@ describe('динаміка технологій', () => {
     expect(screen.getByRole('status').textContent).toBe('300 вакансій');
     expect(screen.getByRole('img', { name: /React, Angular/ })).toBeDefined();
     expect(screen.getByText(/Показано найчастіші технології/)).toBeDefined();
+    expect(screen.getByText(/Шкала графіка починається з 27%/)).toBeDefined();
     expect(screen.queryByText(/Мала вибірка|Недостатньо даних|Неповн/)).toBeNull();
     // Загальна аналітика тут не потрібна.
     expect(fetchMock.mock.calls.some(([path]) => String(path).includes('/analytics?'))).toBe(false);
@@ -108,7 +109,10 @@ describe('динаміка технологій', () => {
     const chart = screen.getByRole('img', { name: /React/ });
     expect(chart.querySelectorAll('.rounded-full')).toHaveLength(2);
     expect(chart.querySelectorAll('line')).toHaveLength(0);
-    expect(chart.textContent).toContain('100%');
+    // Шкала охоплює дані із запасом, а не всі 0–100%.
+    expect(chart.textContent).toContain('25%');
+    expect(chart.textContent).not.toContain('100%');
+    expect(screen.queryByText(/Шкала графіка починається/)).toBeNull();
   });
 
   it('позначає малі вибірки й неповні роки', async () => {
@@ -167,6 +171,18 @@ describe('допоміжні функції', () => {
     expect(formatMonths([5])).toBe('травень');
     expect(formatMonths([1, 2, 3])).toBe('січень – березень');
     expect(formatMonths([1, 2, 12])).toBe('3 із 12 місяців');
+  });
+
+  it('масштабує шкалу до даних ±3 відсоткові пункти у межах 0–100%', () => {
+    expect(chartScale([0.627, null, 0.822])).toEqual({
+      min: 59,
+      max: 86,
+      ticks: [85, 80, 75, 70, 65, 60],
+    });
+    expect(chartScale([0.5])).toEqual({ min: 47, max: 53, ticks: [52, 50, 48] });
+    expect(chartScale([0, 0.6]).ticks.at(-1)).toBe(0);
+    expect(chartScale([0, 1])).toMatchObject({ min: 0, max: 100 });
+    expect(chartScale([null])).toMatchObject({ min: 0, max: 100 });
   });
 
   it('розсуває близькі підписи й лишає їх у межах графіка', () => {
