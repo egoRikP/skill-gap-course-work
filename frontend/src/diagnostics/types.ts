@@ -18,3 +18,18 @@ export interface Attempt {
   /** У результаті повторної діагностики — рівень до неї; інакше null. */
   previousLevel: number | null;
 }
+
+export interface StartQuestion extends Question {
+  /** Назва теми. */
+  topic: string;
+}
+
+/** Коротка стартова перевірка всієї цілі. */
+export interface StartCheck {
+  status: 'ACTIVE' | 'COMPLETED';
+  answeredCount: number;
+  maxQuestions: number;
+  /** Чи є вже з чого скласти карту, якщо завершити зараз. */
+  canFinish: boolean;
+  question: StartQuestion | null;
+}

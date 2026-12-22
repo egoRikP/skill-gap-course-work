@@ -113,7 +113,6 @@ function Diagnostics({ initialTopics, hasPlan, activeAttempt, onStale }: Diagnos
       <ResultPanel
         key={attempt.id}
         attempt={attempt}
-        from={from}
         hasPlan={hasPlan}
         canGenerate={topics.some(({ confirmedLevel }) => confirmedLevel !== null)}
         // Сформований план сам визначає наступний крок.

@@ -13,6 +13,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { PracticePage } from './pages/PracticePage';
 import { ProfilePage } from './pages/ProfilePage';
 import { RegisterPage } from './pages/RegisterPage';
+import { StartCheckPage } from './pages/StartCheckPage';
 import { TopicPage } from './pages/TopicPage';
 
 function CrashScreen() {
@@ -45,6 +46,7 @@ export const routes: RouteObject[] = [
         element: <RequireUser />,
         children: [
           { path: 'goal', element: <GoalPage /> },
+          { path: 'goal/start-check', element: <StartCheckPage /> },
           { path: 'goal/diagnostics', element: <DiagnosticsPage /> },
           { path: 'goal/topics/:key', element: <TopicPage /> },
           { path: 'goal/topics/:key/practice', element: <PracticePage /> },

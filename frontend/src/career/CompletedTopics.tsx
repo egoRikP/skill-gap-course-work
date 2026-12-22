@@ -4,24 +4,19 @@ import { Icon } from '../components/Icon';
 import { LevelScale } from '../components/LevelScale';
 import { Panel } from '../components/Panel';
 import { formatDate } from '../format';
-import type { StartCheck } from './TopicCard';
 import type { RoadmapStep, SkillGapTopic } from './types';
+import type { TopicCheck } from './useTopicCheck';
 
 interface CompletedTopicsProps {
   topics: SkillGapTopic[];
   /** Кроки карти: матеріали відкрито лише для них. */
   steps: RoadmapStep[];
   isInitiallyOpen: boolean;
-  check: StartCheck;
+  check: TopicCheck;
 }
 
 /** Згорнуті, щоб не відтісняти наступні кроки; у друкованому звіті видно завжди. */
-export function CompletedTopics({
-  topics,
-  steps,
-  isInitiallyOpen,
-  check,
-}: CompletedTopicsProps) {
+export function CompletedTopics({ topics, steps, isInitiallyOpen, check }: CompletedTopicsProps) {
   const [isOpen, setIsOpen] = useState(isInitiallyOpen);
   if (topics.length === 0) return null;
   const stepOf = new Map(steps.map((step) => [step.topic.key, step]));

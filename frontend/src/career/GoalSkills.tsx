@@ -1,23 +1,12 @@
-import { useState } from 'react';
 import { Link } from 'react-router';
-import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { formatFrequency, formatPeriod, formatSources, formatVacancies } from '../format';
 import { Bar } from '../market/ShareBar';
 import type { ProfileSample, SkillGap, SkillGapTopic } from './types';
 
-/** Скільки технологій видно одразу на широкому екрані; на вузькому перелік згорнуто. */
-const VISIBLE_SKILLS = 6;
-
 /** Технології цілі: зафіксована частота у вакансіях і стан їхніх тем. */
 export function GoalSkills({ skillGap }: { skillGap: SkillGap }) {
-  const [isExpanded, setIsExpanded] = useState(false);
   const { profession, level, skills, topics, sample } = skillGap;
-  const isLong = skills.length > VISIBLE_SKILLS;
-  const visibility = (index: number) => {
-    if (isExpanded) return 'grid';
-    return index < VISIBLE_SKILLS ? 'hidden lg:grid print:grid' : 'hidden print:grid';
-  };
   const analyticsLink = (skill: string) =>
     `/analytics?${new URLSearchParams({
       profession: profession.key,
@@ -27,28 +16,15 @@ export function GoalSkills({ skillGap }: { skillGap: SkillGap }) {
     })}`;
 
   return (
-    <section
-      aria-labelledby="goal-skills-title"
-      className="min-w-0 border-t border-line pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6"
-    >
-      <div className="flex items-baseline justify-between gap-4">
-        <h3 id="goal-skills-title" className="font-semibold">
-          Технології вашої цілі
-        </h3>
-        <p
-          aria-hidden="true"
-          className={`text-sm text-muted ${isExpanded ? '' : 'hidden lg:block print:block'}`}
-        >
-          у вакансіях
-        </p>
-      </div>
-      <ul id="goal-skills" className="mt-1 divide-y divide-line">
-        {skills.map(({ key, name, marketShare }, index) => (
+    <div className="px-5 pb-5 sm:px-6">
+      <p className="text-sm text-muted">Частка вакансій, де згадано технологію.</p>
+      <ul className="mt-1 divide-y divide-line">
+        {skills.map(({ key, name, marketShare }) => (
           <li
             key={key}
-            className={`group relative ${visibility(index)} min-h-11 break-inside-avoid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 py-1.5 lg:min-h-9 lg:py-1`}
+            className="group relative grid min-h-11 break-inside-avoid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 py-1.5"
           >
-            <div className="min-w-0 lg:grid lg:grid-cols-[6.5rem_minmax(0,1fr)] lg:items-baseline lg:gap-x-3">
+            <div className="min-w-0 sm:grid sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-3">
               <Link
                 to={analyticsLink(key)}
                 aria-label={`${name}: аналітика вакансій`}
@@ -60,7 +36,7 @@ export function GoalSkills({ skillGap }: { skillGap: SkillGap }) {
             </div>
             <div className="flex items-center gap-2.5">
               {marketShare !== null && (
-                <span className="hidden w-16 sm:flex lg:hidden xl:flex">
+                <span className="hidden w-32 sm:flex lg:w-64">
                   <Bar share={marketShare} className="h-2" />
                 </span>
               )}
@@ -71,24 +47,15 @@ export function GoalSkills({ skillGap }: { skillGap: SkillGap }) {
                 </span>
               </span>
             </div>
-            <Icon name="arrow" className="size-4 text-muted group-hover:text-primary print:hidden" />
+            <Icon
+              name="arrow"
+              className="size-4 text-muted group-hover:text-primary print:hidden"
+            />
           </li>
         ))}
       </ul>
-      <Button
-        variant="quiet"
-        className={`-ml-4 print:hidden ${isLong ? '' : 'lg:hidden'}`}
-        aria-expanded={isExpanded}
-        aria-controls="goal-skills"
-        onClick={() => setIsExpanded(!isExpanded)}
-      >
-        {isExpanded ? 'Згорнути технології' : `Показати всі технології (${skills.length})`}
-      </Button>
-      <SampleNote
-        sample={sample}
-        className={isExpanded ? '' : 'hidden lg:block print:block'}
-      />
-    </section>
+      <SampleNote sample={sample} />
+    </div>
   );
 }
 
@@ -116,10 +83,10 @@ function TopicStates({ topics }: { topics: SkillGapTopic[] }) {
   );
 }
 
-function SampleNote({ sample, className }: { sample: ProfileSample; className: string }) {
+function SampleNote({ sample }: { sample: ProfileSample }) {
   const { size, minSize, sources, period } = sample;
   return (
-    <p className={`mt-2 text-xs text-muted ${className}`}>
+    <p className="mt-2 text-xs text-muted">
       {size === 0 ? (
         'Під час публікації профілю вакансій не було, тож частоти невідомі.'
       ) : (

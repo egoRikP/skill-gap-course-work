@@ -10,8 +10,6 @@ import { useAttemptAction } from './useAttemptAction';
 
 interface ResultPanelProps {
   attempt: Attempt;
-  /** Сторінка, з якої почали діагностику. */
-  from: string;
   hasPlan: boolean;
   /** Чи оцінено хоча б одну початкову тему: цього досить для плану. */
   canGenerate: boolean;
@@ -52,12 +50,12 @@ function describePlan({ attempt, hasPlan, canGenerate }: ResultPanelProps): stri
 
 const DEVELOPMENT = { to: '/goal', label: 'До мого розвитку' };
 
-/** Куди піти після результату: завжди до свого розвитку, а незавершене навчання можна продовжити. */
-function linksFor({ attempt, from, hasPlan }: ResultPanelProps) {
+/** Куди піти після результату: вчити далі, якщо рівня бракує, або до наступного кроку карти. */
+function linksFor({ attempt, hasPlan }: ResultPanelProps) {
   const { topic, level, requiredLevel } = attempt;
-  const isSatisfied = level !== null && requiredLevel !== null && level >= requiredLevel;
-  return hasPlan && from === `/goal/topics/${topic.key}` && !isSatisfied
-    ? [{ to: from, label: 'Вивчити тему' }, DEVELOPMENT]
+  const isBelow = level !== null && requiredLevel !== null && level < requiredLevel;
+  return hasPlan && isBelow
+    ? [{ to: `/goal/topics/${topic.key}`, label: 'Вивчити тему' }, DEVELOPMENT]
     : [DEVELOPMENT];
 }
 
@@ -101,7 +99,12 @@ export function ResultPanel(props: ResultPanelProps) {
         )}
         {linksFor(props).map(({ to, label }, index) => (
           // Спроби вже немає, тому «Назад» не має вести на цей екран.
-          <ButtonLink key={to} to={to} replace variant={next || index > 0 ? 'secondary' : 'primary'}>
+          <ButtonLink
+            key={to}
+            to={to}
+            replace
+            variant={next || index > 0 ? 'secondary' : 'primary'}
+          >
             {label}
           </ButtonLink>
         ))}

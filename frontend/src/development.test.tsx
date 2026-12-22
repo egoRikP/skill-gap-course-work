@@ -8,6 +8,7 @@ const GOAL = '/api/career/goal';
 const ROADMAP = '/api/career/roadmap';
 const SKILL_GAP = '/api/career/skill-gap';
 const ATTEMPTS = '/api/diagnostics/attempts';
+const START = '/api/diagnostics/start-check';
 const ok = (body: unknown) => ({ status: 200, body });
 const TARGET = { profession: { key: 'frontend', name: 'Frontend' }, level: 'JUNIOR' };
 
@@ -35,6 +36,7 @@ const setLevels = (levels: Record<string, number | null>, changes: object = {}) 
     confirmedLevel,
     gap: confirmedLevel === null ? null : Math.max(0, 4 - confirmedLevel),
     priority: 0.5,
+    potential: confirmedLevel === null ? 0.2 : 0.1,
   }));
   const assessed = topics.some(({ gap }) => gap !== null);
   replies[SKILL_GAP] = ok({
@@ -49,25 +51,14 @@ const setLevels = (levels: Record<string, number | null>, changes: object = {}) 
     },
   });
 };
-/** Початкові теми визначає сервер; тут — у довільному порядку. */
-const setInitial = (levels: Record<string, number | null>) => {
-  const initialTopics = Object.entries(levels).map(([key, confirmedLevel]) => ({
-    key,
-    name: NAMES[key],
-    skill: 'HTML',
-    requiredLevel: 4,
-    confirmedLevel,
-  }));
-  replies[GOAL] = ok({
-    goal: { ...TARGET, selectedAt: '2026-12-20T10:00:00.000Z', topicCount: 5, initialTopics },
-  });
-};
 const step = (key: string, changes: object = {}) => ({
   topic: { key, name: NAMES[key], skill: 'HTML' },
   type: LEVELS[key] === null ? 'DIAGNOSTIC' : 'LEARNING',
   status: 'PENDING',
   targetLevel: 4,
   confirmedLevel: LEVELS[key],
+  signal: null,
+  deferredBy: null,
   prerequisites: [],
   priority: 0.5,
   position: 1,
@@ -80,18 +71,23 @@ const roadmap = (changes: object = {}) =>
       ...TARGET,
       status: 'ACTIVE',
       canGenerate: true,
+      startCheck: null,
       steps: [
         step('forms'),
         step('css', { prerequisites: ['Форми'] }),
         step('grid'),
         step('js'),
-        step('html', { status: 'COMPLETED', position: null, completedAt: '2026-12-20T10:00:00.000Z' }),
+        step('html', {
+          status: 'COMPLETED',
+          position: null,
+          completedAt: '2026-12-20T10:00:00.000Z',
+        }),
       ],
       ...changes,
     },
   });
-const setNoRoadmap = (canGenerate: boolean) => {
-  replies[ROADMAP] = roadmap({ status: 'NOT_GENERATED', canGenerate, steps: [] });
+const setNoRoadmap = (canGenerate: boolean, startCheck: object | null = null) => {
+  replies[ROADMAP] = roadmap({ status: 'NOT_GENERATED', canGenerate, startCheck, steps: [] });
 };
 const setActive = (key: string) => {
   replies[`${ATTEMPTS}/active`] = ok({
@@ -109,15 +105,20 @@ const started = () =>
     .map(([, init]) => String(init!.body));
 
 const current = async (title: string) => within(await screen.findByRole('region', { name: title }));
-const map = async (title = 'Дорожня карта') =>
-  within(await screen.findByRole('region', { name: title }));
-const cards = async (title?: string) =>
-  (await map(title)).getAllByRole('listitem').map((item) => item.textContent);
+const map = async () => within(await screen.findByRole('region', { name: 'Дорожня карта' }));
+const rows = async () => (await map()).getAllByRole('listitem').map((item) => item.textContent);
 
 beforeEach(() => {
   replies['/api/auth/me'] = ok({ user: { id: 1, email: 'user@example.com', role: 'USER' } });
   setLevels(LEVELS);
-  setInitial({ grid: null, css: 1 });
+  replies[GOAL] = ok({
+    goal: {
+      ...TARGET,
+      selectedAt: '2026-12-20T10:00:00.000Z',
+      topicCount: 5,
+      initialTopics: [],
+    },
+  });
   replies[ROADMAP] = roadmap();
   replies[`${ATTEMPTS}/active`] = ok({ attempt: null });
 });
@@ -128,12 +129,7 @@ describe('ціль і прогрес', () => {
     await screen.findByRole('heading', { level: 1, name: 'Мій розвиток' });
     const goal = await current('Frontend · Junior');
     expect(await goal.findByText(/^41\s?%$/)).toBeDefined();
-    expect(goal.getAllByRole('term').map((term) => term.parentElement!.textContent)).toEqual([
-      'Вимогу виконано1',
-      'Є прогалини2',
-      'Не оцінено2',
-    ]);
-    expect(goal.getByText('Оцінено 3 з 5 тем')).toBeDefined();
+    expect(goal.getByText('Вимогу виконано: 1 з 5 тем · перевірено: 3')).toBeDefined();
   });
 
   it('зважене покриття пояснює лише в підказці та друкованому звіті', async () => {
@@ -148,10 +144,9 @@ describe('ціль і прогрес', () => {
 
   it('без жодної оцінки не показує 0 % як результат', async () => {
     setLevels({ forms: null, grid: null });
-    setInitial({ grid: null });
     setNoRoadmap(false);
     open('/goal');
-    expect(await screen.findByText(/Ваш рівень ще невідомий/)).toBeDefined();
+    expect(await screen.findByText('Відповідність цілі ще не підтверджено')).toBeDefined();
     expect(screen.queryByText('Підтверджена відповідність цілі')).toBeNull();
     expect(screen.queryByText(/^0\s?%$/)).toBeNull();
     expect(screen.queryByText(/Ваш рівень: 0/)).toBeNull();
@@ -178,8 +173,16 @@ describe('ціль і прогрес', () => {
 });
 
 describe('технології цілі', () => {
-  const skills = async () =>
-    within(await screen.findByRole('region', { name: 'Технології вашої цілі' }));
+  /** Розділ згорнуто: спершу наступний крок, а не попит. */
+  const skills = async () => {
+    const toggle = await screen.findByRole('button', { name: 'Попит на технології цілі' });
+    const block = document.getElementById(toggle.getAttribute('aria-controls')!)!;
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(block.className).toContain('hidden print:block');
+    await userEvent.click(toggle);
+    expect(block.className).not.toContain('hidden');
+    return within(block);
+  };
 
   it('показує частоту, окремі стани тем і вибірку профілю', async () => {
     open('/goal');
@@ -197,26 +200,6 @@ describe('технології цілі', () => {
     expect(link.getAttribute('href')).toBe(
       '/analytics?profession=frontend&level=JUNIOR&view=combinations&skills=html',
     );
-  });
-
-  it('довгий перелік згортає до шести, але друкує весь', async () => {
-    setLevels(LEVELS, {
-      skills: Array.from({ length: 8 }, (_, i) => ({
-        key: `s${i}`,
-        name: `Технологія ${i}`,
-        marketShare: 0.5,
-      })),
-    });
-    open('/goal');
-    const block = await skills();
-    const wide = () =>
-      block.getAllByRole('listitem').filter(({ className }) => !/hidden print:grid/.test(className));
-    expect(wide()).toHaveLength(6);
-    const toggle = block.getByRole('button', { name: 'Показати всі технології (8)' });
-    expect(toggle.className).not.toContain('lg:hidden');
-    await userEvent.click(toggle);
-    expect(wide()).toHaveLength(8);
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
   });
 
   it('невідому частоту не показує як 0 %', async () => {
@@ -239,38 +222,40 @@ describe('технології цілі', () => {
 });
 
 describe('карти ще немає', () => {
-  it('починає з першої початкової теми й пояснює умову', async () => {
-    setLevels({ ...LEVELS, css: null, html: 5 });
-    setInitial({ grid: null, css: null });
+  it('пропонує стартову перевірку з темами, яких ще не оцінено', async () => {
     setNoRoadmap(false);
-    open('/goal');
-    const panel = await current('Сітки');
-    expect(panel.getByText('Наступний крок')).toBeDefined();
-    expect(panel.getByRole('button', { name: 'Перевірити знання' })).toBeDefined();
-    expect(screen.queryByRole('button', { name: /Сформувати/ })).toBeNull();
-    expect(panel.getByText(/Це базова тема/)).toBeDefined();
-
-    const title = 'Теми вашої цілі';
-    expect((await map(title)).getByText(/хоча б з однієї початкової теми/)).toBeDefined();
-    // Початкові теми — першими; інші сервер теж дозволяє перевірити.
-    expect(await cards(title)).toEqual([
-      expect.stringMatching(/Стилі.*початкова тема.*Перевірити знання/),
-      expect.stringMatching(/Форми.*Перевірити знання/),
-      // Матеріали відкриває лише карта.
-      expect.stringMatching(/Скрипти.*Ваш рівень: 0 · потрібен 4.*Перевірити знання знову/),
-    ]);
-    expect(screen.queryByRole('link', { name: /^Вивчити тему/ })).toBeNull();
+    replies[`POST ${START}`] = ok({ startCheck: { question: {} } });
+    const router = open('/goal');
+    const panel = await current('Стартова перевірка');
+    expect(panel.getAllByRole('checkbox')).toHaveLength(2);
+    expect(panel.queryByRole('button', { name: /Сформувати/ })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Дорожня карта' })).toBeNull();
+    await userEvent.click(panel.getByRole('checkbox', { name: 'Сітки' }));
+    await userEvent.click(panel.getByRole('button', { name: 'Почати перевірку' }));
+    expect(router.state.location.pathname).toBe('/goal/start-check');
+    const [, init] = fetchMock.mock.calls.find(([, options]) => options?.method === 'POST')!;
+    expect(init!.body).toBe(JSON.stringify({ notStudied: ['grid'] }));
   });
 
-  it('після однієї початкової теми пропонує сформувати карту й відкриває її', async () => {
+  it('якщо не вивчено жодної теми, одразу показує карту', async () => {
+    setNoRoadmap(false);
+    replies[`POST ${START}`] = ok({ startCheck: { question: null } });
+    open('/goal');
+    const panel = await current('Стартова перевірка');
+    for (const box of panel.getAllByRole('checkbox')) await userEvent.click(box);
+    replies[ROADMAP] = roadmap();
+    await userEvent.click(panel.getByRole('button', { name: 'Показати дорожню карту' }));
+    expect(await map()).toBeDefined();
+  });
+
+  it('маючи підтверджені рівні, карту можна сформувати й без неї', async () => {
     setNoRoadmap(true);
     replies[`POST ${ROADMAP}`] = 'offline';
     open('/goal');
-    const panel = await current('Сформуйте дорожню карту');
-    expect(await cards('Теми вашої цілі')).toHaveLength(4);
-    // Жодну тему не винесено вгору, тож це всі, а не «ще» чотири.
-    expect(screen.getByText('4 теми')).toBeDefined();
-    const button = panel.getByRole<HTMLButtonElement>('button');
+    const panel = await current('Стартова перевірка');
+    const button = panel.getByRole<HTMLButtonElement>('button', {
+      name: 'Сформувати карту без перевірки',
+    });
     await userEvent.click(button);
     expect(await panel.findByRole('alert')).toBeDefined();
     expect(button.disabled).toBe(false);
@@ -280,19 +265,36 @@ describe('карти ще немає', () => {
     const section = await screen.findByRole('region', { name: 'Дорожня карта' });
     await waitFor(() => expect(document.activeElement).toBe(section));
   });
+
+  it('незавершену стартову перевірку дає продовжити', async () => {
+    setNoRoadmap(false, { status: 'ACTIVE', checkedTopics: 1 });
+    open('/goal');
+    const link = (await current('Стартова перевірка')).getByRole('link');
+    expect(link.getAttribute('href')).toBe('/goal/start-check');
+  });
+
+  it('після повернення до цілі нову перевірку не вимагає', async () => {
+    setNoRoadmap(true, { status: 'COMPLETED', checkedTopics: 5 });
+    open('/goal');
+    const panel = await current('Сформуйте дорожню карту');
+    expect(panel.getByRole('button', { name: 'Сформувати дорожню карту' })).toBeDefined();
+  });
 });
 
 describe('дорожня карта', () => {
-  it('зберігає порядок сервера й не повторює поточний крок', async () => {
+  it('зберігає порядок сервера, нумерує теми й виділяє поточну', async () => {
     open('/goal');
-    expect(await cards()).toEqual([
+    expect(await rows()).toEqual([
       expect.stringMatching(
-        /^Є прогалинаСтиліHTMLВаш рівень: 1 · потрібен 4Бажано спершу: Форми.*Вивчити тему/,
+        /^1Форми · HTML · заразНе оцінено · потрібен рівень 4.*Перевірити знання/,
       ),
-      expect.stringMatching(/^Не оціненоСіткиHTMLПотрібен рівень 4.*Перевірити знання/),
-      expect.stringMatching(/^Є прогалинаСкриптиHTMLВаш рівень: 0 · потрібен 4.*Вивчити тему/),
+      expect.stringMatching(
+        /^2Стилі · HTMLВаш рівень: 1 · потрібен 4 · до \+10\s?% до цілі · Бажано спершу: Форми.*Вивчити тему/,
+      ),
+      expect.stringMatching(/^3Сітки.*Перевірити знання/),
+      expect.stringMatching(/^4Скрипти · HTMLВаш рівень: 0 · потрібен 4.*Вивчити тему/),
     ]);
-    expect(screen.getByText('Ще 3 теми')).toBeDefined();
+    expect(screen.getByRole('listitem', { current: 'step' }).textContent).toContain('Форми');
     const panel = await current('Форми');
     expect(panel.getAllByRole('button')).toHaveLength(1);
   });
@@ -314,36 +316,7 @@ describe('дорожня карта', () => {
     expect(printed.every(({ className }) => className.includes('hidden'))).toBe(true);
   });
 
-  it('довгу карту згортає до чотирьох тем, але друкує всю', async () => {
-    replies[ROADMAP] = roadmap({
-      steps: ['a', 'b', 'c', 'd', 'e', 'f'].map((key) => ({
-        ...step('css'),
-        topic: { key, name: `Тема ${key}`, skill: 'HTML' },
-      })),
-    });
-    open('/goal');
-    const toggle = await screen.findByRole('button', { name: 'Показати всі теми (5)' });
-    const collapsed = async () =>
-      (await map())
-        .getAllByRole('listitem')
-        .filter(({ className }) => className.includes('hidden print:flex'))
-        .map((item) => within(item).getByRole('heading').textContent);
-    expect(await collapsed()).toEqual(['Тема f']);
-
-    await userEvent.click(toggle);
-    expect(await collapsed()).toEqual([]);
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    await userEvent.click(screen.getByRole('button', { name: 'Згорнути' }));
-    expect(await collapsed()).toEqual(['Тема f']);
-  });
-
-  it('коротку карту не згортає', async () => {
-    open('/goal');
-    await map();
-    expect(screen.queryByRole('button', { name: /Показати всі теми/ })).toBeNull();
-  });
-
-  it('картка навчання веде до теми, а неоцінена починає перевірку', async () => {
+  it('рядок навчання веде до теми, а неоцінена починає перевірку', async () => {
     replies[`POST ${ATTEMPTS}`] = ok({ attempt: {} });
     open('/goal');
     const learn = await screen.findByRole('link', { name: 'Вивчити тему: Стилі' });
@@ -362,15 +335,14 @@ describe('дорожня карта', () => {
     open('/goal');
     const panel = await current('Стилі');
     expect(panel.getByRole('link').textContent).toContain('Вивчити тему');
-    expect(panel.queryByRole('button')).toBeNull();
-    expect(panel.getByText('Рекомендоване навчання')).toBeDefined();
-    // Теми немає в карті, тож її стан і залежності видно лише тут.
+    expect(panel.getByRole('button', { name: 'Перевірити знання знову' })).toBeDefined();
     expect(panel.getByText(/^Ваш рівень: 1/).textContent).toBe('Ваш рівень: 1 · потрібен 4');
-    expect(panel.getByText('Бажано спершу: Форми')).toBeDefined();
-    expect(panel.getByText(/До потрібного рівня бракує 3 рівнів/)).toBeDefined();
+    expect(panel.getByText(/Бажано спершу: Форми/)).toBeDefined();
+    const reason = panel.getByText(/До потрібного рівня бракує 3 рівнів/).closest('details')!;
+    expect(reason.open).toBe(false);
   });
 
-  it('помилку запуску показує в картці натиснутої теми', async () => {
+  it('помилку запуску показує в рядку натиснутої теми', async () => {
     replies[`POST ${ATTEMPTS}`] = errorReply(409, 'QUESTIONS_UNAVAILABLE', 'Бракує питань');
     open('/goal');
     await userEvent.click(await screen.findByRole('button', { name: 'Перевірити знання: Сітки' }));
@@ -393,6 +365,93 @@ describe('дорожня карта', () => {
   });
 });
 
+describe('після стартової перевірки', () => {
+  const COMPLETED = { status: 'COMPLETED', checkedTopics: 3 };
+  const learning = { type: 'LEARNING', confirmedLevel: null };
+  const signalled = [
+    step('css', { ...learning, signal: 'WEAK' }),
+    step('js', { ...learning, signal: 'NOT_STUDIED' }),
+    step('grid', { signal: 'WAITING', prerequisites: ['Стилі'] }),
+    step('forms', { signal: 'GOOD' }),
+    step('html', {
+      signal: 'DEFERRED',
+      type: 'DIAGNOSTIC',
+      confirmedLevel: null,
+      deferredBy: 'Форми',
+    }),
+  ];
+  beforeEach(() => {
+    setLevels({ forms: null, css: null, js: null, grid: null, html: null });
+    replies[ROADMAP] = roadmap({ startCheck: COMPLETED, steps: signalled });
+  });
+
+  it('показує підсумок і перший крок разом', async () => {
+    open('/goal');
+    const panel = await current('Стилі');
+    expect(panel.getByText(/питання з 3 із 5 тем/)).toBeDefined();
+    expect(panel.getByText(/викликала труднощі/)).toBeDefined();
+    expect(panel.getByRole('link').textContent).toContain('Почати з матеріалу');
+    expect(panel.getByRole('button', { name: 'Перевірити знання' })).toBeDefined();
+    expect(panel.getByText(/жодна тема, яку варто вчити чи перевірити зараз/)).toBeDefined();
+  });
+
+  it('відомі теми відділяє від тих, які варто вчити чи перевірити', async () => {
+    open('/goal');
+    const region = await map();
+    expect(within(region.getAllByRole('list')[0]!).getAllByRole('listitem')).toHaveLength(3);
+    const text = (await rows()).join('\n');
+    expect(text).toMatch(/1Стилі.*0 з 2.*Почати з матеріалу/);
+    expect(text).toMatch(/2Скрипти.*Не вивчав.*Почати з матеріалу/);
+    expect(text).toMatch(/3Сітки.*Не оцінено.*Бажано спершу: Стилі.*Перевірити знання/);
+    for (const [title, content] of [
+      ['Підтвердити за потреби (1)', /^Форми.*2 з 2.*Підтвердити рівень/],
+      ['Перевірку відкладено (1)', /^Основи.*Ви впоралися з темою «Форми».*Перевірити знання/],
+    ] as const) {
+      const toggle = region.getByRole('button', { name: title });
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      const list = document.getElementById(toggle.getAttribute('aria-controls')!)!;
+      expect(within(list).getByRole('listitem').textContent).toMatch(content);
+      expect(list.className).toContain('hidden print:block');
+    }
+    // Попередній висновок не видаємо за підтверджений рівень.
+    expect(screen.queryByText(/Ваш рівень:/)).toBeNull();
+    expect(screen.getByText('Відповідність цілі ще не підтверджено')).toBeDefined();
+  });
+
+  it('непевні знання пропонує уточнити повною перевіркою', async () => {
+    replies[ROADMAP] = roadmap({
+      startCheck: COMPLETED,
+      steps: [step('grid', { signal: 'MIXED' })],
+    });
+    replies[`POST ${ATTEMPTS}`] = ok({ attempt: {} });
+    open('/goal');
+    const button = (await current('Сітки')).getByRole('button', { name: 'Уточнити рівень' });
+    setActive('grid');
+    await userEvent.click(button);
+    expect(started()).toEqual([JSON.stringify({ topic: 'grid' })]);
+  });
+
+  it('коли лишилося тільки підтвердити, показує ці теми одразу', async () => {
+    replies[ROADMAP] = roadmap({
+      startCheck: COMPLETED,
+      steps: [step('forms', { signal: 'GOOD' })],
+    });
+    open('/goal');
+    const panel = await current('Форми');
+    expect(panel.getByRole('button', { name: 'Підтвердити рівень' })).toBeDefined();
+    expect(panel.queryByText('Чому ця тема?')).toBeNull();
+    const toggle = screen.getByRole('button', { name: 'Підтвердити за потреби (1)' });
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('тим, хто має карту без стартової перевірки, пропонує її пройти', async () => {
+    replies[ROADMAP] = roadmap({ steps: [step('forms'), step('grid'), step('css', learning)] });
+    open('/goal');
+    const link = (await map()).getByRole('link', { name: 'Стартова перевірка' });
+    expect(link.getAttribute('href')).toBe('/goal/start-check');
+  });
+});
+
 describe('незавершена перевірка', () => {
   it('має пріоритет, а рекомендований крок лишається в карті', async () => {
     setActive('grid');
@@ -402,15 +461,16 @@ describe('незавершена перевірка', () => {
     // Тему обрав користувач, а не алгоритм.
     expect(panel.queryByText('Чому ця тема?')).toBeNull();
     expect(panel.getByText(/потрібен 4/)).toBeDefined();
-    // Перший крок карти — «Форми»: він не зникає й не дублюється.
-    expect(await cards()).toEqual([
-      expect.stringContaining('Форми'),
-      expect.stringContaining('Стилі'),
-      expect.stringContaining('Скрипти'),
+    expect((await rows()).map((row) => row!.slice(0, 5))).toEqual([
+      '1Форм',
+      '2Стил',
+      '3Сітк',
+      '4Скри',
     ]);
+    expect(screen.getByRole('listitem', { current: 'step' }).textContent).toContain('Сітки');
     // Іншу перевірку сервер не почне, навчання доступне.
     expect(screen.queryByRole('button', { name: /^Перевірити знання/ })).toBeNull();
-    expect(screen.getByText('Спершу завершіть розпочату перевірку')).toBeDefined();
+    expect(screen.getAllByText('Спершу завершіть розпочату перевірку')).toHaveLength(2);
     expect(screen.getByRole('link', { name: 'Вивчити тему: Стилі' })).toBeDefined();
 
     await userEvent.click(panel.getByRole('link', { name: /Продовжити перевірку/ }));
@@ -422,7 +482,7 @@ describe('незавершена перевірка', () => {
     setActive('html');
     open('/goal');
     await current('Основи');
-    expect(await cards()).toHaveLength(4);
+    expect(await rows()).toHaveLength(4);
   });
 });
 
@@ -451,9 +511,7 @@ describe('завершені теми', () => {
     open('/goal');
     await screen.findByRole('button', { name: 'Завершені теми (1)' });
     expect(screen.queryByRole('link', { name: 'Переглянути тему: Основи' })).toBeNull();
-    expect(
-      screen.getByRole('button', { name: 'Перевірити знання знову: Основи' }),
-    ).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Перевірити знання знову: Основи' })).toBeDefined();
   });
 
   it('коли все виконано, показує їх одразу й пропонує нову ціль', async () => {
