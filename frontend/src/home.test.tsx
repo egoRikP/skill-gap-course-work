@@ -1,8 +1,23 @@
 import { screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { open, setupApi } from './testing';
 
 const { replies } = setupApi();
+
+const PROFESSIONS = '/api/market/professions';
+const FRONTEND = '/api/market/analytics?profession=frontend&level=JUNIOR';
+const BACKEND = '/api/market/analytics?profession=backend-nodejs&level=JUNIOR';
+const professions = (...keys: string[]) => ({
+  status: 200,
+  body: {
+    professions: keys.map((key) => ({ key, name: key, levels: ['JUNIOR'], years: [], skills: [] })),
+  },
+});
+
+beforeEach(() => {
+  replies[PROFESSIONS] = professions('frontend', 'backend-nodejs');
+});
 
 const skill = (name: string, vacancyCount: number) => ({
   key: name.toLowerCase(),
@@ -17,7 +32,7 @@ const pair = (names: string[], vacancyCount: number) => ({
 });
 
 function reply(pairs: ReturnType<typeof pair>[], reactCount = 50) {
-  replies['/api/market/analytics?profession=frontend&level=JUNIOR'] = {
+  replies[FRONTEND] = {
     status: 200,
     body: {
       sampleSize: 100,
@@ -63,5 +78,43 @@ describe('головна сторінка', () => {
     open('/');
     expect(await screen.findByText('JavaScript')).toBeDefined();
     expect(screen.queryByText(/також згадують/)).toBeNull();
+  });
+
+  it('перемикає напрям і не показує навичку, яка є в усіх вакансіях', async () => {
+    reply(PAIRS);
+    replies[BACKEND] = {
+      status: 200,
+      body: {
+        ...(replies[FRONTEND] as { body: object }).body,
+        skills: [skill('NodeJS', 100), skill('SQL', 60)],
+        pairs: [pair(['NodeJS', 'SQL'], 60), pair(['SQL', 'TypeScript'], 30)],
+      },
+    };
+    open('/');
+    await screen.findByRole('region', { name: /У вакансіях із React/ });
+    await userEvent.click(await screen.findByRole('tab', { name: 'Backend' }));
+    const block = within(await screen.findByRole('region', { name: /У вакансіях із SQL/ }));
+    expect(block.getAllByRole('listitem').map(({ textContent }) => textContent)).toEqual([
+      '50%TypeScript',
+    ]);
+    expect(block.getByRole('link').getAttribute('href')).toContain('profession=backend-nodejs');
+  });
+
+  it('після збою одного напряму лишає перемикач і дає повторити', async () => {
+    reply(PAIRS);
+    replies[BACKEND] = 'offline';
+    open('/');
+    await userEvent.click(await screen.findByRole('tab', { name: 'Backend' }));
+    expect(await screen.findByRole('button', { name: 'Спробувати ще раз' })).toBeDefined();
+    await userEvent.click(screen.getByRole('tab', { name: 'Frontend' }));
+    expect(await screen.findByRole('region', { name: /У вакансіях із React/ })).toBeDefined();
+  });
+
+  it('без вакансій Backend перемикача немає', async () => {
+    reply(PAIRS);
+    replies[PROFESSIONS] = professions('frontend');
+    open('/');
+    expect(await screen.findByText('Frontend · Junior')).toBeDefined();
+    expect(screen.queryByRole('tab')).toBeNull();
   });
 });

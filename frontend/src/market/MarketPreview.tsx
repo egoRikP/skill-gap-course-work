@@ -1,32 +1,100 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
+import { Button } from '../components/Button';
 import { Panel } from '../components/Panel';
+import { Tabs } from '../components/Tabs';
 import { formatPeriod, formatShare, formatSources, formatVacancies } from '../format';
 import { useApi } from '../useApi';
 import { ShareBar, SkeletonBar } from './ShareBar';
-import { analyticsPath, type MarketAnalytics } from './types';
+import { analyticsPath, type MarketAnalytics, type ProfessionOption } from './types';
 
-const PREVIEW = { profession: 'frontend', level: 'JUNIOR' } as const;
-const PREVIEW_PATH = analyticsPath(PREVIEW);
+const LEVEL = 'JUNIOR';
+/**
+ * Напрями прикладу. anchor — навичка, для якої показуємо супутні: сполучення HTML із CSS очевидне,
+ * а Node.js є в кожній вакансії свого напряму.
+ */
+const PREVIEWS = [
+  { key: 'frontend', label: 'Frontend', anchor: 'react' },
+  { key: 'backend-nodejs', label: 'Backend', anchor: 'sql' },
+] as const;
+type PreviewKey = (typeof PREVIEWS)[number]['key'];
 const PREVIEW_SIZE = 5;
-/** Приклад комбінації: основа HTML, CSS і JavaScript разом очевидна, а React — ні. */
-const ANCHOR = 'react';
 const COMPANIONS_SIZE = 3;
 
 /** Реальні частоти на головній; якщо даних немає, блок не показуємо. */
 export function MarketPreview() {
-  const state = useApi<MarketAnalytics>(PREVIEW_PATH);
-  if (state.status === 'error') return null;
-  if (state.status === 'success' && state.data.skills.length === 0) return null;
+  const [selected, setSelected] = useState<PreviewKey>('frontend');
+  const professions = useApi<{ professions: ProfessionOption[] }>('/market/professions');
+  const state = useApi<MarketAnalytics>(analyticsPath({ profession: selected, level: LEVEL }));
 
-  const data = state.status === 'success' ? state.data : undefined;
-  const combination = data && anchorCombination(data);
+  // Перемикач має сенс, лише якщо є вакансії кожного з напрямів.
+  const available = professions.status === 'success' ? professions.data.professions : [];
+  const hasTabs = PREVIEWS.every(({ key }) =>
+    available.some((item) => item.key === key && item.levels.includes(LEVEL)),
+  );
+  const { label, anchor } = PREVIEWS.find(({ key }) => key === selected)!;
+
+  if (!hasTabs && state.status === 'error') return null;
+  if (!hasTabs && state.status === 'success' && state.data.skills.length === 0) return null;
+
   return (
-    <Panel aria-labelledby="preview-title" aria-busy={!data} className="p-5 sm:p-6">
-      <p className="text-sm text-muted">Затребувані навички</p>
-      <h2 id="preview-title" className="mt-0.5 text-lg font-bold tracking-tight">
-        Frontend · Junior
-      </h2>
-      <ul className="mt-4 grid gap-3 border-t border-line pt-4 text-sm">
+    <Panel aria-labelledby="preview-title" className="p-5 sm:p-6">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id="preview-title" className="text-lg font-bold tracking-tight">
+          Затребувані навички
+        </h2>
+        <p className="text-sm text-muted">{hasTabs ? 'Junior' : `${label} · Junior`}</p>
+      </div>
+      {hasTabs && (
+        <Tabs
+          id="preview"
+          label="Напрям"
+          tabs={PREVIEWS}
+          value={selected}
+          onChange={setSelected}
+          variant="pill"
+        />
+      )}
+      <div
+        {...(hasTabs && {
+          role: 'tabpanel',
+          id: 'preview-panel',
+          'aria-labelledby': `preview-${selected}`,
+        })}
+        aria-busy={state.status === 'loading'}
+        className="mt-3 border-t border-line pt-4"
+      >
+        {state.status === 'error' ? (
+          <div role="alert" className="grid justify-items-start gap-3 text-sm">
+            <p>Не вдалося завантажити навички.</p>
+            <Button variant="secondary" onClick={state.retry}>
+              Спробувати ще раз
+            </Button>
+          </div>
+        ) : (
+          <Preview
+            data={state.status === 'success' ? state.data : undefined}
+            profession={selected}
+            anchor={anchor}
+          />
+        )}
+      </div>
+    </Panel>
+  );
+}
+
+interface PreviewProps {
+  /** Немає, доки дані завантажуються. */
+  data?: MarketAnalytics;
+  profession: PreviewKey;
+  anchor: string;
+}
+
+function Preview({ data, profession, anchor }: PreviewProps) {
+  const combination = data && anchorCombination(data, anchor);
+  return (
+    <>
+      <ul className="grid gap-3 text-sm">
         {data
           ? data.skills.slice(0, PREVIEW_SIZE).map(({ key, name, share }) => (
               <li key={key} className="grid grid-cols-[88px_1fr] items-center gap-3">
@@ -58,7 +126,7 @@ export function MarketPreview() {
               згадують
             </h3>
             <Link
-              to={`/analytics?${new URLSearchParams({ ...PREVIEW, view: 'combinations', skills: ANCHOR })}`}
+              to={`/analytics?${new URLSearchParams({ profession, level: LEVEL, view: 'combinations', skills: anchor })}`}
               aria-label={`Детальніше про комбінації з ${combination.name}`}
               className="shrink-0 font-semibold text-primary hover:underline"
             >
@@ -67,7 +135,10 @@ export function MarketPreview() {
           </div>
           <ul className="mt-3 grid grid-cols-3 gap-2">
             {combination.companions.map(({ key, name, confidence }) => (
-              <li key={key} className="rounded-control bg-tint px-1 py-2 text-center sm:px-3 sm:text-left">
+              <li
+                key={key}
+                className="rounded-control bg-tint px-1 py-2 text-center sm:px-3 sm:text-left"
+              >
                 <span className="block text-lg font-bold tracking-tight tabular-nums">
                   {formatShare(confidence)}
                 </span>
@@ -94,23 +165,26 @@ export function MarketPreview() {
           </>
         )}
       </p>
-    </Panel>
+    </>
   );
 }
 
 /**
- * Найчастіші супутники ANCHOR. Пари вже впорядковані за частотою, а основа в них спільна, тож
- * порядок ймовірностей такий самий. За малої кількості вакансій ймовірність нестабільна.
+ * Найчастіші супутники навички. Пари вже впорядковані за частотою, а основа в них спільна, тож
+ * порядок ймовірностей такий самий. За малої кількості вакансій ймовірність нестабільна, а навичка,
+ * яка є в усіх вакансіях, нічого не додає.
  */
-function anchorCombination({ skills, pairs, minSampleSize }: MarketAnalytics) {
-  const anchor = skills.find(({ key }) => key === ANCHOR);
+function anchorCombination({ skills, pairs, minSampleSize }: MarketAnalytics, anchorKey: string) {
+  const anchor = skills.find(({ key }) => key === anchorKey);
   if (!anchor || anchor.vacancyCount < minSampleSize) return null;
+  const common = new Set(skills.filter(({ share }) => share === 1).map(({ key }) => key));
   const companions = pairs
-    .filter(({ skills: pair }) => pair.some(({ key }) => key === ANCHOR))
-    .slice(0, COMPANIONS_SIZE)
+    .filter(({ skills: pair }) => pair.some(({ key }) => key === anchorKey))
     .map(({ skills: pair, vacancyCount }) => ({
-      ...pair.find(({ key }) => key !== ANCHOR)!,
+      ...pair.find(({ key }) => key !== anchorKey)!,
       confidence: vacancyCount / anchor.vacancyCount,
-    }));
+    }))
+    .filter(({ key }) => !common.has(key))
+    .slice(0, COMPANIONS_SIZE);
   return companions.length > 0 ? { name: anchor.name, companions } : null;
 }
