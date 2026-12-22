@@ -1,4 +1,4 @@
-"""Build the historical Djinni Frontend sample outside the application runtime."""
+"""Build the historical Djinni samples (Frontend, Backend Node.js) outside the application runtime."""
 
 from __future__ import annotations
 
@@ -20,6 +20,15 @@ FRAMEWORK_ROLE = re.compile(r"\b(?:react(?:\.?js)?|vue(?:\.?js)?|angular)\b", re
 DEVELOPER = re.compile(r"\b(?:developer|engineer)\b", re.IGNORECASE)
 NON_FRONTEND = re.compile(
     r"\b(?:full[\s-]?stack|back[\s-]?end|node\.?js|python|django|php|laravel|ruby|rails|java|react[\s-]?native|android|ios|mobile|growth|consultant|support|webflow|no[\s-]?code|qa)\b|\.net\b",
+    re.IGNORECASE,
+)
+BACKEND = re.compile(r"\bback[\s-]?end\b", re.IGNORECASE)
+NODE_ROLE = re.compile(r"\bnode(?:[\s.]?js)?\b", re.IGNORECASE)
+NODE_KEYWORDS = {"Node.js", "JavaScript"}
+NON_BACKEND_NODE = re.compile(
+    r"\b(?:full[\s-]?stack|front[\s-]?end|react(?:\.?js)?|angular(?:\.?js)?|vue(?:\.?js)?|python|django|php|laravel|"
+    r"ruby|rails|java|kotlin|scala|golang|go|rust|erlang|flutter|android|ios|mobile|blockchain|solidity|"
+    r"devops|linux|analyst|consultant|support|qa|node[\s-]?red|node cluster)\b|\.net\b|c#|c\+\+",
     re.IGNORECASE,
 )
 DESIGN_ROLE = re.compile(r"\b(?:design|designer|ux)\b", re.IGNORECASE)
@@ -44,13 +53,25 @@ NOT_EXPERIENCE_AFTER = re.compile(
     r"^\s*(?:ago\b|old\b|(?:\w+\s+){0,2}(?:on|in) (?:the|this) (?:\w+ )?market\b)",
     re.IGNORECASE,
 )
-SENIOR_ROLE_IN_DESCRIPTION = re.compile(
-    r"\b(?:senior|principal|lead|staff|middle)\s+"
-    r"(?:front[\s-]?end|react|angular|vue|software)\s+"
-    r"(?:developer|engineer)\b",
-    re.IGNORECASE,
-)
+SENIOR_ROLE_IN_DESCRIPTION = {
+    profession: re.compile(
+        rf"\b(?:senior|principal|lead|staff|middle)\s+(?:{roles}|software)\s+(?:developer|engineer)\b",
+        re.IGNORECASE,
+    )
+    for profession, roles in {
+        "frontend": r"front[\s-]?end|react|angular|vue",
+        "backend-nodejs": r"back[\s-]?end|node(?:[\s.]?js)?",
+    }.items()
+}
 MOJIBAKE = re.compile(r"(?:Ð.|Ñ.){2,}")
+# Alias dictionaries and output of each sample. Backend adds its own skills, so Frontend stays reproducible.
+SAMPLES = {
+    "frontend": ([Path("data/skill-aliases.json")], Path("data/vacancies.json")),
+    "backend-nodejs": (
+        [Path("data/skill-aliases.json"), Path("data/skill-aliases.backend-nodejs.json")],
+        Path("data/vacancies.backend-nodejs.json"),
+    ),
+}
 COLUMNS = [
     "Position",
     "Long Description",
@@ -68,6 +89,19 @@ def is_frontend(title: str) -> bool:
     if DESIGN_ROLE.search(title) and not DEVELOPER.search(title):
         return False
     return bool(FRONTEND.search(title) or (FRAMEWORK_ROLE.search(title) and DEVELOPER.search(title)))
+
+
+def is_backend_nodejs(title: str, description: str, keyword: str, node: list[re.Pattern[str]]) -> bool:
+    """Node.js in the title, or a Backend title whose category and description both point to Node.js."""
+    if NON_BACKEND_NODE.search(title) or MOJIBAKE.search(title):
+        return False
+    if NODE_ROLE.search(title):
+        return True
+    return bool(
+        BACKEND.search(title)
+        and keyword in NODE_KEYWORDS
+        and any(pattern.search(description) for pattern in node)
+    )
 
 
 def classify_level(title: str, experience: str) -> tuple[str | None, str]:
@@ -103,8 +137,10 @@ def conflicts_with_description(level: str, level_source: str, description: str) 
     return any(years_required >= limit for years_required in years)
 
 
-def load_aliases(path: Path) -> dict[str, list[re.Pattern[str]]]:
-    dictionary = json.loads(path.read_text(encoding="utf-8"))
+def load_aliases(*paths: Path) -> dict[str, list[re.Pattern[str]]]:
+    dictionary = {}
+    for path in paths:
+        dictionary.update(json.loads(path.read_text(encoding="utf-8")))
     return {
         skill: [re.compile(pattern, re.IGNORECASE) for pattern in patterns]
         for skill, patterns in dictionary.items()
@@ -127,12 +163,12 @@ def source_hash(path: Path) -> str:
     return digest.hexdigest()
 
 
-def prepare(source: Path, aliases_path: Path) -> tuple[dict, dict]:
+def prepare(source: Path, alias_paths: list[Path], profession: str = "frontend") -> tuple[dict, dict]:
     actual_hash = source_hash(source)
     if actual_hash != SOURCE_SHA256:
         raise ValueError(f"Unexpected Djinni parquet SHA256: {actual_hash}")
 
-    aliases = load_aliases(aliases_path)
+    aliases = load_aliases(*alias_paths)
     rows = parquet.ParquetFile(source)
     result = []
     counts = Counter(
@@ -158,9 +194,15 @@ def prepare(source: Path, aliases_path: Path) -> tuple[dict, dict]:
             if not title or not description or not identifier:
                 counts["invalid_core_fields"] += 1
                 continue
-            if not is_frontend(title):
+            if profession == "frontend":
+                matches = is_frontend(title)
+            else:
+                matches = is_backend_nodejs(
+                    title, description, row["Primary Keyword"] or "", aliases["nodejs"]
+                )
+            if not matches:
                 continue
-            counts["frontend_title_candidates"] += 1
+            counts["title_candidates"] += 1
 
             level, level_source = classify_level(title, row["Exp Years"] or "")
             if level is None:
@@ -169,7 +211,7 @@ def prepare(source: Path, aliases_path: Path) -> tuple[dict, dict]:
             if conflicts_with_description(level, level_source, description):
                 counts["excluded_conflicting_experience"] += 1
                 continue
-            if SENIOR_ROLE_IN_DESCRIPTION.search(description):
+            if SENIOR_ROLE_IN_DESCRIPTION[profession].search(description):
                 counts["excluded_senior_role_in_description"] += 1
                 continue
             counts[f"candidates_{level.lower()}_{level_source.lower()}"] += 1
@@ -204,7 +246,7 @@ def prepare(source: Path, aliases_path: Path) -> tuple[dict, dict]:
                     "source": SOURCE,
                     "externalId": identifier,
                     "title": title,
-                    "profession": "frontend",
+                    "profession": profession,
                     "level": level,
                     "levelSource": level_source,
                     "publishedAt": date,
@@ -232,12 +274,12 @@ def prepare(source: Path, aliases_path: Path) -> tuple[dict, dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="Pinned Djinni parquet file")
-    parser.add_argument("--aliases", type=Path, default=Path("data/skill-aliases.json"))
-    parser.add_argument("--output", type=Path, default=Path("data/vacancies.json"))
+    parser.add_argument("--profession", choices=sorted(SAMPLES), default="frontend")
     args = parser.parse_args()
-    vacancies, summary = prepare(args.source, args.aliases)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_bytes((json.dumps(vacancies, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    alias_paths, output = SAMPLES[args.profession]
+    vacancies, summary = prepare(args.source, alias_paths, args.profession)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_bytes((json.dumps(vacancies, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 

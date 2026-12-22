@@ -1,0 +1,5654 @@
+{
+  "skills": [
+    {
+      "key": "express",
+      "name": "Express"
+    },
+    {
+      "key": "sql",
+      "name": "SQL"
+    },
+    {
+      "key": "docker",
+      "name": "Docker"
+    }
+  ],
+  "topics": [
+    {
+      "key": "node-basics",
+      "name": "Основи Node.js",
+      "skill": "nodejs",
+      "prerequisites": [
+        "js-basics"
+      ]
+    },
+    {
+      "key": "http-rest",
+      "name": "HTTP і REST API",
+      "skill": "rest-api",
+      "prerequisites": []
+    },
+    {
+      "key": "sql-basics",
+      "name": "Основи SQL",
+      "skill": "sql",
+      "prerequisites": []
+    },
+    {
+      "key": "express-basics",
+      "name": "Express: маршрути та middleware",
+      "skill": "express",
+      "prerequisites": [
+        "js-async",
+        "node-basics",
+        "http-rest"
+      ]
+    },
+    {
+      "key": "node-runtime",
+      "name": "Event loop, streams і обробка збоїв",
+      "skill": "nodejs",
+      "prerequisites": [
+        "node-basics",
+        "js-async"
+      ]
+    },
+    {
+      "key": "sql-design",
+      "name": "Проєктування БД і транзакції",
+      "skill": "sql",
+      "prerequisites": [
+        "sql-basics"
+      ]
+    },
+    {
+      "key": "api-security",
+      "name": "Безпека API",
+      "skill": "rest-api",
+      "prerequisites": [
+        "express-basics",
+        "sql-basics"
+      ]
+    },
+    {
+      "key": "api-testing",
+      "name": "Тестування API",
+      "skill": "jest",
+      "prerequisites": [
+        "express-basics"
+      ]
+    },
+    {
+      "key": "docker-basics",
+      "name": "Основи Docker",
+      "skill": "docker",
+      "prerequisites": [
+        "node-basics"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "skills": [
+        {
+          "skill": "javascript",
+          "expertWeight": 1
+        },
+        {
+          "skill": "nodejs",
+          "expertWeight": 0.9
+        },
+        {
+          "skill": "rest-api",
+          "expertWeight": 0.8
+        },
+        {
+          "skill": "sql",
+          "expertWeight": 0.7
+        },
+        {
+          "skill": "express",
+          "expertWeight": 0.6
+        },
+        {
+          "skill": "git",
+          "expertWeight": 0.6
+        },
+        {
+          "skill": "typescript",
+          "expertWeight": 0.5
+        }
+      ],
+      "topics": [
+        {
+          "topic": "js-basics",
+          "requiredLevel": 2,
+          "isBase": true
+        },
+        {
+          "topic": "node-basics",
+          "requiredLevel": 2,
+          "isBase": true
+        },
+        {
+          "topic": "http-rest",
+          "requiredLevel": 2,
+          "isBase": true
+        },
+        {
+          "topic": "sql-basics",
+          "requiredLevel": 2,
+          "isBase": true
+        },
+        {
+          "topic": "js-async",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "git-basics",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "typescript-basics",
+          "requiredLevel": 1,
+          "isBase": false
+        },
+        {
+          "topic": "express-basics",
+          "requiredLevel": 1,
+          "isBase": false
+        }
+      ]
+    },
+    {
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "skills": [
+        {
+          "skill": "javascript",
+          "expertWeight": 1
+        },
+        {
+          "skill": "nodejs",
+          "expertWeight": 1
+        },
+        {
+          "skill": "rest-api",
+          "expertWeight": 0.9
+        },
+        {
+          "skill": "sql",
+          "expertWeight": 0.9
+        },
+        {
+          "skill": "express",
+          "expertWeight": 0.8
+        },
+        {
+          "skill": "typescript",
+          "expertWeight": 0.8
+        },
+        {
+          "skill": "git",
+          "expertWeight": 0.7
+        },
+        {
+          "skill": "jest",
+          "expertWeight": 0.6
+        },
+        {
+          "skill": "docker",
+          "expertWeight": 0.5
+        }
+      ],
+      "topics": [
+        {
+          "topic": "js-basics",
+          "requiredLevel": 3,
+          "isBase": true
+        },
+        {
+          "topic": "node-basics",
+          "requiredLevel": 3,
+          "isBase": true
+        },
+        {
+          "topic": "http-rest",
+          "requiredLevel": 3,
+          "isBase": true
+        },
+        {
+          "topic": "sql-basics",
+          "requiredLevel": 3,
+          "isBase": true
+        },
+        {
+          "topic": "js-async",
+          "requiredLevel": 3,
+          "isBase": false
+        },
+        {
+          "topic": "express-basics",
+          "requiredLevel": 3,
+          "isBase": false
+        },
+        {
+          "topic": "git-basics",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "typescript-basics",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "node-runtime",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "sql-design",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "api-security",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "api-testing",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "docker-basics",
+          "requiredLevel": 1,
+          "isBase": false
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "key": "node-basics-d1-1",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яка команда запускає файл `app.js` у Node.js?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`node app.js`"
+        },
+        {
+          "key": "b",
+          "text": "`start app.js`"
+        },
+        {
+          "key": "c",
+          "text": "`run app.js`"
+        },
+        {
+          "key": "d",
+          "text": "`npm app.js`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/learn/command-line/run-nodejs-scripts-from-the-command-line",
+      "active": true
+    },
+    {
+      "key": "node-basics-d1-2",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яка команда встановлює залежності, перелічені в `package.json`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`npm install`"
+        },
+        {
+          "key": "b",
+          "text": "`npm start`"
+        },
+        {
+          "key": "c",
+          "text": "`npm publish`"
+        },
+        {
+          "key": "d",
+          "text": "`npm init`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://docs.npmjs.com/cli/v11/commands/npm-install/",
+      "active": true
+    },
+    {
+      "key": "node-basics-d1-3",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які модулі вбудовані в Node.js і не потребують встановлення? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`express`"
+        },
+        {
+          "key": "b",
+          "text": "`node:path`"
+        },
+        {
+          "key": "c",
+          "text": "`node:fs`"
+        },
+        {
+          "key": "d",
+          "text": "`lodash`"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/modules.html",
+      "active": true
+    },
+    {
+      "key": "node-basics-d2-1",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "У `package.json` є такий фрагмент. Як запустити цей скрипт?\n\n```json\n\"scripts\": {\n  \"dev\": \"node --watch server.js\"\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "`npm install dev`"
+        },
+        {
+          "key": "b",
+          "text": "`npm dev`"
+        },
+        {
+          "key": "c",
+          "text": "`npm run dev`"
+        },
+        {
+          "key": "d",
+          "text": "`node dev`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://docs.npmjs.com/cli/v11/commands/npm-run/",
+      "active": true
+    },
+    {
+      "key": "node-basics-d2-2",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Проєкт використовує ES-модулі (`\"type\": \"module\"`). Файл `math.js` містить `export function sum(a, b) { … }`. Як імпортувати `sum` у сусідньому файлі?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`import { sum } from 'math.js'`"
+        },
+        {
+          "key": "b",
+          "text": "`import sum from './math.js'`"
+        },
+        {
+          "key": "c",
+          "text": "`import { sum } from './math.js'`"
+        },
+        {
+          "key": "d",
+          "text": "`import { sum } from './math'`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/esm.html",
+      "active": true
+    },
+    {
+      "key": "node-basics-d2-3",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Програму запустили в Linux командою `PORT=4000 node app.js --debug`. Які вирази повернуть `'4000'` або `'--debug'`? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`process.argv[0]`"
+        },
+        {
+          "key": "b",
+          "text": "`process.env.debug`"
+        },
+        {
+          "key": "c",
+          "text": "`process.env.PORT`"
+        },
+        {
+          "key": "d",
+          "text": "`process.argv[2]`"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/process.html",
+      "active": true
+    },
+    {
+      "key": "node-basics-d3-1",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Змінна середовища `PORT` має значення `3000`. Що виведе цей рядок?\n\n```js\nconsole.log(process.env.PORT + 1);\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "`3001`"
+        },
+        {
+          "key": "b",
+          "text": "`NaN`"
+        },
+        {
+          "key": "c",
+          "text": "`undefined1`"
+        },
+        {
+          "key": "d",
+          "text": "`30001`"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/process.html",
+      "active": true
+    },
+    {
+      "key": "node-basics-d3-2",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "У `package.json` вказано `\"express\": \"^5.1.0\"`. Яка версія відповідає цьому діапазону?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`5.3.2`"
+        },
+        {
+          "key": "b",
+          "text": "`5.0.9`"
+        },
+        {
+          "key": "c",
+          "text": "`4.21.0`"
+        },
+        {
+          "key": "d",
+          "text": "`6.0.0`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://docs.npmjs.com/about-semantic-versioning/",
+      "active": true
+    },
+    {
+      "key": "node-basics-d3-3",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які твердження про залежності правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`npm install --omit=dev` пропускає пакети з `devDependencies`"
+        },
+        {
+          "key": "b",
+          "text": "`npm install --save-dev jest` додає пакет до `devDependencies`"
+        },
+        {
+          "key": "c",
+          "text": "`npm install express` додає пакет до `devDependencies`"
+        },
+        {
+          "key": "d",
+          "text": "Пакет із `devDependencies` не можна імпортувати в коді"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://docs.npmjs.com/cli/v11/commands/npm-install/",
+      "active": true
+    },
+    {
+      "key": "node-basics-d4-1",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Файл `/project/src/app.js` виконує `readFileSync('data.txt', 'utf8')`. Його запустили з теки `/project` командою `node src/app.js`. Який файл відкриє Node.js?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`/project/src/data.txt`"
+        },
+        {
+          "key": "b",
+          "text": "`/project/data.txt`"
+        },
+        {
+          "key": "c",
+          "text": "`/data.txt`"
+        },
+        {
+          "key": "d",
+          "text": "`/project/node_modules/data.txt`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/fs.html",
+      "active": true
+    },
+    {
+      "key": "node-basics-d4-2",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Файл `main.js` імпортує спершу `a.js`, потім `b.js`. Що виведе `node main.js`?\n\n```js\n// counter.js\nlet count = 0;\nexport const next = () => ++count;\n\n// a.js\nimport { next } from './counter.js';\nconsole.log('a', next());\n\n// b.js\nimport { next } from './counter.js';\nconsole.log('b', next());\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "`a 0`, потім `b 1`"
+        },
+        {
+          "key": "b",
+          "text": "`a 1`, потім `b 2`"
+        },
+        {
+          "key": "c",
+          "text": "`a 1`, потім `b 1`"
+        },
+        {
+          "key": "d",
+          "text": "`b 1`, потім `a 2`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/esm.html",
+      "active": true
+    },
+    {
+      "key": "node-basics-d4-3",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які твердження про ES-модулі в Node.js 22 правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Змінна `__dirname` доступна так само, як у CommonJS"
+        },
+        {
+          "key": "b",
+          "text": "Функцію `require` можна викликати без додаткових дій"
+        },
+        {
+          "key": "c",
+          "text": "`import.meta.dirname` містить шлях до теки локального модуля"
+        },
+        {
+          "key": "d",
+          "text": "`await` можна писати на верхньому рівні модуля"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/esm.html",
+      "active": true
+    },
+    {
+      "key": "node-basics-d5-1",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Змінну середовища `PORT` задано порожнім рядком. На якому порту запуститься сервер?\n\n```js\nconst port = Number(process.env.PORT ?? 3000);\nserver.listen(port);\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "На порту 3000"
+        },
+        {
+          "key": "b",
+          "text": "На порту 80"
+        },
+        {
+          "key": "c",
+          "text": "Сервер не запуститься через помилку"
+        },
+        {
+          "key": "d",
+          "text": "На довільному вільному порту"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/net.html",
+      "active": true
+    },
+    {
+      "key": "node-basics-d5-2",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Що станеться після запуску `node a.js`? Обидва файли — ES-модулі.\n\n```js\n// a.js\nimport { b } from './b.js';\nexport const a = 'A';\nconsole.log(b);\n\n// b.js\nimport { a } from './a.js';\nexport const b = a + 'B';\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Виникне `ReferenceError`, бо `a` ще не ініціалізовано"
+        },
+        {
+          "key": "b",
+          "text": "Node.js завантажуватиме модулі нескінченно"
+        },
+        {
+          "key": "c",
+          "text": "Виведе `AB`, бо модулі зв'язуються до виконання"
+        },
+        {
+          "key": "d",
+          "text": "Виведе `undefinedB`, бо `a` ще не має значення"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/esm.html",
+      "active": true
+    },
+    {
+      "key": "node-basics-d5-3",
+      "topic": "node-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Локально застосунок працює. На сервері після `npm ci --omit=dev` він падає з `ERR_MODULE_NOT_FOUND` для пакета `ms`. Що може бути причиною? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`ms` немає в `package.json`: локально його встановив один із пакетів для розробки"
+        },
+        {
+          "key": "b",
+          "text": "`ms` записано в `devDependencies`, а не в `dependencies`"
+        },
+        {
+          "key": "c",
+          "text": "Теку `node_modules` додано до `.gitignore`"
+        },
+        {
+          "key": "d",
+          "text": "`ms` записано в `dependencies` з діапазоном `^2.1.0`"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://docs.npmjs.com/cli/v11/commands/npm-ci/",
+      "active": true
+    },
+    {
+      "key": "node-basics-p2-1",
+      "topic": "node-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Що з цього не додають до Git-репозиторію застосунку?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Теку з вихідним кодом"
+        },
+        {
+          "key": "b",
+          "text": "`package-lock.json`"
+        },
+        {
+          "key": "c",
+          "text": "`package.json`"
+        },
+        {
+          "key": "d",
+          "text": "`node_modules`"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Вміст `node_modules` можна відновити командою `npm ci`, тому його додають до `.gitignore`. Файл `package-lock.json`, навпаки, зберігають у репозиторії: він фіксує точні версії всіх пакетів.",
+      "source": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "active": true
+    },
+    {
+      "key": "node-basics-p3-1",
+      "topic": "node-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які виклики читають файл, не блокуючи виконання іншого JavaScript-коду? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`readFile(path, callback)` із модуля `node:fs`"
+        },
+        {
+          "key": "b",
+          "text": "`readFileSync(path)` усередині `async`-функції"
+        },
+        {
+          "key": "c",
+          "text": "`readFileSync(path)` із модуля `node:fs`"
+        },
+        {
+          "key": "d",
+          "text": "`await readFile(path)` із модуля `node:fs/promises`"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "explanation": "Функції з суфіксом `Sync` зупиняють увесь JavaScript-код до завершення читання. Слово `async` цього не змінює: синхронний виклик усередині такої функції так само блокує потік.",
+      "source": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+      "active": true
+    },
+    {
+      "key": "node-basics-p4-1",
+      "topic": "node-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "У `package.json` вручну змінили версію пакета, а `package-lock.json` не оновили. Тепер вони суперечать один одному. Що зробить `npm ci`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Встановить версії з `package.json` без змін у файлах"
+        },
+        {
+          "key": "b",
+          "text": "Оновить `package-lock.json` за `package.json`"
+        },
+        {
+          "key": "c",
+          "text": "Завершиться з помилкою й не змінить файли"
+        },
+        {
+          "key": "d",
+          "text": "Встановить версії з `package-lock.json`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "`npm ci` призначений для відтворюваного встановлення, тому вимагає узгоджених файлів і ніколи їх не змінює. Щоб оновити `package-lock.json`, локально виконайте `npm install` і закомітьте обидва файли.",
+      "source": "https://docs.npmjs.com/cli/v11/commands/npm-ci/",
+      "active": true
+    },
+    {
+      "key": "http-rest-d1-1",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який HTTP-метод призначений для отримання даних без їх зміни?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`DELETE`"
+        },
+        {
+          "key": "b",
+          "text": "`PATCH`"
+        },
+        {
+          "key": "c",
+          "text": "`GET`"
+        },
+        {
+          "key": "d",
+          "text": "`POST`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+      "active": true
+    },
+    {
+      "key": "http-rest-d1-2",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який статус означає, що ресурс не знайдено?",
+      "options": [
+        {
+          "key": "a",
+          "text": "500"
+        },
+        {
+          "key": "b",
+          "text": "404"
+        },
+        {
+          "key": "c",
+          "text": "204"
+        },
+        {
+          "key": "d",
+          "text": "403"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+      "active": true
+    },
+    {
+      "key": "http-rest-d1-3",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які статуси повідомляють про успішне виконання запиту? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "400"
+        },
+        {
+          "key": "b",
+          "text": "201"
+        },
+        {
+          "key": "c",
+          "text": "301"
+        },
+        {
+          "key": "d",
+          "text": "200"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+      "active": true
+    },
+    {
+      "key": "http-rest-d2-1",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Запит `POST /users` створив нового користувача. Який статус описує це найточніше?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`202 Accepted`"
+        },
+        {
+          "key": "b",
+          "text": "`302 Found`"
+        },
+        {
+          "key": "c",
+          "text": "`201 Created`"
+        },
+        {
+          "key": "d",
+          "text": "`204 No Content`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/201",
+      "active": true
+    },
+    {
+      "key": "http-rest-d2-2",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Клієнт надсилає JSON у тілі запиту. Який заголовок повідомляє серверу формат цього тіла?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`Accept`"
+        },
+        {
+          "key": "b",
+          "text": "`Authorization`"
+        },
+        {
+          "key": "c",
+          "text": "`Content-Type`"
+        },
+        {
+          "key": "d",
+          "text": "`Content-Length`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Type",
+      "active": true
+    },
+    {
+      "key": "http-rest-d2-3",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Які твердження про запит `GET /products/42?currency=UAH` правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`42` — статус відповіді"
+        },
+        {
+          "key": "b",
+          "text": "`UAH` передається в тілі запиту"
+        },
+        {
+          "key": "c",
+          "text": "`currency` — назва параметра в рядку запиту"
+        },
+        {
+          "key": "d",
+          "text": "`/products/42` — шлях до ресурсу"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/URI",
+      "active": true
+    },
+    {
+      "key": "http-rest-d3-1",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Відповідь на запит загубилася, і клієнт автоматично повторює його. Який запит за семантикою HTTP можна повторити без додаткового ефекту?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`POST /payments` із сумою платежу"
+        },
+        {
+          "key": "b",
+          "text": "`PUT /users/7` з повними даними користувача"
+        },
+        {
+          "key": "c",
+          "text": "`POST /orders` з новим замовленням"
+        },
+        {
+          "key": "d",
+          "text": "`PATCH /accounts/7` з командою «додати 100 грн»"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent",
+      "active": true
+    },
+    {
+      "key": "http-rest-d3-2",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Користувач успішно ввійшов, але не має прав на видалення чужого коментаря. Який статус варто повернути?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`403 Forbidden`"
+        },
+        {
+          "key": "b",
+          "text": "`401 Unauthorized`"
+        },
+        {
+          "key": "c",
+          "text": "`400 Bad Request`"
+        },
+        {
+          "key": "d",
+          "text": "`405 Method Not Allowed`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403",
+      "active": true
+    },
+    {
+      "key": "http-rest-d3-3",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які запити відповідають підходу REST, де адреса позначає ресурс, а метод — дію? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`GET /users/5/orders`"
+        },
+        {
+          "key": "b",
+          "text": "`GET /orders/12/delete`"
+        },
+        {
+          "key": "c",
+          "text": "`DELETE /orders/12`"
+        },
+        {
+          "key": "d",
+          "text": "`POST /getOrders?user=5`"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+      "active": true
+    },
+    {
+      "key": "http-rest-d4-1",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Браузер має копію ресурсу з `ETag: \"v5\"` і надсилає `GET` із заголовком `If-None-Match: \"v5\"`. Ресурс не змінився. Що має відповісти сервер?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`204 No Content` без тіла"
+        },
+        {
+          "key": "b",
+          "text": "`412 Precondition Failed`"
+        },
+        {
+          "key": "c",
+          "text": "`304 Not Modified` без тіла"
+        },
+        {
+          "key": "d",
+          "text": "`200 OK` з повним тілом"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-None-Match",
+      "active": true
+    },
+    {
+      "key": "http-rest-d4-2",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "На сервері збережено `{\"name\": \"Анна\", \"city\": \"Львів\"}`. Клієнт надсилає `PUT` на адресу цього ресурсу з тілом `{\"name\": \"Олена\"}`. Яким має стати ресурс за семантикою `PUT`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`{\"name\": \"Олена\"}`"
+        },
+        {
+          "key": "b",
+          "text": "`[{\"name\": \"Анна\"}, {\"name\": \"Олена\"}]`"
+        },
+        {
+          "key": "c",
+          "text": "`{\"name\": \"Анна\", \"city\": \"Львів\"}`"
+        },
+        {
+          "key": "d",
+          "text": "`{\"name\": \"Олена\", \"city\": \"Львів\"}`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "active": true
+    },
+    {
+      "key": "http-rest-d4-3",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які твердження про методи HTTP правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`DELETE` ідемпотентний, навіть якщо повторний запит поверне 404"
+        },
+        {
+          "key": "b",
+          "text": "`GET` і `HEAD` є безпечними та ідемпотентними"
+        },
+        {
+          "key": "c",
+          "text": "`POST` стає ідемпотентним, якщо сервер повертає 201"
+        },
+        {
+          "key": "d",
+          "text": "Кожен ідемпотентний метод є безпечним"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "active": true
+    },
+    {
+      "key": "http-rest-d5-1",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Двоє редакторів отримали документ з `ETag: \"v1\"`. Перший зберіг зміни, і тег став `\"v2\"`. Другий надсилає `PUT` із заголовком `If-Match: \"v1\"`. Що має зробити сервер?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Відхилити запит зі статусом 412 і не змінювати документ"
+        },
+        {
+          "key": "b",
+          "text": "Об'єднати обидві версії та повернути 200"
+        },
+        {
+          "key": "c",
+          "text": "Зберегти документ і повернути 200 з новим `ETag`"
+        },
+        {
+          "key": "d",
+          "text": "Повернути 304, бо документ уже змінено"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Match",
+      "active": true
+    },
+    {
+      "key": "http-rest-d5-2",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Стрічка показує нові записи першими. Клієнт завантажив `GET /posts?limit=20&offset=0`. Потім додали 3 нові записи, і клієнт запитує `GET /posts?limit=20&offset=20`. Що він побачить?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Друга сторінка буде такою, ніби нових записів немає"
+        },
+        {
+          "key": "b",
+          "text": "Три записи між сторінками будуть пропущені"
+        },
+        {
+          "key": "c",
+          "text": "Три нові записи з'являться на початку другої сторінки"
+        },
+        {
+          "key": "d",
+          "text": "Три останні записи першої сторінки повторяться"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://use-the-index-luke.com/no-offset",
+      "active": true
+    },
+    {
+      "key": "http-rest-d5-3",
+      "topic": "http-rest",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Відповідь `GET /profile` містить особисті дані. Які значення `Cache-Control` забороняють спільному кешу, наприклад CDN, її зберігати? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`private`"
+        },
+        {
+          "key": "b",
+          "text": "`public, max-age=0`"
+        },
+        {
+          "key": "c",
+          "text": "`no-store`"
+        },
+        {
+          "key": "d",
+          "text": "`no-cache`"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control",
+      "active": true
+    },
+    {
+      "key": "http-rest-p2-1",
+      "topic": "http-rest",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Запит `DELETE /comments/8` виконано, а повертати в тілі нічого. Який статус найточніший?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`201 Created`"
+        },
+        {
+          "key": "b",
+          "text": "`404 Not Found`"
+        },
+        {
+          "key": "c",
+          "text": "`204 No Content`"
+        },
+        {
+          "key": "d",
+          "text": "`304 Not Modified`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "`204` означає, що запит успішний, а тіла у відповіді немає. `201` стосується створення ресурсу, `304` — кешу, а `404` повідомив би про помилку.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/204",
+      "active": true
+    },
+    {
+      "key": "http-rest-p3-1",
+      "topic": "http-rest",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "У яких ситуаціях сервер має повернути статус із групи 5xx? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Сервер не може під'єднатися до своєї бази даних"
+        },
+        {
+          "key": "b",
+          "text": "У запиті немає токена доступу"
+        },
+        {
+          "key": "c",
+          "text": "Обробник запиту впав через помилку в коді"
+        },
+        {
+          "key": "d",
+          "text": "Клієнт надіслав некоректний JSON"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": "Група 5xx означає, що запит міг бути правильним, але сервер не зміг його виконати. Некоректний JSON і відсутній токен — помилки на боці клієнта, для них є статуси 400 і 401.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+      "active": true
+    },
+    {
+      "key": "http-rest-p4-1",
+      "topic": "http-rest",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Адреса `/users` підтримує лише `GET` і `POST`. Клієнт надіслав `DELETE /users`. Яка відповідь найточніша?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`401` із заголовком `WWW-Authenticate`"
+        },
+        {
+          "key": "b",
+          "text": "`403` із заголовком `Allow: GET, POST`"
+        },
+        {
+          "key": "c",
+          "text": "`405` із заголовком `Allow: GET, POST`"
+        },
+        {
+          "key": "d",
+          "text": "`301` із заголовком `Location: /users`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "`405 Method Not Allowed` повідомляє, що ресурс є, але не підтримує цього методу. За стандартом така відповідь має містити заголовок `Allow` з переліком дозволених методів. `403` означав би, що бракує прав.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/405",
+      "active": true
+    },
+    {
+      "key": "express-basics-d1-1",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який код реєструє обробник запитів `GET /users`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`app.get('/users', handler)`"
+        },
+        {
+          "key": "b",
+          "text": "`app.listen('/users', handler)`"
+        },
+        {
+          "key": "c",
+          "text": "`app.fetch('/users', handler)`"
+        },
+        {
+          "key": "d",
+          "text": "`app.set('/users', handler)`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/starter/basic-routing/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d1-2",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Який виклик надсилає клієнту відповідь у форматі JSON?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`res.json({ ok: true })`"
+        },
+        {
+          "key": "b",
+          "text": "`req.json({ ok: true })`"
+        },
+        {
+          "key": "c",
+          "text": "`app.json({ ok: true })`"
+        },
+        {
+          "key": "d",
+          "text": "`res.parse({ ok: true })`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/5x/api/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d1-3",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які об'єкти Express передає обробнику маршруту? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Об'єкт відповіді"
+        },
+        {
+          "key": "b",
+          "text": "Вміст файлу `package.json`"
+        },
+        {
+          "key": "c",
+          "text": "Об'єкт запиту"
+        },
+        {
+          "key": "d",
+          "text": "Підключення до бази даних"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/guide/routing/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d2-1",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Маршрут оголошено як `app.get('/users/:id', handler)`. Де в обробнику буде значення `42` із запиту `GET /users/42`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`req.query.id`"
+        },
+        {
+          "key": "b",
+          "text": "`req.headers.id`"
+        },
+        {
+          "key": "c",
+          "text": "`req.body.id`"
+        },
+        {
+          "key": "d",
+          "text": "`req.params.id`"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/guide/routing/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d2-2",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Клієнт надсилає JSON із правильним `Content-Type`, але `req.body` в Express 5 дорівнює `undefined`. Що потрібно додати перед маршрутами?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`app.use(express.static('json'))`"
+        },
+        {
+          "key": "b",
+          "text": "`app.use(express.Router())`"
+        },
+        {
+          "key": "c",
+          "text": "`app.use(express.json())`"
+        },
+        {
+          "key": "d",
+          "text": "`app.set('json spaces', 2)`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/5x/api/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d2-3",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Надійшов запит `GET /search?q=node&page=2`. Які твердження правильні для обробника `/search`? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`req.query.page` — це рядок `'2'`"
+        },
+        {
+          "key": "b",
+          "text": "`req.params.q` дорівнює `'node'`"
+        },
+        {
+          "key": "c",
+          "text": "`req.query.q` дорівнює `'node'`"
+        },
+        {
+          "key": "d",
+          "text": "`req.query.page` — це число `2`"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/5x/api/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d3-1",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Що отримає клієнт на запит `GET /`?\n\n```js\napp.use((req, res, next) => {\n  console.log(req.method);\n});\n\napp.get('/', (req, res) => res.send('ok'));\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Відповідь зі статусом 404"
+        },
+        {
+          "key": "b",
+          "text": "Нічого: запит зависне без відповіді"
+        },
+        {
+          "key": "c",
+          "text": "Відповідь `ok` зі статусом 200"
+        },
+        {
+          "key": "d",
+          "text": "Порожню відповідь зі статусом 200"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/guide/writing-middleware/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d3-2",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Що поверне запит `GET /users/me`?\n\n```js\napp.get('/users/:id', (req, res) => res.send('id'));\napp.get('/users/me', (req, res) => res.send('me'));\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "`id`"
+        },
+        {
+          "key": "b",
+          "text": "`idme`"
+        },
+        {
+          "key": "c",
+          "text": "Статус 404"
+        },
+        {
+          "key": "d",
+          "text": "`me`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/guide/routing/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d3-3",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які рядки в синхронному обробнику `(req, res, next)` передадуть помилку до обробника помилок Express? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`return new Error('Збій')`"
+        },
+        {
+          "key": "b",
+          "text": "`next(new Error('Збій'))`"
+        },
+        {
+          "key": "c",
+          "text": "`res.send(new Error('Збій'))`"
+        },
+        {
+          "key": "d",
+          "text": "`throw new Error('Збій')`"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/guide/error-handling/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d4-1",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Цей код стоїть після всіх маршрутів. Один із маршрутів викидає помилку. Що станеться?\n\n```js\napp.use((err, req, res) => {\n  res.status(500).json({ error: 'Внутрішня помилка' });\n});\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Запит зависне, бо функція не викликає `next`"
+        },
+        {
+          "key": "b",
+          "text": "Express не запуститься через неправильну кількість параметрів"
+        },
+        {
+          "key": "c",
+          "text": "Функція не спрацює, відповість стандартний обробник помилок"
+        },
+        {
+          "key": "d",
+          "text": "Функція спрацює, клієнт отримає JSON зі статусом 500"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/guide/error-handling/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d4-2",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Застосунок на Express 5 має правильний обробник помилок із чотирма параметрами. Що станеться під час запиту `GET /users`?\n\n```js\napp.get('/users', async (req, res) => {\n  throw new Error('База недоступна');\n});\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Клієнт отримає порожню відповідь зі статусом 200"
+        },
+        {
+          "key": "b",
+          "text": "Помилку отримає обробник помилок"
+        },
+        {
+          "key": "c",
+          "text": "Процес завершиться через `unhandledRejection`"
+        },
+        {
+          "key": "d",
+          "text": "Запит зависне, бо немає `try...catch`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/guide/error-handling/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d4-3",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Надійшов запит `GET /api/users/5`. Які твердження правильні для `showUser`? Оберіть усі правильні варіанти.\n\n```js\nconst router = express.Router();\nrouter.get('/:id', showUser);\napp.use('/api/users', router);\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "`req.originalUrl` дорівнює `'/5'`"
+        },
+        {
+          "key": "b",
+          "text": "`req.params.id` дорівнює `'5'`"
+        },
+        {
+          "key": "c",
+          "text": "`showUser` також обробить запит `GET /5`"
+        },
+        {
+          "key": "d",
+          "text": "`req.path` дорівнює `'/5'`"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/5x/api/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d5-1",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Функція `findUser` повернула `null`. Що станеться?\n\n```js\napp.get('/users/:id', async (req, res) => {\n  const user = await findUser(req.params.id);\n  if (!user) res.status(404).json({ error: 'Не знайдено' });\n  res.json(user);\n});\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Клієнт отримає `null` зі статусом 200, бо діє остання відповідь"
+        },
+        {
+          "key": "b",
+          "text": "Клієнт отримає 404, а в застосунку виникне помилка повторної відповіді"
+        },
+        {
+          "key": "c",
+          "text": "Клієнт отримає 404, а другий виклик Express мовчки пропустить"
+        },
+        {
+          "key": "d",
+          "text": "Клієнт отримає 500, бо відповідь надіслано двічі"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/errors.html",
+      "active": true
+    },
+    {
+      "key": "express-basics-d5-2",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "У застосунку є обробник помилок Express, але немає обробників подій `process`. Що станеться після запиту `GET /report`?\n\n```js\napp.get('/report', (req, res) => {\n  setTimeout(() => {\n    throw new Error('Збій');\n  }, 100);\n});\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Обробник помилок Express поверне 500"
+        },
+        {
+          "key": "b",
+          "text": "Процес Node.js завершиться з помилкою"
+        },
+        {
+          "key": "c",
+          "text": "Express повторить виклик обробника"
+        },
+        {
+          "key": "d",
+          "text": "Запит зависне, але сервер працюватиме далі"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/guide/error-handling/",
+      "active": true
+    },
+    {
+      "key": "express-basics-d5-3",
+      "topic": "express-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Обробник `PATCH /profile` виконує `Object.assign(user, req.body)` і зберігає `user`. Серед полів користувача є `role`. Які зміни не дадуть підвищити собі роль? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Прибрати поле `role` з форми у браузері"
+        },
+        {
+          "key": "b",
+          "text": "Обмежити розмір тіла: `express.json({ limit: '10kb' })`"
+        },
+        {
+          "key": "c",
+          "text": "Копіювати з `req.body` лише явно перелічені поля"
+        },
+        {
+          "key": "d",
+          "text": "Перевіряти `req.body` за схемою, яка відхиляє зайві поля"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "express-basics-p2-1",
+      "topic": "express-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Який рядок надішле створеного користувача зі статусом 201?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`res.json(201, user)`"
+        },
+        {
+          "key": "b",
+          "text": "`res.status(201).json(user)`"
+        },
+        {
+          "key": "c",
+          "text": "`res.json(user).status(201)`"
+        },
+        {
+          "key": "d",
+          "text": "`res.send(201).json(user)`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "`status` лише задає код і повертає `res`, тому його викликають до надсилання. `json` одразу надсилає відповідь: статус, заданий після нього, клієнт уже не отримає.",
+      "source": "https://expressjs.com/en/5x/api/",
+      "active": true
+    },
+    {
+      "key": "express-basics-p3-1",
+      "topic": "express-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які middleware треба підключити до маршрутів, а не після них, щоб вони виконували свою роботу? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Відповідь 404 для невідомих адрес"
+        },
+        {
+          "key": "b",
+          "text": "`express.json()`"
+        },
+        {
+          "key": "c",
+          "text": "Обробник помилок із чотирма параметрами"
+        },
+        {
+          "key": "d",
+          "text": "Журнал усіх вхідних запитів"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": "Express виконує middleware в порядку підключення. Розбір тіла й журнал потрібні ще до обробника маршруту. Відповідь 404 та обробник помилок стоять у кінці: до них запит доходить, якщо жоден маршрут не відповів або сталася помилка.",
+      "source": "https://expressjs.com/en/guide/using-middleware/",
+      "active": true
+    },
+    {
+      "key": "express-basics-p4-1",
+      "topic": "express-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Як повертати власний JSON зі статусом 404 для всіх невідомих адрес?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Перед маршрутами додати `app.use((req, res) => res.status(404).json(body))`"
+        },
+        {
+          "key": "b",
+          "text": "Після маршрутів додати `app.use((req, res) => res.status(404).json(body))`"
+        },
+        {
+          "key": "c",
+          "text": "Після маршрутів додати `app.use((err, req, res, next) => res.status(404).json(body))`"
+        },
+        {
+          "key": "d",
+          "text": "Додати маршрут `app.get('/404', (req, res) => res.json(body))`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Відсутність маршруту Express не вважає помилкою, тому обробник із чотирма параметрами не спрацює. Потрібен звичайний middleware після всіх маршрутів. Якщо поставити його першим, статус 404 отримають усі запити.",
+      "source": "https://expressjs.com/en/starter/faq/",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d1-1",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Скільки потоків за замовчуванням виконують JavaScript-код застосунку Node.js?",
+      "options": [
+        {
+          "key": "a",
+          "text": "По одному на кожен запит"
+        },
+        {
+          "key": "b",
+          "text": "По одному на кожен `Promise`"
+        },
+        {
+          "key": "c",
+          "text": "Один основний потік"
+        },
+        {
+          "key": "d",
+          "text": "По одному на кожне ядро процесора"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d1-2",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яке завдання event loop у Node.js?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Перетворювати TypeScript на JavaScript"
+        },
+        {
+          "key": "b",
+          "text": "Перезапускати застосунок після помилки"
+        },
+        {
+          "key": "c",
+          "text": "Викликати колбеки завершених асинхронних операцій"
+        },
+        {
+          "key": "d",
+          "text": "Розподіляти JavaScript-код між ядрами процесора"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d1-3",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які виклики не чекають на результат і дозволяють коду виконуватися далі? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`JSON.parse(text)`"
+        },
+        {
+          "key": "b",
+          "text": "`fs.readFileSync('a.txt')`"
+        },
+        {
+          "key": "c",
+          "text": "`fs.readFile('a.txt', show)`"
+        },
+        {
+          "key": "d",
+          "text": "`setTimeout(show, 1000)`"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d2-1",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "У якому порядку з'являться записи?\n\n```js\nconsole.log('A');\nprocess.nextTick(() => console.log('B'));\nconsole.log('C');\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "C, A, B"
+        },
+        {
+          "key": "b",
+          "text": "A, B, C"
+        },
+        {
+          "key": "c",
+          "text": "A, C, B"
+        },
+        {
+          "key": "d",
+          "text": "B, A, C"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/learn/asynchronous-work/understanding-processnexttick",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d2-2",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Обробник одного запиту виконує синхронний цикл протягом 5 секунд. Що буде з іншими запитами до цього процесу?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Вони одразу отримають статус 503"
+        },
+        {
+          "key": "b",
+          "text": "Вони чекатимуть, доки цикл завершиться"
+        },
+        {
+          "key": "c",
+          "text": "Вони виконуватимуться паралельно в інших потоках"
+        },
+        {
+          "key": "d",
+          "text": "Вони перервуть цикл і виконаються першими"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d2-3",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Які твердження про `EventEmitter` правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Обробник, доданий через `once`, спрацьовує не більше одного разу"
+        },
+        {
+          "key": "b",
+          "text": "Обробник, доданий через `on`, спрацьовує після кожного `emit`"
+        },
+        {
+          "key": "c",
+          "text": "`emit` викликає обробники лише після завершення поточного коду"
+        },
+        {
+          "key": "d",
+          "text": "Одна подія може мати лише один обробник"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/events.html",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d3-1",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Сервер має віддати клієнту файл розміром 4 ГБ. Який спосіб не потребує тримати весь файл у пам'яті?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`pipeline(createReadStream(path), res, onDone)`"
+        },
+        {
+          "key": "b",
+          "text": "`res.end(await readFile(path))`"
+        },
+        {
+          "key": "c",
+          "text": "`res.end(readFileSync(path))`"
+        },
+        {
+          "key": "d",
+          "text": "`readFile(path, (err, data) => res.end(data))`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/stream.html",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d3-2",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Що станеться, якщо `EventEmitter` викличе `emit('error', new Error('Збій'))`, а обробника події `error` немає?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Помилку буде викинуто, і без перехоплення процес завершиться"
+        },
+        {
+          "key": "b",
+          "text": "Node.js виведе попередження й продовжить роботу"
+        },
+        {
+          "key": "c",
+          "text": "Виклик `emit` поверне `false`, а програма працюватиме далі"
+        },
+        {
+          "key": "d",
+          "text": "Подія чекатиме, доки з'явиться обробник"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/events.html",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d3-3",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Функцію `readFile` імпортовано з `node:fs/promises`, а код стоїть в `async`-функції. Які фрагменти оброблять помилку, якщо файлу немає? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`try { await readFile(path); } catch (error) { log(error); }`"
+        },
+        {
+          "key": "b",
+          "text": "`try { readFile(path); } catch (error) { log(error); }`"
+        },
+        {
+          "key": "c",
+          "text": "`readFile(path).catch(log)`"
+        },
+        {
+          "key": "d",
+          "text": "`try { readFile(path).then(show); } catch (error) { log(error); }`"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/fs.html",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d4-1",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "У якому порядку з'являться записи? Файл є CommonJS-модулем.\n\n```js\nsetTimeout(() => console.log('A'), 0);\nPromise.resolve().then(() => console.log('B'));\nprocess.nextTick(() => console.log('C'));\nconsole.log('D');\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "D, C, B, A"
+        },
+        {
+          "key": "b",
+          "text": "D, A, B, C"
+        },
+        {
+          "key": "c",
+          "text": "C, D, B, A"
+        },
+        {
+          "key": "d",
+          "text": "D, B, C, A"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/learn/asynchronous-work/understanding-processnexttick",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d4-2",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Що станеться після запуску файлу в Node.js 22 зі стандартними налаштуваннями?\n\n```js\nsetTimeout(() => console.log('Готово'), 1000);\nPromise.reject(new Error('Збій'));\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Через секунду з'явиться «Готово», а потім помилка"
+        },
+        {
+          "key": "b",
+          "text": "З'явиться лише «Готово», бо помилку не використано"
+        },
+        {
+          "key": "c",
+          "text": "Процес завершиться з помилкою до появи «Готово»"
+        },
+        {
+          "key": "d",
+          "text": "З'явиться попередження, а через секунду — «Готово»"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/process.html",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d4-3",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Виклик `writable.write(chunk)` повернув `false`. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Передані дані втрачено, тому запис треба повторити"
+        },
+        {
+          "key": "b",
+          "text": "Перед наступним записом варто дочекатися події `drain`"
+        },
+        {
+          "key": "c",
+          "text": "Потік закрився, і нові дані він не прийме"
+        },
+        {
+          "key": "d",
+          "text": "Внутрішній буфер потоку досяг межі `highWaterMark`"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/stream.html",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d5-1",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Побудова звіту займає 3 секунди обчислень на процесорі, і весь цей час API не відповідає. Функцію позначили `async`, але нічого не змінилося. Що допоможе?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Обгорнути обчислення в `new Promise(...)`"
+        },
+        {
+          "key": "b",
+          "text": "Викликати функцію через `await`"
+        },
+        {
+          "key": "c",
+          "text": "Запускати обчислення через `process.nextTick`"
+        },
+        {
+          "key": "d",
+          "text": "Перенести обчислення у `worker_threads`"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/worker_threads.html",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d5-2",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Під час оновлення сервер отримує `SIGTERM`, і частина активних запитів обривається. Що має зробити обробник сигналу?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Закрити підключення до БД, а потім викликати `server.close()`"
+        },
+        {
+          "key": "b",
+          "text": "Одразу викликати `process.exit(0)`, щоб новий процес запустився швидше"
+        },
+        {
+          "key": "c",
+          "text": "Викликати `server.close()`, дочекатися завершення запитів і закрити підключення до БД"
+        },
+        {
+          "key": "d",
+          "text": "Нічого не робити: без завершення процесу запити не обірвуться"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/http.html",
+      "active": true
+    },
+    {
+      "key": "node-runtime-d5-3",
+      "topic": "node-runtime",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Після кожного підключення клієнта виконується цей код, і пам'ять сервера постійно зростає. Об'єкт `updates` один на весь застосунок. Які твердження правильні? Оберіть усі правильні варіанти.\n\n```js\napp.get('/events', (req, res) => {\n  updates.on('change', (data) => res.write(data));\n});\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Обробник видаляється сам, щойно клієнт від'єднається"
+        },
+        {
+          "key": "b",
+          "text": "Проблему усуне виклик `updates.setMaxListeners(0)`"
+        },
+        {
+          "key": "c",
+          "text": "`updates` зберігає обробники, а вони утримують об'єкти `res` закритих з'єднань"
+        },
+        {
+          "key": "d",
+          "text": "Обробник треба зберегти у змінній і видалити через `off` після закриття з'єднання"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://nodejs.org/api/events.html",
+      "active": true
+    },
+    {
+      "key": "node-runtime-p2-1",
+      "topic": "node-runtime",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "У якому порядку з'являться записи?\n\n```js\nemitter.on('save', () => console.log('обробник'));\nconsole.log('до');\nemitter.emit('save');\nconsole.log('після');\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "до, після"
+        },
+        {
+          "key": "b",
+          "text": "до, обробник, після"
+        },
+        {
+          "key": "c",
+          "text": "обробник, до, після"
+        },
+        {
+          "key": "d",
+          "text": "до, після, обробник"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "`emit` викликає обробники синхронно, у порядку їх додавання. Керування повертається до наступного рядка лише після завершення всіх обробників.",
+      "source": "https://nodejs.org/api/events.html",
+      "active": true
+    },
+    {
+      "key": "node-runtime-p3-1",
+      "topic": "node-runtime",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які твердження про копіювання даних через потоки правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Після помилки читання `pipe` не закриває цільовий потік автоматично"
+        },
+        {
+          "key": "b",
+          "text": "`pipeline` повідомляє про помилку будь-якого з потоків"
+        },
+        {
+          "key": "c",
+          "text": "`pipe` повертає `Promise`, який завершується після запису"
+        },
+        {
+          "key": "d",
+          "text": "`pipeline` спершу завантажує всі дані в пам'ять"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "`readable.pipe(writable)` передає дані, але помилки кожного потоку треба обробляти окремо, а цільовий потік — закривати вручну. `pipeline` збирає помилки в одному місці й звільняє потоки, тому зазвичай надійніший.",
+      "source": "https://nodejs.org/api/stream.html",
+      "active": true
+    },
+    {
+      "key": "node-runtime-p4-1",
+      "topic": "node-runtime",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Під час входу сервер викликає `crypto.scryptSync(...)`, і за багатьох одночасних входів решта запитів сповільнюється. Яка зміна прибере блокування?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Обгорнути виклик у `Promise.resolve(...)`"
+        },
+        {
+          "key": "b",
+          "text": "Викликати `scryptSync` усередині `setTimeout`"
+        },
+        {
+          "key": "c",
+          "text": "Перейти на асинхронний `crypto.scrypt(...)`"
+        },
+        {
+          "key": "d",
+          "text": "Позначити обробник входу як `async`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Асинхронний `scrypt` виконує обчислення у внутрішньому пулі потоків, тому event loop залишається вільним. Решта варіантів лише змінюють спосіб або час виклику: `scryptSync` однаково працює в основному потоці.",
+      "source": "https://nodejs.org/api/crypto.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d1-1",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яка команда SQL читає рядки з таблиці?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`SELECT`"
+        },
+        {
+          "key": "b",
+          "text": "`INSERT`"
+        },
+        {
+          "key": "c",
+          "text": "`UPDATE`"
+        },
+        {
+          "key": "d",
+          "text": "`CREATE`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/tutorial-select.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d1-2",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яка частина запиту залишає лише рядки, що відповідають умові?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`LIMIT`"
+        },
+        {
+          "key": "b",
+          "text": "`FROM`"
+        },
+        {
+          "key": "c",
+          "text": "`WHERE`"
+        },
+        {
+          "key": "d",
+          "text": "`ORDER BY`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/tutorial-select.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d1-3",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які команди змінюють дані, що вже є в таблиці? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`SHOW`"
+        },
+        {
+          "key": "b",
+          "text": "`UPDATE`"
+        },
+        {
+          "key": "c",
+          "text": "`DELETE`"
+        },
+        {
+          "key": "d",
+          "text": "`SELECT`"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/dml.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d2-1",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Що поверне запит?\n\n```sql\nSELECT name FROM products ORDER BY price DESC LIMIT 3;\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Назви трьох найдорожчих товарів"
+        },
+        {
+          "key": "b",
+          "text": "Назви трьох найдешевших товарів"
+        },
+        {
+          "key": "c",
+          "text": "Назви всіх товарів, дорожчих за 3"
+        },
+        {
+          "key": "d",
+          "text": "Назви трьох останніх доданих товарів"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d2-2",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Що зробить команда `UPDATE users SET active = false;`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Змінить `active` лише в першому рядку"
+        },
+        {
+          "key": "b",
+          "text": "Змінить `active` в усіх рядках таблиці"
+        },
+        {
+          "key": "c",
+          "text": "Не змінить нічого, бо немає умови"
+        },
+        {
+          "key": "d",
+          "text": "Поверне помилку, бо немає `WHERE`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/sql-update.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d2-3",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Які імена знайде умова `name LIKE 'Ан%'` у PostgreSQL? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`Іван`"
+        },
+        {
+          "key": "b",
+          "text": "`Анна`"
+        },
+        {
+          "key": "c",
+          "text": "`Ан`"
+        },
+        {
+          "key": "d",
+          "text": "`анна`"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/functions-matching.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d3-1",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Є три користувачі: Анна має 2 замовлення, Іван — 1, Олег — жодного. Скільки рядків поверне запит?\n\n```sql\nSELECT u.name, o.id\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id;\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "9"
+        },
+        {
+          "key": "b",
+          "text": "6"
+        },
+        {
+          "key": "c",
+          "text": "3"
+        },
+        {
+          "key": "d",
+          "text": "4"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/tutorial-join.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d3-2",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "У таблиці троє користувачів, у двох із них `city` дорівнює `NULL`. Що поверне запит?\n\n```sql\nSELECT count(*) FROM users WHERE city = NULL;\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "1"
+        },
+        {
+          "key": "b",
+          "text": "2"
+        },
+        {
+          "key": "c",
+          "text": "0"
+        },
+        {
+          "key": "d",
+          "text": "3"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/functions-comparison.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d3-3",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Таблиця `orders` має стовпці `id`, `user_id` і `total`. Які запити виконаються без помилки? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`SELECT user_id FROM orders WHERE sum(total) > 100 GROUP BY user_id`"
+        },
+        {
+          "key": "b",
+          "text": "`SELECT count(*) FROM orders WHERE total > 100`"
+        },
+        {
+          "key": "c",
+          "text": "`SELECT user_id, sum(total) FROM orders GROUP BY user_id`"
+        },
+        {
+          "key": "d",
+          "text": "`SELECT user_id, sum(total) FROM orders`"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d4-1",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Олег не має жодного замовлення. Яке число буде в його рядку?\n\n```sql\nSELECT u.name, count(*)\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nGROUP BY u.id, u.name;\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "`NULL`"
+        },
+        {
+          "key": "b",
+          "text": "Рядка з Олегом не буде"
+        },
+        {
+          "key": "c",
+          "text": "0"
+        },
+        {
+          "key": "d",
+          "text": "1"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d4-2",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Що станеться з користувачами, які не мають замовлень?\n\n```sql\nSELECT u.name, o.id\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nWHERE o.status = 'paid';\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Вони матимуть `NULL` у стовпці `id`"
+        },
+        {
+          "key": "b",
+          "text": "Їх не буде в результаті"
+        },
+        {
+          "key": "c",
+          "text": "Вони матимуть 0 у стовпці `id`"
+        },
+        {
+          "key": "d",
+          "text": "Запит завершиться помилкою через `NULL`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d4-3",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які твердження про групування в PostgreSQL правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`WHERE` відбирає рядки до групування"
+        },
+        {
+          "key": "b",
+          "text": "`HAVING` може містити умову `count(*) > 5`"
+        },
+        {
+          "key": "c",
+          "text": "У `WHERE` можна використати псевдонім стовпця із `SELECT`"
+        },
+        {
+          "key": "d",
+          "text": "`HAVING` відбирає рядки до групування"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d5-1",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Запит має знайти користувачів без замовлень. В одному з рядків `orders` поле `user_id` дорівнює `NULL`. Що поверне запит?\n\n```sql\nSELECT name FROM users\nWHERE id NOT IN (SELECT user_id FROM orders);\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Жодного рядка"
+        },
+        {
+          "key": "b",
+          "text": "Лише користувачів без замовлень"
+        },
+        {
+          "key": "c",
+          "text": "Усіх користувачів"
+        },
+        {
+          "key": "d",
+          "text": "Помилку через порівняння з `NULL`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/functions-subquery.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d5-2",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Користувач 1 має два замовлення на суми 100 і 200 та три відгуки. Що поверне запит?\n\n```sql\nSELECT sum(o.total)\nFROM users u\nJOIN orders o ON o.user_id = u.id\nJOIN reviews r ON r.user_id = u.id\nWHERE u.id = 1;\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "300"
+        },
+        {
+          "key": "b",
+          "text": "600"
+        },
+        {
+          "key": "c",
+          "text": "900"
+        },
+        {
+          "key": "d",
+          "text": "1800"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-d5-3",
+      "topic": "sql-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Для кожного користувача, зокрема без замовлень, треба порахувати оплачені замовлення; якщо їх немає — показати 0. Які запити правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`SELECT u.id, count(o.id) FROM users u LEFT JOIN orders o ON o.user_id = u.id WHERE o.status = 'paid' GROUP BY u.id`"
+        },
+        {
+          "key": "b",
+          "text": "`SELECT u.id, count(*) FROM users u LEFT JOIN orders o ON o.user_id = u.id AND o.status = 'paid' GROUP BY u.id`"
+        },
+        {
+          "key": "c",
+          "text": "`SELECT u.id, count(o.id) FROM users u LEFT JOIN orders o ON o.user_id = u.id AND o.status = 'paid' GROUP BY u.id`"
+        },
+        {
+          "key": "d",
+          "text": "`SELECT u.id, (SELECT count(*) FROM orders o WHERE o.user_id = u.id AND o.status = 'paid') FROM users u`"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-p2-1",
+      "topic": "sql-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Який запит правильно додає користувача?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`INSERT INTO users (name, city) VALUES ('Анна', 'Львів')`"
+        },
+        {
+          "key": "b",
+          "text": "`INSERT users (name = 'Анна', city = 'Львів')`"
+        },
+        {
+          "key": "c",
+          "text": "`ADD INTO users (name, city) VALUES ('Анна', 'Львів')`"
+        },
+        {
+          "key": "d",
+          "text": "`INSERT INTO users SET name = 'Анна', city = 'Львів'`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Після назви таблиці перелічують стовпці, а після `VALUES` — значення в тому самому порядку. Запис `SET стовпець = значення` у PostgreSQL використовують у команді `UPDATE`.",
+      "source": "https://www.postgresql.org/docs/current/sql-insert.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-p3-1",
+      "topic": "sql-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "У стовпці `score` три значення: 10, `NULL` і 20. Що поверне `avg(score)`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`NULL`"
+        },
+        {
+          "key": "b",
+          "text": "10"
+        },
+        {
+          "key": "c",
+          "text": "30"
+        },
+        {
+          "key": "d",
+          "text": "15"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Агрегатні функції, крім `count(*)`, пропускають `NULL`. Тому середнє рахується за двома значеннями: (10 + 20) / 2 = 15. Щоб вважати `NULL` нулем, пишуть `avg(coalesce(score, 0))`.",
+      "source": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "active": true
+    },
+    {
+      "key": "sql-basics-p4-1",
+      "topic": "sql-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Потрібні всі користувачі не зі Львова, зокрема ті, чиє місто невідоме (`NULL`). Які умови правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`city <> 'Львів' OR city IS NULL`"
+        },
+        {
+          "key": "b",
+          "text": "`city <> 'Львів'`"
+        },
+        {
+          "key": "c",
+          "text": "`NOT (city = 'Львів')`"
+        },
+        {
+          "key": "d",
+          "text": "`city IS DISTINCT FROM 'Львів'`"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "explanation": "Порівняння з `NULL` дає невідомий результат, а `WHERE` залишає лише рядки, де умова істинна. Заперечення невідомого теж невідоме. `IS DISTINCT FROM` вважає `NULL` звичайним значенням, яке відрізняється від `'Львів'`.",
+      "source": "https://www.postgresql.org/docs/current/functions-comparison.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d1-1",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Для чого таблиці потрібен первинний ключ?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Щоб шифрувати дані в таблиці"
+        },
+        {
+          "key": "b",
+          "text": "Щоб однозначно визначати кожен рядок"
+        },
+        {
+          "key": "c",
+          "text": "Щоб обмежити кількість рядків"
+        },
+        {
+          "key": "d",
+          "text": "Щоб рядки завжди поверталися за алфавітом"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d1-2",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яке обмеження забороняє зберігати `NULL` у стовпці?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`NOT NULL`"
+        },
+        {
+          "key": "b",
+          "text": "`REFERENCES`"
+        },
+        {
+          "key": "c",
+          "text": "`UNIQUE`"
+        },
+        {
+          "key": "d",
+          "text": "`DEFAULT`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d1-3",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які твердження про зовнішній ключ правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Його значення не можуть повторюватися"
+        },
+        {
+          "key": "b",
+          "text": "Він не дає послатися на рядок, якого не існує"
+        },
+        {
+          "key": "c",
+          "text": "Він автоматично створює пов'язаний рядок"
+        },
+        {
+          "key": "d",
+          "text": "Він пов'язує рядки однієї таблиці з рядками іншої"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/tutorial-fk.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d2-1",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Автор може мати багато книжок, а кожна книжка — рівно одного автора. Де зберігати зв'язок?",
+      "options": [
+        {
+          "key": "a",
+          "text": "У стовпці `books_count` таблиці `authors`"
+        },
+        {
+          "key": "b",
+          "text": "У стовпці `author_id` таблиці `books`"
+        },
+        {
+          "key": "c",
+          "text": "У стовпці `book_id` таблиці `authors`"
+        },
+        {
+          "key": "d",
+          "text": "У стовпцях `book_1`, `book_2`, `book_3` таблиці `authors`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d2-2",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Студент відвідує багато курсів, а курс має багато студентів. Як зберегти цей зв'язок?",
+      "options": [
+        {
+          "key": "a",
+          "text": "У стовпці `course_id` таблиці `students`"
+        },
+        {
+          "key": "b",
+          "text": "У текстовому стовпці з ID курсів через кому"
+        },
+        {
+          "key": "c",
+          "text": "У стовпці `student_id` таблиці `courses`"
+        },
+        {
+          "key": "d",
+          "text": "У третій таблиці зі стовпцями `student_id` і `course_id`"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d2-3",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Стовпець оголошено як `email text UNIQUE NOT NULL`. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Два рядки не можуть мати однаковий `email`"
+        },
+        {
+          "key": "b",
+          "text": "`Anna@x.ua` та `anna@x.ua` вважатимуться однаковими"
+        },
+        {
+          "key": "c",
+          "text": "База перевірить, що в `email` є символ `@`"
+        },
+        {
+          "key": "d",
+          "text": "Рядок без `email` не буде додано"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d3-1",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Стовпець `orders.user_id` оголошено як `integer REFERENCES users (id)` без інших параметрів. Що станеться, якщо видалити користувача, який має замовлення?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Замовлення посилатимуться на неіснуючий рядок"
+        },
+        {
+          "key": "b",
+          "text": "База відхилить видалення"
+        },
+        {
+          "key": "c",
+          "text": "Замовлення видаляться разом із користувачем"
+        },
+        {
+          "key": "d",
+          "text": "`user_id` у замовленнях стане `NULL`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d3-2",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Другий `UPDATE` завершився помилкою, після чого клієнт надіслав `COMMIT`. Що збережеться в PostgreSQL?\n\n```sql\nBEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nCOMMIT;\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Лише друга зміна"
+        },
+        {
+          "key": "b",
+          "text": "Жодна зі змін"
+        },
+        {
+          "key": "c",
+          "text": "Обидві зміни"
+        },
+        {
+          "key": "d",
+          "text": "Лише перша зміна"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d3-3",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які твердження про індекси правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Без індексу за стовпцем не можна фільтрувати"
+        },
+        {
+          "key": "b",
+          "text": "Індекс може прискорити пошук за умовою `WHERE email = 'a@x.ua'`"
+        },
+        {
+          "key": "c",
+          "text": "PostgreSQL використовує наявний індекс у кожному запиті"
+        },
+        {
+          "key": "d",
+          "text": "Індекс додає роботи під час вставки рядків"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/indexes-intro.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d4-1",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "У великій таблиці `orders` дуже багато різних `user_id`. Є лише B-tree індекс `(user_id, created_at)`. Для якої умови він найменш корисний?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`user_id = 5 AND created_at > '2026-01-01'`"
+        },
+        {
+          "key": "b",
+          "text": "`user_id = 5`"
+        },
+        {
+          "key": "c",
+          "text": "`created_at > '2026-01-01'`"
+        },
+        {
+          "key": "d",
+          "text": "`user_id IN (5, 6) AND created_at > '2026-01-01'`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d4-2",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Стовпець оголошено як `phone text UNIQUE`. Що станеться, якщо в PostgreSQL додати два рядки, де `phone` дорівнює `NULL`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Обидва рядки буде відхилено"
+        },
+        {
+          "key": "b",
+          "text": "У другому рядку `phone` стане порожнім рядком"
+        },
+        {
+          "key": "c",
+          "text": "Обидва рядки буде додано"
+        },
+        {
+          "key": "d",
+          "text": "Другий рядок буде відхилено"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d4-3",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Таблиця `orders` у кожному рядку зберігає ім'я та email покупця, назву товару і ціну покупки. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Дані покупця варто винести в окрему таблицю"
+        },
+        {
+          "key": "b",
+          "text": "Після зміни email доведеться оновити кілька рядків"
+        },
+        {
+          "key": "c",
+          "text": "Ціну покупки треба прибрати, бо вона завжди є в таблиці товарів"
+        },
+        {
+          "key": "d",
+          "text": "Після поділу таблиці всі запити стануть швидшими"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description",
+      "active": true
+    },
+    {
+      "key": "sql-design-d5-1",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "На рахунку 100 грн. Два запити одночасно знімають по 30 грн: кожен читає баланс через `SELECT`, віднімає 30 у JavaScript і записує готове число через `UPDATE`. Обидва прочитали баланс до першого запису. Рівень ізоляції — Read Committed. Яким буде баланс?",
+      "options": [
+        {
+          "key": "a",
+          "text": "100"
+        },
+        {
+          "key": "b",
+          "text": "70"
+        },
+        {
+          "key": "c",
+          "text": "40"
+        },
+        {
+          "key": "d",
+          "text": "30"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d5-2",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Таблиця `users` має мільйон рядків і звичайний індекс на `email`. Запит з умовою `lower(email) = 'anna@x.ua'` однаково читає всю таблицю. Який індекс допоможе?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`CREATE INDEX ON users (lower(email))`"
+        },
+        {
+          "key": "b",
+          "text": "`CREATE INDEX ON users (email DESC)`"
+        },
+        {
+          "key": "c",
+          "text": "`CREATE UNIQUE INDEX ON users (email)`"
+        },
+        {
+          "key": "d",
+          "text": "`CREATE INDEX ON users (email, id)`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/indexes-expressional.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-d5-3",
+      "topic": "sql-design",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Два запити одночасно бронюють те саме місце. Рівень ізоляції — Read Committed. Що надійно не допустить подвійного бронювання? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Обмеження `UNIQUE (event_id, seat_id)` у таблиці `bookings`"
+        },
+        {
+          "key": "b",
+          "text": "Звичайний `SELECT` перед вставкою, щоб перевірити, чи місце вільне"
+        },
+        {
+          "key": "c",
+          "text": "Звичайний `SELECT` і вставка, об'єднані в одну транзакцію"
+        },
+        {
+          "key": "d",
+          "text": "`SELECT … FOR UPDATE` рядка місця перед перевіркою та вставкою в одній транзакції"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-p2-1",
+      "topic": "sql-design",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Який тип PostgreSQL найкраще підходить для ціни з копійками?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`numeric(10, 2)`"
+        },
+        {
+          "key": "b",
+          "text": "`real`"
+        },
+        {
+          "key": "c",
+          "text": "`text`"
+        },
+        {
+          "key": "d",
+          "text": "`double precision`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "`numeric` зберігає десяткові числа точно. `real` і `double precision` — наближені типи, тому суми можуть мати похибку. У `text` база не перевірить, що це число, і не зможе його додати без перетворення.",
+      "source": "https://www.postgresql.org/docs/current/datatype-numeric.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-p3-1",
+      "topic": "sql-design",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Для яких дій потрібно явно об'єднати команди в транзакцію? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Зменшити баланс одного рахунку та збільшити баланс іншого"
+        },
+        {
+          "key": "b",
+          "text": "Прочитати один рядок за ID"
+        },
+        {
+          "key": "c",
+          "text": "Створити замовлення й окремими командами додати його товари"
+        },
+        {
+          "key": "d",
+          "text": "Змінити ім'я користувача одним `UPDATE`"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": "Транзакція потрібна, коли кілька команд мають виконатися всі разом або не виконатися зовсім. Одна команда в PostgreSQL уже виконується як окрема транзакція.",
+      "source": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "active": true
+    },
+    {
+      "key": "sql-design-p4-1",
+      "topic": "sql-design",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "У таблиці 20 рядків і є індекс на `email`. План запиту з умовою `email = 'a@x.ua'` показує `Seq Scan`, тобто читання всієї таблиці. Яка найімовірніша причина?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Прочитати таку малу таблицю дешевше, ніж звертатися до індексу"
+        },
+        {
+          "key": "b",
+          "text": "Індекси не працюють з умовою рівності"
+        },
+        {
+          "key": "c",
+          "text": "Індекс пошкоджено, його треба створити знову"
+        },
+        {
+          "key": "d",
+          "text": "Індекс почне діяти лише після перезапуску PostgreSQL"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Планувальник порівнює оцінки вартості. Мала таблиця займає одну сторінку, тому прочитати її цілком простіше. Перевіряти користь індексів варто на обсязі даних, близькому до реального.",
+      "source": "https://www.postgresql.org/docs/current/indexes-examine.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d1-1",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "У якому вигляді сервер має зберігати паролі користувачів?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Як рядок у кодуванні Base64"
+        },
+        {
+          "key": "b",
+          "text": "Як хеш від спеціальної функції"
+        },
+        {
+          "key": "c",
+          "text": "Як звичайний текст у закритій таблиці"
+        },
+        {
+          "key": "d",
+          "text": "Як текст, зашифрований ключем із коду"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d1-2",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Що перевіряє автентифікація?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Чи не перевищено кількість запитів"
+        },
+        {
+          "key": "b",
+          "text": "Чи правильний формат JSON у запиті"
+        },
+        {
+          "key": "c",
+          "text": "Хто саме звертається до системи"
+        },
+        {
+          "key": "d",
+          "text": "Які дії дозволені користувачу"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d1-3",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Що з цього не можна публікувати в репозиторії? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Пароль до бази даних"
+        },
+        {
+          "key": "b",
+          "text": "Адресу сторінки входу"
+        },
+        {
+          "key": "c",
+          "text": "Ключ для підпису токенів"
+        },
+        {
+          "key": "d",
+          "text": "Назву алгоритму хешування"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d2-1",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Змінна `email` містить текст від користувача. Який запит захищений від SQL-ін'єкції?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`db.query(\"SELECT * FROM users WHERE email = '\" + String(email) + \"'\")`"
+        },
+        {
+          "key": "b",
+          "text": "`db.query(\"SELECT * FROM users WHERE email = '\" + email + \"'\")`"
+        },
+        {
+          "key": "c",
+          "text": "`db.query(\"SELECT * FROM users WHERE email = '\" + email.trim() + \"'\")`"
+        },
+        {
+          "key": "d",
+          "text": "`db.query('SELECT * FROM users WHERE email = $1', [email])`"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d2-2",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Який атрибут cookie не дає JavaScript на сторінці прочитати її через `document.cookie`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`Path`"
+        },
+        {
+          "key": "b",
+          "text": "`SameSite`"
+        },
+        {
+          "key": "c",
+          "text": "`HttpOnly`"
+        },
+        {
+          "key": "d",
+          "text": "`Secure`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+      "active": true
+    },
+    {
+      "key": "api-security-d2-3",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Сервер видає звичайний підписаний JWT без шифрування. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Підписаний токен марно викрадати, бо він прив'язаний до пристрою"
+        },
+        {
+          "key": "b",
+          "text": "Зміну даних у токені виявить перевірка підпису"
+        },
+        {
+          "key": "c",
+          "text": "Дані в токені може прочитати кожен, хто його отримав"
+        },
+        {
+          "key": "d",
+          "text": "Дані в токені може прочитати лише сервер із ключем"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://www.rfc-editor.org/rfc/rfc7519.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d3-1",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Маршрут `GET /orders/:id` перевіряє лише, що користувач увійшов. Змінивши `id` в адресі, він бачить чужі замовлення. Чого бракує?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Повторного введення пароля перед запитом"
+        },
+        {
+          "key": "b",
+          "text": "Заголовка CORS для сторінки замовлень"
+        },
+        {
+          "key": "c",
+          "text": "Шифрування `id` в адресі запиту"
+        },
+        {
+          "key": "d",
+          "text": "Перевірки, що замовлення належить цьому користувачу"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d3-2",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Яке повідомлення після невдалого входу не підказує, чи зареєстровано email?",
+      "options": [
+        {
+          "key": "a",
+          "text": "«Акаунт із цим email ще не підтверджено»"
+        },
+        {
+          "key": "b",
+          "text": "«Користувача з таким email немає»"
+        },
+        {
+          "key": "c",
+          "text": "«Неправильний email або пароль»"
+        },
+        {
+          "key": "d",
+          "text": "«Неправильний пароль»"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d3-3",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які твердження про CORS правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Правила CORS застосовує браузер, а не `curl` чи інший сервер"
+        },
+        {
+          "key": "b",
+          "text": "Без дозволу CORS скрипт з іншого origin не прочитає відповідь"
+        },
+        {
+          "key": "c",
+          "text": "CORS шифрує дані між браузером і сервером"
+        },
+        {
+          "key": "d",
+          "text": "CORS замінює перевірку прав користувача на сервері"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "active": true
+    },
+    {
+      "key": "api-security-d4-1",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Що дає унікальна сіль для кожного пароля?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Однакові паролі мають різні хеші, тому їх доводиться підбирати окремо"
+        },
+        {
+          "key": "b",
+          "text": "Перевірка пароля стає швидшою, бо хеш коротший"
+        },
+        {
+          "key": "c",
+          "text": "Хеш можна перетворити назад на пароль лише з правильною сіллю"
+        },
+        {
+          "key": "d",
+          "text": "Слабкий пароль стає неможливо підібрати, навіть знаючи сіль"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d4-2",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Access-JWT діє 15 хвилин і містить роль користувача. Сервер перевіряє лише підпис і строк дії. Адміністратора щойно позбавили прав. Що буде з його поточним токеном?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Він одразу стане недійсним, бо роль у базі змінилася"
+        },
+        {
+          "key": "b",
+          "text": "Він даватиме права адміністратора, доки не завершиться строк дії"
+        },
+        {
+          "key": "c",
+          "text": "Він автоматично оновить роль під час наступного запиту"
+        },
+        {
+          "key": "d",
+          "text": "Він не пройде перевірку підпису під час наступного запиту"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d4-3",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "API визначає користувача за cookie. Що допомагає захиститися від CSRF? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Перевірка заголовка `Origin` у запитах, що змінюють дані"
+        },
+        {
+          "key": "b",
+          "text": "Передавання всіх запитів через HTTPS"
+        },
+        {
+          "key": "c",
+          "text": "Атрибут `HttpOnly` для cookie сесії"
+        },
+        {
+          "key": "d",
+          "text": "CSRF-токен, який сервер перевіряє в кожній формі"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d5-1",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "API використовує cookie сесії з `SameSite=None; Secure; HttpOnly`. Браузер користувача дозволяє сторонні cookie. До чого призведе цей код?\n\n```js\napp.use((req, res, next) => {\n  res.set('Access-Control-Allow-Origin', req.get('Origin'));\n  res.set('Access-Control-Allow-Credentials', 'true');\n  next();\n});\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Браузер заблокує всі відповіді, як у разі значення `*`"
+        },
+        {
+          "key": "b",
+          "text": "Будь-який сайт зможе читати дані API від імені користувача"
+        },
+        {
+          "key": "c",
+          "text": "Чужі сайти зможуть прочитати cookie, але не відповіді API"
+        },
+        {
+          "key": "d",
+          "text": "Чужі сайти отримають лише дані, доступні без входу"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "active": true
+    },
+    {
+      "key": "api-security-d5-2",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Refresh-токени одноразові: після використання сервер видає новий. Надійшов токен, який уже використали раніше. Яка реакція найбезпечніша?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Повернути той самий токен, який видали минулого разу"
+        },
+        {
+          "key": "b",
+          "text": "Відхилити запит, а чинний токен цієї сесії залишити"
+        },
+        {
+          "key": "c",
+          "text": "Видати ще один новий токен, бо старий має правильний підпис"
+        },
+        {
+          "key": "d",
+          "text": "Відкликати також чинний токен цієї сесії та вимагати новий вхід"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://www.rfc-editor.org/rfc/rfc9700.html",
+      "active": true
+    },
+    {
+      "key": "api-security-d5-3",
+      "topic": "api-security",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Стовпець для сортування надходить у `req.query.sort` і додається до тексту SQL після `ORDER BY`. Які рішення безпечні та зберігають сортування за вибраним стовпцем? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Вибирати готовий фрагмент SQL зі сталого `Map` за значенням `sort`"
+        },
+        {
+          "key": "b",
+          "text": "Дозволити лише значення з переліку відомих стовпців, а решту відхилити"
+        },
+        {
+          "key": "c",
+          "text": "Передати назву стовпця як параметр: `ORDER BY $1`"
+        },
+        {
+          "key": "d",
+          "text": "Видалити з `sort` усі лапки перед додаванням до запиту"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-p2-1",
+      "topic": "api-security",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Де невеликому застосунку краще тримати пароль до бази даних?",
+      "options": [
+        {
+          "key": "a",
+          "text": "У константі в коді backend"
+        },
+        {
+          "key": "b",
+          "text": "У змінній середовища, поза Git"
+        },
+        {
+          "key": "c",
+          "text": "У README приватного репозиторію"
+        },
+        {
+          "key": "d",
+          "text": "У файлі налаштувань frontend"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Секрет передають застосунку під час запуску, а в репозиторії залишають лише приклад на зразок `.env.example`. Код frontend отримує кожен відвідувач, а секрет із комітів лишається в історії Git навіть після видалення файлу.",
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-p3-1",
+      "topic": "api-security",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які заходи ускладнюють підбір пароля через сторінку входу? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Повідомлення, яке саме поле заповнено неправильно"
+        },
+        {
+          "key": "b",
+          "text": "Обмеження кількості невдалих спроб"
+        },
+        {
+          "key": "c",
+          "text": "Атрибут `HttpOnly` для cookie сесії"
+        },
+        {
+          "key": "d",
+          "text": "Багатофакторна автентифікація"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": "Обмеження спроб сповільнює підбір, а другий фактор не дає ввійти лише з паролем. `HttpOnly` захищає cookie від читання скриптом уже після входу. Докладне повідомлення, навпаки, допомагає зловмиснику знайти наявні акаунти.",
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "api-security-p4-1",
+      "topic": "api-security",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Сервер декодує JWT, бере з нього `userId` і одразу виконує запит, не перевіряючи підпису. Чим це небезпечно?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Токен перестане діяти раніше, ніж вказано в `exp`"
+        },
+        {
+          "key": "b",
+          "text": "Небезпеки немає, бо змінений токен не декодується"
+        },
+        {
+          "key": "c",
+          "text": "Зловмисник може створити токен із чужим `userId`"
+        },
+        {
+          "key": "d",
+          "text": "Клієнт дізнається ключ, яким підписано токен"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Вміст JWT лише закодовано, тому будь-хто може скласти токен із потрібними даними. Довіряти їм можна тільки після перевірки підпису. Бібліотеки зазвичай мають окремі функції для декодування і для перевірки.",
+      "source": "https://www.rfc-editor.org/rfc/rfc7519.html",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d1-1",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Що таке Docker-образ?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Віртуальна машина з окремим ядром"
+        },
+        {
+          "key": "b",
+          "text": "Запущений процес із власною файловою системою"
+        },
+        {
+          "key": "c",
+          "text": "Мережа між кількома контейнерами"
+        },
+        {
+          "key": "d",
+          "text": "Незмінний шаблон, з якого створюють контейнери"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/learn/content/what-is-a-container/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d1-2",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яка команда показує запущені контейнери?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`docker pull`"
+        },
+        {
+          "key": "b",
+          "text": "`docker build`"
+        },
+        {
+          "key": "c",
+          "text": "`docker images`"
+        },
+        {
+          "key": "d",
+          "text": "`docker ps`"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/reference/cli/docker/container/ls/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d1-3",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які інструкції можна використати в `Dockerfile`? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`COPY`"
+        },
+        {
+          "key": "b",
+          "text": "`FROM`"
+        },
+        {
+          "key": "c",
+          "text": "`INSTALL`"
+        },
+        {
+          "key": "d",
+          "text": "`IMPORT`"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/reference/dockerfile/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d2-1",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Контейнер запущено командою `docker run -p 8080:3000 shop`. За якою адресою відкрити застосунок на своєму комп'ютері?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`http://localhost:8080`"
+        },
+        {
+          "key": "b",
+          "text": "`http://localhost:3000`"
+        },
+        {
+          "key": "c",
+          "text": "`http://shop:3000`"
+        },
+        {
+          "key": "d",
+          "text": "`http://shop:8080`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/engine/network/port-publishing/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d2-2",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Що означає крапка в команді `docker build -t shop .`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Образ отримає останню версію"
+        },
+        {
+          "key": "b",
+          "text": "Контейнер запуститься після збирання"
+        },
+        {
+          "key": "c",
+          "text": "Образ збережеться в поточній теці"
+        },
+        {
+          "key": "d",
+          "text": "Поточна тека буде контекстом збирання"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/build/concepts/context/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d2-3",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Контейнер `web` запущено без додаткових параметрів. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`docker stop web` видаляє контейнер разом із його файлами"
+        },
+        {
+          "key": "b",
+          "text": "Після `docker stop web` його можна запустити знову через `docker start web`"
+        },
+        {
+          "key": "c",
+          "text": "`docker rm web` після зупинки видаляє контейнер, але не образ"
+        },
+        {
+          "key": "d",
+          "text": "`docker rm web` без параметрів видаляє навіть запущений контейнер"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/reference/cli/docker/container/rm/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d3-1",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Застосунок записав файл у `/app/data`. Volume не використовували. Контейнер видалили та створили новий із того самого образу. Що буде з файлом?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Він збережеться, бо образ той самий"
+        },
+        {
+          "key": "b",
+          "text": "Він збережеться до перезапуску Docker"
+        },
+        {
+          "key": "c",
+          "text": "Docker запитає, чи відновити його"
+        },
+        {
+          "key": "d",
+          "text": "У новому контейнері його не буде"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/engine/storage/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d3-2",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "За якою адресою сервіс `api` має підключатися до PostgreSQL? Показано лише частину файлу Compose.\n\n```yaml\nservices:\n  api:\n    build: .\n  db:\n    image: postgres:18\n    ports:\n      - \"5433:5432\"\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "`localhost:5432`"
+        },
+        {
+          "key": "b",
+          "text": "`db:5432`"
+        },
+        {
+          "key": "c",
+          "text": "`localhost:5433`"
+        },
+        {
+          "key": "d",
+          "text": "`db:5433`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/compose/how-tos/networking/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d3-3",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "До `.dockerignore` додали `node_modules` і `.env`. Які наслідки це матиме? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Контекст збирання стане меншим"
+        },
+        {
+          "key": "b",
+          "text": "Інструкція `COPY . .` не скопіює ці файли в образ"
+        },
+        {
+          "key": "c",
+          "text": "`RUN npm ci` не зможе створити `node_modules` в образі"
+        },
+        {
+          "key": "d",
+          "text": "Ці файли зникнуть із теки проєкту після збирання"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/build/concepts/context/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d4-1",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Образ уже збирали. Після цього змінили лише `src/app.js`. Що станеться під час наступного збирання?\n\n```dockerfile\nFROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nCMD [\"node\", \"src/app.js\"]\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Усі інструкції виконаються знову, бо змінився контекст"
+        },
+        {
+          "key": "b",
+          "text": "`npm ci` виконається знову, а решта візьметься з кешу"
+        },
+        {
+          "key": "c",
+          "text": "`npm ci` візьметься з кешу, а `COPY . .` виконається знову"
+        },
+        {
+          "key": "d",
+          "text": "Усі інструкції візьмуться з кешу, бо `Dockerfile` той самий"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/build/cache/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d4-2",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Під час першого запуску `api` інколи падає, бо PostgreSQL ще не приймає підключень. Чому `depends_on` не допоміг? Показано лише частину файлу Compose.\n\n```yaml\nservices:\n  api:\n    build: .\n    depends_on:\n      - db\n  db:\n    image: postgres:18\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Він діє лише для сервісів з однаковим образом"
+        },
+        {
+          "key": "b",
+          "text": "Він чекає на запуск контейнера `db`, а не на готовність PostgreSQL"
+        },
+        {
+          "key": "c",
+          "text": "Він діє лише тоді, коли `db` публікує порт"
+        },
+        {
+          "key": "d",
+          "text": "Він визначає лише порядок зупинки, а не порядок запуску"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/compose/how-tos/startup-order/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d4-3",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Які твердження про інструкції `Dockerfile` правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Команду з `CMD` можна замінити під час `docker run`"
+        },
+        {
+          "key": "b",
+          "text": "`RUN` виконує команду під час збирання образу"
+        },
+        {
+          "key": "c",
+          "text": "Кілька інструкцій `CMD` виконуються одна за одною"
+        },
+        {
+          "key": "d",
+          "text": "`EXPOSE 3000` відкриває порт на комп'ютері користувача"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/reference/dockerfile/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d5-1",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Образ має `ENTRYPOINT [\"/start.sh\"]`. Застосунок обробляє `SIGTERM`, але після `docker stop` контейнер щоразу завершується примусово через тайм-аут. Як це виправити?\n\n```bash\n#!/bin/sh\necho \"Запуск\"\nnode server.js\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Замінити останній рядок на `node server.js &`"
+        },
+        {
+          "key": "b",
+          "text": "Збільшити час очікування: `docker stop -t 60`"
+        },
+        {
+          "key": "c",
+          "text": "Додати до `Dockerfile` інструкцію `EXPOSE 3000`"
+        },
+        {
+          "key": "d",
+          "text": "Замінити останній рядок на `exec node server.js`"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/reference/dockerfile/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d5-2",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Контейнер запущено з `-p 3000:3000`. У журналі є «Сервер слухає 127.0.0.1:3000», але з комп'ютера підключитися не вдається. Що треба змінити?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`Dockerfile`: додати `EXPOSE 3000`"
+        },
+        {
+          "key": "b",
+          "text": "Адресу в браузері на `http://127.0.0.1:3000`"
+        },
+        {
+          "key": "c",
+          "text": "Параметр запуску на `-p 127.0.0.1:3000:3000`"
+        },
+        {
+          "key": "d",
+          "text": "Адресу сервера в контейнері на `0.0.0.0`"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/engine/network/port-publishing/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-d5-3",
+      "topic": "docker-basics",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Приватний токен потрібен лише під час `npm ci`. Які твердження правильні? Оберіть усі правильні варіанти.\n\n```dockerfile\nCOPY .npmrc ./\nRUN npm ci\nRUN rm .npmrc\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Передати токен через `ARG` безпечно, бо в контейнері його не видно"
+        },
+        {
+          "key": "b",
+          "text": "Після `RUN rm .npmrc` токена немає в жодному шарі образу"
+        },
+        {
+          "key": "c",
+          "text": "Токен варто передати через `RUN --mount=type=secret`"
+        },
+        {
+          "key": "d",
+          "text": "Токен можна дістати з шару, створеного інструкцією `COPY`"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://docs.docker.com/build/building/secrets/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-p2-1",
+      "topic": "docker-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Контейнер `web` працює у фоновому режимі. Як переглянути вивід застосунку?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`docker start web`"
+        },
+        {
+          "key": "b",
+          "text": "`docker logs web`"
+        },
+        {
+          "key": "c",
+          "text": "`docker ps web`"
+        },
+        {
+          "key": "d",
+          "text": "`docker images web`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "`docker logs` показує те, що застосунок вивів у стандартні потоки. Щоб стежити за новими записами, додайте `-f`. `docker ps` показує лише перелік контейнерів і їхній стан.",
+      "source": "https://docs.docker.com/reference/cli/docker/container/logs/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-p3-1",
+      "topic": "docker-basics",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Які зміни зменшать розмір готового образу? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Взяти менший базовий образ, наприклад варіант `slim`"
+        },
+        {
+          "key": "b",
+          "text": "Замінити `CMD` на `ENTRYPOINT`"
+        },
+        {
+          "key": "c",
+          "text": "Зібрати код в окремому етапі й скопіювати лише результат"
+        },
+        {
+          "key": "d",
+          "text": "Видалити зайві файли окремою інструкцією `RUN` наприкінці"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": "Менший базовий образ і багатоетапне збирання прибирають зайве з підсумкового образу. Видалення окремою інструкцією створює новий шар, а файли лишаються в попередньому, тому розмір не зменшується.",
+      "source": "https://docs.docker.com/build/building/best-practices/",
+      "active": true
+    },
+    {
+      "key": "docker-basics-p4-1",
+      "topic": "docker-basics",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "База даних у Compose зберігає дані в іменованому volume. Яка команда видалить контейнери проєкту, але залишить ці дані?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`docker compose stop`"
+        },
+        {
+          "key": "b",
+          "text": "`docker compose down -v`"
+        },
+        {
+          "key": "c",
+          "text": "`docker compose restart`"
+        },
+        {
+          "key": "d",
+          "text": "`docker compose down`"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "`docker compose down` видаляє контейнери та мережі, але іменовані volume залишає. З параметром `-v` зникнуть і дані. `stop` і `restart` контейнерів не видаляють.",
+      "source": "https://docs.docker.com/reference/cli/docker/compose/down/",
+      "active": true
+    },
+    {
+      "key": "api-testing-d1-1",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Яка функція Jest оголошує окремий тест?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`check('назва', fn)`"
+        },
+        {
+          "key": "b",
+          "text": "`test('назва', fn)`"
+        },
+        {
+          "key": "c",
+          "text": "`expect('назва', fn)`"
+        },
+        {
+          "key": "d",
+          "text": "`run('назва', fn)`"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/api",
+      "active": true
+    },
+    {
+      "key": "api-testing-d1-2",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Що робить рядок `expect(sum(2, 3)).toBe(5)`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Чекає на результат `sum` 5 секунд"
+        },
+        {
+          "key": "b",
+          "text": "Змінює результат `sum(2, 3)` на 5"
+        },
+        {
+          "key": "c",
+          "text": "Перевіряє, що `sum(2, 3)` повертає 5"
+        },
+        {
+          "key": "d",
+          "text": "Викликає `sum(2, 3)` п'ять разів"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/using-matchers",
+      "active": true
+    },
+    {
+      "key": "api-testing-d1-3",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які з цих матчерів є в Jest? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`isSame`"
+        },
+        {
+          "key": "b",
+          "text": "`toEqual`"
+        },
+        {
+          "key": "c",
+          "text": "`toContain`"
+        },
+        {
+          "key": "d",
+          "text": "`shouldBe`"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/expect",
+      "active": true
+    },
+    {
+      "key": "api-testing-d2-1",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Функція `getUser()` повертає новий об'єкт `{ id: 1 }`. Яка перевірка пройде?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`expect(getUser()).toEqual({ id: 1 })`"
+        },
+        {
+          "key": "b",
+          "text": "`expect(getUser()).toBe(getUser())`"
+        },
+        {
+          "key": "c",
+          "text": "`expect(getUser()).toBe({ id: 1 })`"
+        },
+        {
+          "key": "d",
+          "text": "`expect(getUser()).toEqual({ id: '1' })`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/using-matchers",
+      "active": true
+    },
+    {
+      "key": "api-testing-d2-2",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Коли виконується функція, передана в `beforeEach` на верхньому рівні файлу?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Перед кожним викликом `expect`"
+        },
+        {
+          "key": "b",
+          "text": "Перед кожним тестом цього файлу"
+        },
+        {
+          "key": "c",
+          "text": "Один раз перед першим тестом файлу"
+        },
+        {
+          "key": "d",
+          "text": "Перед кожним тестом усіх файлів проєкту"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/setup-teardown",
+      "active": true
+    },
+    {
+      "key": "api-testing-d2-3",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Що правильно сказати про цей тест з бібліотекою `supertest`? Оберіть усі правильні варіанти.\n\n```js\ntest('список користувачів', async () => {\n  await request(app).get('/users').expect(200);\n});\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Він перевіряє статус відповіді на `GET /users`"
+        },
+        {
+          "key": "b",
+          "text": "Він відкриває сторінку `/users` у браузері"
+        },
+        {
+          "key": "c",
+          "text": "Він автоматично замінює базу даних порожньою копією"
+        },
+        {
+          "key": "d",
+          "text": "Для нього не потрібно заздалегідь запускати сервер на певному порту"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://github.com/forwardemail/supertest",
+      "active": true
+    },
+    {
+      "key": "api-testing-d3-1",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Функція `loadUser` повертає `Promise` і через 100 мс дає користувача з ім'ям «Анна». Який результат цього тесту?\n\n```js\ntest('ім\\'я користувача', () => {\n  loadUser(1).then((user) => {\n    expect(user.name).toBe('Олег');\n  });\n});\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Тест не пройде, бо імена різні"
+        },
+        {
+          "key": "b",
+          "text": "Тест не пройде через перевищення часу"
+        },
+        {
+          "key": "c",
+          "text": "Тест пройде, бо Jest не чекає на `Promise`"
+        },
+        {
+          "key": "d",
+          "text": "Jest пропустить тест, бо в ньому немає `async`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/asynchronous",
+      "active": true
+    },
+    {
+      "key": "api-testing-d3-2",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Функція `parseAge('')` синхронно викидає помилку. Як правильно перевірити це?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`expect(() => parseAge('')).toThrow()`"
+        },
+        {
+          "key": "b",
+          "text": "`expect(parseAge('')).toBe(Error)`"
+        },
+        {
+          "key": "c",
+          "text": "`expect(parseAge('')).toThrow()`"
+        },
+        {
+          "key": "d",
+          "text": "`expect(() => parseAge('')).toBe(Error)`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/expect",
+      "active": true
+    },
+    {
+      "key": "api-testing-d3-3",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Функція `notify` один раз викликає передану їй функцію з аргументом `'Анна'`. Які перевірки пройдуть після цього коду? Оберіть усі правильні варіанти.\n\n```js\nconst send = jest.fn();\nnotify(send);\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "`expect(send()).toBe('Анна')`"
+        },
+        {
+          "key": "b",
+          "text": "`expect(send).toHaveBeenCalledWith('Анна')`"
+        },
+        {
+          "key": "c",
+          "text": "`expect(send).toHaveBeenCalledTimes(1)`"
+        },
+        {
+          "key": "d",
+          "text": "`expect(send).toBe('Анна')`"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/mock-functions",
+      "active": true
+    },
+    {
+      "key": "api-testing-d4-1",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Jest працює зі стандартними налаштуваннями. Який результат цих тестів?\n\n```js\nconst send = jest.fn();\n\ntest('перший', () => {\n  send();\n  expect(send).toHaveBeenCalledTimes(1);\n});\n\ntest('другий', () => {\n  send();\n  expect(send).toHaveBeenCalledTimes(1);\n});\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Обидва пройдуть"
+        },
+        {
+          "key": "b",
+          "text": "Обидва не пройдуть"
+        },
+        {
+          "key": "c",
+          "text": "Перший не пройде, другий пройде"
+        },
+        {
+          "key": "d",
+          "text": "Перший пройде, другий — ні"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/mock-function-api",
+      "active": true
+    },
+    {
+      "key": "api-testing-d4-2",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Що виведе цей код?\n\n```js\nconst load = jest.fn()\n  .mockResolvedValue('b')\n  .mockResolvedValueOnce('a');\n\nconsole.log(await load(), await load(), await load());\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "`a b b`"
+        },
+        {
+          "key": "b",
+          "text": "`a b undefined`"
+        },
+        {
+          "key": "c",
+          "text": "`b a b`"
+        },
+        {
+          "key": "d",
+          "text": "`b a a`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/mock-function-api",
+      "active": true
+    },
+    {
+      "key": "api-testing-d4-3",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Змінна `user` дорівнює `{ name: 'Анна', city: undefined }`. Які перевірки пройдуть? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`expect(user).toStrictEqual({ name: 'Анна' })`"
+        },
+        {
+          "key": "b",
+          "text": "`expect(user).toBe({ name: 'Анна', city: undefined })`"
+        },
+        {
+          "key": "c",
+          "text": "`expect(user).toMatchObject({ name: 'Анна' })`"
+        },
+        {
+          "key": "d",
+          "text": "`expect(user).toEqual({ name: 'Анна' })`"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/expect",
+      "active": true
+    },
+    {
+      "key": "api-testing-d5-1",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Через помилку в коді `createUser({})` більше не відхиляє `Promise`, а успішно завершується. Що покаже цей тест?\n\n```js\ntest('email обов\\'язковий', async () => {\n  try {\n    await createUser({});\n  } catch (error) {\n    expect(error.message).toBe('Немає email');\n  }\n});\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Тест не пройде, бо `catch` не спрацював"
+        },
+        {
+          "key": "b",
+          "text": "Тест не пройде, бо в ньому не виконано `expect`"
+        },
+        {
+          "key": "c",
+          "text": "Тест не пройде через перевищення часу"
+        },
+        {
+          "key": "d",
+          "text": "Тест пройде, бо жодна перевірка не виконається"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/asynchronous",
+      "active": true
+    },
+    {
+      "key": "api-testing-d5-2",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Кожен файл тестів очищує таблиці спільної тестової БД. Окремо всі файли проходять, а разом — інколи падають у різних місцях. Що усуне причину?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Запускати файли послідовно або дати кожному процесу Jest власну БД"
+        },
+        {
+          "key": "b",
+          "text": "Замінити `toBe` на `toEqual` у перевірках"
+        },
+        {
+          "key": "c",
+          "text": "Збільшити час очікування для кожного тесту"
+        },
+        {
+          "key": "d",
+          "text": "Перенести очищення таблиць із `beforeEach` в `afterEach`"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://jestjs.io/docs/cli",
+      "active": true
+    },
+    {
+      "key": "api-testing-d5-3",
+      "topic": "api-testing",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Маршрут `GET /orders/:id` має показувати замовлення лише його власнику. Які тести виявлять, що перевірку доступу випадково прибрали? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Власник запитує неіснуюче замовлення й отримує статус 404"
+        },
+        {
+          "key": "b",
+          "text": "Запит на це замовлення без входу отримує відмову"
+        },
+        {
+          "key": "c",
+          "text": "Власник запитує своє замовлення й отримує статус 200"
+        },
+        {
+          "key": "d",
+          "text": "Інший користувач із чинним входом запитує це замовлення й отримує відмову"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+      "active": true
+    },
+    {
+      "key": "api-testing-p2-1",
+      "topic": "api-testing",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Яка перевірка підходить для результату `0.1 + 0.2`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`expect(0.1 + 0.2).toEqual(0.3)`"
+        },
+        {
+          "key": "b",
+          "text": "`expect(0.1 + 0.2).toBe(0.3)`"
+        },
+        {
+          "key": "c",
+          "text": "`expect(0.1 + 0.2).toBeCloseTo(0.3)`"
+        },
+        {
+          "key": "d",
+          "text": "`expect(0.1 + 0.2).toStrictEqual(0.3)`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Через двійкове подання чисел сума дорівнює `0.30000000000000004`. `toBeCloseTo` порівнює з допустимою похибкою, а решта матчерів вимагають точного збігу.",
+      "source": "https://jestjs.io/docs/using-matchers",
+      "active": true
+    },
+    {
+      "key": "api-testing-p3-1",
+      "topic": "api-testing",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Функція `remind(fn)` викликає `fn` через годину за допомогою `setTimeout`. Що потрібно, щоб перевірити це без реального очікування? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Збільшити час очікування тесту до однієї години"
+        },
+        {
+          "key": "b",
+          "text": "Викликати `jest.clearAllMocks()` після `remind(fn)`"
+        },
+        {
+          "key": "c",
+          "text": "Викликати `jest.advanceTimersByTime(3_600_000)` після `remind(fn)`"
+        },
+        {
+          "key": "d",
+          "text": "Викликати `jest.useFakeTimers()` до `remind(fn)`"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": "Підставні таймери замінюють `setTimeout`, тому їх вмикають до виклику функції. Потім `advanceTimersByTime` прокручує час уперед і запускає потрібні колбеки. `clearAllMocks` лише очищує історію викликів.",
+      "source": "https://jestjs.io/docs/timer-mocks",
+      "active": true
+    },
+    {
+      "key": "api-testing-p4-1",
+      "topic": "api-testing",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Треба перевірити маршрут `POST /orders`: валідацію, збереження в тестовій БД і відповідь. Маршрут також звертається до зовнішнього платіжного сервісу. Що варто замінити підставною функцією?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Нічого: тест має створювати справжні платежі"
+        },
+        {
+          "key": "b",
+          "text": "Функцію валідації та запити до БД"
+        },
+        {
+          "key": "c",
+          "text": "Лише клієнт платіжного сервісу"
+        },
+        {
+          "key": "d",
+          "text": "Обробник маршруту `POST /orders`"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Зовнішній сервіс робить тест повільним і ненадійним, тому його замінюють на межі застосунку. Якщо підмінити обробник, валідацію чи запити до БД, тест уже не перевірить потрібну поведінку.",
+      "source": "https://jestjs.io/docs/mock-functions",
+      "active": true
+    }
+  ],
+  "materials": [
+    {
+      "key": "node-basics-article",
+      "topic": "node-basics",
+      "type": "ARTICLE",
+      "title": "Основи Node.js: модулі, npm і середовище",
+      "body": "Node.js виконує JavaScript поза браузером. Тут немає `document` і DOM, зате є доступ до файлів, мережі та змінних середовища. Файл запускають командою `node app.js`.\n\n## Модулі\n\nУ проєкті з `\"type\": \"module\"` файли `.js` є ES-модулями. Для власних файлів указують відносний шлях із розширенням, для вбудованих модулів — префікс `node:`.\n\n```js\nimport { readFile } from 'node:fs/promises';\nimport { sum } from './math.js';\n```\n\nМодуль виконується один раз, а всі наступні імпорти отримують той самий екземпляр. Тому стан усередині модуля спільний. Якщо два модулі імпортують один одного, один із них може звернутися до ще не ініціалізованої змінної.\n\n## npm і залежності\n\n- `npm install назва` додає пакет до `dependencies`, а з `--save-dev` — до `devDependencies`.\n- `npm run dev` запускає скрипт `dev` із `package.json`.\n- `^5.1.0` дозволяє версії від 5.1.0 до 6.0.0, не включаючи останню.\n- `package-lock.json` фіксує точні версії. Його зберігають у Git, а `node_modules` — ні.\n- `npm ci` встановлює саме зафіксовані версії та завершується помилкою, якщо файли не узгоджені.\n\nУсе, що потрібне під час роботи застосунку, має бути в `dependencies`: на сервері пакети для розробки часто не встановлюють.\n\n## Шляхи до файлів\n\nВідносний шлях у `readFile('data.txt')` рахується від теки, з якої запущено програму, а не від файлу з кодом. Шлях відносно модуля будують через `import.meta.dirname`:\n\n```js\nimport { join } from 'node:path';\nconst path = join(import.meta.dirname, 'data.txt');\n```\n\n## Змінні середовища\n\nЗначення в `process.env` завжди є рядками, а незадана змінна дорівнює `undefined`. Порожній рядок оператор `??` не замінює, тому числа й обов'язкові значення перевіряйте під час запуску. Аргументи командного рядка містить `process.argv`, починаючи з індексу 2.",
+      "source": "https://nodejs.org/learn/getting-started/introduction-to-nodejs"
+    },
+    {
+      "key": "node-basics-nodejs",
+      "topic": "node-basics",
+      "type": "LINK",
+      "title": "npm Docs: package.json",
+      "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/"
+    },
+    {
+      "key": "http-rest-article",
+      "topic": "http-rest",
+      "type": "ARTICLE",
+      "title": "HTTP і REST: методи, статуси та кешування",
+      "body": "HTTP-запит складається з методу, адреси, заголовків і, за потреби, тіла. Відповідь має статус, заголовки й тіло. Кожен запит самостійний: сервер не зобов'язаний пам'ятати попередні.\n\n## Методи\n\n- `GET` читає дані й нічого не змінює.\n- `POST` створює ресурс або запускає дію.\n- `PUT` повністю замінює ресурс переданим станом.\n- `PATCH` змінює частину ресурсу.\n- `DELETE` видаляє ресурс.\n\nІдемпотентний запит можна повторити: стан сервера буде таким самим, як після одного виконання. Такими є `GET`, `HEAD`, `PUT` і `DELETE`. Повторний `POST` може створити другий запис.\n\n## Статуси\n\n- `200` — успіх, `201` — ресурс створено, `204` — успіх без тіла.\n- `400` — некоректний запит, `401` — потрібен вхід, `403` — бракує прав.\n- `404` — ресурсу немає, `405` — метод не підтримується.\n- `5xx` — сервер не зміг виконати запит.\n\n## Адреси в REST\n\nАдреса називає ресурс, а метод — дію. Тому пишуть `DELETE /orders/12`, а не `GET /orders/12/delete`. Фільтри й сортування передають у рядку запиту: `/orders?status=paid`.\n\nПосторінковий вивід через `offset` простий, але після появи нових записів сторінки зсуваються. Стійкіший варіант — запитувати записи після останнього отриманого.\n\n## ETag і кеш\n\n`ETag` позначає версію ресурсу. Із заголовком `If-None-Match` сервер відповість `304`, якщо копія клієнта актуальна. Із `If-Match` він відхилить зміну статусом `412`, якщо документ уже змінив хтось інший.\n\n`Cache-Control: no-store` забороняє зберігати відповідь, `private` дозволяє це лише браузеру користувача. `no-cache` дозволяє зберігати, але вимагає перевірки перед використанням.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    },
+    {
+      "key": "http-rest-rfc",
+      "topic": "http-rest",
+      "type": "LINK",
+      "title": "RFC 9110: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    },
+    {
+      "key": "express-basics-article",
+      "topic": "express-basics",
+      "type": "ARTICLE",
+      "title": "Express 5: маршрути, middleware та помилки",
+      "body": "Express зіставляє запит із маршрутом і передає обробнику об'єкти `req` та `res`.\n\n```js\nconst app = express();\napp.use(express.json());\n\napp.get('/users/:id', async (req, res) => {\n  const user = await findUser(req.params.id);\n  if (!user) return res.status(404).json({ error: 'Не знайдено' });\n  res.json(user);\n});\n```\n\nПісля надсилання відповіді обробник треба завершити через `return`. Друга відповідь спричинить помилку `ERR_HTTP_HEADERS_SENT`.\n\n## Дані запиту\n\n- `req.params` — частини шляху, наприклад `:id`.\n- `req.query` — параметри після `?`. Прості значення є рядками.\n- `req.body` — тіло запиту. JSON розбирає `express.json()`.\n\nУсі ці дані надходять від клієнта. Перевіряйте їхню структуру й копіюйте в модель лише дозволені поля.\n\n## Middleware\n\nMiddleware — функція `(req, res, next)`. Вона або надсилає відповідь, або викликає `next()`. Якщо не зробити ні того, ні іншого, запит зависне.\n\nExpress перевіряє middleware та маршрути в порядку оголошення. Тому `/users/me` має стояти перед `/users/:id`, а відповідь 404 для невідомих адрес — після всіх маршрутів. Пов'язані маршрути групують через `express.Router()`.\n\n## Помилки\n\nОбробник помилок має рівно чотири параметри й стоїть останнім. За кількістю параметрів Express відрізняє його від звичайного middleware.\n\n```js\napp.use((err, req, res, next) => {\n  console.error(err);\n  res.status(500).json({ error: 'Внутрішня помилка' });\n});\n```\n\nДо нього потрапляють помилки, викинуті синхронно, передані в `next(error)`, а в Express 5 — ще й відхилені `Promise` з обробників. Помилку всередині колбека `setTimeout` Express не бачить: її треба перехопити й передати в `next`.",
+      "source": "https://expressjs.com/en/guide/routing/"
+    },
+    {
+      "key": "express-basics-docs",
+      "topic": "express-basics",
+      "type": "LINK",
+      "title": "Express: Using middleware",
+      "url": "https://expressjs.com/en/guide/using-middleware/"
+    },
+    {
+      "key": "node-runtime-article",
+      "topic": "node-runtime",
+      "type": "ARTICLE",
+      "title": "Як працює Node.js: event loop, потоки та збої",
+      "body": "JavaScript-код застосунку виконується в одному потоці. Поки Node.js чекає на файл чи мережу, цей потік обслуговує інші запити. Завершені операції ставлять свої колбеки в чергу, а event loop їх викликає.\n\n## Порядок виконання\n\nУ CommonJS-файлі спершу завершується синхронний код, далі виконуються колбеки `process.nextTick`, потім обробники `Promise`, а після них — таймери.\n\n## Блокування\n\nДовгий цикл або функція з суфіксом `Sync` зупиняє всі запити. Слово `async` не переносить обчислення в інший потік. Для важких обчислень використовують `worker_threads`, а для вбудованих операцій — їхні асинхронні версії, наприклад `crypto.scrypt`.\n\n## Streams\n\nПотоки обробляють дані частинами, тому великий файл не займає всю пам'ять.\n\n```js\nimport { createReadStream } from 'node:fs';\nimport { pipeline } from 'node:stream/promises';\n\nawait pipeline(createReadStream(path), res);\n```\n\n`pipeline` повідомляє про помилку будь-якого потоку. Якщо `write` повернув `false`, буфер заповнено: дочекайтеся події `drain`.\n\n## Події\n\n`emit` викликає обробники одразу й синхронно. Подія `error` без обробника призводить до винятку. Обробники спільного об'єкта треба видаляти через `off`, інакше вони утримуватимуть пам'ять.\n\n## Збої та завершення\n\n`try...catch` перехоплює помилку `Promise`, лише якщо його очікують через `await`. Необроблене відхилення за замовчуванням завершує процес.\n\nПісля `SIGTERM` сервер має завершити роботу в такому порядку:\n\n1. Припинити приймати нові з'єднання через `server.close()`.\n2. Дочекатися завершення активних запитів.\n3. Закрити підключення до бази даних.",
+      "source": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick"
+    },
+    {
+      "key": "node-runtime-nodejs",
+      "topic": "node-runtime",
+      "type": "LINK",
+      "title": "Node.js: Don't Block the Event Loop",
+      "url": "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop"
+    },
+    {
+      "key": "sql-basics-article",
+      "topic": "sql-basics",
+      "type": "ARTICLE",
+      "title": "Основи SQL: вибірка, з'єднання та групування",
+      "body": "SQL описує, які дані потрібні, а база сама вирішує, як їх отримати. Приклади тут — для PostgreSQL.\n\n```sql\nSELECT name, price\nFROM products\nWHERE price > 100\nORDER BY price DESC\nLIMIT 10;\n```\n\nБез `ORDER BY` порядок рядків не гарантовано.\n\n## Зміна даних\n\n`INSERT` додає рядки, `UPDATE` змінює, `DELETE` видаляє. Без `WHERE` команди `UPDATE` і `DELETE` діють на всю таблицю.\n\n## NULL\n\n`NULL` означає невідоме значення. Порівняння `city = NULL` ніколи не буває істинним, тому пишуть `city IS NULL`. Умова `city <> 'Львів'` теж пропускає рядки з `NULL`; їх враховує `IS DISTINCT FROM`. Якщо підзапит у `NOT IN` поверне `NULL`, результат буде порожнім. Надійніше використовувати `NOT EXISTS`.\n\n## JOIN\n\n- `JOIN` залишає лише пари, що збіглися.\n- `LEFT JOIN` залишає всі рядки лівої таблиці, а відсутні дані праворуч замінює на `NULL`.\n\nУмову для правої таблиці в `LEFT JOIN` пишуть в `ON`. У `WHERE` вона відкине рядки без пари.\n\n## Групування\n\n```sql\nSELECT u.id, count(o.id) AS orders\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nGROUP BY u.id\nHAVING count(o.id) < 5;\n```\n\n`WHERE` відбирає рядки до групування, `HAVING` — групи після нього. `count(*)` рахує рядки, а `count(o.id)` — лише значення, відмінні від `NULL`. Тому для користувача без замовлень другий варіант дає 0.\n\nЯкщо приєднати одразу дві таблиці зі зв'язком «один до багатьох», рядки перемножаться, і сума стане завищеною. У такому разі кожну суму рахують в окремому підзапиті.",
+      "source": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+    },
+    {
+      "key": "sql-basics-postgresql",
+      "topic": "sql-basics",
+      "type": "LINK",
+      "title": "PostgreSQL: Table Expressions",
+      "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+    },
+    {
+      "key": "sql-design-article",
+      "topic": "sql-design",
+      "type": "ARTICLE",
+      "title": "Проєктування бази даних: ключі, індекси та транзакції",
+      "body": "Добра схема не дозволяє зберегти суперечливі дані, навіть якщо в коді застосунку є помилка.\n\n## Зв'язки\n\n- Один до багатьох: зовнішній ключ стоїть на боці «багато», наприклад `books.author_id`.\n- Багато до багатьох: окрема таблиця з двома зовнішніми ключами.\n\nКожен факт зберігають один раз. Якщо email покупця повторюється в кожному замовленні, його доведеться змінювати всюди. Але ціна на момент покупки — окремий факт, тому її залишають у замовленні.\n\n## Обмеження\n\n```sql\nCREATE TABLE bookings (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  user_id integer NOT NULL REFERENCES users (id),\n  seat_id integer NOT NULL REFERENCES seats (id),\n  UNIQUE (seat_id)\n);\n```\n\nЗа замовчуванням база не дасть видалити рядок, на який посилаються інші. `ON DELETE CASCADE` видалить і залежні рядки. `UNIQUE` у PostgreSQL типово дозволяє кілька значень `NULL`.\n\n## Індекси\n\nІндекс прискорює пошук, але займає місце й сповільнює запис. B-tree індекс `(user_id, created_at)` найкорисніший, коли умова містить `user_id`. Для умови `lower(email) = …` потрібен індекс за виразом `lower(email)`. Для малої таблиці база може обрати повне читання. План запиту показує `EXPLAIN`.\n\n## Транзакції\n\nКоманди між `BEGIN` і `COMMIT` зберігаються всі разом або не зберігаються зовсім. Після помилки PostgreSQL скасує всю транзакцію.\n\nТранзакція сама не захищає від одночасних змін. Якщо два запити прочитали той самий баланс, а потім записали власні результати, одна зміна загубиться. Допоможуть:\n\n- одна команда `UPDATE accounts SET balance = balance - 30`;\n- блокування рядка через `SELECT … FOR UPDATE`;\n- обмеження `UNIQUE`, якщо не можна створити два однакові записи.",
+      "source": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    },
+    {
+      "key": "sql-design-postgresql",
+      "topic": "sql-design",
+      "type": "LINK",
+      "title": "PostgreSQL: Transactions",
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    },
+    {
+      "key": "api-security-article",
+      "topic": "api-security",
+      "type": "ARTICLE",
+      "title": "Безпека API: вхід, права доступу та дані клієнта",
+      "body": "Сервер не може довіряти даним клієнта: запит можна надіслати й без вашої сторінки. Тому всі перевірки виконують на сервері.\n\n## Автентифікація та права\n\nАвтентифікація встановлює, хто користувач. Авторизація визначає, що йому дозволено. Для кожного ресурсу перевіряйте власника, інакше користувач відкриє чужі дані, змінивши `id` в адресі.\n\n## Паролі\n\nПаролі зберігають як хеш, створений повільною функцією: Argon2id, scrypt або bcrypt. Унікальна сіль робить різними навіть хеші однакових паролів. Кількість спроб входу обмежують, а повідомлення про помилку не уточнює, що саме неправильне.\n\n## Токени та cookie\n\nВміст підписаного JWT може прочитати кожен, тому секретів у ньому не зберігають. Підпис перевіряють до використання даних. Виданий токен діє до завершення строку, тож змінену роль сервер побачить лише після перевірки в базі.\n\n- `HttpOnly` забороняє JavaScript читати cookie.\n- `Secure` дозволяє передавати її лише через HTTPS.\n- `SameSite` обмежує надсилання з інших сайтів і зменшує ризик CSRF.\n\nПовторне використання одноразового refresh-токена може означати крадіжку. Тоді відкликають усю сесію.\n\n## SQL-ін'єкції\n\n```js\nawait db.query('SELECT * FROM users WHERE email = $1', [email]);\n```\n\nПараметр завжди лишається даними й не змінює запит. Назву стовпця так передати не можна: її вибирають із переліку дозволених.\n\n## CORS і секрети\n\nCORS визначає, чи може скрипт з іншого origin прочитати відповідь у браузері. Це не заміна автентифікації. Не повертайте довільний `Origin` разом із дозволом на cookie.\n\nКлючі та паролі передають через змінні середовища, а не зберігають у Git.",
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+    },
+    {
+      "key": "api-security-owasp",
+      "topic": "api-security",
+      "type": "LINK",
+      "title": "OWASP: Authentication Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+    },
+    {
+      "key": "docker-basics-article",
+      "topic": "docker-basics",
+      "type": "ARTICLE",
+      "title": "Docker: образи, контейнери та Compose",
+      "body": "Образ — незмінний шаблон із кодом, залежностями та налаштуваннями. Контейнер — запущений екземпляр образу. З одного образу можна створити багато контейнерів.\n\n```dockerfile\nFROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nCMD [\"node\", \"server.js\"]\n```\n\n`RUN` виконується під час збирання, `CMD` — під час запуску контейнера.\n\n## Шари та кеш\n\nDocker повторює збирання з першої зміненої інструкції. Тому спершу копіюють файли залежностей, а код — після `npm ci`. Файл, видалений окремою інструкцією, лишається в попередньому шарі. Секрети передають через `RUN --mount=type=secret` або під час запуску.\n\nУ `.dockerignore` додають `node_modules`, `.git` і `.env`.\n\n## Порти\n\nПараметр `-p 8080:3000` з'єднує порт 8080 комп'ютера з портом 3000 контейнера. Застосунок має слухати `0.0.0.0`: адреса `127.0.0.1` усередині контейнера доступна лише йому самому.\n\n## Дані\n\nФайли контейнера зникають разом із ним. Дані бази зберігають у volume. Команда `docker compose down` залишає іменовані volume, а з параметром `-v` видаляє їх.\n\n## Compose\n\nСервіси звертаються один до одного за назвою та внутрішнім портом, наприклад `db:5432`. Простий запис `depends_on` чекає на запуск контейнера, але не на готовність бази. Для цього додають `healthcheck` та умову `service_healthy`.\n\n## Зупинка\n\n`docker stop` надсилає `SIGTERM` головному процесу. Якщо ним є shell-скрипт, сигнал може не дійти до застосунку. Останню команду скрипта запускають через `exec`.",
+      "source": "https://docs.docker.com/learn/content/what-is-a-container/"
+    },
+    {
+      "key": "docker-basics-docs",
+      "topic": "docker-basics",
+      "type": "LINK",
+      "title": "Docker: Writing a Dockerfile",
+      "url": "https://docs.docker.com/reference/dockerfile/"
+    },
+    {
+      "key": "api-testing-article",
+      "topic": "api-testing",
+      "type": "ARTICLE",
+      "title": "Тестування API з Jest і Supertest",
+      "body": "Автоматичний тест виконує код і порівнює результат з очікуваним.\n\n```js\ntest('повертає користувача', async () => {\n  const response = await request(app).get('/users/1').expect(200);\n  expect(response.body).toEqual({ id: 1, name: 'Анна' });\n});\n```\n\nФункція `request` із бібліотеки `supertest` надсилає запит до Express-застосунку. Запускати сервер на певному порту не потрібно.\n\n## Матчери\n\n- `toBe` порівнює прості значення або посилання на той самий об'єкт.\n- `toEqual` порівнює вміст і пропускає поля зі значенням `undefined`.\n- `toStrictEqual` враховує і такі поля.\n- `toBeCloseTo` підходить для дробових чисел.\n- `toThrow` приймає функцію: `expect(() => parse('')).toThrow()`.\n\n## Асинхронний код\n\nТест має дочекатися `Promise` через `await` або повернути його. Інакше він завершиться до перевірки й помилково пройде. Очікувану помилку перевіряють так:\n\n```js\nawait expect(createUser({})).rejects.toThrow('Немає email');\n```\n\nЯкщо написати лише `try...catch`, тест пройде й тоді, коли помилки не було.\n\n## Підставні функції\n\n`jest.fn()` запам'ятовує виклики. Їхню історію між тестами очищує `jest.clearAllMocks()`. Замінюйте лише зовнішні межі, наприклад платіжний сервіс. Якщо підмінити власну валідацію, тест її не перевірить. Для таймерів є `jest.useFakeTimers()`.\n\n## Незалежні тести\n\nКожен тест сам готує потрібні дані в `beforeEach`. Jest виконує файли паралельно, тому спільна база спричиняє випадкові збої. Дайте кожному процесу окрему базу або запускайте тести з `--runInBand`.\n\nПеревіряйте не лише успішний шлях: некоректні дані, запит без входу та доступ до чужого ресурсу.",
+      "source": "https://jestjs.io/docs/getting-started"
+    },
+    {
+      "key": "api-testing-jest",
+      "topic": "api-testing",
+      "type": "LINK",
+      "title": "Jest: Testing Asynchronous Code",
+      "url": "https://jestjs.io/docs/asynchronous"
+    }
+  ]
+}

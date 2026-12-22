@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { findReadinessIssues } from '../content/readiness.js';
 import { contentSchema, parsePackage } from './schemas.js';
-import { findCycle, validateContent, type CatalogState } from './validate.js';
+import { findCycle, profileKey, validateContent, type CatalogState } from './validate.js';
 
 const readContent = (name: string) =>
   parsePackage(
@@ -10,6 +11,7 @@ const readContent = (name: string) =>
   );
 const content = readContent('content.json');
 const pilotContent = readContent('content.pilot.json');
+const backendContent = readContent('content.backend-nodejs.json');
 const topics = new Map(content.topics.map((topic) => [topic.key, topic]));
 const emptyState: CatalogState = {
   professions: new Map(),
@@ -77,11 +79,73 @@ describe('KAN-13: каталог Frontend', () => {
   });
 });
 
+describe('KAN-45: пакет Backend (Node.js)', () => {
+  const byKey = <T extends { key: string }>(items: T[]) =>
+    new Map(items.map((item) => [item.key, item]));
+  // Основний каталог із вже опублікованими профілями Frontend.
+  const published: CatalogState = {
+    professions: new Map(content.professions.map(({ key, name }) => [key, name])),
+    skills: new Map(content.skills.map(({ key, name }) => [key, name])),
+    topics,
+    profiles: new Map(
+      content.profiles.map((profile) => [
+        profileKey(profile.profession, profile.level),
+        { ...profile, status: 'PUBLISHED' as const },
+      ]),
+    ),
+    questions: byKey(content.questions),
+    materials: byKey(content.materials),
+  };
+
+  it('імпортується поверх опублікованого Frontend, але не без основного каталогу', () => {
+    expect(validateContent(backendContent, published)).toEqual([]);
+    expect(validateContent(backendContent, emptyState)).not.toEqual([]);
+  });
+
+  it('містить лише нові записи й не торкається спільного контенту', () => {
+    for (const list of ['professions', 'skills', 'topics', 'questions', 'materials'] as const) {
+      const shared = new Set(content[list].map(({ key }) => key));
+      expect(backendContent[list].filter(({ key }) => shared.has(key)), list).toEqual([]);
+    }
+    const prompts = new Set(content.questions.map(({ prompt }) => prompt));
+    expect(backendContent.questions.filter(({ prompt }) => prompts.has(prompt))).toEqual([]);
+  });
+
+  it.each([
+    ['TRAINEE', 8],
+    ['JUNIOR', 13],
+  ] as const)('профіль %s готовий до публікації та має %i тем', (level, topicCount) => {
+    const profile = backendContent.profiles.find((item) => item.level === level)!;
+    const key = profileKey(profile.profession, level);
+    expect(profile.topics).toHaveLength(topicCount);
+    expect(
+      findReadinessIssues(key, {
+        ...published,
+        topics: new Map([...topics, ...byKey(backendContent.topics)]),
+        profiles: new Map([[key, { ...profile, status: 'DRAFT' }]]),
+        questions: new Map([...published.questions, ...byKey(backendContent.questions)]),
+        materials: new Map([...published.materials, ...byKey(backendContent.materials)]),
+      }),
+    ).toEqual([]);
+  });
+
+  it('вимоги Junior не нижчі за Trainee', () => {
+    const [trainee, junior] = (['TRAINEE', 'JUNIOR'] as const).map(
+      (level) => backendContent.profiles.find((profile) => profile.level === level)!,
+    );
+    const levels = new Map(junior!.topics.map((t) => [t.topic, t.requiredLevel]));
+    for (const { topic, requiredLevel } of trainee!.topics) {
+      expect(levels.get(topic), topic).toBeGreaterThanOrEqual(requiredLevel);
+    }
+  });
+});
+
 const tenTopics = content.topics.map(({ key }) => [key, key === 'html-basics' ? 5 : 3] as const);
 
 describe.each([
   ['KAN-21: пілотний банк', pilotContent, tenTopics.slice(0, 2)],
   ['KAN-24: повний банк', content, tenTopics],
+  ['KAN-45: банк Backend', backendContent, backendContent.topics.map(({ key }) => [key, 3] as const)],
 ])('%s', (_name, { questions, materials }, bankTopics) => {
   const count = (topic: string, purpose: string, difficulty?: number) =>
     questions.filter(

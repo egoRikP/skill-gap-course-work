@@ -211,6 +211,22 @@ npm run import:vacancies --prefix backend -- data/vacancies.json
 - Нові профілі мають стан Draft. Пакет, що змінює вимоги, ваги чи залежності профілю в стані Published або Archived, відхиляється.
 - Питання не видаляють, а вимикають через `"active": false`. Пакет, після якого тема Published-профілю матиме менше від мінімуму (3 діагностичні питання на кожну складність, 2 практичні, 1 матеріал), відхиляється; заміну додають у той самий файл.
 
+### Backend (Node.js)
+
+`data/content.backend-nodejs.json` — окремий пакет із профілями Backend Trainee і Junior. Він посилається на спільні теми, тому його імпортують після `data/content.json`:
+
+```powershell
+npm run import:content --prefix backend -- data/content.backend-nodejs.json
+npm run import:vacancies --prefix backend -- data/vacancies.backend-nodejs.json
+```
+
+Після імпорту профілі мають стан Draft. Вакансії імпортують до публікації, бо ваги фіксуються саме тоді й потім не змінюються:
+
+```powershell
+npm run profile:publish --prefix backend -- backend-nodejs TRAINEE
+npm run profile:publish --prefix backend -- backend-nodejs JUNIOR
+```
+
 ### Пілотний набір
 
 `data/content.pilot.json` — дві теми з питаннями й матеріалами для розробки діагностики. Його завантажують лише в окрему БД, а не в робочу:

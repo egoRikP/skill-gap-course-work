@@ -19,4 +19,24 @@
 
 `expertWeight` — судження про відносну важливість навички для профілю, а не статистика. JavaScript має 1,0 в обох профілях як основа браузерної поведінки, React і TypeScript. HTML і CSS мають 0,9 як основа структури та стилів. React (0,6/0,9), TypeScript (0,5/0,8) і Git (0,6/0,7) розрізняють очікування Trainee та Junior. `requiredLevel` задає мінімальну експертну вимогу до кожної теми в діапазоні 1–5; для Junior він не нижчий за Trainee.
 
+## Backend (Node.js), KAN-45
+
+Структуру й експертні ваги профілів у `content.backend-nodejs.json` погоджено власником проєкту 22.12.2026. Навички `nodejs`, `rest-api` і `jest` уже були в каталозі, нові — `express`, `sql` і `docker`.
+
+| Ключ теми | Навичка | Джерело для визначення змісту |
+| --- | --- | --- |
+| `node-basics` | `nodejs` | [Node.js: Introduction](https://nodejs.org/learn/getting-started/introduction-to-nodejs) |
+| `http-rest` | `rest-api` | [MDN: Overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview), [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) |
+| `sql-basics` | `sql` | [PostgreSQL: The SQL Language](https://www.postgresql.org/docs/current/tutorial-sql.html) |
+| `express-basics` | `express` | [Express: Routing](https://expressjs.com/en/guide/routing/) |
+| `node-runtime` | `nodejs` | [Node.js: The Event Loop](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick) |
+| `sql-design` | `sql` | [PostgreSQL: Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) |
+| `api-security` | `rest-api` | [OWASP: REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html) |
+| `api-testing` | `jest` | [Jest: Getting Started](https://jestjs.io/docs/getting-started) |
+| `docker-basics` | `docker` | [Docker: What is a container?](https://docs.docker.com/learn/content/what-is-a-container/) |
+
+Ринкові частоти рахуються за [вибіркою Backend](vacancies-provenance.md#вибірка-backend-nodejs-kan-45). Для навички `jest` у профілі Junior задано експертну вагу 0,6.
+
+## Пілотний набір
+
 Пілотна пара: `html-basics` → `css-basics`. Вона замкнена за передумовами. Двотемний Draft-профіль у `content.pilot.json` призначений тільки для ізольованої dev-БД. Він має окрему професію `frontend-pilot`, тому навіть помилковий імпорт поверх основного каталогу не змінить профіль Frontend Trainee. Банк питань і матеріали описано в [question-bank.md](question-bank.md).

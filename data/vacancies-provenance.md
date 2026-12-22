@@ -78,3 +78,37 @@ python scripts/audit_vacancies.py <шлях-до-parquet> --per-group 10
 ```
 
 Паркет потрібно завантажити за наведеним pinned revision; скрипт відхилить інший SHA256. Audit-команда друкує фрагменти сирих описів для локального перегляду, їх не потрібно додавати до Git.
+
+## Вибірка Backend (Node.js), KAN-45
+
+`vacancies.backend-nodejs.json` побудовано з того самого файлу датасету (той самий revision і SHA256) тим самим скриптом. Правила рівнів, стажу та дублікатів спільні з Frontend; охоплення — січень 2020 — вересень 2023. SHA256 файлу: `952b3c2fbbfd5f8b63346439952c72fe19fe4f2b56544c2a2d96642d9b55369d`.
+
+**Відбір.** Node.js у назві, або Backend у назві, якщо категорія датасету — Node.js чи JavaScript, а опис згадує Node.js. Назви з Full Stack, Frontend, React, Angular, Vue, іншими мовами програмування, DevOps, QA чи аналітикою виключено. Вибірка не має спільних записів із Frontend.
+
+| Рівень | Explicit | Inferred | Разом (`N`) |
+| --- | ---: | ---: | ---: |
+| Backend Trainee | 31 | 11 | **42** |
+| Backend Junior | 140 | 127 | **267** |
+
+Кількість вакансій із навичкою `n_s` для навичок профілів:
+
+| Рівень | Node.js | JavaScript | SQL | TypeScript | Git | REST API | Express | Docker | Jest |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trainee (`N=42`) | 42 | 26 | 18 | 16 | 15 | 7 | 6 | 7 | 1 |
+| Junior (`N=267`) | 267 | 158 | 169 | 127 | 109 | 103 | 94 | 72 | 21 |
+
+**Словник.** Нові навички описано в `skill-aliases.backend-nodejs.json`, щоб вибірка Frontend відтворювалася без змін. **SQL** охоплює згадки SQL, PostgreSQL, MySQL, MariaDB, MS SQL і SQLite, але не NoSQL. **Docker** — лише пряма згадка, без Kubernetes.
+
+**Обмеження.**
+
+- Частота Node.js дорівнює 100 % через правило відбору, а не є незалежним показником ринку.
+- Вибірка Trainee мала: одна вакансія змінює частоту на 2,4 відсоткового пункту.
+- **Jest** рахує лише згадки цього інструмента. Вимоги «писати тести» або Mocha сюди не входять, тому його частота занижує попит на тестування.
+- NestJS, MongoDB, Redis та AWS часто трапляються в описах, але їх немає в каталозі, тому аналітика їх не показує.
+
+**Перевірка.** Переглянуто всі назви, згадки про стаж і 40 записів: по 10 у кожній групі Trainee/Junior × Explicit/Inferred. За результатами вилучено 7 суміжних ролей і додано розпізнавання `express` малими літерами в переліках.
+
+```powershell
+python scripts/prepare_vacancies.py <шлях-до-parquet> --profession backend-nodejs
+python scripts/audit_vacancies.py <шлях-до-parquet> --vacancies data/vacancies.backend-nodejs.json
+```
