@@ -105,6 +105,8 @@ describe('GET /api/career/skill-gap', () => {
       'coverage',
       'level',
       'profession',
+      'sample',
+      'skills',
       'topics',
     ]);
     expect(skillGap.topics.map((topic: { key: string }) => topic.key)).toEqual([
@@ -116,11 +118,55 @@ describe('GET /api/career/skill-gap', () => {
       key: 'js-dom',
       name: 'DOM',
       skill: 'JavaScript',
+      skillKey: 'javascript',
       requiredLevel: 3,
       confirmedLevel: null,
       gap: null,
       priority: 0.6,
     });
+  });
+
+  it('віддає зафіксовані в профілі частоти й вибірку, а не поточні вакансії', async () => {
+    await prisma.professionProfile.updateMany({
+      data: {
+        sampleSize: 40,
+        sampleSources: ['djinni'],
+        sampleFrom: new Date('2020-01-15'),
+        sampleTo: new Date('2023-09-01'),
+      },
+    });
+    for (const [key, marketShare] of [
+      ['html', 0.8],
+      ['javascript', 0.55],
+    ] as const) {
+      await prisma.profileSkill.updateMany({
+        where: { skill: { key } },
+        data: { marketShare },
+      });
+    }
+    await selectGoal(prisma, userId, { profession: 'frontend', level: 'JUNIOR' });
+
+    const { skillGap } = (await get(userId)).body;
+    expect(skillGap.sample).toEqual({
+      size: 40,
+      minSize: 30,
+      sources: ['djinni'],
+      period: { from: '2020-01', to: '2023-09' },
+    });
+    expect(skillGap.skills).toEqual([
+      { key: 'html', name: 'HTML', marketShare: 0.8 },
+      { key: 'javascript', name: 'JavaScript', marketShare: 0.55 },
+    ]);
+  });
+
+  it('невідому частоту не видає за нульову й упорядковує такі навички за вагою', async () => {
+    await selectGoal(prisma, userId, { profession: 'frontend', level: 'JUNIOR' });
+    const { skillGap } = (await get(userId)).body;
+    expect(skillGap.sample).toMatchObject({ size: 0, period: null });
+    expect(skillGap.skills).toEqual([
+      { key: 'javascript', name: 'JavaScript', marketShare: null },
+      { key: 'html', name: 'HTML', marketShare: null },
+    ]);
   });
 
   it('кожен користувач бачить лише власний результат', async () => {
