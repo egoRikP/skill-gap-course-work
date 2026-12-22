@@ -25,7 +25,7 @@ interface DevelopmentProps {
   onChangeGoal: () => void;
 }
 
-/** Ціль із прогресом і попитом на технології, наступний крок, дорожня карта, завершені теми. */
+/** Ціль із прогресом і попитом на технології, дорожня карта з наступним кроком і завершеними темами. */
 export function Development(props: DevelopmentProps) {
   const [version, setVersion] = useState(0);
   return <Loader key={version} {...props} reload={() => setVersion(version + 1)} />;
@@ -125,11 +125,25 @@ function Path({ initial, skillGap, attempt, onChangeGoal, reload }: PathProps) {
     isFirstRender.current = false;
   }, [isGenerated]);
 
-  // Крок, який показує блок угорі: незавершена перевірка важливіша за порядок карти.
-  const currentKey =
-    attempt?.topic.key ?? roadmap.steps.find(({ status }) => status === 'PENDING')?.topic.key;
+  // Незавершена перевірка важливіша за порядок карти, а стартова не належить жодній темі.
+  const pending = roadmap.steps.filter(({ status }) => status === 'PENDING');
+  const next = roadmap.startCheck?.status === 'ACTIVE' ? undefined : pending[0];
+  const currentKey = attempt?.topic.key ?? next?.topic.key;
+  const hasMap = isGenerated && pending.length > 0;
   const completed = skillGap.topics.filter(({ gap }) => gap === 0);
   const needsStart = !isGenerated && roadmap.startCheck === null && !attempt;
+
+  const currentStep = (
+    <CurrentStep
+      roadmap={roadmap}
+      skillGap={skillGap}
+      attempt={attempt}
+      check={check}
+      onGenerated={setRoadmap}
+      onChangeGoal={onChangeGoal}
+      isRow={hasMap}
+    />
+  );
 
   return (
     <>
@@ -142,31 +156,28 @@ function Path({ initial, skillGap, attempt, onChangeGoal, reload }: PathProps) {
           {roadmap.canGenerate && <GenerateWithoutCheck onGenerated={setRoadmap} />}
         </StartIntro>
       ) : (
-        <CurrentStep
-          roadmap={roadmap}
-          skillGap={skillGap}
-          attempt={attempt}
-          check={check}
-          onGenerated={setRoadmap}
-          onChangeGoal={onChangeGoal}
-        />
+        !hasMap && currentStep
       )}
-      {isGenerated && (
+      {hasMap && (
         <RoadmapPanel
           sectionRef={map}
           roadmap={roadmap}
           skillGap={skillGap}
           currentKey={currentKey}
+          currentStep={currentStep}
+          completed={completed}
           check={check}
         />
       )}
-      <CompletedTopics
-        topics={completed}
-        steps={roadmap.steps}
-        // Коли інших тем немає, результат видно одразу.
-        isInitiallyOpen={completed.length === skillGap.topics.length}
-        check={check}
-      />
+      {!hasMap && (
+        <CompletedTopics
+          topics={completed}
+          steps={roadmap.steps}
+          // Коли інших тем немає, результат видно одразу.
+          isInitiallyOpen={completed.length === skillGap.topics.length}
+          check={check}
+        />
+      )}
     </>
   );
 }

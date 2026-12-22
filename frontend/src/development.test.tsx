@@ -106,7 +106,11 @@ const started = () =>
 
 const current = async (title: string) => within(await screen.findByRole('region', { name: title }));
 const map = async () => within(await screen.findByRole('region', { name: 'Дорожня карта' }));
-const rows = async () => (await map()).getAllByRole('listitem').map((item) => item.textContent);
+/** Рядки вкладки «У плані». */
+const rows = async () =>
+  within((await map()).getAllByRole('list')[0]!)
+    .getAllByRole('listitem')
+    .map((item) => item.textContent);
 
 beforeEach(() => {
   replies['/api/auth/me'] = ok({ user: { id: 1, email: 'user@example.com', role: 'USER' } });
@@ -282,11 +286,11 @@ describe('карти ще немає', () => {
 });
 
 describe('дорожня карта', () => {
-  it('зберігає порядок сервера, нумерує теми й виділяє поточну', async () => {
+  it('зберігає порядок сервера, нумерує теми й починається з наступного кроку', async () => {
     open('/goal');
     expect(await rows()).toEqual([
       expect.stringMatching(
-        /^1Форми · HTML · заразНе оцінено · потрібен рівень 4.*Перевірити знання/,
+        /^Наступний крокФорми.*Рівень не оцінено · потрібен 4.*Перевірити знання/,
       ),
       expect.stringMatching(
         /^2Стилі · HTMLВаш рівень: 1 · потрібен 4 · до \+10\s?% до цілі · Бажано спершу: Форми.*Вивчити тему/,
@@ -336,7 +340,9 @@ describe('дорожня карта', () => {
     const panel = await current('Стилі');
     expect(panel.getByRole('link').textContent).toContain('Вивчити тему');
     expect(panel.getByRole('button', { name: 'Перевірити знання знову' })).toBeDefined();
-    expect(panel.getByText(/^Ваш рівень: 1/).textContent).toBe('Ваш рівень: 1 · потрібен 4');
+    expect(panel.getByText(/^Ваш рівень: 1/).textContent).toMatch(
+      /потрібен 4 · Відповідність зросте з 41\s?% до 51\s?% після підтвердження рівня 4/,
+    );
     expect(panel.getByText(/Бажано спершу: Форми/)).toBeDefined();
     const reason = panel.getByText(/До потрібного рівня бракує 3 рівнів/).closest('details')!;
     expect(reason.open).toBe(false);
@@ -400,18 +406,22 @@ describe('після стартової перевірки', () => {
     const region = await map();
     expect(within(region.getAllByRole('list')[0]!).getAllByRole('listitem')).toHaveLength(3);
     const text = (await rows()).join('\n');
-    expect(text).toMatch(/1Стилі.*0 з 2.*Почати з матеріалу/);
+    expect(text).toMatch(/^Наступний крокСтилі.*Почати з матеріалу/);
     expect(text).toMatch(/2Скрипти.*Не вивчав.*Почати з матеріалу/);
     expect(text).toMatch(/3Сітки.*Не оцінено.*Бажано спершу: Стилі.*Перевірити знання/);
-    for (const [title, content] of [
-      ['Підтвердити за потреби (1)', /^Форми.*2 з 2.*Підтвердити рівень/],
-      ['Перевірку відкладено (1)', /^Основи.*Ви впоралися з темою «Форми».*Перевірити знання/],
+    for (const [title, tab, content] of [
+      ['Підтвердити за потреби', 'Підтвердити за потреби 1', /^Форми.*2 з 2.*Підтвердити рівень/],
+      [
+        'Перевірку відкладено',
+        'Відкладено 1',
+        /^Основи.*Ви впоралися з темою «Форми».*Перевірити знання/,
+      ],
     ] as const) {
-      const toggle = region.getByRole('button', { name: title });
-      expect(toggle.getAttribute('aria-expanded')).toBe('false');
-      const list = document.getElementById(toggle.getAttribute('aria-controls')!)!;
-      expect(within(list).getByRole('listitem').textContent).toMatch(content);
-      expect(list.className).toContain('hidden print:block');
+      const group = region.getByRole('region', { name: title });
+      expect(within(group).getByRole('listitem').textContent).toMatch(content);
+      expect(group.className).toContain('hidden print:block');
+      await userEvent.click(region.getByRole('tab', { name: tab }));
+      expect(group.className).not.toContain('hidden');
     }
     // Попередній висновок не видаємо за підтверджений рівень.
     expect(screen.queryByText(/Ваш рівень:/)).toBeNull();
@@ -440,8 +450,7 @@ describe('після стартової перевірки', () => {
     const panel = await current('Форми');
     expect(panel.getByRole('button', { name: 'Підтвердити рівень' })).toBeDefined();
     expect(panel.queryByText('Чому ця тема?')).toBeNull();
-    const toggle = screen.getByRole('button', { name: 'Підтвердити за потреби (1)' });
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.queryByRole('tab', { name: /Підтвердити за потреби/ })).toBeNull();
   });
 
   it('тим, хто має карту без стартової перевірки, пропонує її пройти', async () => {
@@ -462,15 +471,15 @@ describe('незавершена перевірка', () => {
     expect(panel.queryByText('Чому ця тема?')).toBeNull();
     expect(panel.getByText(/потрібен 4/)).toBeDefined();
     expect((await rows()).map((row) => row!.slice(0, 5))).toEqual([
+      'Продо',
       '1Форм',
       '2Стил',
-      '3Сітк',
       '4Скри',
     ]);
     expect(screen.getByRole('listitem', { current: 'step' }).textContent).toContain('Сітки');
     // Іншу перевірку сервер не почне, навчання доступне.
     expect(screen.queryByRole('button', { name: /^Перевірити знання/ })).toBeNull();
-    expect(screen.getAllByText('Спершу завершіть розпочату перевірку')).toHaveLength(2);
+    expect(screen.getAllByText('Спершу завершіть розпочату перевірку')).toHaveLength(1);
     expect(screen.getByRole('link', { name: 'Вивчити тему: Стилі' })).toBeDefined();
 
     await userEvent.click(panel.getByRole('link', { name: /Продовжити перевірку/ }));
@@ -482,19 +491,18 @@ describe('незавершена перевірка', () => {
     setActive('html');
     open('/goal');
     await current('Основи');
-    expect(await rows()).toHaveLength(4);
+    // Рядок перевірки й усі чотири незавершені теми.
+    expect(await rows()).toHaveLength(5);
   });
 });
 
 describe('завершені теми', () => {
-  it('згорнуті, з рівнем і дозволеними діями', async () => {
+  it('у вкладці карти, з рівнем і дозволеними діями', async () => {
     open('/goal');
-    const toggle = await screen.findByRole('button', { name: 'Завершені теми (1)' });
-    const list = document.getElementById(toggle.getAttribute('aria-controls')!)!;
-    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    const list = await screen.findByRole('region', { name: 'Завершені теми' });
     // У друкованому звіті вони є завжди.
     expect(list.className).toContain('hidden print:block');
-    await userEvent.click(toggle);
+    await userEvent.click(screen.getByRole('tab', { name: 'Завершені 1' }));
     expect(list.className).not.toContain('hidden');
     expect(list.textContent).toMatch(/завершено 20/);
     expect(list.textContent).toMatch(/Основи.*Ваш рівень: 5 · потрібен 4/);
@@ -509,7 +517,7 @@ describe('завершені теми', () => {
   it('тема, виконана ще до карти, не має посилання на закриті матеріали', async () => {
     replies[ROADMAP] = roadmap({ steps: [step('forms')] });
     open('/goal');
-    await screen.findByRole('button', { name: 'Завершені теми (1)' });
+    await screen.findByRole('tab', { name: 'Завершені 1' });
     expect(screen.queryByRole('link', { name: 'Переглянути тему: Основи' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Перевірити знання знову: Основи' })).toBeDefined();
   });

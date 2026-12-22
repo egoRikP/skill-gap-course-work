@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react';
 import { Button, ButtonLink } from '../components/Button';
 import { Icon } from '../components/Icon';
-import { LevelScale } from '../components/LevelScale';
 import { ErrorNotice } from '../components/Notice';
-import { Panel } from '../components/Panel';
 import type { Attempt } from '../diagnostics/types';
 import { useDiagnosticsState } from '../diagnostics/useOpenDiagnostics';
-import { formatCount } from '../format';
+import { formatCount, formatShare } from '../format';
+import { PrintedPriority } from './PriorityDetails';
 import { stepReason } from './reason';
 import { isPostponed, prerequisiteNote, stepAction, stepGain } from './step';
 import type { Roadmap, RoadmapStep, SkillGap } from './types';
@@ -20,17 +19,20 @@ interface CurrentStepProps {
   check: TopicCheck;
   onGenerated: (roadmap: Roadmap) => void;
   onChangeGoal: () => void;
+  /** Перший рядок карти; без карти це окремий блок. */
+  isRow?: boolean;
 }
 
 /** Одна рекомендована дія за фактичним станом; незавершена перевірка має пріоритет. */
 export function CurrentStep(props: CurrentStepProps) {
-  const { roadmap, skillGap, attempt, check, onGenerated, onChangeGoal } = props;
+  const { roadmap, skillGap, attempt, check, onGenerated, onChangeGoal, isRow = false } = props;
   const diagnosticsState = useDiagnosticsState();
 
   if (attempt) {
     const topic = skillGap.topics.find(({ key }) => key === attempt.topic.key);
     return (
       <Step
+        isRow={isRow}
         label="Продовжити перевірку"
         title={attempt.topic.name}
         text="Завершіть розпочату перевірку. Ваші відповіді збережено."
@@ -46,6 +48,7 @@ export function CurrentStep(props: CurrentStepProps) {
   if (roadmap.startCheck?.status === 'ACTIVE') {
     return (
       <Step
+        isRow={isRow}
         label="Продовжити перевірку"
         title="Стартова перевірка"
         text="Ваші відповіді збережено. Продовжіть або завершіть раніше, щоб побачити дорожню карту."
@@ -64,6 +67,7 @@ export function CurrentStep(props: CurrentStepProps) {
   if (!step) {
     return (
       <Step
+        isRow={isRow}
         label="Ціль досягнуто"
         title="Усі вимоги виконано"
         text="Перевірки підтвердили потрібний рівень з усіх тем вашої цілі."
@@ -87,6 +91,7 @@ export function CurrentStep(props: CurrentStepProps) {
   );
   return (
     <Step
+      isRow={isRow}
       label="Наступний крок"
       title={step.topic.name}
       // Підсумок потрібен, доки повні перевірки не дали точніших даних.
@@ -97,11 +102,17 @@ export function CurrentStep(props: CurrentStepProps) {
       }
       text={describeStep(step)}
       facts={
-        <Facts
-          current={step.confirmedLevel}
-          required={step.targetLevel}
-          notes={[stepGain(step, topic?.potential), prerequisiteNote(step)]}
-        />
+        <>
+          <Facts
+            current={step.confirmedLevel}
+            required={step.targetLevel}
+            notes={[
+              describeGrowth(step, topic?.potential, isAssessed ? skillGap.confirmedMatch : null),
+              prerequisiteNote(step),
+            ]}
+          />
+          <PrintedPriority priority={step.priority} />
+        </>
       }
       reason={isPostponed(step) ? [] : stepReason(step, roadmap, skillGap)}
       action={
@@ -122,6 +133,17 @@ export function CurrentStep(props: CurrentStepProps) {
       notice={check.noticeFor(step.topic.key)}
     />
   );
+}
+
+/** Що дасть вивчення теми; match — null, доки відповідність не підтверджено. */
+function describeGrowth(
+  step: RoadmapStep,
+  potential: number | undefined,
+  match: number | null,
+): string | null {
+  const gain = stepGain(step, potential);
+  if (!gain || match === null) return gain;
+  return `Відповідність зросте з ${formatShare(match)} до ${formatShare(match + potential!)} після підтвердження рівня ${step.targetLevel}`;
 }
 
 const describeCoverage = (checked: number, total: number) =>
@@ -172,16 +194,16 @@ interface FactsProps {
 }
 
 function Facts({ current, required, notes = [] }: FactsProps) {
-  const text = notes.filter(Boolean).join(' · ');
   return (
-    <div className="mt-3 grid gap-1.5 text-sm text-muted">
-      <LevelScale current={current} required={required} />
-      {text && <p>{text}</p>}
-    </div>
+    <p className="mt-1 text-sm text-muted">
+      {current === null ? 'Рівень не оцінено' : `Ваш рівень: ${current}`} · потрібен {required}
+      {notes.filter(Boolean).map((note) => ` · ${note}`)}
+    </p>
   );
 }
 
 interface StepProps {
+  isRow?: boolean;
   /** Що це за дія: стан користувача, а не назва теми. */
   label: string;
   title: string;
@@ -195,36 +217,52 @@ interface StepProps {
   notice?: ReactNode;
 }
 
-function Step({ label, title, summary, text, reason = [], facts, action, notice }: StepProps) {
+function Step({
+  isRow = false,
+  label,
+  title,
+  summary,
+  text,
+  reason = [],
+  facts,
+  action,
+  notice,
+}: StepProps) {
+  const Heading = isRow ? 'h3' : 'h2';
   return (
-    <Panel
+    <section
       aria-labelledby="current-step-title"
-      className="grid break-inside-avoid gap-4 border-primary p-5 sm:p-6"
+      className={`grid break-inside-avoid gap-x-6 gap-y-3 px-5 sm:grid-cols-[1fr_auto] sm:items-center sm:px-6 ${
+        isRow
+          ? 'border-l-4 border-primary bg-tint py-4 sm:pl-5'
+          : 'rounded-panel border border-primary bg-surface py-5 sm:py-6'
+      }`}
     >
-      {summary && <p className="border-b border-line pb-3 text-sm text-muted">{summary}</p>}
-      <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6">
-        <div className="min-w-0">
-          <p className="text-sm font-semibold text-primary">{label}</p>
-          <h2
-            id="current-step-title"
-            className="mt-0.5 text-xl font-bold tracking-tight break-words sm:text-[23px]"
-          >
-            {title}
-          </h2>
-          <p className="mt-1 max-w-2xl text-muted">{text}</p>
-          {facts}
-        </div>
-        <div className="grid gap-2.5 print:hidden">{action}</div>
+      <div className="min-w-0">
+        <p className="text-sm font-semibold text-primary">{label}</p>
+        <Heading
+          id="current-step-title"
+          className="mt-0.5 text-lg font-bold tracking-tight break-words sm:text-xl"
+        >
+          {title}
+        </Heading>
+        <p className="mt-1 max-w-2xl text-sm text-muted">
+          {summary && `${summary} `}
+          {text}
+        </p>
+        {facts}
+        {reason.length > 0 && (
+          <details className="group -mb-2 text-sm text-muted print:hidden">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 font-semibold text-primary [&::-webkit-details-marker]:hidden">
+              Чому ця тема?
+              <Icon name="down" className="size-4 group-open:rotate-180" />
+            </summary>
+            <p className="max-w-2xl pb-2">{reason.join(' ')}</p>
+          </details>
+        )}
       </div>
-      {reason.length > 0 && (
-        <details className="-my-2 text-sm text-muted print:hidden">
-          <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold hover:text-primary">
-            Чому ця тема?
-          </summary>
-          <p className="max-w-2xl pb-2">{reason.join(' ')}</p>
-        </details>
-      )}
-      {notice}
-    </Panel>
+      <div className="grid gap-2 print:hidden">{action}</div>
+      {notice && <div className="col-span-full">{notice}</div>}
+    </section>
   );
 }
