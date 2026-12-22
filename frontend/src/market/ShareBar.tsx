@@ -1,4 +1,4 @@
-import { formatShare } from '../format';
+import { formatFrequency } from '../format';
 
 /** Смуга частоти; точне значення завжди поруч текстом. */
 export function ShareBar({ share }: { share: number }) {
@@ -10,7 +10,7 @@ export function ShareBar({ share }: { share: number }) {
       >
         <div className="h-full rounded-full bg-primary" style={{ width: `${share * 100}%` }} />
       </div>
-      <span className="w-11 text-right font-semibold tabular-nums">{formatShare(share)}</span>
+      <span className="w-11 text-right font-semibold tabular-nums">{formatFrequency(share)}</span>
     </div>
   );
 }
