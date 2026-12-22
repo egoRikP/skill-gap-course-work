@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type Ref } from 'react';
 import { useNavigate } from 'react-router';
 import { Button } from '../components/Button';
-import { Disclosure } from '../components/Disclosure';
 import { ErrorNotice } from '../components/Notice';
 import { Panel } from '../components/Panel';
 import { LoadError, LoadingState } from '../components/StateBox';
@@ -26,7 +25,7 @@ interface DevelopmentProps {
   onChangeGoal: () => void;
 }
 
-/** Ціль і прогрес, наступний крок, дорожня карта, завершені теми, попит на технології. */
+/** Ціль із прогресом і попитом на технології, наступний крок, дорожня карта, завершені теми. */
 export function Development(props: DevelopmentProps) {
   const [version, setVersion] = useState(0);
   return <Loader key={version} {...props} reload={() => setVersion(version + 1)} />;
@@ -49,9 +48,9 @@ function Loader({
 
   return (
     <div className="grid gap-4 sm:gap-5">
-      <Panel aria-labelledby="goal-title" className="grid gap-4 p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-          <div className="min-w-0">
+      <Panel aria-labelledby="goal-title" className="divide-y divide-line">
+        <div className="grid divide-y divide-line md:grid-cols-2 md:divide-x md:divide-y-0">
+          <div className="min-w-0 p-5 sm:p-6">
             <p className="text-sm text-muted">Поточна професійна ціль</p>
             <h2
               id="goal-title"
@@ -64,24 +63,31 @@ function Loader({
             <p className="hidden text-sm text-muted print:block">
               Звіт сформовано {formatDate(new Date())}
             </p>
-          </div>
-          <div className="flex flex-wrap gap-2 print:hidden">
-            {isReady && roadmap.status !== 'NOT_GENERATED' && (
-              <Button variant="quiet" onClick={() => window.print()}>
-                Друк
+            <div className="mt-3 flex flex-wrap gap-2 print:hidden">
+              <Button variant="secondary" onClick={onChangeGoal}>
+                Змінити ціль
               </Button>
+              {isReady && roadmap.status !== 'NOT_GENERATED' && (
+                <Button variant="quiet" onClick={() => window.print()}>
+                  Друк
+                </Button>
+              )}
+            </div>
+          </div>
+          <div className="grid min-w-0 content-center p-5 sm:p-6">
+            {isReady ? (
+              <Progress skillGap={skillGap} />
+            ) : isLoading ? (
+              <LoadingState />
+            ) : (
+              <LoadError title="Не вдалося завантажити прогрес" retry={reload} />
             )}
-            <Button variant="secondary" onClick={onChangeGoal}>
-              Змінити ціль
-            </Button>
           </div>
         </div>
-        {isReady ? (
-          <Progress skillGap={skillGap} />
-        ) : isLoading ? (
-          <LoadingState />
-        ) : (
-          <LoadError title="Не вдалося завантажити прогрес" retry={reload} />
+        {isReady && (
+          <div className="p-5 sm:p-6">
+            <GoalSkills skillGap={skillGap} />
+          </div>
         )}
       </Panel>
       {isReady && (
@@ -161,11 +167,6 @@ function Path({ initial, skillGap, attempt, onChangeGoal, reload }: PathProps) {
         isInitiallyOpen={completed.length === skillGap.topics.length}
         check={check}
       />
-      <Panel className="overflow-hidden">
-        <Disclosure title="Попит на технології цілі">
-          <GoalSkills skillGap={skillGap} />
-        </Disclosure>
-      </Panel>
     </>
   );
 }

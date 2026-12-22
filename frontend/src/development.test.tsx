@@ -132,14 +132,9 @@ describe('ціль і прогрес', () => {
     expect(goal.getByText('Вимогу виконано: 1 з 5 тем · перевірено: 3')).toBeDefined();
   });
 
-  it('зважене покриття пояснює лише в підказці та друкованому звіті', async () => {
+  it('зважене покриття показує лише в друкованому звіті', async () => {
     open('/goal');
-    const details = (await screen.findByText('Що означають ці показники?')).closest('details')!;
-    expect(details.open).toBe(false);
-    const mentions = screen.getAllByText(/68\s?%/);
-    expect(mentions).toHaveLength(2);
-    expect(details.contains(mentions[0]!)).toBe(true);
-    expect(mentions[1]!.className).toContain('hidden');
+    expect((await screen.findByText(/68\s?%/)).className).toContain('hidden');
   });
 
   it('без жодної оцінки не показує 0 % як результат', async () => {
@@ -173,16 +168,21 @@ describe('ціль і прогрес', () => {
 });
 
 describe('технології цілі', () => {
-  /** Розділ згорнуто: спершу наступний крок, а не попит. */
-  const skills = async () => {
-    const toggle = await screen.findByRole('button', { name: 'Попит на технології цілі' });
-    const block = document.getElementById(toggle.getAttribute('aria-controls')!)!;
-    expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    expect(block.className).toContain('hidden print:block');
-    await userEvent.click(toggle);
-    expect(block.className).not.toContain('hidden');
-    return within(block);
-  };
+  const skills = async () =>
+    within(await screen.findByRole('region', { name: 'Попит на технології' }));
+
+  it('показує три технології, а решту — на вимогу й у друці', async () => {
+    setLevels(LEVELS, {
+      skills: [1, 2, 3, 4].map((n) => ({ key: `s${n}`, name: `T${n}`, marketShare: 0.5 })),
+    });
+    open('/goal');
+    const block = await skills();
+    const last = block.getAllByRole('listitem')[3]!;
+    expect(last.className).toContain('hidden print:grid');
+    await userEvent.click(block.getByRole('button', { name: 'Детальніше · усі 4' }));
+    expect(last.className).not.toContain('hidden');
+    expect(block.getByRole('button', { name: 'Згорнути' })).toBeDefined();
+  });
 
   it('показує частоту, окремі стани тем і вибірку профілю', async () => {
     open('/goal');
