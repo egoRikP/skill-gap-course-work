@@ -62,6 +62,14 @@ function formatMonth(month: string): string {
   return `${monthFormat.format(new Date(`${month}-01T00:00:00Z`))} ${month.slice(0, 4)}`;
 }
 
+/** Місяці 1–12: «січень – вересень», а з пропусками — «5 із 12 місяців». */
+export function formatMonths(months: number[]): string {
+  const [first, last] = [months[0]!, months.at(-1)!];
+  if (last - first + 1 !== months.length) return `${months.length} із 12 місяців`;
+  const name = (month: number) => monthFormat.format(new Date(Date.UTC(2000, month - 1)));
+  return first === last ? name(first) : `${name(first)} – ${name(last)}`;
+}
+
 const SOURCE_NAMES: Record<string, string> = { 'djinni-recruitment-english': 'Djinni' };
 
 export const formatSources = (sources: string[]) =>

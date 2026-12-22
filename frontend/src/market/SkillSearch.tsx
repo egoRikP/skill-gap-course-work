@@ -1,4 +1,5 @@
-import { useRef, useState, type RefObject } from 'react';
+import { useRef, useState } from 'react';
+import { Button } from '../components/Button';
 import { ComboboxList } from '../components/ComboboxList';
 import { Icon } from '../components/Icon';
 import { useCombobox } from '../components/useCombobox';
@@ -8,19 +9,32 @@ interface SkillSearchProps {
   skills: SkillName[];
   selected: SkillName[];
   onChange: (selected: SkillName[]) => void;
-  inputRef: RefObject<HTMLInputElement | null>;
+  /** Підказка, доки нічого не вибрано. */
+  hint: string;
+  /** Найбільша кількість технологій. */
+  limit?: number;
 }
 
 /** Пошук із множинним вибором; вибрані технології показано в самому полі. */
-export function SkillSearch({ skills, selected, onChange, inputRef }: SkillSearchProps) {
+export function SkillSearch({
+  skills,
+  selected,
+  onChange,
+  hint,
+  limit = Infinity,
+}: SkillSearchProps) {
+  const isFull = selected.length >= limit;
   const field = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const remove = (key: string) => {
     onChange(selected.filter((skill) => skill.key !== key));
-    inputRef.current?.focus();
+    input.current?.focus();
   };
   const { id, inputProps, onType, listProps } = useCombobox({
-    options: skills.filter(({ key }) => !selected.some((skill) => skill.key === key)),
+    options: isFull
+      ? []
+      : skills.filter(({ key }) => !selected.some((skill) => skill.key === key)),
     query,
     setQuery,
     onSelect: (skill) => onChange([...selected, skill]),
@@ -32,10 +46,25 @@ export function SkillSearch({ skills, selected, onChange, inputRef }: SkillSearc
 
   return (
     <div className="relative">
+      <div className="mb-1.5 flex min-h-8 items-center justify-between gap-3">
+        <p className="text-sm font-semibold">Технології</p>
+        {selected.length > 0 && (
+          <Button
+            variant="quiet"
+            onClick={() => {
+              onChange([]);
+              input.current?.focus();
+            }}
+            className="-my-2 -mr-3 px-3 text-muted"
+          >
+            Очистити
+          </Button>
+        )}
+      </div>
       <div
         ref={field}
         onClick={(event) => {
-          if (event.target === field.current) inputRef.current?.focus();
+          if (event.target === field.current) input.current?.focus();
         }}
         className="flex min-h-12 cursor-text flex-wrap items-center gap-1.5 rounded-control border border-control bg-surface py-1.5 pr-2 pl-3 focus-within:border-primary focus-within:outline-1 focus-within:outline-primary"
       >
@@ -62,7 +91,7 @@ export function SkillSearch({ skills, selected, onChange, inputRef }: SkillSearc
         )}
         <input
           {...inputProps}
-          ref={inputRef}
+          ref={input}
           aria-label="Пошук технологій"
           aria-describedby={selected.length === 0 ? `${id}-hint` : undefined}
           value={query}
@@ -74,12 +103,17 @@ export function SkillSearch({ skills, selected, onChange, inputRef }: SkillSearc
       <ComboboxList
         {...listProps}
         label="Технології"
-        emptyText={query ? 'Такої технології у вибірці немає' : 'Усі технології вже вибрано'}
+        emptyText={
+          isFull
+            ? `Можна вибрати до ${limit} технологій. Приберіть одну, щоб додати іншу`
+            : query
+              ? 'Такої технології у вибірці немає'
+              : 'Усі технології вже вибрано'
+        }
       />
       {selected.length === 0 && (
         <p id={`${id}-hint`} className="mt-2 text-sm text-muted">
-          Виберіть одну або кілька технологій, щоб побачити, як часто їх згадують і що згадують
-          разом із ними.
+          {hint}
         </p>
       )}
     </div>
