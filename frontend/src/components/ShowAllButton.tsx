@@ -10,7 +10,7 @@ interface ShowAllButtonProps {
 
 export function ShowAllButton({ isExpanded, setIsExpanded, controls }: ShowAllButtonProps) {
   return (
-    <div className="mt-2 text-center">
+    <div className="mt-1 text-center">
       <Button
         variant="quiet"
         aria-expanded={isExpanded}

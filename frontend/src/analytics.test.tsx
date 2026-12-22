@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { formatCount, formatFrequency, formatPeriod, formatVacancies } from './format';
+import { formatCount, formatDifference, formatFrequency, formatPeriod, formatVacancies } from './format';
 import { open, setupApi } from './testing';
 
 const { fetchMock, replies } = setupApi();
@@ -71,8 +71,10 @@ describe('сторінка аналітики', () => {
     const javascript = await row('JavaScript');
     expect(javascript.getByText('80,9%')).toBeDefined();
     expect(javascript.getByText('879 вакансій')).toBeDefined();
-    expect(screen.getByText(/· Djinni · січень 2020 – вересень 2023/)).toBeDefined();
-    expect(screen.getByText('Frontend · Junior · 2 технології')).toBeDefined();
+    expect(screen.getByText('січень 2020 – вересень 2023')).toBeDefined();
+    expect(screen.getByText('Djinni')).toBeDefined();
+    expect(screen.getByRole('status').textContent).toMatch(/1.086 вакансій/);
+    expect(screen.getByText('2 технології')).toBeDefined();
     expect(screen.queryByText('Недостатня вибірка')).toBeNull();
   });
 
@@ -104,7 +106,6 @@ describe('сторінка аналітики', () => {
     open('/analytics?level=TRAINEE&year=2020');
     await screen.findByRole('heading', { name: 'Немає вакансій за вибраними параметрами' });
     expect(screen.queryByRole('tablist')).toBeNull();
-    expect(screen.queryByRole('heading', { name: 'Дослідіть технології' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Скинути фільтри' }));
     expect(await screen.findByRole('button', { name: 'JavaScript' })).toBeDefined();
   });
@@ -126,17 +127,27 @@ describe('сторінка аналітики', () => {
 });
 
 describe('комбінації технологій', () => {
+  const COMBINATIONS_VIEW = '/analytics?view=combinations';
   const search = () => screen.findByRole('combobox', { name: 'Пошук технологій' });
 
   it('до вибору технологій не показує результату й супутніх і не робить запиту', async () => {
-    open('/analytics');
-    await row('JavaScript');
+    open(COMBINATIONS_VIEW);
+    await screen.findByText('Часто згадують разом');
     expect(screen.queryByRole('heading', { name: 'Супутні технології' })).toBeNull();
-    expect(screen.queryByText('Частота згадування', { selector: 'p' })).toBeNull();
+    expect(screen.queryByText(/^(Спільна частота|Частота згадування)$/)).toBeNull();
     expect(fetchMock.mock.calls.some(([path]) => String(path).includes('combinations'))).toBe(false);
   });
 
-  it('перемикає вкладки мишею та стрілками, а рядок відкриває набір у пошуку', async () => {
+  it('пропонує готову комбінацію для початку, а після вибору ховає пропозиції', async () => {
+    replies[`${COMBINATIONS}css%2Csass`] = skillSet([SKILLS.css, SKILLS.sass]);
+    const router = open(COMBINATIONS_VIEW);
+    await userEvent.click(await screen.findByRole('button', { name: 'Дослідити CSS + Sass' }));
+    expect(router.state.location.search).toBe('?view=combinations&skills=css%2Csass');
+    expect(await screen.findByText('Спільна частота')).toBeDefined();
+    expect(screen.queryByText('Часто згадують разом')).toBeNull();
+  });
+
+  it('перемикає рейтинги мишею та стрілками, а картка відкриває набір в аналізі комбінацій', async () => {
     replies[`${COMBINATIONS}javascript%2Ccss%2Cgit`] = skillSet([], { vacancyCount: 382, share: 382 / 1086 });
     const router = open('/analytics');
     await row('JavaScript');
@@ -147,53 +158,75 @@ describe('комбінації технологій', () => {
     expect(document.activeElement).toBe(screen.getByRole('tab', { name: 'Трійки', selected: true }));
 
     await userEvent.click(screen.getByRole('button', { name: 'JavaScript + CSS + Git' }));
+    expect(router.state.location.search).toBe('?skills=javascript%2Ccss%2Cgit&view=combinations');
+    const tab = screen.getByRole('tab', { name: 'Аналіз комбінацій', selected: true });
+    expect(document.activeElement).toBe(tab);
+    expect(await screen.findByText('35,2%')).toBeDefined();
+    expect(screen.getByText(/382 із 1.086/)).toBeDefined();
+    expect(screen.getByText('Спільна частота')).toBeDefined();
+
+    // Вибір не губиться, коли повертаємося до огляду.
+    await userEvent.click(screen.getByRole('tab', { name: 'Огляд ринку' }));
+    expect(await screen.findByRole('button', { name: 'JavaScript' })).toBeDefined();
     expect(router.state.location.search).toBe('?skills=javascript%2Ccss%2Cgit');
-    const panel = within(screen.getByRole('region', { name: 'Дослідіть технології' }));
-    expect(await panel.findByText('35,2%')).toBeDefined();
-    expect(panel.getByText('382')).toBeDefined();
-    expect(panel.getByText('Спільна частота')).toBeDefined();
   });
 
   it('розрізняє Support і Confidence: Sass завжди з CSS, але не в усіх вакансіях', async () => {
     replies[`${COMBINATIONS}sass`] = skillSet([SKILLS.sass], {
       companions: [{ ...SKILLS.css, vacancyCount: 334, confidence: 1, share: 783 / 1086 }],
     });
-    open('/analytics?skills=sass');
+    open(`${COMBINATIONS_VIEW}&skills=sass`);
     const companions = within(await screen.findByRole('region', { name: 'Супутні технології' }));
-    expect(companions.getByText('Серед 334 вакансій, де згадано Sass')).toBeDefined();
     expect(companions.getByText('100%')).toBeDefined();
     expect(companions.getByText('72,1%')).toBeDefined();
-    const panel = within(screen.getByRole('region', { name: 'Дослідіть технології' }));
-    expect(panel.getByText('30,8%')).toBeDefined();
+    expect(screen.getByText('30,8%')).toBeDefined();
+    expect(screen.getByText(/Вакансій, де згадано Sass/)).toBeDefined();
+  });
+
+  it('показує різницю із загальною частотою, а близькі значення називає звичайними', async () => {
+    const companion = (skill: object, confidence: number, share: number) => ({ ...skill, vacancyCount: 100, confidence, share });
+    replies[`${COMBINATIONS}sass`] = skillSet([SKILLS.sass], {
+      companions: [
+        companion(SKILLS.css, 0.895, 0.646),
+        companion(SKILLS.git, 0.542, 0.547),
+        companion(SKILLS.angular, 0.2, 0.326),
+      ],
+    });
+    open(`${COMBINATIONS_VIEW}&skills=sass`);
+    const item = async (name: string) =>
+      (await screen.findByText(name, { selector: '#companions span' })).closest('li')!.textContent;
+    expect(await item('CSS')).toContain('+24,9 в. п.');
+    expect(await item('Git')).toContain('як зазвичай');
+    expect(await item('Angular')).toMatch(/[-−]12,6 в\. п\./);
   });
 
   it('шукає та вибирає з клавіатури, прибирає вибране й не скидає його з фільтрами', async () => {
     replies[`${COMBINATIONS}nodejs`] = skillSet([SKILLS.nodejs]);
     replies[`${COMBINATIONS}nodejs%2Cangular`] = skillSet([SKILLS.nodejs, SKILLS.angular]);
-    const router = open('/analytics?level=JUNIOR');
+    const router = open(`${COMBINATIONS_VIEW}&level=JUNIOR`);
     const input = await search();
 
     await userEvent.type(input, 'nodejs{Enter}');
-    expect(router.state.location.search).toBe('?level=JUNIOR&skills=nodejs');
+    expect(router.state.location.search).toBe('?view=combinations&level=JUNIOR&skills=nodejs');
     await userEvent.click(input);
     expect(screen.queryByRole('option', { name: 'Node.js' })).toBeNull();
     await userEvent.keyboard('{ArrowDown}');
     const option = screen.getByRole('option', { name: 'Angular' });
     expect(input.getAttribute('aria-activedescendant')).toBe(option.id);
     await userEvent.keyboard('{Enter}');
-    expect(router.state.location.search).toBe('?level=JUNIOR&skills=nodejs%2Cangular');
+    expect(router.state.location.search).toBe('?view=combinations&level=JUNIOR&skills=nodejs%2Cangular');
 
     await userEvent.click(screen.getByRole('button', { name: 'Скинути' }));
-    expect(router.state.location.search).toBe('?skills=nodejs%2Cangular');
+    expect(router.state.location.search).toBe('?view=combinations&skills=nodejs%2Cangular');
     await userEvent.click(screen.getByRole('button', { name: 'Прибрати Node.js' }));
-    expect(router.state.location.search).toBe('?skills=angular');
+    expect(router.state.location.search).toBe('?view=combinations&skills=angular');
     expect(document.activeElement).toBe(input);
     await userEvent.click(screen.getByRole('button', { name: 'Очистити' }));
-    expect(router.state.location.search).toBe('');
+    expect(router.state.location.search).toBe('?view=combinations');
   });
 
   it('повідомляє, що технології немає, а Escape закриває перелік', async () => {
-    open('/analytics');
+    open(COMBINATIONS_VIEW);
     const input = await search();
     await userEvent.type(input, 'cobol');
     expect(screen.getByText('Такої технології у вибірці немає')).toBeDefined();
@@ -204,7 +237,7 @@ describe('комбінації технологій', () => {
 
   it('пояснює набір без збігів і не показує супутніх', async () => {
     replies[`${COMBINATIONS}angular%2Cgit`] = skillSet([], { vacancyCount: 0, share: 0 });
-    open('/analytics?skills=angular,unknown,git');
+    open(`${COMBINATIONS_VIEW}&skills=angular,unknown,git`);
     expect(await screen.findByText(/не згадано разом у жодній вакансії/)).toBeDefined();
     expect(screen.queryByText('Супутні технології')).toBeNull();
     expect(screen.queryByText(/менше 30/)).toBeNull();
@@ -216,35 +249,35 @@ describe('комбінації технологій', () => {
       share: 3 / 1086,
       companions: [{ ...SKILLS.git, vacancyCount: 1, confidence: 1 / 3, share: 0.44 }],
     });
-    open('/analytics?skills=angular');
+    open(`${COMBINATIONS_VIEW}&skills=angular`);
     expect(await screen.findByText(/Таких вакансій менше 30/)).toBeDefined();
     expect(screen.getByText('0,3%')).toBeDefined();
     expect(screen.queryByText('Недостатня вибірка')).toBeNull();
   });
 
-  it('помилка набору не ховає рейтинг і дає повторити', async () => {
+  it('помилка набору не ховає пошук і дає повторити', async () => {
     replies[`${COMBINATIONS}git`] = 'offline';
-    open('/analytics?skills=git');
+    open(`${COMBINATIONS_VIEW}&skills=git`);
     const retry = await screen.findByRole('button', { name: 'Спробувати ще раз' });
-    expect(await screen.findByRole('button', { name: 'JavaScript' })).toBeDefined();
+    expect(await search()).toBeDefined();
     replies[`${COMBINATIONS}git`] = skillSet([SKILLS.git]);
     await userEvent.click(retry);
     expect(await screen.findByText('30,8%', { selector: 'strong' })).toBeDefined();
   });
 
   it('довгий рейтинг розгортається, а нова вкладка знову коротка', async () => {
-    const skills = Array.from({ length: 7 }, (_, i) => ({ key: `s${i}`, name: `Навичка ${i}`, vacancyCount: 100 - i, share: 0.1 }));
+    const skills = Array.from({ length: 12 }, (_, i) => ({ key: `s${i}`, name: `Навичка ${i}`, vacancyCount: 100 - i, share: 0.1 }));
     const pairs = skills.slice(1).map((skill) => ({ skills: [skills[0], skill], vacancyCount: 9, share: 0.1 }));
     replies[JUNIOR] = sample({ skills, pairs, triples: [] });
     open('/analytics');
-    await row('Навичка 4');
-    expect(screen.queryByRole('button', { name: 'Навичка 5' })).toBeNull();
+    await row('Навичка 5');
+    expect(screen.queryByRole('button', { name: 'Навичка 6' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Показати більше' }));
-    expect(screen.getByRole('button', { name: 'Навичка 6' })).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Навичка 11' })).toBeDefined();
     expect(screen.getByRole('button', { name: 'Згорнути' })).toBeDefined();
 
     await userEvent.click(screen.getByRole('tab', { name: 'Пари' }));
-    expect(screen.queryByRole('button', { name: 'Навичка 0 + Навичка 6' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Навичка 0 + Навичка 11' })).toBeNull();
     await userEvent.click(screen.getByRole('tab', { name: 'Трійки' }));
     expect(screen.getByText(/немає комбінацій, які повторюються/)).toBeDefined();
   });
@@ -278,7 +311,8 @@ describe('вибір професії', () => {
     await userEvent.click(screen.getByRole('option', { name: 'Data Analyst' }));
     expect(router.state.location.search).toBe('?profession=data-analyst');
     expect(input.value).toBe('Data Analyst');
-    expect(await screen.findByText(/Data Analyst · Junior/)).toBeDefined();
+    await row('JavaScript');
+    expect(fetchMock.mock.calls.some(([path]) => String(path).includes('data-analyst'))).toBe(true);
   });
 
   it('незавершене введення повертає поточну професію', async () => {
@@ -333,13 +367,20 @@ describe('форматування', () => {
   });
 
   it('показує десяті й не округлює рідкісне до 0%, а неповне — до 100%', () => {
-    expect([0, 0.0001, 0.2274, 0.9999, 1].map(formatFrequency)).toEqual([
+    expect([0, 0.0001, 0.2274, 0.32, 0.9999, 1].map(formatFrequency)).toEqual([
       '0%',
       '<0,1%',
       '22,7%',
+      '32,0%',
       '>99,9%',
       '100%',
     ]);
+  });
+
+  it('показує різницю часток, яка збігається з округленими значеннями', () => {
+    expect(formatDifference(0.8948, 0.6464)).toBe('+24,9 в. п.'); // 89,5% і 64,6%
+    expect(formatDifference(0.13, 0.1)).toBe('+3,0 в. п.');
+    expect(formatDifference(0.2, 0.326)).toMatch(/^[-−]12,6 в\. п\.$/);
   });
 
   it('не повторює місяць для періоду в один місяць', () => {

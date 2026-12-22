@@ -3,6 +3,12 @@ const numberFormat = new Intl.NumberFormat('uk');
 const percentFormat = new Intl.NumberFormat('uk', { style: 'percent' });
 const frequencyFormat = new Intl.NumberFormat('uk', {
   style: 'percent',
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+const differenceFormat = new Intl.NumberFormat('uk', {
+  signDisplay: 'exceptZero',
+  minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
 const monthFormat = new Intl.DateTimeFormat('uk', { month: 'long', timeZone: 'UTC' });
@@ -39,7 +45,14 @@ export function formatShare(share: number): string {
 export function formatFrequency(share: number): string {
   if (share > 0 && share < 0.0005) return '<0,1%';
   if (share < 1 && share >= 0.9995) return '>99,9%';
-  return frequencyFormat.format(share);
+  // Однакова кількість знаків вирівнює стовпці; 0% і 100% — точні значення.
+  return share === 0 || share === 1 ? formatShare(share) : frequencyFormat.format(share);
+}
+
+/** Різниця двох часток у відсоткових пунктах: «+24,9 в. п.». Збігається з показаними десятими. */
+export function formatDifference(share: number, base: number): string {
+  const difference = (Math.round(share * 1000) - Math.round(base * 1000)) / 10;
+  return `${differenceFormat.format(difference)} в. п.`;
 }
 
 /** «React і TypeScript» */
