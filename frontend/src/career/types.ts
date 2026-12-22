@@ -1,4 +1,4 @@
-import type { Level } from '../market/types';
+import type { Level, SkillName } from '../market/types';
 
 /** Профіль визначають професія та рівень. */
 export interface ProfileRef {
@@ -24,9 +24,24 @@ export interface InitialTopic {
 }
 
 export interface SkillGapTopic extends InitialTopic {
+  skillKey: string;
   /** null — розрив невідомий, бо тему не оцінено. */
   gap: number | null;
   priority: number;
+}
+
+/** Вибірка, за якою під час публікації профілю зафіксовано частоти й ваги. */
+export interface ProfileSample {
+  size: number;
+  /** За меншої вибірки вагу навички визначає лише експертна оцінка. */
+  minSize: number;
+  sources: string[];
+  period: { from: string; to: string } | null;
+}
+
+export interface GoalSkill extends SkillName {
+  /** Зафіксована частка вакансій із навичкою; null — невідома. */
+  marketShare: number | null;
 }
 
 export interface SkillGap {
@@ -36,6 +51,9 @@ export interface SkillGap {
   coverage: number;
   /** C_min — підтверджена відповідність усьому профілю, 0–1. */
   confirmedMatch: number;
+  sample: ProfileSample;
+  /** За спаданням частоти. */
+  skills: GoalSkill[];
   /** За спаданням пріоритету. */
   topics: SkillGapTopic[];
 }

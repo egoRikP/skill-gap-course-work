@@ -11,6 +11,7 @@ import { LEVEL_NAMES } from '../market/types';
 import { useApi } from '../useApi';
 import { CompletedTopics } from './CompletedTopics';
 import { CurrentStep } from './CurrentStep';
+import { GoalSkills } from './GoalSkills';
 import { PriorityDetails } from './PriorityDetails';
 import { Progress } from './Progress';
 import { TopicCard, type StartCheck, type TopicCardProps } from './TopicCard';
@@ -69,7 +70,10 @@ function Loader({ goal, headingRef, onChangeGoal, retry }: DevelopmentProps & { 
           </div>
         </div>
         {isReady ? (
-          <Progress skillGap={skillGap} />
+          <div className="grid gap-5 lg:grid-cols-[2fr_3fr] lg:gap-6">
+            <Progress skillGap={skillGap} />
+            <GoalSkills skillGap={skillGap} />
+          </div>
         ) : isLoading ? (
           <LoadingState />
         ) : (
@@ -128,7 +132,7 @@ function Path({ initial, goal, skillGap, attempt, onChangeGoal }: PathProps) {
     <>
       <CurrentStep
         roadmap={roadmap}
-        topics={skillGap.topics}
+        skillGap={skillGap}
         attempt={attempt}
         firstTopic={firstTopic}
         check={check}

@@ -19,11 +19,18 @@ const NAMES: Record<string, string> = {
   grid: 'Сітки',
   html: 'Основи',
 };
-const setLevels = (levels: Record<string, number | null>) => {
+const SAMPLE = {
+  size: 1086,
+  minSize: 30,
+  sources: ['djinni-recruitment-english'],
+  period: { from: '2020-01', to: '2023-09' },
+};
+const setLevels = (levels: Record<string, number | null>, changes: object = {}) => {
   const topics = Object.entries(levels).map(([key, confirmedLevel]) => ({
     key,
     name: NAMES[key],
     skill: 'HTML',
+    skillKey: 'html',
     requiredLevel: 4,
     confirmedLevel,
     gap: confirmedLevel === null ? null : Math.max(0, 4 - confirmedLevel),
@@ -31,7 +38,15 @@ const setLevels = (levels: Record<string, number | null>) => {
   }));
   const assessed = topics.some(({ gap }) => gap !== null);
   replies[SKILL_GAP] = ok({
-    skillGap: { ...TARGET, coverage: assessed ? 0.68 : 0, confirmedMatch: assessed ? 0.41 : 0, topics },
+    skillGap: {
+      ...TARGET,
+      coverage: assessed ? 0.68 : 0,
+      confirmedMatch: assessed ? 0.41 : 0,
+      sample: SAMPLE,
+      skills: [{ key: 'html', name: 'HTML', marketShare: 0.646 }],
+      topics,
+      ...changes,
+    },
   });
 };
 /** Початкові теми визначає сервер; тут — у довільному порядку. */
@@ -137,7 +152,8 @@ describe('ціль і прогрес', () => {
     setNoRoadmap(false);
     open('/goal');
     expect(await screen.findByText(/Ваш рівень ще невідомий/)).toBeDefined();
-    expect(screen.queryByText(/\d\s?%/)).toBeNull();
+    expect(screen.queryByText('Підтверджена відповідність цілі')).toBeNull();
+    expect(screen.queryByText(/^0\s?%$/)).toBeNull();
     expect(screen.queryByText(/Ваш рівень: 0/)).toBeNull();
     expect(screen.queryByRole('button', { name: 'Друк' })).toBeNull();
   });
@@ -161,6 +177,67 @@ describe('ціль і прогрес', () => {
   });
 });
 
+describe('технології цілі', () => {
+  const skills = async () =>
+    within(await screen.findByRole('region', { name: 'Технології вашої цілі' }));
+
+  it('показує частоту, окремі стани тем і вибірку профілю', async () => {
+    open('/goal');
+    const block = await skills();
+    const row = block.getByRole('listitem');
+    expect(row.textContent).toMatch(/64,6\s?%/);
+    expect(row.textContent).toContain('виконано 1 · прогалини 2 · не оцінено 2');
+    expect(block.getByText(/1.086 вакансій · Djinni · січень 2020 – вересень 2023/)).toBeDefined();
+    expect(block.queryByText(/нестабільні/)).toBeNull();
+  });
+
+  it('відкриває аналітику технології з фільтрами цілі', async () => {
+    open('/goal');
+    const link = (await skills()).getByRole('link', { name: 'HTML: аналітика вакансій' });
+    expect(link.getAttribute('href')).toBe(
+      '/analytics?profession=frontend&level=JUNIOR&view=combinations&skills=html',
+    );
+  });
+
+  it('довгий перелік згортає до шести, але друкує весь', async () => {
+    setLevels(LEVELS, {
+      skills: Array.from({ length: 8 }, (_, i) => ({
+        key: `s${i}`,
+        name: `Технологія ${i}`,
+        marketShare: 0.5,
+      })),
+    });
+    open('/goal');
+    const block = await skills();
+    const wide = () =>
+      block.getAllByRole('listitem').filter(({ className }) => !/hidden print:grid/.test(className));
+    expect(wide()).toHaveLength(6);
+    const toggle = block.getByRole('button', { name: 'Показати всі технології (8)' });
+    expect(toggle.className).not.toContain('lg:hidden');
+    await userEvent.click(toggle);
+    expect(wide()).toHaveLength(8);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('невідому частоту не показує як 0 %', async () => {
+    setLevels(LEVELS, {
+      sample: { ...SAMPLE, size: 0, sources: [], period: null },
+      skills: [{ key: 'html', name: 'HTML', marketShare: null }],
+    });
+    open('/goal');
+    const block = await skills();
+    expect(block.getByRole('listitem').textContent).toContain('—');
+    expect(block.queryByText(/%/)).toBeNull();
+    expect(block.getByText(/частоти невідомі/)).toBeDefined();
+  });
+
+  it('попереджає про малу вибірку', async () => {
+    setLevels(LEVELS, { sample: { ...SAMPLE, size: 12 } });
+    open('/goal');
+    expect((await skills()).getByText(/Вакансій менше 30/)).toBeDefined();
+  });
+});
+
 describe('карти ще немає', () => {
   it('починає з першої початкової теми й пояснює умову', async () => {
     setLevels({ ...LEVELS, css: null, html: 5 });
@@ -171,6 +248,7 @@ describe('карти ще немає', () => {
     expect(panel.getByText('Наступний крок')).toBeDefined();
     expect(panel.getByRole('button', { name: 'Перевірити знання' })).toBeDefined();
     expect(screen.queryByRole('button', { name: /Сформувати/ })).toBeNull();
+    expect(panel.getByText(/Це базова тема/)).toBeDefined();
 
     const title = 'Теми вашої цілі';
     expect((await map(title)).getByText(/хоча б з однієї початкової теми/)).toBeDefined();
@@ -262,7 +340,7 @@ describe('дорожня карта', () => {
   it('коротку карту не згортає', async () => {
     open('/goal');
     await map();
-    expect(screen.queryByRole('button', { name: /Показати всі/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Показати всі теми/ })).toBeNull();
   });
 
   it('картка навчання веде до теми, а неоцінена починає перевірку', async () => {
@@ -289,6 +367,7 @@ describe('дорожня карта', () => {
     // Теми немає в карті, тож її стан і залежності видно лише тут.
     expect(panel.getByText(/^Ваш рівень: 1/).textContent).toBe('Ваш рівень: 1 · потрібен 4');
     expect(panel.getByText('Бажано спершу: Форми')).toBeDefined();
+    expect(panel.getByText(/До потрібного рівня бракує 3 рівнів/)).toBeDefined();
   });
 
   it('помилку запуску показує в картці натиснутої теми', async () => {
@@ -320,6 +399,8 @@ describe('незавершена перевірка', () => {
     const router = open('/goal');
     const panel = await current('Сітки');
     expect(panel.getAllByText('Продовжити перевірку')).toHaveLength(2);
+    // Тему обрав користувач, а не алгоритм.
+    expect(panel.queryByText('Чому ця тема?')).toBeNull();
     expect(panel.getByText(/потрібен 4/)).toBeDefined();
     // Перший крок карти — «Форми»: він не зникає й не дублюється.
     expect(await cards()).toEqual([

@@ -11,7 +11,7 @@ export function Progress({ skillGap }: { skillGap: SkillGap }) {
   const assessed = topics.length - unknown;
 
   return (
-    <div className="grid gap-4">
+    <div className="grid min-w-0 content-start gap-4">
       {assessed > 0 ? (
         <div className="grid gap-2">
           <div className="flex items-baseline justify-between gap-4">
