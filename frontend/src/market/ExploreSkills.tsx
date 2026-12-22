@@ -3,7 +3,7 @@ import { Button } from '../components/Button';
 import { WarningNotice } from '../components/Notice';
 import { ShowAllButton } from '../components/ShowAllButton';
 import { LoadError } from '../components/StateBox';
-import { formatDifference, formatFrequency, formatList, formatNumber } from '../format';
+import { formatFrequency, formatList, formatNumber } from '../format';
 import { useApi } from '../useApi';
 import { Bar, SkeletonBar } from './ShareBar';
 import { SkillSearch } from './SkillSearch';
@@ -151,35 +151,23 @@ function Companions({ companions }: Pick<SkillSetAnalytics, 'companions'>) {
         <p className="mt-1 text-sm text-muted">Інших технологій у цих вакансіях не згадано.</p>
       ) : (
         <>
-          <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted">
-            <Legend color="bg-primary">Із комбінацією</Legend>
-            <Legend color="bg-control">У всій вибірці</Legend>
+          <p className="mt-1 text-sm text-muted">
+            Як часто їх згадують у вакансіях із вибраними технологіями.
           </p>
-          <ul id="companions" className="mt-1 grid gap-x-8 sm:grid-cols-2">
+          <ol id="companions" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {visible.map(({ key, name, confidence, share }) => (
-              <li key={key} className="border-b border-line py-3 text-sm">
-                <p className="mb-1 flex items-baseline justify-between gap-3">
-                  <span className="font-semibold">{name}</span>
-                  <Difference confidence={confidence} share={share} />
-                </p>
-                {/* Обидві смуги однакової довжини, інакше їх не можна порівняти на око. */}
-                <p className="flex items-center gap-3">
-                  <Bar share={confidence} className="h-2" />
-                  <span className="w-12 text-right font-semibold tabular-nums">
-                    <span className="sr-only">Із комбінацією </span>
-                    <span>{formatFrequency(confidence)}</span>
+              <li key={key} className="rounded-control border border-line p-3 sm:p-4">
+                <p className="flex items-baseline justify-between gap-3">
+                  <span className="min-w-0 font-semibold break-words">{name}</span>
+                  <span className="text-xl font-bold tracking-tight text-primary tabular-nums sm:text-2xl">
+                    {formatFrequency(confidence)}
                   </span>
                 </p>
-                <p className="flex items-center gap-3">
-                  <Bar share={share} className="h-1" fillClassName="bg-control" />
-                  <span className="w-12 text-right text-muted tabular-nums">
-                    <span className="sr-only">У всій вибірці </span>
-                    <span>{formatFrequency(share)}</span>
-                  </span>
-                </p>
+                <Bar share={confidence} className="my-2 h-2" />
+                <p className="text-sm text-muted">У загальній вибірці: {formatFrequency(share)}</p>
               </li>
             ))}
-          </ul>
+          </ol>
           {companions.length > VISIBLE_COMPANIONS && (
             <ShowAllButton
               isExpanded={isExpanded}
@@ -190,32 +178,5 @@ function Companions({ companions }: Pick<SkillSetAnalytics, 'companions'>) {
         </>
       )}
     </section>
-  );
-}
-
-/** Менша різниця — радше випадкове коливання, ніж зв'язок із набором. */
-const NOTABLE_DIFFERENCE = 0.02;
-
-/** Наскільки частіше чи рідше технологію згадують разом із набором. */
-function Difference({ confidence, share }: { confidence: number; share: number }) {
-  const value = confidence - share;
-  if (Math.abs(value) < NOTABLE_DIFFERENCE) {
-    return <span className="text-xs text-muted">як зазвичай</span>;
-  }
-  return (
-    <span
-      className={`text-xs font-semibold whitespace-nowrap tabular-nums ${value > 0 ? 'text-primary' : 'text-muted'}`}
-    >
-      {formatDifference(confidence, share)}
-    </span>
-  );
-}
-
-function Legend({ color, children }: { color: string; children: string }) {
-  return (
-    <span className="flex items-center gap-1.5">
-      <span aria-hidden="true" className={`size-2 rounded-full ${color}`} />
-      {children}
-    </span>
   );
 }

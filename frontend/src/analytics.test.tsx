@@ -1,8 +1,8 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { formatCount, formatDifference, formatFrequency, formatPeriod, formatVacancies } from './format';
-import { open, setupApi } from './testing';
+import { formatCount, formatFrequency, formatPeriod, formatVacancies } from './format';
+import { errorReply, open, setupApi } from './testing';
 
 const { fetchMock, replies } = setupApi();
 
@@ -178,26 +178,9 @@ describe('комбінації технологій', () => {
     open(`${COMBINATIONS_VIEW}&skills=sass`);
     const companions = within(await screen.findByRole('region', { name: 'Супутні технології' }));
     expect(companions.getByText('100%')).toBeDefined();
-    expect(companions.getByText('72,1%')).toBeDefined();
+    expect(companions.getByText('У загальній вибірці: 72,1%')).toBeDefined();
     expect(screen.getByText('30,8%')).toBeDefined();
     expect(screen.getByText(/Вакансій, де згадано Sass/)).toBeDefined();
-  });
-
-  it('показує різницю із загальною частотою, а близькі значення називає звичайними', async () => {
-    const companion = (skill: object, confidence: number, share: number) => ({ ...skill, vacancyCount: 100, confidence, share });
-    replies[`${COMBINATIONS}sass`] = skillSet([SKILLS.sass], {
-      companions: [
-        companion(SKILLS.css, 0.895, 0.646),
-        companion(SKILLS.git, 0.542, 0.547),
-        companion(SKILLS.angular, 0.2, 0.326),
-      ],
-    });
-    open(`${COMBINATIONS_VIEW}&skills=sass`);
-    const item = async (name: string) =>
-      (await screen.findByText(name, { selector: '#companions span' })).closest('li')!.textContent;
-    expect(await item('CSS')).toContain('+24,9 в. п.');
-    expect(await item('Git')).toContain('як зазвичай');
-    expect(await item('Angular')).toMatch(/[-−]12,6 в\. п\./);
   });
 
   it('шукає та вибирає з клавіатури, прибирає вибране й не скидає його з фільтрами', async () => {
@@ -270,8 +253,8 @@ describe('комбінації технологій', () => {
     const pairs = skills.slice(1).map((skill) => ({ skills: [skills[0], skill], vacancyCount: 9, share: 0.1 }));
     replies[JUNIOR] = sample({ skills, pairs, triples: [] });
     open('/analytics');
-    await row('Навичка 5');
-    expect(screen.queryByRole('button', { name: 'Навичка 6' })).toBeNull();
+    await row('Навичка 7');
+    expect(screen.queryByRole('button', { name: 'Навичка 8' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Показати більше' }));
     expect(screen.getByRole('button', { name: 'Навичка 11' })).toBeDefined();
     expect(screen.getByRole('button', { name: 'Згорнути' })).toBeDefined();
@@ -328,6 +311,104 @@ describe('вибір професії', () => {
   });
 });
 
+describe('кнопка цілі', () => {
+  const GOAL = '/api/career/goal';
+  const frontend = { key: 'frontend', name: 'Frontend' };
+  const profile = (level: string) => ({ profession: frontend, level, skills: [], topicCount: 10 });
+  const goal = (level: string) => ({
+    status: 200,
+    body: { goal: { ...profile(level), selectedAt: '2026-12-20T10:00:00.000Z', initialTopics: [] } },
+  });
+  const saved = () => fetchMock.mock.calls.filter(([, init]) => init?.method === 'PUT');
+  const inFilters = () => within(screen.getByRole('region', { name: 'Фільтри аналітики' }));
+
+  beforeEach(() => {
+    replies['/api/auth/me'] = {
+      status: 200,
+      body: { user: { id: 1, email: 'user@example.com', role: 'USER', name: null, avatarUrl: null } },
+    };
+    replies[GOAL] = { status: 200, body: { goal: null } };
+    replies['/api/career/profiles'] = {
+      status: 200,
+      body: { profiles: [profile('TRAINEE'), profile('JUNIOR')] },
+    };
+    replies['/api/market/analytics?profession=frontend&level=TRAINEE'] = sample();
+  });
+
+  it('без цілі зберігає вибраний профіль одним натисканням', async () => {
+    replies[`PUT ${GOAL}`] = goal('JUNIOR');
+    open('/analytics');
+    await userEvent.click(await screen.findByRole('button', { name: 'Обрати як ціль' }));
+    const myDevelopment = await inFilters().findByRole('link', { name: 'Мій розвиток' });
+    expect(myDevelopment.getAttribute('href')).toBe('/goal');
+    expect(document.activeElement).toBe(myDevelopment);
+    expect(saved()[0]![1]!.body).toBe(JSON.stringify({ profession: 'frontend', level: 'JUNIOR' }));
+  });
+
+  it('для поточної цілі веде до розвитку, а для іншого рівня пропонує змінити', async () => {
+    replies[GOAL] = goal('JUNIOR');
+    open('/analytics');
+    await row('JavaScript');
+    expect(await inFilters().findByRole('link', { name: 'Мій розвиток' })).toBeDefined();
+    await userEvent.selectOptions(screen.getByLabelText('Рівень'), 'TRAINEE');
+    expect(inFilters().getByRole('button', { name: 'Змінити ціль' })).toBeDefined();
+    expect(inFilters().queryByRole('link', { name: 'Мій розвиток' })).toBeNull();
+  });
+
+  it('змінює іншу активну ціль лише після підтвердження', async () => {
+    replies[GOAL] = goal('TRAINEE');
+    replies[`PUT ${GOAL}`] = goal('JUNIOR');
+    open('/analytics');
+    await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
+    expect(screen.getByText('Змінити ціль з «Frontend · Trainee» на «Frontend · Junior»?')).toBeDefined();
+    expect(screen.getByText(/дорожня карта стане недоступною/)).toBeDefined();
+    const cancel = screen.getByRole('button', { name: 'Скасувати' });
+    expect(document.activeElement).toBe(cancel);
+    await userEvent.click(cancel);
+    expect(saved()).toHaveLength(0);
+    const change = screen.getByRole('button', { name: 'Змінити ціль' });
+    expect(document.activeElement).toBe(change);
+
+    await userEvent.click(change);
+    await userEvent.click(screen.getByRole('button', { name: 'Так, змінити' }));
+    expect(await inFilters().findByRole('link', { name: 'Мій розвиток' })).toBeDefined();
+    expect(saved()).toHaveLength(1);
+  });
+
+  it('зміна фільтра скасовує підтвердження для попереднього профілю', async () => {
+    replies[GOAL] = { status: 200, body: { goal: { ...profile('JUNIOR'), profession: { key: 'qa', name: 'QA' } } } };
+    open('/analytics');
+    await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
+    await userEvent.selectOptions(screen.getByLabelText('Рівень'), 'TRAINEE');
+    expect(screen.queryByRole('button', { name: 'Так, змінити' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Змінити ціль' })).toBeDefined();
+  });
+
+  it('показує помилку збереження й лишає кнопку', async () => {
+    replies[`PUT ${GOAL}`] = errorReply(404, 'PROFILE_NOT_FOUND', 'Цей профіль недоступний для вибору');
+    open('/analytics');
+    await userEvent.click(await screen.findByRole('button', { name: 'Обрати як ціль' }));
+    expect((await screen.findByRole('alert')).textContent).toContain('недоступний для вибору');
+    expect(screen.getByRole('button', { name: 'Обрати як ціль' })).toBeDefined();
+  });
+
+  it('не показує кнопки для недоступного профілю', async () => {
+    replies['/api/career/profiles'] = { status: 200, body: { profiles: [profile('TRAINEE')] } };
+    open('/analytics?level=TRAINEE');
+    await screen.findByRole('button', { name: 'Обрати як ціль' });
+    await userEvent.selectOptions(screen.getByLabelText('Рівень'), 'JUNIOR');
+    expect(screen.queryByRole('button', { name: /ціль/ })).toBeNull();
+  });
+
+  it('не показує кнопки гостю й не запитує його цілі', async () => {
+    replies['/api/auth/me'] = errorReply(401, 'UNAUTHENTICATED', 'Потрібно увійти');
+    open('/analytics');
+    await row('JavaScript');
+    expect(screen.queryByRole('button', { name: /ціль/ })).toBeNull();
+    expect(fetchMock.mock.calls.some(([path]) => String(path).includes('career'))).toBe(false);
+  });
+});
+
 describe('блок на головній', () => {
   it('показує реальні частоти', async () => {
     open('/');
@@ -375,12 +456,6 @@ describe('форматування', () => {
       '>99,9%',
       '100%',
     ]);
-  });
-
-  it('показує різницю часток, яка збігається з округленими значеннями', () => {
-    expect(formatDifference(0.8948, 0.6464)).toBe('+24,9 в. п.'); // 89,5% і 64,6%
-    expect(formatDifference(0.13, 0.1)).toBe('+3,0 в. п.');
-    expect(formatDifference(0.2, 0.326)).toMatch(/^[-−]12,6 в\. п\.$/);
   });
 
   it('не повторює місяць для періоду в один місяць', () => {

@@ -3,26 +3,16 @@ import { formatShare } from '../format';
 interface BarProps {
   share: number;
   className?: string;
-  fillClassName?: string;
-  trackClassName?: string;
 }
 
 /** Смуга частоти; точне значення завжди має бути поруч текстом. */
-export function Bar({
-  share,
-  className = 'h-2.5',
-  fillClassName = 'bg-primary',
-  trackClassName = 'bg-track',
-}: BarProps) {
+export function Bar({ share, className = 'h-2.5' }: BarProps) {
   return (
     <span
       aria-hidden="true"
-      className={`block min-w-0 flex-1 overflow-hidden rounded-full ${className} ${trackClassName}`}
+      className={`block min-w-0 flex-1 overflow-hidden rounded-full bg-track ${className}`}
     >
-      <span
-        className={`block h-full rounded-full ${fillClassName}`}
-        style={{ width: `${share * 100}%` }}
-      />
+      <span className="block h-full rounded-full bg-primary" style={{ width: `${share * 100}%` }} />
     </span>
   );
 }

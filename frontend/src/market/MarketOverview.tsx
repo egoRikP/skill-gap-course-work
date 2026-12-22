@@ -6,7 +6,7 @@ import { formatCount, formatFrequency, formatVacancies } from '../format';
 import { Bar, SkeletonBar } from './ShareBar';
 import type { MarketAnalytics, SkillCombination, SkillName } from './types';
 
-const VISIBLE_ITEMS = 6;
+const VISIBLE_ITEMS = 8;
 
 const RANKINGS = [
   { key: 'skills', label: 'Навички' },
@@ -37,7 +37,7 @@ export function MarketOverview({ data, onSelect }: MarketOverviewProps) {
     <section aria-labelledby="overview-title" aria-busy={!data}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <h2 id="overview-title" className="text-xl font-bold tracking-tight sm:text-2xl">
-          Затребувані технології
+          Найчастіше згадувані технології
         </h2>
         {data && (
           <p className="text-sm text-muted">
@@ -70,7 +70,7 @@ export function MarketOverview({ data, onSelect }: MarketOverviewProps) {
             У цій вибірці немає комбінацій, які повторюються.
           </p>
         )}
-        <ol id="ranking-items" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <ol id="ranking-items" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {visible
             ? visible.map((item, index) => (
                 <Item

@@ -1,9 +1,10 @@
 import { useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
+import { GoalAction } from '../career/GoalAction';
 import { Button } from '../components/Button';
 import { Combobox } from '../components/Combobox';
 import { Icon } from '../components/Icon';
-import { NARROW_WRAP } from '../components/Layout';
+import { WRAP } from '../components/Layout';
 import { WarningNotice } from '../components/Notice';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
@@ -38,7 +39,7 @@ type Professions = [ProfessionOption, ...ProfessionOption[]];
 
 export function AnalyticsPage() {
   return (
-    <div className={`${NARROW_WRAP} py-6 sm:py-7`}>
+    <div className={`${WRAP} py-6 sm:py-7`}>
       <title>Аналітика вакансій — Skill-Gap</title>
       <PageHeading
         title="Аналітика вакансій"
@@ -161,7 +162,9 @@ function Analytics({ professions }: { professions: Professions }) {
             )}
           </div>
         </div>
-        <SampleInfo data={data} hasError={state.status === 'error'} />
+        <SampleInfo data={data} hasError={state.status === 'error'}>
+          <GoalAction target={{ profession, level }} />
+        </SampleInfo>
       </Panel>
 
       {data && !isEmpty && data.sampleSize < data.minSampleSize && (
@@ -236,13 +239,21 @@ function Analytics({ professions }: { professions: Professions }) {
 }
 
 /** Розмір, джерело й період вибірки; застереження про дані відкриває кнопка. */
-function SampleInfo({ data, hasError }: { data?: MarketAnalytics; hasError: boolean }) {
+function SampleInfo({
+  data,
+  hasError,
+  children,
+}: {
+  data?: MarketAnalytics;
+  hasError: boolean;
+  children: ReactNode;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const placeholder = hasError ? '—' : <SkeletonBar className="my-2 w-24" />;
   return (
-    <div className="mt-4 border-t border-line pt-4">
-      <dl className="grid grid-cols-[2fr_3fr] gap-3 sm:grid-cols-3 sm:gap-4">
-        <Fact label="Обсяг вибірки" className="col-span-2 sm:col-span-1">
+    <div className="mt-4 flex flex-wrap items-center gap-x-10 gap-y-3 border-t border-line pt-4">
+      <dl className="grid w-full grid-cols-[2fr_3fr] gap-3 sm:mr-auto sm:flex sm:w-auto sm:gap-x-10">
+        <Fact label="Обсяг вибірки" className="col-span-2">
           <span role="status" className="text-xl font-bold tracking-tight">
             {data ? formatVacancies(data.sampleSize) : placeholder}
           </span>
@@ -266,10 +277,11 @@ function SampleInfo({ data, hasError }: { data?: MarketAnalytics; hasError: bool
           {data ? (data.period ? formatPeriod(data.period) : '—') : placeholder}
         </Fact>
       </dl>
-      <p id="sample-note" hidden={!isOpen} className="mt-3 text-sm text-muted">
+      <p id="sample-note" hidden={!isOpen} className="w-full text-sm text-muted">
         Дані історичні й не описують поточний ринок. Враховано лише вакансії, опис яких успішно
         опрацьовано.
       </p>
+      {children}
     </div>
   );
 }
@@ -306,9 +318,8 @@ function Explanation() {
         </p>
         <p>
           <strong className="font-semibold text-ink">Частота із комбінацією (Confidence)</strong> —
-          частка лише серед вакансій, де вже є вибрані технології. Різницю із загальною частотою
-          показуємо у відсоткових пунктах (в. п.): «+10 в. п.» означає, що з комбінацією технологію
-          згадують частіше, а «як зазвичай» — що різниця менша за 2 в. п.
+          частка лише серед вакансій, де вже є вибрані технології. Для порівняння поруч подаємо
+          частоту в загальній вибірці.
         </p>
         <p>
           Наприклад, Sass зараховуємо і як CSS. Тому серед вакансій із Sass CSS має 100%, хоча разом
