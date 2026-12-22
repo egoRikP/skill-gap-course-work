@@ -1,44 +1,51 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
-import { useAuth } from '../auth/AuthContext';
+import { GoalAction } from '../career/GoalAction';
 import { Button } from '../components/Button';
-import { CtaBanner } from '../components/CtaBanner';
-import { Icon, type IconName } from '../components/Icon';
+import { Combobox } from '../components/Combobox';
+import { Icon } from '../components/Icon';
 import { WRAP } from '../components/Layout';
 import { WarningNotice } from '../components/Notice';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { Select } from '../components/Select';
 import { LoadError, LoadingState, StateBox } from '../components/StateBox';
-import { formatCount, formatNumber, formatPeriod, formatSources, formatVacancies } from '../format';
-import { SkillsTable } from '../market/SkillsTable';
+import { Tabs } from '../components/Tabs';
+import { formatPeriod, formatSources, formatVacancies } from '../format';
+import { SkeletonBar } from '../market/ShareBar';
+import { ExploreSkills } from '../market/ExploreSkills';
+import { MarketOverview } from '../market/MarketOverview';
 import {
   analyticsPath,
+  combinationsPath,
   LEVEL_NAMES,
   type Level,
   type MarketAnalytics,
   type ProfessionOption,
+  type SkillName,
 } from '../market/types';
 import { useApi } from '../useApi';
+
+/** Скільки готових комбінацій пропонуємо, доки нічого не вибрано. */
+const SUGGESTION_COUNT = 3;
+
+const VIEWS = [
+  { key: 'overview', label: 'Огляд ринку' },
+  { key: 'combinations', label: 'Аналіз комбінацій' },
+] as const;
+type View = (typeof VIEWS)[number]['key'];
 
 type Professions = [ProfessionOption, ...ProfessionOption[]];
 
 export function AnalyticsPage() {
-  const isGuest = useAuth().session.status === 'guest';
-
   return (
-    <div className={`${WRAP} py-7 sm:py-10`}>
-      <title>Аналітика ринку — Skill-Gap</title>
+    <div className={`${WRAP} py-6 sm:py-7`}>
+      <title>Аналітика вакансій — Skill-Gap</title>
       <PageHeading
-        title="Аналітика ринку"
-        intro="Які технічні навички найчастіше згадують в історичній вибірці вакансій."
+        title="Аналітика вакансій"
+        intro="Досліджуйте вимоги ринку до технічних навичок."
       />
       <AnalyticsLoader />
-      {isGuest && (
-        <div className="mt-5">
-          <CtaBanner title="А яких навичок бракує саме вам?" action="Розпочати" />
-        </div>
-      )}
     </div>
   );
 }
@@ -70,7 +77,7 @@ function AnalyticsLoader() {
   return <Analytics professions={[first, ...rest]} />;
 }
 
-/** Фільтри живуть в адресі, тож посилання відкриває ту саму вибірку. Некоректні ігноруємо. */
+/** Фільтри й розділ живуть в адресі, тож посилання відкриває ту саму вибірку. Некоректні ігноруємо. */
 function readFilters(params: URLSearchParams, professions: Professions) {
   const profession =
     professions.find(({ key }) => key === params.get('profession')) ?? professions[0];
@@ -79,165 +86,250 @@ function readFilters(params: URLSearchParams, professions: Professions) {
     levels.find((item) => item === params.get('level')) ??
     (levels.includes('JUNIOR') ? 'JUNIOR' : 'TRAINEE');
   const year = years.map(String).find((item) => item === params.get('year')) ?? '';
-  return { profession, level, year };
+  const keys = new Set(params.get('skills')?.split(','));
+  // Порядок з адреси — це порядок вибору.
+  const skills = [...keys].flatMap(
+    (key) => profession.skills.find((skill) => skill.key === key) ?? [],
+  );
+  const view: View = params.get('view') === 'combinations' ? 'combinations' : 'overview';
+  return { profession, level, year, skills, view };
 }
 
 function Analytics({ professions }: { professions: Professions }) {
   const [params, setParams] = useSearchParams();
-  const { profession, level, year } = readFilters(params, professions);
-  const state = useApi<MarketAnalytics>(
-    analyticsPath({ profession: profession.key, level, ...(year && { year }) }),
-  );
+  const { profession, level, year, skills, view } = readFilters(params, professions);
+  const sample = { profession: profession.key, level, ...(year && { year }) };
+  const state = useApi<MarketAnalytics>(analyticsPath(sample));
 
-  const navigation = { replace: true, preventScrollReset: true };
-  const reset = () => setParams({}, navigation);
-  const change = (name: string) => (value: string) => {
+  const change = (changes: Record<string, string>) => {
     const next = new URLSearchParams(params);
-    if (value) next.set(name, value);
-    else next.delete(name);
-    setParams(next, navigation);
+    for (const [name, value] of Object.entries(changes)) {
+      if (value) next.set(name, value);
+      else next.delete(name);
+    }
+    setParams(next, { replace: true, preventScrollReset: true });
   };
+  const resetFilters = () => change({ profession: '', level: '', year: '' });
+  const skillsParam = (selected: SkillName[]) => selected.map(({ key }) => key).join(',');
+  const hasFilters = ['profession', 'level', 'year'].some((name) => params.has(name));
 
   const data = state.status === 'success' ? state.data : undefined;
-  const hasSample = data !== undefined && data.sampleSize > 0;
+  const isEmpty = data?.sampleSize === 0;
 
   return (
-    <>
-      <Panel
-        aria-label="Фільтри аналітики"
-        className="grid gap-3 p-4 sm:grid-cols-2 sm:gap-4 sm:px-5 lg:grid-cols-[1.2fr_.8fr_1fr_auto] lg:items-end"
-      >
-        <Select
-          label="Професія"
-          value={profession.key}
-          onChange={change('profession')}
-          options={professions.map(({ key, name }) => ({ value: key, label: name }))}
-        />
-        <Select
-          label="Професійний рівень"
-          value={level}
-          onChange={change('level')}
-          options={profession.levels.map((item) => ({ value: item, label: LEVEL_NAMES[item] }))}
-        />
-        <Select
-          label="Період"
-          value={year}
-          onChange={change('year')}
-          options={[
-            { value: '', label: 'Увесь доступний період' },
-            ...profession.years.map((item) => ({ value: String(item), label: `${item} рік` })),
-          ]}
-        />
-        <Button
-          variant="quiet"
-          disabled={params.size === 0}
-          onClick={reset}
-          className="justify-self-start sm:self-end"
-        >
-          <Icon name="reset" className="size-4" /> Скинути
-        </Button>
+    <div className="grid gap-4">
+      <Panel aria-label="Фільтри аналітики" className="p-4 sm:p-5">
+        <div className="grid grid-cols-[2fr_3fr] gap-3 sm:grid-cols-3 sm:gap-4">
+          <div className="col-span-2 sm:col-span-1">
+            <Combobox
+              label="Професія"
+              value={profession}
+              options={professions}
+              emptyText="Такої професії немає"
+              onChange={({ key }) => change({ profession: key })}
+            />
+          </div>
+          <Select
+            label="Рівень"
+            value={level}
+            onChange={(value) => change({ level: value })}
+            options={profession.levels.map((item) => ({
+              value: item,
+              label: LEVEL_NAMES[item],
+            }))}
+          />
+          <div className="relative min-w-0">
+            <Select
+              label="Період"
+              value={year}
+              onChange={(value) => change({ year: value })}
+              options={[
+                { value: '', label: 'Увесь період' },
+                ...profession.years.map((item) => ({
+                  value: String(item),
+                  label: `${item} рік`,
+                })),
+              ]}
+            />
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="absolute -top-2 right-0 flex min-h-9 items-center gap-1 rounded-control text-sm font-semibold text-muted hover:text-primary"
+              >
+                <Icon name="reset" className="size-3.5" /> Скинути
+              </button>
+            )}
+          </div>
+        </div>
+        <SampleInfo data={data} hasError={state.status === 'error'}>
+          <GoalAction target={{ profession, level }} />
+        </SampleInfo>
       </Panel>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
-        <Stat icon="files" label="Вакансій у вибірці" note="Успішно опрацьовано">
-          <span className="text-2xl leading-none text-primary tabular-nums sm:text-3xl">
-            {data ? formatNumber(data.sampleSize) : '—'}
-          </span>
-        </Stat>
-        <Stat icon="database" label="Джерело" note="Історичний набір">
-          {hasSample ? formatSources(data.sources) : '—'}
-        </Stat>
-        <Stat
-          icon="calendar"
-          label="Період вибірки"
-          note="За місяцем публікації"
-          className="col-span-2 lg:col-span-1"
-        >
-          {data?.period ? formatPeriod(data.period) : '—'}
-        </Stat>
-      </div>
+      {data && !isEmpty && data.sampleSize < data.minSampleSize && (
+        <WarningNotice>
+          <strong className="block font-semibold">Недостатня вибірка</strong>
+          Проаналізовано менше {data.minSampleSize} вакансій, тому частоти можуть бути
+          нестабільними. Оберіть довший період або інший рівень.
+        </WarningNotice>
+      )}
 
-      <Panel
-        aria-labelledby="skills-title"
-        aria-busy={state.status === 'loading'}
-        className="mt-4 overflow-hidden"
-      >
-        <div className="px-4 py-4 sm:px-6 sm:py-5">
-          <h2 id="skills-title" className="text-xl font-bold tracking-tight sm:text-[23px]">
-            Затребувані навички
-          </h2>
-          <p className="mt-1 text-sm text-muted">
-            {profession.name} · {LEVEL_NAMES[level]}
-            {hasSample &&
-              ` · ${formatCount(data.skills.length, ['навичка', 'навички', 'навичок'])}`}
-          </p>
-          <p role="status" className="sr-only">
-            {data && `У вибірці ${formatVacancies(data.sampleSize)}`}
-          </p>
-        </div>
-
-        {state.status === 'error' && (
-          <LoadError title="Не вдалося завантажити аналітику" retry={state.retry} />
-        )}
-        {state.status === 'loading' && <SkillsTable />}
-        {data && !hasSample && (
+      {isEmpty ? (
+        <Panel>
           <StateBox
             heading="h2"
             icon="inbox"
             title="Немає вакансій за вибраними параметрами"
             message="Змініть рівень або період, щоб переглянути іншу вибірку."
             action={
-              <Button variant="secondary" onClick={reset}>
+              <Button variant="secondary" onClick={resetFilters}>
                 Скинути фільтри
               </Button>
             }
           />
-        )}
-        {hasSample && (
-          <>
-            {data.sampleSize < data.minSampleSize && (
-              <div className="px-4 pb-4 sm:px-6">
-                <WarningNotice>
-                  <strong className="block font-semibold">Недостатня вибірка</strong>
-                  Проаналізовано менше {data.minSampleSize} вакансій, тому частоти можуть бути
-                  нестабільними. Оберіть довший період або інший рівень.
-                </WarningNotice>
-              </div>
+        </Panel>
+      ) : (
+        <Panel className="px-4 pt-2 pb-4 sm:px-5 sm:pb-5">
+          <Tabs
+            id="view"
+            label="Розділи аналітики"
+            tabs={VIEWS}
+            value={view}
+            onChange={(key) => change({ view: key === 'overview' ? '' : key })}
+            variant="line"
+          />
+          <div role="tabpanel" id="view-panel" aria-labelledby={`view-${view}`} className="pt-5">
+            {view === 'combinations' ? (
+              <ExploreSkills
+                skills={profession.skills}
+                selected={skills}
+                suggestions={data?.pairs.slice(0, SUGGESTION_COUNT)}
+                onChange={(selected) => change({ skills: skillsParam(selected) })}
+                path={
+                  skills.length > 0
+                    ? combinationsPath(
+                        sample,
+                        skills.map(({ key }) => key),
+                      )
+                    : null
+                }
+              />
+            ) : state.status === 'error' ? (
+              <LoadError title="Не вдалося завантажити аналітику" retry={state.retry} />
+            ) : (
+              <MarketOverview
+                data={data}
+                onSelect={(selected) => {
+                  change({
+                    skills: skillsParam(selected),
+                    view: 'combinations',
+                  });
+                  // Натиснута картка зникає, тож фокус переходить на відкритий розділ.
+                  document.getElementById('view-combinations')?.focus();
+                }}
+              />
             )}
-            <SkillsTable skills={data.skills} />
-            <p className="flex items-start gap-2 border-t border-line px-4 py-3 text-xs text-muted sm:px-6">
-              <Icon name="info" className="mt-px size-4" />
-              Відсоток показує частку вакансій, у яких згадано навичку. Одна вакансія може містити
-              кілька навичок. Дані історичні й не описують поточний ринок.
-            </p>
-          </>
-        )}
-      </Panel>
-    </>
+          </div>
+        </Panel>
+      )}
+      <Explanation />
+    </div>
   );
 }
 
-interface StatProps {
-  icon: IconName;
+/** Розмір, джерело й період вибірки; застереження про дані відкриває кнопка. */
+function SampleInfo({
+  data,
+  hasError,
+  children,
+}: {
+  data?: MarketAnalytics;
+  hasError: boolean;
+  children: ReactNode;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const placeholder = hasError ? '—' : <SkeletonBar className="my-2 w-24" />;
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-x-10 gap-y-3 border-t border-line pt-4">
+      <dl className="grid w-full grid-cols-[2fr_3fr] gap-3 sm:mr-auto sm:flex sm:w-auto sm:gap-x-10">
+        <Fact label="Обсяг вибірки" className="col-span-2">
+          <span role="status" className="text-xl font-bold tracking-tight">
+            {data ? formatVacancies(data.sampleSize) : placeholder}
+          </span>
+        </Fact>
+        <Fact label="Джерело">{data ? formatSources(data.sources) || '—' : placeholder}</Fact>
+        <Fact
+          label="Період даних"
+          action={
+            <button
+              type="button"
+              aria-label="Про дані"
+              aria-expanded={isOpen}
+              aria-controls="sample-note"
+              onClick={() => setIsOpen(!isOpen)}
+              className="-my-3 grid size-11 place-items-center rounded-control hover:text-primary"
+            >
+              <Icon name="info" className="size-4" />
+            </button>
+          }
+        >
+          {data ? (data.period ? formatPeriod(data.period) : '—') : placeholder}
+        </Fact>
+      </dl>
+      <p id="sample-note" hidden={!isOpen} className="w-full text-sm text-muted">
+        Дані історичні й не описують поточний ринок. Враховано лише вакансії, опис яких успішно
+        опрацьовано.
+      </p>
+      {children}
+    </div>
+  );
+}
+
+interface FactProps {
   label: string;
-  note: string;
+  action?: ReactNode;
   className?: string;
   children: ReactNode;
 }
 
-function Stat({ icon, label, note, className = '', children }: StatProps) {
+function Fact({ label, action, className = '', children }: FactProps) {
   return (
-    <div
-      className={`flex min-w-0 items-start gap-3 rounded-panel border border-line bg-surface p-3.5 sm:p-4 ${className}`}
-    >
-      <span className="hidden size-9 shrink-0 place-items-center rounded-lg bg-tint text-primary sm:grid">
-        <Icon name={icon} />
-      </span>
-      <div className="min-w-0">
-        <p className="text-xs font-medium text-muted">{label}</p>
-        <p className="mt-1 text-lg leading-snug font-bold tracking-tight break-words">{children}</p>
-        <p className="mt-1 text-xs text-muted">{note}</p>
-      </div>
+    <div className={`min-w-0 ${className}`}>
+      <dt className="flex items-center text-sm text-muted">
+        {label}
+        {action}
+      </dt>
+      <dd className="flex min-h-8 items-center text-sm font-semibold">{children}</dd>
     </div>
+  );
+}
+
+function Explanation() {
+  return (
+    <details className="text-sm text-muted">
+      <summary className="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 font-semibold hover:text-primary [&::-webkit-details-marker]:hidden">
+        <Icon name="info" className="size-4" /> Як розраховуються показники?
+      </summary>
+      <div className="mx-auto grid max-w-3xl gap-2 pt-1 pb-1">
+        <p>
+          <strong className="font-semibold text-ink">Частота згадування (Support)</strong> — частка
+          всіх вакансій вибірки, у яких згадано технологію або всі технології комбінації.
+        </p>
+        <p>
+          <strong className="font-semibold text-ink">Частота із комбінацією (Confidence)</strong> —
+          частка лише серед вакансій, де вже є вибрані технології. Для порівняння поруч подаємо
+          частоту в загальній вибірці.
+        </p>
+        <p>
+          Наприклад, Sass зараховуємо і як CSS. Тому серед вакансій із Sass CSS має 100%, хоча разом
+          їх згадує лише частина всіх вакансій. Angular охоплює і AngularJS.
+        </p>
+        <p>
+          Спільна згадка не означає, що потрібні всі технології: часто їх перелічують як варіанти,
+          наприклад «React, Angular або Vue».
+        </p>
+      </div>
+    </details>
   );
 }

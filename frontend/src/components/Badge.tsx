@@ -5,6 +5,7 @@ const TONES = {
   neutral: 'border-line text-muted',
   /** Ще невідомо або не завершено. */
   pending: 'border-dashed border-control text-muted',
+  warning: 'border-warning-line bg-warning-tint text-warning',
   danger: 'border-danger-line bg-danger-tint text-danger',
 };
 

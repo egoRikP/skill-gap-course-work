@@ -28,7 +28,7 @@ export function AttemptError({ action, className }: { action: AttemptAction; cla
         <div role="alert" className="grid gap-3">
           <WarningNotice>{error.message}.</WarningNotice>
           <div className="flex flex-wrap gap-2.5">
-            <Button onClick={openActive}>Відкрити незавершену</Button>
+            <Button onClick={openActive}>Продовжити перевірку</Button>
             <Button variant="quiet" onClick={dismiss}>
               Залишитися тут
             </Button>

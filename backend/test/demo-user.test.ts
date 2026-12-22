@@ -31,7 +31,7 @@ describe('createDemoUser', () => {
     );
     expect(learning).toHaveLength(2);
     expect(steps.filter(({ type }) => type === 'DIAGNOSTIC')).toHaveLength(7);
-    await expect(createDemoUser(prisma, credentials)).rejects.toThrow('уже');
+    await expect(createDemoUser(prisma, credentials)).rejects.toThrow('вже зареєстровано');
   });
 
   it('без опублікованого профілю не створює користувача', async () => {

@@ -29,9 +29,9 @@ const MAX_PASSWORD_LENGTH = 128;
 
 function validate({ email, password }: Credentials, isNewPassword: boolean): FieldErrors {
   const errors: FieldErrors = {};
-  if (!email) errors.email = 'Введіть email';
+  if (!email) errors.email = 'Введіть електронну пошту';
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    errors.email = 'Введіть email у форматі name@example.com';
+    errors.email = 'Введіть пошту у форматі name@example.com';
   }
   if (!password) errors.password = 'Введіть пароль';
   else if (isNewPassword && password.length < MIN_PASSWORD_LENGTH) {
@@ -113,9 +113,10 @@ export function AuthForm({
         <form ref={form} noValidate onSubmit={handleSubmit} className="mt-5 grid gap-4">
           {formError && <ErrorNotice>{formError}</ErrorNotice>}
           <Field
-            label="Email"
+            label="Електронна пошта"
             name="email"
             type="email"
+            placeholder="name@example.com"
             autoComplete="username"
             required
             error={fieldErrors.email}
@@ -124,6 +125,7 @@ export function AuthForm({
             label="Пароль"
             name="password"
             type="password"
+            placeholder={isNewPassword ? 'Створіть пароль' : 'Введіть пароль'}
             autoComplete={isNewPassword ? 'new-password' : 'current-password'}
             required
             hint={isNewPassword ? `Щонайменше ${MIN_PASSWORD_LENGTH} символів` : undefined}

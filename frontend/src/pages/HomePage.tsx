@@ -1,7 +1,6 @@
 import { useAuth } from '../auth/AuthContext';
 import { NextStep } from '../career/NextStep';
 import { ButtonLink } from '../components/Button';
-import { CtaBanner } from '../components/CtaBanner';
 import { Icon, type IconName } from '../components/Icon';
 import { WRAP } from '../components/Layout';
 import { MarketPreview } from '../market/MarketPreview';
@@ -24,7 +23,7 @@ const STEPS: { icon: IconName; title: string; text: string }[] = [
   },
   {
     icon: 'route',
-    title: 'Формування Roadmap',
+    title: 'Формування плану розвитку',
     text: 'Отримайте впорядкований план навчання та діагностики потрібних тем.',
   },
 ];
@@ -49,14 +48,14 @@ export function HomePage() {
           </h1>
           <p className="mt-4 max-w-xl text-base text-muted sm:text-[17px]">
             Аналізуйте вимоги вакансій, визначайте прогалини у своїх знаннях та отримуйте
-            персональну Roadmap.
+            персональний план розвитку.
           </p>
           {isUser && (
             <div className="mt-6">
               <NextStep
                 fallback={
                   <ButtonLink to="/goal">
-                    Моя ціль <Icon name="arrow" className="size-4" />
+                    Мій розвиток <Icon name="arrow" className="size-4" />
                   </ButtonLink>
                 }
               />
@@ -65,17 +64,19 @@ export function HomePage() {
           <div className={`${isUser ? 'mt-2.5' : 'mt-6'} flex flex-wrap gap-2.5`}>
             {!isUser && (
               <ButtonLink to="/register">
-                Розпочати <Icon name="arrow" className="size-4" />
+                Зареєструватися <Icon name="arrow" className="size-4" />
               </ButtonLink>
             )}
             <ButtonLink to="/analytics" variant="secondary">
               Переглянути аналітику
             </ButtonLink>
           </div>
-          <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-            <Icon name="chart" className="size-4 text-primary" />
-            Ринкова аналітика доступна без реєстрації.
-          </p>
+          {!isUser && (
+            <p className="mt-4 flex items-center gap-2 text-sm text-muted">
+              <Icon name="chart" className="size-4 text-primary" />
+              Ринкова аналітика доступна без реєстрації.
+            </p>
+          )}
         </div>
         <MarketPreview />
       </section>
@@ -107,12 +108,6 @@ export function HomePage() {
           </ol>
         </div>
       </section>
-
-      {!isUser && (
-        <div className={`${WRAP} py-8`}>
-          <CtaBanner title={<>Сформуйте свій план розвитку в&nbsp;ІТ</>} action="Зареєструватися" />
-        </div>
-      )}
     </>
   );
 }

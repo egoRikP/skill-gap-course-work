@@ -67,7 +67,7 @@ export function GooglePanel({ onUnlink }: { onUnlink: () => void }) {
       )}
       {linked && !hasPassword ? (
         <p className="mt-3 text-sm text-muted">
-          Від’єднати Google не можна: це єдиний спосіб входу до вашого профілю.
+          Від’єднати Google не можна: це єдиний спосіб входу до вашого акаунта.
         </p>
       ) : isConfirming ? (
         <PasswordForm
@@ -128,7 +128,7 @@ function PasswordForm({ submitLabel, submit, onCancel }: PasswordFormProps) {
         autoComplete="current-password"
         autoFocus
         required
-        hint="Підтвердьте, що це ви: введіть пароль від профілю"
+        hint="Підтвердьте, що це ви: введіть пароль від акаунта"
         error={fieldError}
       />
       <div className="flex flex-wrap gap-3">

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { ApiError, send } from '../api';
 import type { Practice, PracticeResult } from '../career/practice';
 import { Badge } from '../components/Badge';
+import { BackLink } from '../components/BackLink';
 import { Button, ButtonLink } from '../components/Button';
 import { CodeText } from '../components/CodeText';
 import { ExternalLink } from '../components/ExternalLink';
@@ -13,6 +14,7 @@ import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { QuestionForm } from '../diagnostics/QuestionForm';
 import { AttemptError } from '../diagnostics/AttemptError';
 import { useAttemptAction } from '../diagnostics/useAttemptAction';
+import { useOpenDiagnostics } from '../diagnostics/useOpenDiagnostics';
 import { formatShare } from '../format';
 import { useApi } from '../useApi';
 
@@ -43,17 +45,18 @@ function Loader({ topicKey, onRestart }: { topicKey: string; onRestart: () => vo
     return (
       <StateBox
         icon="search"
-        title="Теми немає у вашій Roadmap"
-        message="Практика доступна для тем із поточного плану."
-        action={<ButtonLink to="/goal/roadmap">До Roadmap</ButtonLink>}
+        title="Теми немає у вашій дорожній карті"
+        message="Практика доступна для тем із поточної карти."
+        action={<ButtonLink to="/goal">До мого розвитку</ButtonLink>}
       />
     );
   }
   return (
     <>
+      <BackLink to={`/goal/topics/${practice.topic.key}`}>Тема й матеріали</BackLink>
       <PageHeading
         title={`Практика: ${practice.topic.name}`}
-        intro="Перевірте себе перед діагностикою. Практика не змінює рівень і Roadmap."
+        intro="Потренуйтеся перед перевіркою знань. Практика не змінює ваш рівень."
       />
       {practice.questions.length === 0 ? (
         <Panel>
@@ -61,7 +64,7 @@ function Loader({ topicKey, onRestart }: { topicKey: string; onRestart: () => vo
             heading="h2"
             icon="inbox"
             title="Практичних питань поки немає"
-            message="Можна повернутися до матеріалів теми або пройти діагностику."
+            message="Можна повернутися до матеріалів теми або перевірити знання."
             action={
               <ButtonLink to={`/goal/topics/${practice.topic.key}`}>До матеріалів</ButtonLink>
             }
@@ -167,7 +170,7 @@ function Result({
           </h2>
         </div>
         <p className="text-muted">
-          Підтверджений рівень не змінився. Щоб оновити його й Roadmap, пройдіть діагностику.
+          Ваш рівень не змінився. Щоб оновити його, перевірте знання.
         </p>
         <DiagnoseAction topicKey={topic.key}>
           <Button variant="secondary" onClick={onRestart}>
@@ -197,8 +200,7 @@ function Result({
 
 /** Головна дія після практики; помилка з'являється під нею. */
 function DiagnoseAction({ topicKey, children }: { topicKey: string; children?: ReactNode }) {
-  const navigate = useNavigate();
-  const openDiagnostics = () => void navigate('/goal/diagnostics');
+  const openDiagnostics = useOpenDiagnostics();
   const action = useAttemptAction(openDiagnostics);
   return (
     <>
@@ -207,7 +209,7 @@ function DiagnoseAction({ topicKey, children }: { topicKey: string; children?: R
           disabled={action.isPending}
           onClick={() => void action.run('', { topic: topicKey }, openDiagnostics)}
         >
-          Пройти діагностику
+          Перевірити знання
         </Button>
         {children}
       </div>

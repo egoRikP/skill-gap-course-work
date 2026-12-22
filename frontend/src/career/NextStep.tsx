@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { ApiError, send } from '../api';
 import { Button, ButtonLink } from '../components/Button';
 import { ErrorNotice } from '../components/Notice';
 import { Panel } from '../components/Panel';
@@ -9,8 +8,10 @@ import { AttemptError } from '../diagnostics/AttemptError';
 import type { Attempt } from '../diagnostics/types';
 import { useAttemptAction } from '../diagnostics/useAttemptAction';
 import { formatCount } from '../format';
+import { useDiagnosticsState, useOpenDiagnostics } from '../diagnostics/useOpenDiagnostics';
 import { useApi } from '../useApi';
 import type { Roadmap, RoadmapStep, SkillGap } from './types';
+import { useGenerateRoadmap } from './useGenerateRoadmap';
 
 /**
  * Одна головна дія за поточним станом цілі.
@@ -55,21 +56,24 @@ function Loader({ fallback, onRetry }: { fallback: ReactNode; onRetry: () => voi
     <Panel aria-labelledby="next-step-title" className="grid gap-4 p-5 sm:p-6">
       <Step roadmap={roadmap.data.roadmap} attempt={active.data.attempt} />
       <p className="border-t border-line pt-4 text-sm text-muted">
-        Оцінено {assessed} з {formatCount(topics.length, ['теми', 'тем', 'тем'])} · вимогу виконано
-        для {satisfied}
+        Оцінено {assessed} з {formatCount(topics.length, ['теми', 'тем', 'тем'])} · вимоги виконано:{' '}
+        {satisfied} з {topics.length}
       </p>
     </Panel>
   );
 }
 
 function Step({ roadmap, attempt }: { roadmap: Roadmap; attempt: Attempt | null }) {
+  const diagnosticsState = useDiagnosticsState();
   if (attempt) {
     return (
       <StepText
-        title={`Завершіть діагностику: ${attempt.topic.name}`}
+        title={`Завершіть перевірку: ${attempt.topic.name}`}
         text="Надані відповіді збережено, можна продовжити з того самого питання."
       >
-        <ButtonLink to="/goal/diagnostics">Продовжити діагностику</ButtonLink>
+        <ButtonLink to="/goal/diagnostics" state={diagnosticsState}>
+          Продовжити перевірку
+        </ButtonLink>
       </StepText>
     );
   }
@@ -78,10 +82,10 @@ function Step({ roadmap, attempt }: { roadmap: Roadmap; attempt: Attempt | null 
       <GenerateStep />
     ) : (
       <StepText
-        title="Пройдіть початкову діагностику"
-        text="Щоб сформувати Roadmap, достатньо оцінити хоча б одну тему."
+        title="Перевірте свої знання"
+        text="Почніть з однієї початкової теми, і зможете сформувати дорожню карту."
       >
-        <ButtonLink to="/goal/diagnostics">До діагностики</ButtonLink>
+        <ButtonLink to="/goal">Обрати тему</ButtonLink>
       </StepText>
     );
   }
@@ -91,9 +95,9 @@ function Step({ roadmap, attempt }: { roadmap: Roadmap; attempt: Attempt | null 
     return (
       <StepText
         title="Усі вимоги виконано"
-        text="Діагностика підтвердила потрібний рівень з усіх тем. За бажання змініть ціль."
+        text="Перевірки підтвердили потрібний рівень з усіх тем. За бажання змініть ціль."
       >
-        <ButtonLink to="/goal/skill-gap">Переглянути результат</ButtonLink>
+        <ButtonLink to="/goal">Переглянути результат</ButtonLink>
       </StepText>
     );
   }
@@ -101,16 +105,15 @@ function Step({ roadmap, attempt }: { roadmap: Roadmap; attempt: Attempt | null 
   return (
     <StepText
       title={`Вивчіть тему: ${step.topic.name}`}
-      text={`Підтверджено рівень ${step.confirmedLevel}, потрібен ${step.targetLevel}. Після навчання пройдіть діагностику ще раз.`}
+      text={`Ваш рівень: ${step.confirmedLevel}, потрібен ${step.targetLevel}. Після навчання перевірте знання знову.`}
     >
-      <ButtonLink to={`/goal/topics/${step.topic.key}`}>Вивчати</ButtonLink>
+      <ButtonLink to={`/goal/topics/${step.topic.key}`}>Вивчити тему</ButtonLink>
     </StepText>
   );
 }
 
 function DiagnosticStep({ step: { topic, targetLevel } }: { step: RoadmapStep }) {
-  const navigate = useNavigate();
-  const openDiagnostics = () => void navigate('/goal/diagnostics');
+  const openDiagnostics = useOpenDiagnostics();
   const action = useAttemptAction(openDiagnostics);
   return (
     <StepText
@@ -122,7 +125,7 @@ function DiagnosticStep({ step: { topic, targetLevel } }: { step: RoadmapStep })
         disabled={action.isPending}
         onClick={() => void action.run('', { topic: topic.key }, openDiagnostics)}
       >
-        Почати діагностику
+        Перевірити знання
       </Button>
     </StepText>
   );
@@ -130,29 +133,16 @@ function DiagnosticStep({ step: { topic, targetLevel } }: { step: RoadmapStep })
 
 function GenerateStep() {
   const navigate = useNavigate();
-  const [isPending, setIsPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const generate = async () => {
-    setError(null);
-    setIsPending(true);
-    try {
-      await send('POST', '/career/roadmap');
-      await navigate('/goal/roadmap');
-    } catch (cause) {
-      setError(cause instanceof ApiError ? cause.message : 'Не вдалося сформувати Roadmap.');
-      setIsPending(false);
-    }
-  };
+  const { generate, isPending, error } = useGenerateRoadmap(() => void navigate('/goal'));
 
   return (
     <StepText
-      title="Сформуйте Roadmap"
-      text="Результатів діагностики вже достатньо. Неоцінені теми увійдуть до плану як діагностика."
+      title="Сформуйте дорожню карту"
+      text="Оцінених тем уже достатньо. Неоцінені теж увійдуть до карти."
       notice={error && <ErrorNotice>{error}</ErrorNotice>}
     >
       <Button disabled={isPending} onClick={() => void generate()}>
-        {isPending ? 'Формуємо…' : 'Сформувати Roadmap'}
+        {isPending ? 'Формуємо…' : 'Сформувати дорожню карту'}
       </Button>
     </StepText>
   );

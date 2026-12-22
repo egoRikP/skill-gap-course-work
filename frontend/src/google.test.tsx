@@ -161,14 +161,19 @@ describe('Google у профілі', () => {
   it('від’єднує Google після підтвердження паролем і оновлює стан', async () => {
     replies[LINK] = { status: 200, body: LINKED };
     replies['/api/auth/google/unlink'] = { status: 204 };
+    const avatarUrl = 'https://example.com/photo.jpg';
+    replies['/api/auth/me'] = { status: 200, body: { user: { ...USER, avatarUrl } } };
     const router = open('/profile?google=linked');
     await click('Від’єднати Google');
+    const accountButton = screen.getByRole('button', { name: /^Меню акаунта/ });
+    expect(accountButton.querySelector('img')).not.toBeNull();
     await userEvent.type(screen.getByLabelText('Пароль'), 'secret');
     replies[LINK] = { status: 200, body: UNLINKED };
     await click('Від’єднати');
     expect(await screen.findByRole('button', { name: 'Підключити Google' })).toBeDefined();
     expect(JSON.parse(bodyOf('/api/auth/google/unlink')!)).toEqual({ password: 'secret' });
     expect(router.state.location.search).toBe('');
+    expect(accountButton.querySelector('img')).toBeNull();
   });
 
   it('не пропонує від’єднати єдиний спосіб входу', async () => {
@@ -181,7 +186,7 @@ describe('Google у профілі', () => {
   it('приховує розділ, якщо вхід не налаштовано або стан невідомий', async () => {
     replies['/api/auth/google/link'] = errorReply(500, 'INTERNAL_ERROR', 'Помилка');
     open('/profile');
-    expect(await screen.findByText(USER.email)).toBeDefined();
+    expect(await screen.findByText(USER.email, { selector: 'dd' })).toBeDefined();
     expect(screen.queryByText('Вхід через Google')).toBeNull();
   });
 });

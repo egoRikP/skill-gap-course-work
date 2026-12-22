@@ -1,7 +1,13 @@
 const pluralRules = new Intl.PluralRules('uk');
 const numberFormat = new Intl.NumberFormat('uk');
 const percentFormat = new Intl.NumberFormat('uk', { style: 'percent' });
+const frequencyFormat = new Intl.NumberFormat('uk', {
+  style: 'percent',
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
 const monthFormat = new Intl.DateTimeFormat('uk', { month: 'long', timeZone: 'UTC' });
+const listFormat = new Intl.ListFormat('uk');
 const dateFormat = new Intl.DateTimeFormat('uk', { dateStyle: 'long' });
 
 /** Форми іменника для 1, 2 і 5, наприклад ['навичка', 'навички', 'навичок']. */
@@ -28,6 +34,19 @@ export function formatPriority(priority: number): string {
 /** Частку 0–1 показує цілими відсотками. */
 export function formatShare(share: number): string {
   return percentFormat.format(share);
+}
+
+/** Частота до десятих відсотка. Округлення не видає рідкісне за відсутнє, а неповне — за повне. */
+export function formatFrequency(share: number): string {
+  if (share > 0 && share < 0.0005) return '<0,1%';
+  if (share < 1 && share >= 0.9995) return '>99,9%';
+  // Однакова кількість знаків вирівнює стовпці; 0% і 100% — точні значення.
+  return share === 0 || share === 1 ? formatShare(share) : frequencyFormat.format(share);
+}
+
+/** «React і TypeScript» */
+export function formatList(items: string[]): string {
+  return listFormat.format(items);
 }
 
 export function formatDate(date: Date): string {

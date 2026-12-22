@@ -68,6 +68,7 @@ describe('GET /api/market/professions', () => {
         name: expect.any(String),
         levels: ['TRAINEE', 'JUNIOR'],
         years: [2023, 2022],
+        skills: [{ key: 'javascript', name: 'JavaScript' }],
       },
     ]);
   });
@@ -101,6 +102,17 @@ describe('GET /api/market/analytics', () => {
         { key: 'javascript', vacancyCount: 3, share: 0.75 },
         { key: 'html', vacancyCount: 2, share: 0.5 },
       ],
+      pairs: [
+        {
+          skills: [
+            { key: 'javascript', name: 'JavaScript' },
+            { key: 'html', name: 'HTML' },
+          ],
+          vacancyCount: 2,
+          share: 0.5,
+        },
+      ],
+      triples: [],
     });
   });
 
@@ -134,5 +146,60 @@ describe('GET /api/market/analytics', () => {
     const unknown = await analytics({ profession: 'unknown' });
     expect(unknown.status).toBe(404);
     expect(unknown.body.error.code).toBe('PROFESSION_NOT_FOUND');
+  });
+});
+
+describe('GET /api/market/combinations', () => {
+  const combinations = (query: object) =>
+    request(app)
+      .get('/api/market/combinations')
+      .query({ profession: 'frontend', level: 'JUNIOR', ...query });
+
+  beforeEach(() => prisma.skill.create({ data: { key: 'css', name: 'CSS' } }));
+
+  it('рахує спільні згадки та супутні навички в межах фільтрів', async () => {
+    await importVacancies(prisma, {
+      vacancies: [
+        ...vacancies(1, { skills: ['javascript', 'html', 'css'] }),
+        ...vacancies(1, { skills: ['javascript', 'html'] }),
+        ...vacancies(2, { skills: ['css'] }),
+        ...vacancies(1, { skills: ['javascript', 'html'], publishedAt: '2021-01-01' }),
+        ...vacancies(1, { skills: ['javascript', 'html'], level: 'TRAINEE' }),
+      ],
+    });
+
+    const response = await combinations({ skills: 'javascript,html,javascript', year: 2022 });
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({
+      sampleSize: 4,
+      minSampleSize: 30,
+      skills: [
+        { key: 'javascript', name: 'JavaScript' },
+        { key: 'html', name: 'HTML' },
+      ],
+      vacancyCount: 2,
+      share: 0.5,
+      companions: [{ key: 'css', name: 'CSS', vacancyCount: 1, confidence: 0.5, share: 0.75 }],
+    });
+  });
+
+  it('навичка без згадок і порожня вибірка не є помилкою', async () => {
+    const empty = await combinations({ skills: 'css' });
+    expect(empty.body).toMatchObject({ sampleSize: 0, vacancyCount: 0, share: null });
+
+    await importVacancies(prisma, { vacancies: vacancies(1) });
+    const unused = await combinations({ skills: 'css' });
+    expect(unused.status).toBe(200);
+    expect(unused.body).toMatchObject({ vacancyCount: 0, share: 0, companions: [] });
+  });
+
+  it('відхиляє порожній набір, невідомі навичку та професію', async () => {
+    expect((await combinations({})).status).toBe(400);
+    expect((await combinations({ skills: ',' })).status).toBe(400);
+    const skill = await combinations({ skills: 'javascript,cobol' });
+    expect(skill.status).toBe(404);
+    expect(skill.body.error.code).toBe('SKILL_NOT_FOUND');
+    const profession = await combinations({ skills: 'javascript', profession: 'unknown' });
+    expect(profession.body.error.code).toBe('PROFESSION_NOT_FOUND');
   });
 });

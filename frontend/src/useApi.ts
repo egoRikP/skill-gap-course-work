@@ -8,13 +8,14 @@ export type ApiState<T> =
 
 type Result<T> = { key: string } & ({ status: 'error' } | { status: 'success'; data: T });
 
-/** Завантажує дані GET-запитом. Відповідь на застарілий запит відкидається. */
-export function useApi<T>(path: string): ApiState<T> {
+/** Завантажує дані GET-запитом. Відповідь на застарілий запит відкидається; null — запиту немає. */
+export function useApi<T>(path: string | null): ApiState<T> {
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<Result<T>>();
   const key = `${attempt} ${path}`;
 
   useEffect(() => {
+    if (path === null) return;
     const controller = new AbortController();
     request<T>(path, { signal: controller.signal })
       .then((data) => {

@@ -10,7 +10,7 @@ const { fetchMock, replies } = setupApi();
 
 async function submitForm(email: string, password: string, button: string) {
   const main = within(screen.getByRole('main'));
-  const emailInput = await main.findByLabelText('Email');
+  const emailInput = await main.findByLabelText('Електронна пошта');
   if (email) await userEvent.type(emailInput, email);
   if (password) await userEvent.type(main.getByLabelText('Пароль'), password);
   await userEvent.click(main.getByRole('button', { name: button }));
@@ -40,14 +40,14 @@ describe('маршрути й сесія', () => {
 
     expect(await screen.findByRole('heading', { name: 'Профіль' })).toBeDefined();
     expect(router.state.location.search).toBe('?tab=1');
-    expect(screen.getByText(USER.email)).toBeDefined();
+    expect(screen.getByText(USER.email, { selector: 'dd' })).toBeDefined();
   });
 
   it('відновлює сесію після перезавантаження, не показуючи форму входу', async () => {
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
     const router = open('/profile');
     expect(screen.getByRole('status')).toBeDefined();
-    expect(await screen.findByText(USER.email)).toBeDefined();
+    expect(await screen.findByText(USER.email, { selector: 'dd' })).toBeDefined();
     expect(router.state.location.pathname).toBe('/profile');
   });
 
@@ -59,28 +59,28 @@ describe('маршрути й сесія', () => {
 
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
     await userEvent.click(retry);
-    expect(await screen.findByText(USER.email)).toBeDefined();
+    expect(await screen.findByText(USER.email, { selector: 'dd' })).toBeDefined();
   });
 
   it('якщо сесія завершилася деінде, веде на вхід і повертає назад', async () => {
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
-    replies['/api/career/skill-gap'] = GUEST;
+    replies['/api/career/goal'] = GUEST;
     replies['/api/auth/login'] = { status: 200, body: { user: USER } };
     const router = open('/profile');
-    await screen.findByText(USER.email);
-    await router.navigate('/goal/skill-gap');
+    await screen.findByText(USER.email, { selector: 'dd' });
+    await router.navigate('/goal');
     expect(await screen.findByRole('heading', { name: 'Вхід' })).toBeDefined();
     expect(router.state.location.pathname).toBe('/login');
 
-    replies['/api/career/skill-gap'] = { status: 200, body: { skillGap: null } };
+    replies['/api/career/goal'] = { status: 200, body: { goal: null } };
     await submitForm(USER.email, PASSWORD, 'Увійти');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/goal/skill-gap'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/goal'));
   });
 
   it('користувача не пускає на сторінку входу', async () => {
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
     const router = open('/login');
-    await screen.findByRole('heading', { name: 'Моя ціль' });
+    await screen.findByRole('heading', { name: 'Мій розвиток' });
     expect(router.state.location.pathname).toBe('/goal');
   });
 
@@ -102,11 +102,11 @@ describe('кілька вкладок', () => {
 
   it('після повернення показує акаунт, під яким увійшли деінде', async () => {
     open('/profile');
-    await screen.findByText(USER.email);
+    await screen.findByText(USER.email, { selector: 'dd' });
     replies['/api/auth/me'] = { status: 200, body: { user: OTHER } };
     fireEvent.focus(window);
-    expect(await screen.findByText(OTHER.email)).toBeDefined();
-    expect(screen.queryByText(USER.email)).toBeNull();
+    expect(await screen.findByText(OTHER.email, { selector: 'dd' })).toBeDefined();
+    expect(screen.queryByText(USER.email, { selector: 'dd' })).toBeNull();
   });
 
   it('перечитує дані лише для іншого користувача', async () => {
@@ -126,11 +126,11 @@ describe('кілька вкладок', () => {
 
   it('після виходу деінде веде на вхід, а без зв’язку нічого не змінює', async () => {
     const router = open('/profile');
-    await screen.findByText(USER.email);
+    await screen.findByText(USER.email, { selector: 'dd' });
     replies['/api/auth/me'] = 'offline';
     fireEvent.focus(window);
     await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(screen.getByText(USER.email)).toBeDefined();
+    expect(screen.getByText(USER.email, { selector: 'dd' })).toBeDefined();
 
     replies['/api/auth/me'] = GUEST;
     fireEvent.focus(window);
@@ -156,8 +156,8 @@ describe('вихід', () => {
     replies['/api/auth/me'] = { status: 200, body: { user: USER } };
   });
   const clickLogout = async () => {
-    const [button] = await screen.findAllByRole('button', { name: 'Вийти' });
-    await userEvent.click(button!);
+    await userEvent.click(await screen.findByRole('button', { name: /^Меню акаунта/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Вийти' }));
   };
 
   it('завершує сесію та повертає на головну', async () => {
@@ -173,16 +173,27 @@ describe('вихід', () => {
     open('/profile');
     await clickLogout();
     expect((await screen.findByRole('alert')).textContent).toContain('Не вдалося вийти');
-    expect(screen.getByText(USER.email)).toBeDefined();
+    expect(screen.getByText(USER.email, { selector: 'dd' })).toBeDefined();
   });
 });
 
 describe('форми', () => {
+  it.each([
+    ['/register', 'Створіть пароль', true],
+    ['/login', 'Введіть пароль', false],
+  ])('показує підказки полів: %s', async (path, placeholder, hasHint) => {
+    open(path);
+    const email = await screen.findByLabelText<HTMLInputElement>('Електронна пошта');
+    expect(email.placeholder).toBe('name@example.com');
+    expect(screen.getByLabelText<HTMLInputElement>('Пароль').placeholder).toBe(placeholder);
+    expect(screen.queryByText('Щонайменше 8 символів') !== null).toBe(hasHint);
+  });
+
   it('реєструє й одразу відкриває вибір цілі', async () => {
     replies['/api/auth/register'] = { status: 201, body: { user: USER } };
     open('/register');
     await submitForm(` ${USER.email} `, PASSWORD, 'Зареєструватися');
-    expect(await screen.findByRole('heading', { name: 'Моя ціль' })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Мій розвиток' })).toBeDefined();
     expect(postCalls()[0]![1]!.body).toBe(
       JSON.stringify({ email: USER.email, password: PASSWORD }),
     );
@@ -196,34 +207,34 @@ describe('форми', () => {
     expect(document.activeElement).toBe(password);
     expect(screen.getByText('Пароль має містити щонайменше 8 символів')).toBeDefined();
 
-    await userEvent.clear(screen.getByLabelText('Email'));
+    await userEvent.clear(screen.getByLabelText('Електронна пошта'));
     await userEvent.click(screen.getByRole('button', { name: 'Зареєструватися' }));
-    expect(screen.getByText('Введіть email')).toBeDefined();
+    expect(screen.getByText('Введіть електронну пошту')).toBeDefined();
     expect(postCalls()).toHaveLength(0);
   });
 
   it('показує зайнятий email біля поля', async () => {
-    replies['/api/auth/register'] = errorReply(409, 'EMAIL_TAKEN', 'Цей email уже зареєстровано');
+    replies['/api/auth/register'] = errorReply(409, 'EMAIL_TAKEN', 'Цю електронну пошту вже зареєстровано');
     open('/register');
     await submitForm(USER.email, PASSWORD, 'Зареєструватися');
-    await screen.findByText('Цей email уже зареєстровано');
-    expect(screen.getByLabelText('Email').getAttribute('aria-invalid')).toBe('true');
+    await screen.findByText('Цю електронну пошту вже зареєстровано');
+    expect(screen.getByLabelText('Електронна пошта').getAttribute('aria-invalid')).toBe('true');
   });
 
   it('показує помилки валідації сервера біля полів', async () => {
     replies['/api/auth/register'] = errorReply(400, 'VALIDATION_ERROR', 'Некоректні дані', [
-      { path: 'email', message: 'Неправильний email' },
+      { path: 'email', message: 'Неправильна адреса електронної пошти' },
     ]);
     open('/register');
     await submitForm(USER.email, PASSWORD, 'Зареєструватися');
-    expect(await screen.findByText('Неправильний email')).toBeDefined();
+    expect(await screen.findByText('Неправильна адреса електронної пошти')).toBeDefined();
   });
 
   it.each<[string, Reply, string]>([
     [
       'неправильний пароль',
-      errorReply(401, 'INVALID_CREDENTIALS', 'Неправильний email або пароль'),
-      'Неправильний email або пароль',
+      errorReply(401, 'INVALID_CREDENTIALS', 'Неправильна електронна пошта або пароль'),
+      'Неправильна електронна пошта або пароль',
     ],
     ['відповідь проксі без JSON', { status: 500 }, 'Сервер тимчасово недоступний'],
     ['відсутність з’єднання', 'offline', 'Не вдалося з’єднатися'],
@@ -232,6 +243,6 @@ describe('форми', () => {
     open('/login');
     await submitForm(USER.email, PASSWORD, 'Увійти');
     expect((await screen.findByRole('alert')).textContent).toContain(message);
-    expect(screen.getByLabelText<HTMLInputElement>('Email').value).toBe(USER.email);
+    expect(screen.getByLabelText<HTMLInputElement>('Електронна пошта').value).toBe(USER.email);
   });
 });

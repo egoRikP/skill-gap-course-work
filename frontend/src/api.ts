@@ -2,6 +2,9 @@ export interface User {
   id: number;
   email: string;
   role: 'USER' | 'ADMIN';
+  name: string | null;
+  /** Фото підключеного Google. */
+  avatarUrl: string | null;
 }
 
 export interface Credentials {

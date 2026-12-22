@@ -204,7 +204,7 @@ export function startAttempt(
       throw new HttpError(
         409,
         'ACTIVE_ATTEMPT_EXISTS',
-        `Спершу завершіть або перервіть діагностику теми «${active.topic.name}»`,
+        `Спершу завершіть або перервіть перевірку теми «${active.topic.name}»`,
       );
     }
 

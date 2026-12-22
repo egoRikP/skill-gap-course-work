@@ -10,18 +10,27 @@ import { useAttemptAction } from './useAttemptAction';
 
 interface ResultPanelProps {
   attempt: Attempt;
-  /** Наступна неоцінена тема. */
+  /** Сторінка, з якої почали діагностику. */
+  from: string;
+  hasPlan: boolean;
+  /** Чи оцінено хоча б одну початкову тему: цього досить для плану. */
+  canGenerate: boolean;
+  /** Наступна неоцінена початкова тема, поки плану немає. */
   next: InitialTopic | undefined;
   onStart: (attempt: Attempt) => void;
-  onClose: () => void;
   onStale: () => void;
+}
+
+function titleOf(level: number | null): string {
+  if (level === null) return 'Тему не оцінено';
+  return level === 0 ? 'Рівень 1 поки не підтверджено' : `Ваш рівень: ${level}`;
 }
 
 function describe(level: number | null, required: number | null): string {
   if (level === null) {
     return 'Для цієї теми забракло питань, тому рівень не визначено. Попередня оцінка, якщо вона була, не змінилася.';
   }
-  if (level === 0) return 'Рівень 1 поки не підтверджено: з цієї теми варто почати з основ.';
+  if (level === 0) return 'Варто почати цю тему з основ.';
   if (required === null) return 'Рівень знань теми підтверджено.';
   return level >= required
     ? 'Вимогу вашої цілі виконано.'
@@ -32,7 +41,28 @@ function compare(previous: number, level: number): string {
   return previous === level ? `Рівень не змінився: ${level}` : `Було ${previous} → стало ${level}`;
 }
 
-export function ResultPanel({ attempt, next, onStart, onClose, onStale }: ResultPanelProps) {
+/** Як результат вплинув на план. */
+function describePlan({ attempt, hasPlan, canGenerate }: ResultPanelProps): string {
+  if (attempt.level === null) return '';
+  if (hasPlan) return attempt.requiredLevel === null ? '' : ' Дорожню карту вже оновлено.';
+  return canGenerate
+    ? ' Оцінених тем уже достатньо, щоб сформувати дорожню карту.'
+    : ' Щоб сформувати дорожню карту, перевірте ще хоча б одну початкову тему.';
+}
+
+const DEVELOPMENT = { to: '/goal', label: 'До мого розвитку' };
+
+/** Куди піти після результату: завжди до свого розвитку, а незавершене навчання можна продовжити. */
+function linksFor({ attempt, from, hasPlan }: ResultPanelProps) {
+  const { topic, level, requiredLevel } = attempt;
+  const isSatisfied = level !== null && requiredLevel !== null && level >= requiredLevel;
+  return hasPlan && from === `/goal/topics/${topic.key}` && !isSatisfied
+    ? [{ to: from, label: 'Вивчити тему' }, DEVELOPMENT]
+    : [DEVELOPMENT];
+}
+
+export function ResultPanel(props: ResultPanelProps) {
+  const { attempt, next, onStart, onStale } = props;
   const action = useAttemptAction(onStale);
   const { run, isPending } = action;
   const heading = useRef<HTMLHeadingElement>(null);
@@ -48,7 +78,7 @@ export function ResultPanel({ attempt, next, onStart, onClose, onStale }: Result
           tabIndex={-1}
           className="mt-0.5 text-xl font-bold tracking-tight outline-none sm:text-[23px]"
         >
-          {attempt.level === null ? 'Тему не оцінено' : `Підтверджений рівень: ${attempt.level}`}
+          {titleOf(attempt.level)}
         </h2>
         {attempt.level !== null && attempt.previousLevel !== null && (
           <p className="mt-1 font-semibold">{compare(attempt.previousLevel, attempt.level)}</p>
@@ -60,7 +90,7 @@ export function ResultPanel({ attempt, next, onStart, onClose, onStale }: Result
       <p className="text-muted">
         {describe(attempt.level, attempt.requiredLevel)} Надано{' '}
         {formatCount(attempt.answeredCount, ['відповідь', 'відповіді', 'відповідей'])}.
-        {attempt.level !== null && ' Якщо Roadmap уже сформовано, її оновлено за цим результатом.'}
+        {describePlan(props)}
       </p>
       <AttemptError action={action} />
       <div className="flex flex-wrap gap-2.5">
@@ -69,18 +99,12 @@ export function ResultPanel({ attempt, next, onStart, onClose, onStale }: Result
             Далі: {next.name}
           </Button>
         )}
-        {attempt.level !== null && (
-          <ButtonLink to="/goal/roadmap" variant={next ? 'secondary' : 'primary'}>
-            До Roadmap
+        {linksFor(props).map(({ to, label }, index) => (
+          // Спроби вже немає, тому «Назад» не має вести на цей екран.
+          <ButtonLink key={to} to={to} replace variant={next || index > 0 ? 'secondary' : 'primary'}>
+            {label}
           </ButtonLink>
-        )}
-        <Button
-          variant={next || attempt.level !== null ? 'secondary' : 'primary'}
-          disabled={isPending}
-          onClick={onClose}
-        >
-          До переліку тем
-        </Button>
+        ))}
       </div>
     </Panel>
   );

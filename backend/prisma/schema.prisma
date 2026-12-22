@@ -251,6 +251,10 @@ model User {
   /// Пошта підключеного Google; може відрізнятися від email і потрібна лише для показу
   /// та щоб одну адресу не використовували різні профілі. null — не підключено або ще невідома
   googleEmail   String?        @unique @map("google_email")
+  /// Ім'я для показу. Google заповнює його, лише поки воно порожнє
+  name          String?
+  /// Адреса фото підключеного Google; сам файл не зберігаємо
+  avatarUrl     String?        @map("avatar_url")
   role          UserRole       @default(USER)
   createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
   refreshTokens RefreshToken[]

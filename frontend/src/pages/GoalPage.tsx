@@ -1,24 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalForm } from '../career/GoalForm';
-import { NextStep } from '../career/NextStep';
-import type { CareerGoal, InitialTopic } from '../career/types';
-import { Badge } from '../components/Badge';
-import { Button } from '../components/Button';
-import { NARROW_WRAP } from '../components/Layout';
+import { Development } from '../career/Development';
+import type { CareerGoal } from '../career/types';
+import { WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 import { LoadError, LoadingState } from '../components/StateBox';
-import { LEVEL_NAMES } from '../market/types';
 import { useApi } from '../useApi';
 
 export function GoalPage() {
   return (
-    <div className={`${NARROW_WRAP} py-7 sm:py-10`}>
-      <title>Моя ціль — Skill-Gap</title>
-      <PageHeading
-        title="Моя ціль"
-        intro="Професія та рівень, до яких ви готуєтеся. Одночасно може бути одна ціль."
-      />
+    <div className={`${WRAP} py-7 sm:py-10 print:py-0`}>
+      <title>Мій розвиток — Skill-Gap</title>
+      <PageHeading title="Мій розвиток" />
       <GoalLoader />
     </div>
   );
@@ -45,7 +39,7 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
   const isFirstRender = useRef(true);
 
   // Форма зникає разом із кнопкою, тому фокус переводимо на результат,
-  // а сторінку прокручуємо до початку: там «Наступний крок».
+  // а сторінку прокручуємо до початку: там нова ціль.
   useEffect(() => {
     if (!isFirstRender.current && !isEditing) {
       summary.current?.focus({ preventScroll: true });
@@ -70,75 +64,6 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
   }
 
   return (
-    <div className="grid gap-4">
-      <NextStep />
-      <Panel
-        aria-labelledby="goal-title"
-        className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
-      >
-        <div>
-          <p className="text-sm text-muted">Поточна ціль</p>
-          <h2
-            id="goal-title"
-            ref={summary}
-            tabIndex={-1}
-            className="mt-0.5 text-xl font-bold tracking-tight outline-none sm:text-[23px]"
-          >
-            {goal.profession.name} · {LEVEL_NAMES[goal.level]}
-          </h2>
-        </div>
-        <Button
-          variant="secondary"
-          className="self-start sm:self-auto"
-          onClick={() => setIsEditing(true)}
-        >
-          Змінити ціль
-        </Button>
-      </Panel>
-
-      <Panel aria-labelledby="topics-title" className="overflow-hidden">
-        <div className="px-5 py-4 sm:px-6 sm:py-5">
-          <h2 id="topics-title" className="text-xl font-bold tracking-tight">
-            Початкова діагностика
-          </h2>
-          <p className="mt-1 text-sm text-muted">
-            Почніть із цих тем: це {goal.initialTopics.length} з {goal.topicCount} тем вашої цілі.
-            Порядок визначає вага навички. Решту можна оцінити з Roadmap.
-          </p>
-        </div>
-        <ol className="divide-y divide-line border-t border-line">
-          {goal.initialTopics.map((topic, index) => (
-            <TopicRow key={topic.key} topic={topic} position={index + 1} />
-          ))}
-        </ol>
-      </Panel>
-    </div>
-  );
-}
-
-function TopicRow({ topic, position }: { topic: InitialTopic; position: number }) {
-  const isAssessed = topic.confirmedLevel !== null;
-  return (
-    <li className="flex items-start gap-3 px-5 py-3.5 sm:items-center sm:px-6">
-      <span
-        aria-hidden="true"
-        className="grid size-8 shrink-0 place-items-center rounded-lg bg-tint text-sm font-semibold text-primary"
-      >
-        {position}
-      </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <div className="min-w-0">
-          <p className="font-semibold break-words">{topic.name}</p>
-          <p className="text-sm text-muted">
-            {topic.skill} · потрібен рівень {topic.requiredLevel}
-          </p>
-        </div>
-        <div>
-          <Badge tone={isAssessed ? 'accent' : 'pending'}>
-            {isAssessed ? `Оцінено: рівень ${topic.confirmedLevel}` : 'Не оцінено'}
-          </Badge>
-        </div>
-      </div>
-    </li>
+    <Development goal={goal} headingRef={summary} onChangeGoal={() => setIsEditing(true)} />
   );
 }

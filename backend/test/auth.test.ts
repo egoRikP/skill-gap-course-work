@@ -44,7 +44,9 @@ describe('реєстрація', () => {
   it('створює USER, нормалізує email і виконує вхід', async () => {
     const response = await post('register', { ...credentials, email: '  User@Example.COM ' });
     expect(response.status).toBe(201);
-    expect(response.body).toEqual({ user: { id: 1, email: 'user@example.com', role: 'USER' } });
+    expect(response.body).toEqual({
+      user: { id: 1, email: 'user@example.com', role: 'USER', name: null, avatarUrl: null },
+    });
     expect((await me(cookieOf(response))).body).toEqual(response.body);
   });
 
@@ -96,6 +98,11 @@ describe('реєстрація', () => {
     const response = await post('register', { ...credentials, role: 'ADMIN' });
     expect(response.status).toBe(400);
     expect(await prisma.user.count()).toBe(0);
+  });
+
+  it('пояснює помилку пошти українською', async () => {
+    const response = await post('register', { ...credentials, email: 'not-an-email' });
+    expect(response.body.error.issues[0].message).toBe('Неправильна адреса електронної пошти');
   });
 
   it.each([

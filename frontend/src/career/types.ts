@@ -1,8 +1,15 @@
 import type { Level } from '../market/types';
 
-export interface CareerProfile {
+/** Профіль визначають професія та рівень. */
+export interface ProfileRef {
   profession: { key: string; name: string };
   level: Level;
+}
+
+export const isSameProfile = (a: ProfileRef, b: ProfileRef | null) =>
+  a.profession.key === b?.profession.key && a.level === b.level;
+
+export interface CareerProfile extends ProfileRef {
   skills: string[];
   topicCount: number;
 }

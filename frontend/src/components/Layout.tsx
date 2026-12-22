@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { useAuth } from '../auth/AuthContext';
 import { useLogout } from '../auth/useLogout';
-import { Button, ButtonLink } from './Button';
+import { AccountMenu } from './AccountMenu';
+import { ButtonLink } from './Button';
 import { Icon } from './Icon';
 import { ErrorNotice } from './Notice';
 
@@ -30,74 +31,66 @@ function NavItems({ className }: { className: string }) {
   return (
     <>
       <NavLink to="/analytics" className={linkClass}>
-        Аналітика ринку
+        Аналітика вакансій
       </NavLink>
-      <Link to="/#how-it-works" className={`${className} text-muted`}>
-        Як це працює
-      </Link>
       {session.status === 'user' && (
-        <>
-          <NavLink to="/goal" className={linkClass}>
-            Моя ціль
-          </NavLink>
-          <NavLink to="/profile" className={linkClass}>
-            Профіль
-          </NavLink>
-          {session.user.role === 'ADMIN' && (
-            <NavLink to="/admin" className={linkClass}>
-              Адмін
-            </NavLink>
-          )}
-        </>
+        <NavLink to="/goal" className={linkClass}>
+          Мій розвиток
+        </NavLink>
       )}
     </>
   );
 }
 
-function AccountActions({ onLogout, isPending }: { onLogout: () => void; isPending: boolean }) {
-  const { session } = useAuth();
-  if (session.status === 'loading') return null;
-  if (session.status === 'user') {
-    return (
-      <Button variant="secondary" disabled={isPending} onClick={onLogout}>
-        Вийти
-      </Button>
-    );
-  }
+function GuestActions() {
   return (
     <>
       <ButtonLink to="/login" variant="quiet">
         Увійти
       </ButtonLink>
-      <ButtonLink to="/register">Розпочати</ButtonLink>
+      <ButtonLink to="/register">Зареєструватися</ButtonLink>
     </>
   );
 }
 
 function Header() {
+  const { session } = useAuth();
   const { logout, isPending, hasFailed } = useLogout();
   const location = useLocation();
-  const [isOpen, setIsOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<'nav' | 'account' | null>(null);
+  const isNavOpen = openMenu === 'nav';
   // Кожен перехід, зокрема «Назад», закриває меню.
   const [shownAt, setShownAt] = useState(location.key);
   if (shownAt !== location.key) {
     setShownAt(location.key);
-    setIsOpen(false);
+    setOpenMenu(null);
   }
-  const menuButton = useRef<HTMLButtonElement>(null);
+  const navButton = useRef<HTMLButtonElement>(null);
+  const accountButton = useRef<HTMLButtonElement>(null);
+  const setAccountOpen = useCallback((isOpen: boolean) => {
+    // Закриття меню акаунта не чіпає меню навігації, яке могли відкрити тим самим натисканням.
+    setOpenMenu((current) => (isOpen ? 'account' : current === 'account' ? null : current));
+  }, []);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!openMenu) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
-      setIsOpen(false);
-      menuButton.current?.focus();
+      setOpenMenu(null);
+      (openMenu === 'nav' ? navButton : accountButton).current?.focus();
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [isOpen]);
+  }, [openMenu]);
 
-  const account = <AccountActions onLogout={() => void logout()} isPending={isPending} />;
+  function handleLogout() {
+    setOpenMenu(null);
+    accountButton.current?.focus();
+    void logout();
+  }
+
+  // Поки невідомо, хто це, кнопок гостя не показуємо.
+  const isGuest = session.status === 'guest';
 
   return (
     <header className="print:hidden sticky top-0 z-10 border-b border-line bg-surface">
@@ -106,25 +99,45 @@ function Header() {
         <nav aria-label="Основна навігація" className="hidden items-center gap-4 whitespace-nowrap md:flex lg:gap-7">
           <NavItems className="py-2.5 text-sm font-medium hover:text-primary aria-[current=page]:font-semibold" />
         </nav>
-        <div className="hidden min-h-11 items-center gap-2.5 md:flex">{account}</div>
-        <button
-          ref={menuButton}
-          type="button"
-          aria-label={isOpen ? 'Закрити меню' : 'Відкрити меню'}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setIsOpen(!isOpen)}
-          className="grid size-11 place-items-center rounded-control border border-line md:hidden"
-        >
-          <Icon name={isOpen ? 'close' : 'menu'} />
-        </button>
+        <div className="flex min-h-11 items-center gap-2.5">
+          {isGuest && (
+            <div className="hidden items-center gap-2.5 md:flex">
+              <GuestActions />
+            </div>
+          )}
+          {session.status === 'user' && (
+            <AccountMenu
+              user={session.user}
+              isOpen={openMenu === 'account'}
+              setIsOpen={setAccountOpen}
+              buttonRef={accountButton}
+              onLogout={handleLogout}
+              isLoggingOut={isPending}
+            />
+          )}
+          <button
+            ref={navButton}
+            type="button"
+            aria-label={isNavOpen ? 'Закрити меню' : 'Відкрити меню'}
+            aria-expanded={isNavOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setOpenMenu(isNavOpen ? null : 'nav')}
+            className="grid size-11 place-items-center rounded-control border border-line md:hidden"
+          >
+            <Icon name={isNavOpen ? 'close' : 'menu'} />
+          </button>
+        </div>
       </div>
-      <div id="mobile-menu" hidden={!isOpen} className="border-t border-line md:hidden">
+      <div id="mobile-menu" hidden={!isNavOpen} className="border-t border-line md:hidden">
         <div className={`${WRAP} py-3`}>
-          <nav aria-label="Мобільна навігація" className="mb-3 grid">
+          <nav aria-label="Мобільна навігація" className="grid">
             <NavItems className="rounded-control px-2 py-3 font-medium hover:bg-tint aria-[current=page]:bg-tint" />
           </nav>
-          <div className="flex gap-2.5 *:flex-1">{account}</div>
+          {isGuest && (
+            <div className="mt-3 flex gap-2.5 *:flex-1">
+              <GuestActions />
+            </div>
+          )}
         </div>
       </div>
       {hasFailed && (
@@ -153,7 +166,7 @@ export function Layout() {
         <div
           className={`${WRAP} flex min-h-18 flex-wrap items-center justify-between gap-3 py-4 text-sm text-muted`}
         >
-          <span>Skill-Gap — аналіз вимог вакансій і персональна Roadmap</span>
+          <span>Skill-Gap — аналіз вимог вакансій і персональний план розвитку</span>
           <span>© 2026</span>
         </div>
       </footer>

@@ -124,7 +124,7 @@ export function generateRoadmap(prisma: PrismaClient, userId: number): Promise<R
       throw new HttpError(
         409,
         'DIAGNOSTICS_REQUIRED',
-        'Спершу оцініть хоча б одну тему початкової діагностики',
+        'Спершу перевірте знання хоча б з однієї початкової теми',
       );
     }
     await tx.roadmap.updateMany({

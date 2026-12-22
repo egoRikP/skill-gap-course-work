@@ -26,7 +26,9 @@ function withUser(current: Session, user: User | null): Session {
   if (
     current.status === 'user' &&
     current.user.id === user?.id &&
-    current.user.role === user.role
+    current.user.role === user.role &&
+    current.user.name === user.name &&
+    current.user.avatarUrl === user.avatarUrl
   ) {
     return current;
   }

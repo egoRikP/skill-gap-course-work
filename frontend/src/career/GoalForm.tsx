@@ -1,13 +1,14 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { ApiError, send } from '../api';
 import { Button } from '../components/Button';
-import { ErrorNotice, WarningNotice } from '../components/Notice';
+import { ErrorNotice } from '../components/Notice';
 import { Select } from '../components/Select';
 import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { formatCount } from '../format';
 import { LEVEL_NAMES } from '../market/types';
 import { useApi } from '../useApi';
-import type { CareerGoal, CareerProfile } from './types';
+import { GoalChangeWarning } from './GoalChangeWarning';
+import { isSameProfile, type CareerGoal, type CareerProfile } from './types';
 
 interface GoalFormProps {
   current: CareerGoal | null;
@@ -37,9 +38,6 @@ export function GoalForm(props: GoalFormProps) {
   return <ProfilePicker profiles={profiles} {...props} />;
 }
 
-const isSame = (a: Pick<CareerProfile, 'profession' | 'level'>, b: typeof a | null) =>
-  a.profession.key === b?.profession.key && a.level === b.level;
-
 function ProfilePicker({
   profiles,
   current,
@@ -47,14 +45,14 @@ function ProfilePicker({
   onCancel,
 }: GoalFormProps & { profiles: CareerProfile[] }) {
   const [selected, setSelected] = useState(
-    () => profiles.find((profile) => isSame(profile, current)) ?? profiles[0]!,
+    () => profiles.find((profile) => isSameProfile(profile, current)) ?? profiles[0]!,
   );
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
 
   const professions = new Map(profiles.map(({ profession }) => [profession.key, profession.name]));
   const levels = profiles.filter(({ profession }) => profession.key === selected.profession.key);
-  const isUnchanged = isSame(selected, current);
+  const isUnchanged = isSameProfile(selected, current);
 
   const changeProfession = (key: string) => {
     const options = profiles.filter(({ profession }) => profession.key === key);
@@ -82,6 +80,11 @@ function ProfilePicker({
       <h2 className="text-xl font-bold tracking-tight">
         {current ? 'Змінити ціль' : 'Оберіть професію та рівень'}
       </h2>
+      {!current && (
+        <p className="-mt-2 text-muted">
+          Ми покажемо, які знання для цього потрібні, і допоможемо перевірити свої.
+        </p>
+      )}
       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
         <Select
           label="Професія"
@@ -100,16 +103,11 @@ function ProfilePicker({
         <Detail term="Навички">{selected.skills.join(', ')}</Detail>
         <Detail term="Обсяг">{formatCount(selected.topicCount, ['тема', 'теми', 'тем'])}</Detail>
       </dl>
-      {current && !isUnchanged && (
-        <WarningNotice>
-          Поточний план буде архівовано, і для нової цілі почнеться новий. Підтверджені рівні
-          збережуться.
-        </WarningNotice>
-      )}
+      {current && !isUnchanged && <GoalChangeWarning />}
       {error && <ErrorNotice>{error}</ErrorNotice>}
       <div className="flex flex-wrap gap-2.5">
         <Button type="submit" disabled={isPending || isUnchanged}>
-          {isPending ? 'Збереження…' : 'Зберегти ціль'}
+          {isPending ? 'Збереження…' : current ? 'Зберегти ціль' : 'Обрати ціль'}
         </Button>
         {current && (
           <Button variant="quiet" disabled={isPending} onClick={onCancel}>

@@ -12,7 +12,21 @@
     { "key": "javascript", "name": "JavaScript" },
     { "key": "react", "name": "React" },
     { "key": "git", "name": "Git" },
-    { "key": "typescript", "name": "TypeScript" }
+    { "key": "typescript", "name": "TypeScript" },
+    { "key": "angular", "name": "Angular" },
+    { "key": "vue", "name": "Vue.js" },
+    { "key": "nextjs", "name": "Next.js" },
+    { "key": "redux", "name": "Redux" },
+    { "key": "rxjs", "name": "RxJS" },
+    { "key": "sass", "name": "Sass" },
+    { "key": "bootstrap", "name": "Bootstrap" },
+    { "key": "jquery", "name": "jQuery" },
+    { "key": "rest-api", "name": "REST API" },
+    { "key": "graphql", "name": "GraphQL" },
+    { "key": "nodejs", "name": "Node.js" },
+    { "key": "webpack", "name": "Webpack" },
+    { "key": "jest", "name": "Jest" },
+    { "key": "figma", "name": "Figma" }
   ],
   "topics": [
     { "key": "html-basics", "name": "Основи HTML", "skill": "html", "prerequisites": [] },

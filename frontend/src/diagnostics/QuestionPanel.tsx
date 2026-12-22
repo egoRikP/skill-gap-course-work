@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from '../components/Button';
+import { Button, ButtonLink } from '../components/Button';
 import { WarningNotice } from '../components/Notice';
 import { Panel } from '../components/Panel';
 import { QuestionForm } from './QuestionForm';
@@ -9,6 +9,8 @@ import { useAttemptAction } from './useAttemptAction';
 interface QuestionPanelProps {
   attempt: Attempt;
   question: Question;
+  /** Куди вийти, не перериваючи спробу. */
+  exitTo: string;
   onChange: (attempt: Attempt) => void;
   onAborted: () => void;
   onStale: () => void;
@@ -16,7 +18,7 @@ interface QuestionPanelProps {
 
 const CONFIRMATIONS = {
   abort: {
-    text: 'Перервати діагностику? Відповіді цієї спроби не дадуть оцінки, а попередній рівень не зміниться.',
+    text: 'Перервати перевірку? Відповіді цієї спроби не дадуть оцінки, а попередній рівень не зміниться.',
     button: 'Так, перервати',
   },
   restart: {
@@ -29,6 +31,7 @@ const CONFIRMATIONS = {
 export function QuestionPanel({
   attempt,
   question,
+  exitTo,
   onChange,
   onAborted,
   onStale,
@@ -84,19 +87,22 @@ export function QuestionPanel({
                 disabled={isPending}
                 onClick={() => setConfirming(null)}
               >
-                Продовжити тему
+                Продовжити перевірку
               </Button>
             </div>
           </div>
         ) : (
           <div className="-mx-4 flex flex-wrap">
+            <ButtonLink to={exitTo} variant="quiet">
+              Продовжити пізніше
+            </ButtonLink>
             <Button
               variant="quiet"
               autoFocus={lastAsked === 'abort'}
               disabled={isPending}
               onClick={() => ask('abort')}
             >
-              Перервати
+              Перервати без результату
             </Button>
             <Button
               variant="quiet"

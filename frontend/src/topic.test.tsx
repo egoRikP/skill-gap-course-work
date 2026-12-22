@@ -71,11 +71,12 @@ describe('сторінка теми', () => {
     expect(screen.queryByRole('img')).toBeNull();
   });
 
-  it('запускає повторну діагностику теми', async () => {
+  it('запускає повторну перевірку теми', async () => {
     replies['POST /api/diagnostics/attempts'] = ok({ attempt: {} });
     const router = open('/goal/topics/html-basics');
-    await userEvent.click(await screen.findByRole('button', { name: 'Перевірити знову' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Перевірити знання знову' }));
     expect(router.state.location.pathname).toBe('/goal/diagnostics');
+    expect(router.state.location.state).toEqual({ from: '/goal/topics/html-basics' });
     const [, init] = fetchMock.mock.calls.find(([, options]) => options?.method === 'POST')!;
     expect(init!.body).toBe(JSON.stringify({ topic: 'html-basics' }));
   });
@@ -86,11 +87,11 @@ describe('сторінка теми', () => {
     expect(await screen.findByRole('heading', { name: 'Матеріалів поки немає' })).toBeDefined();
   });
 
-  it('тема поза Roadmap недоступна', async () => {
+  it('тема поза картою недоступна', async () => {
     replies[PATH] = ok({ topic: null });
     open('/goal/topics/html-basics');
-    await screen.findByRole('heading', { name: 'Теми немає у вашій Roadmap' });
-    expect(screen.getByRole('link', { name: 'До Roadmap' })).toBeDefined();
+    await screen.findByRole('heading', { name: 'Теми немає у вашій дорожній карті' });
+    expect(screen.getByRole('link', { name: 'До мого розвитку' })).toBeDefined();
   });
 
   it('після помилки дає повторити', async () => {
