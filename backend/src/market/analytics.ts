@@ -2,6 +2,7 @@ import type { PrismaClient } from '../generated/prisma/client.js';
 import type { Level } from '../generated/prisma/enums.js';
 import { loadSampleScope, loadVacancySample, type SampleFilter } from './profile-weights.js';
 import { describeSkillSet, rankCombinations, type SkillCombination } from './skill-combinations.js';
+import { calculateYearTrends, type YearTrend } from './skill-trends.js';
 import { countSkillFrequencies, MIN_SAMPLE_SIZE } from './skill-weights.js';
 
 export interface ProfessionOption {
@@ -50,6 +51,22 @@ export interface SkillSetAnalytics {
   companions: (SkillName & { vacancyCount: number; confidence: number; share: number })[];
 }
 
+export interface SkillTrends {
+  /** Вакансії, що увійшли до динаміки: сума N усіх років. */
+  sampleSize: number;
+  minSampleSize: number;
+  sources: string[];
+  period: { from: string; to: string } | null;
+  /** Опрацьовані вакансії без дати публікації; до динаміки не входять. */
+  undatedCount: number;
+  /** Навички, для яких пораховано динаміку. */
+  skills: SkillName[];
+  /** Навички кожного року — у порядку skills. */
+  years: (Omit<YearTrend, 'skills'> & {
+    skills: { key: string; vacancyCount: number; share: number | null }[];
+  })[];
+}
+
 export interface AnalyticsFilter {
   profession: string;
   level: Level;
@@ -58,6 +75,9 @@ export interface AnalyticsFilter {
 
 /** Скільки комбінацій кожного розміру віддаємо. */
 const COMBINATION_LIMIT = 20;
+
+/** Скільки найчастіших навичок показуємо в динаміці, доки нічого не вибрано. */
+const DEFAULT_TREND_COUNT = 3;
 
 const LEVEL_ORDER: Level[] = ['TRAINEE', 'JUNIOR'];
 
@@ -165,6 +185,67 @@ export async function getSkillSetAnalytics(
       key: skill,
       name: names.get(skill)!,
       ...companion,
+    })),
+  };
+}
+
+/** Частоти навичок за роками; без вибору — для найчастіших навичок вибірки. */
+export async function getSkillTrends(
+  prisma: PrismaClient,
+  { skills: selected, ...filter }: Omit<AnalyticsFilter, 'year'> & { skills?: string[] },
+): Promise<SkillTrends | 'UNKNOWN_PROFESSION' | 'UNKNOWN_SKILL'> {
+  const [known, vacancies, dates, catalog] = await Promise.all([
+    prisma.profession.findUnique({ where: { key: filter.profession }, select: { id: true } }),
+    loadVacancySample(prisma, filter),
+    prisma.vacancy.groupBy({
+      by: ['publishedAt'],
+      where: {
+        profession: { key: filter.profession },
+        level: { not: null },
+        skillsProcessed: true,
+        publishedAt: { not: null },
+      },
+      orderBy: { publishedAt: 'asc' },
+    }),
+    prisma.skill.findMany({ select: { key: true, name: true } }),
+  ]);
+  if (!known) return 'UNKNOWN_PROFESSION';
+  const names = new Map(catalog.map(({ key, name }) => [key, name]));
+  if (selected?.some((key) => !names.has(key))) return 'UNKNOWN_SKILL';
+
+  const dated = vacancies.filter(({ publishedAt }) => publishedAt !== null);
+  const { sampleSize, vacancyCounts } = countSkillFrequencies(dated);
+  const keys =
+    selected ??
+    [...vacancyCounts.keys()]
+      .sort(
+        (a, b) =>
+          vacancyCounts.get(b)! - vacancyCounts.get(a)! ||
+          names.get(a)!.localeCompare(names.get(b)!),
+      )
+      .slice(0, DEFAULT_TREND_COUNT);
+
+  const coverage = dates.flatMap(({ publishedAt }) => publishedAt ?? []);
+  // Межі періоду відкидають вакансії без дати, тож джерела відповідають графіку.
+  const scope =
+    sampleSize > 0
+      ? await loadSampleScope(prisma, {
+          ...filter,
+          publishedFrom: coverage[0],
+          publishedTo: coverage.at(-1),
+        })
+      : null;
+
+  return {
+    sampleSize,
+    minSampleSize: MIN_SAMPLE_SIZE,
+    sources: scope?.sources ?? [],
+    period: scope?.from && scope.to ? { from: toMonth(scope.from), to: toMonth(scope.to) } : null,
+    undatedCount: countSkillFrequencies(vacancies).sampleSize - sampleSize,
+    skills: keys.map((key) => ({ key, name: names.get(key)! })),
+    years: calculateYearTrends(dated, coverage, keys).map(({ skills, ...year }) => ({
+      ...year,
+      skills: skills.map(({ skill, ...frequency }) => ({ key: skill, ...frequency })),
     })),
   };
 }

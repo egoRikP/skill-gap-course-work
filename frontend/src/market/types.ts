@@ -51,6 +51,27 @@ export interface SkillSetAnalytics {
   companions: CompanionSkill[];
 }
 
+export interface SkillTrends {
+  /** Вакансії з датою публікації, тобто сума N усіх років. */
+  sampleSize: number;
+  minSampleSize: number;
+  sources: string[];
+  period: { from: string; to: string } | null;
+  undatedCount: number;
+  skills: SkillName[];
+  years: YearTrend[];
+}
+
+export interface YearTrend {
+  year: number;
+  sampleSize: number;
+  /** Місяці 1–12, за які є дані. */
+  coveredMonths: number[];
+  isPartial: boolean;
+  /** У порядку вибраних навичок. share: null — вакансій за рік немає, 0 — навичку не згадано. */
+  skills: { key: string; vacancyCount: number; share: number | null }[];
+}
+
 export const LEVEL_NAMES: Record<Level, string> = { TRAINEE: 'Trainee', JUNIOR: 'Junior' };
 
 interface SampleParams extends Record<string, string> {
@@ -60,6 +81,13 @@ interface SampleParams extends Record<string, string> {
 
 export function analyticsPath(params: SampleParams) {
   return `/market/analytics?${new URLSearchParams(params)}`;
+}
+
+/** Без вибраних навичок сервер бере найчастіші. */
+export function trendsPath({ profession, level }: SampleParams, skills: string[]) {
+  const params = new URLSearchParams({ profession, level });
+  if (skills.length > 0) params.set('skills', skills.join(','));
+  return `/market/trends?${params}`;
 }
 
 export function combinationsPath(params: SampleParams, skills: string[]) {

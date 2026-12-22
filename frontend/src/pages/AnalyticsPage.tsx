@@ -15,14 +15,17 @@ import { formatPeriod, formatSources, formatVacancies } from '../format';
 import { SkeletonBar } from '../market/ShareBar';
 import { ExploreSkills } from '../market/ExploreSkills';
 import { MarketOverview } from '../market/MarketOverview';
+import { MAX_TRENDS, SkillTrends } from '../market/SkillTrends';
 import {
   analyticsPath,
   combinationsPath,
   LEVEL_NAMES,
+  trendsPath,
   type Level,
   type MarketAnalytics,
   type ProfessionOption,
   type SkillName,
+  type SkillTrends as SkillTrendsData,
 } from '../market/types';
 import { useApi } from '../useApi';
 
@@ -32,6 +35,7 @@ const SUGGESTION_COUNT = 3;
 const VIEWS = [
   { key: 'overview', label: 'Огляд ринку' },
   { key: 'combinations', label: 'Аналіз комбінацій' },
+  { key: 'trends', label: 'Динаміка' },
 ] as const;
 type View = (typeof VIEWS)[number]['key'];
 
@@ -91,7 +95,7 @@ function readFilters(params: URLSearchParams, professions: Professions) {
   const skills = [...keys].flatMap(
     (key) => profession.skills.find((skill) => skill.key === key) ?? [],
   );
-  const view: View = params.get('view') === 'combinations' ? 'combinations' : 'overview';
+  const view: View = VIEWS.find(({ key }) => key === params.get('view'))?.key ?? 'overview';
   return { profession, level, year, skills, view };
 }
 
@@ -99,7 +103,17 @@ function Analytics({ professions }: { professions: Professions }) {
   const [params, setParams] = useSearchParams();
   const { profession, level, year, skills, view } = readFilters(params, professions);
   const sample = { profession: profession.key, level, ...(year && { year }) };
-  const state = useApi<MarketAnalytics>(analyticsPath(sample));
+  // Динаміка охоплює всі роки, тож має власну вибірку; рік в адресі чекає на інші розділи.
+  const isTrends = view === 'trends';
+  const state = useApi<MarketAnalytics>(isTrends ? null : analyticsPath(sample));
+  const trends = useApi<SkillTrendsData>(
+    isTrends
+      ? trendsPath(
+          sample,
+          skills.slice(0, MAX_TRENDS).map(({ key }) => key),
+        )
+      : null,
+  );
 
   const change = (changes: Record<string, string>) => {
     const next = new URLSearchParams(params);
@@ -109,12 +123,15 @@ function Analytics({ professions }: { professions: Professions }) {
     }
     setParams(next, { replace: true, preventScrollReset: true });
   };
-  const resetFilters = () => change({ profession: '', level: '', year: '' });
+  const resetFilters = () => change({ profession: '', level: '', ...(!isTrends && { year: '' }) });
   const skillsParam = (selected: SkillName[]) => selected.map(({ key }) => key).join(',');
-  const hasFilters = ['profession', 'level', 'year'].some((name) => params.has(name));
+  const hasFilters = ['profession', 'level', ...(isTrends ? [] : ['year'])].some((name) =>
+    params.has(name),
+  );
 
   const data = state.status === 'success' ? state.data : undefined;
   const isEmpty = data?.sampleSize === 0;
+  const sampleState = isTrends ? trends : state;
 
   return (
     <div className="grid gap-4">
@@ -141,7 +158,9 @@ function Analytics({ professions }: { professions: Professions }) {
           <div className="relative min-w-0">
             <Select
               label="Період"
-              value={year}
+              value={isTrends ? '' : year}
+              disabled={isTrends}
+              hint={isTrends ? 'Динаміка охоплює всі роки' : undefined}
               onChange={(value) => change({ year: value })}
               options={[
                 { value: '', label: 'Увесь період' },
@@ -162,7 +181,10 @@ function Analytics({ professions }: { professions: Professions }) {
             )}
           </div>
         </div>
-        <SampleInfo data={data} hasError={state.status === 'error'}>
+        <SampleInfo
+          data={sampleState.status === 'success' ? sampleState.data : undefined}
+          hasError={sampleState.status === 'error'}
+        >
           <GoalAction target={{ profession, level }} />
         </SampleInfo>
       </Panel>
@@ -200,7 +222,14 @@ function Analytics({ professions }: { professions: Professions }) {
             variant="line"
           />
           <div role="tabpanel" id="view-panel" aria-labelledby={`view-${view}`} className="pt-5">
-            {view === 'combinations' ? (
+            {isTrends ? (
+              <SkillTrends
+                skills={profession.skills}
+                selected={skills}
+                state={trends}
+                onChange={(selected) => change({ skills: skillsParam(selected) })}
+              />
+            ) : view === 'combinations' ? (
               <ExploreSkills
                 skills={profession.skills}
                 selected={skills}
@@ -244,7 +273,7 @@ function SampleInfo({
   hasError,
   children,
 }: {
-  data?: MarketAnalytics;
+  data?: Pick<MarketAnalytics, 'sampleSize' | 'sources' | 'period'>;
   hasError: boolean;
   children: ReactNode;
 }) {
@@ -324,6 +353,11 @@ function Explanation() {
         <p>
           Наприклад, Sass зараховуємо і як CSS. Тому серед вакансій із Sass CSS має 100%, хоча разом
           їх згадує лише частина всіх вакансій. Angular охоплює і AngularJS.
+        </p>
+        <p>
+          <strong className="font-semibold text-ink">Динаміка</strong> — Support окремо для кожного
+          року публікації. Невелика різниця між роками може бути випадковою, особливо в малих
+          вибірках.
         </p>
         <p>
           Спільна згадка не означає, що потрібні всі технології: часто їх перелічують як варіанти,
