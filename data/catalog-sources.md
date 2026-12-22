@@ -35,7 +35,7 @@
 | `api-testing` | `jest` | [Jest: Getting Started](https://jestjs.io/docs/getting-started) |
 | `docker-basics` | `docker` | [Docker: What is a container?](https://docs.docker.com/learn/content/what-is-a-container/) |
 
-Вакансій Backend у вибірці ще немає, тому профілі лишаються Draft. Для навички `jest` у профілі Junior задано експертну вагу 0,6.
+Ринкові частоти рахуються за [вибіркою Backend](vacancies-provenance.md#вибірка-backend-nodejs-kan-45). Для навички `jest` у профілі Junior задано експертну вагу 0,6.
 
 ## Пілотний набір
 

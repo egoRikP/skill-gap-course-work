@@ -4,9 +4,11 @@ from pathlib import Path
 import unittest
 
 from prepare_vacancies import (
+    SAMPLES,
     classify_level,
     conflicts_with_description,
     detect_skills,
+    is_backend_nodejs,
     is_frontend,
     load_aliases,
 )
@@ -64,6 +66,38 @@ class VacancyRulesTest(unittest.TestCase):
                 "JUNIOR", "INFERRED", "8 years on the market. Requirements: 3+ years of React"
             )
         )
+
+    def test_backend_titles_require_nodejs_and_exclude_nearby_roles(self) -> None:
+        node = load_aliases(Path("data/skill-aliases.json"))["nodejs"]
+        for title in ("Junior Node.js Developer", "Trainee NodeJS Developer", "Backend Developer (Node JS)", "Node Developer"):
+            self.assertTrue(is_backend_nodejs(title, "", "", node), title)
+        for title in (
+            "Full Stack Developer (React+Node)",
+            "ReactJS/NodeJS developer",
+            "Junior Node.js/VueJs Developer",
+            "Junior Backend Developer (Go)",
+            "Business Analyst(Node-Red)",
+            "Linux, Erlang, Node.js engineer",
+            "QA engineer (Node.js)",
+            "Java Backend Developer",
+        ):
+            self.assertFalse(is_backend_nodejs(title, "Node.js", "Node.js", node), title)
+        self.assertTrue(is_backend_nodejs("Back-end Developer", "We use Node.js", "Node.js", node))
+        self.assertFalse(is_backend_nodejs("Back-end Developer", "We use Node.js", "PHP", node))
+        self.assertFalse(is_backend_nodejs("Back-end Developer", "REST services", "JavaScript", node))
+
+    def test_backend_aliases(self) -> None:
+        aliases = load_aliases(*SAMPLES["backend-nodejs"][0])
+        cases = {
+            "Express.js, MySQL": {"express", "sql"},
+            "a framework (for example, express) and PostgreSQL": {"express", "sql"},
+            "express/hapi, dockerized services": {"express", "docker"},
+            "NoSQL, no-SQL, express your ideas": set(),
+            "American Express": set(),
+        }
+        for text, expected in cases.items():
+            found = set(detect_skills(text, aliases)) & {"express", "sql", "docker"}
+            self.assertEqual(found, expected, text)
 
     def test_aliases_match_technical_terms_without_substrings(self) -> None:
         aliases = load_aliases(Path("data/skill-aliases.json"))

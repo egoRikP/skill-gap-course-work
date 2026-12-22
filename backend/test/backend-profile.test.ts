@@ -7,7 +7,8 @@ import { publishProfile } from '../src/content/publish-profile.js';
 import { prisma } from '../src/db.js';
 import type { AttemptView } from '../src/diagnostics/attempts.js';
 import { importContent } from '../src/import/import-content.js';
-import type { ContentPackage } from '../src/import/schemas.js';
+import { importVacancies } from '../src/import/import-vacancies.js';
+import type { ContentPackage, VacanciesPackage } from '../src/import/schemas.js';
 import type { RoadmapView } from '../src/roadmap/roadmaps.js';
 import { jwtSecret } from './access.js';
 
@@ -17,12 +18,11 @@ import { jwtSecret } from './access.js';
  */
 const appOrigin = 'http://localhost:5173';
 const app = createApp({ prisma, appOrigin, jwtSecret });
-const readContent = (name: string) =>
-  JSON.parse(
-    readFileSync(new URL(`../../data/${name}`, import.meta.url), 'utf8'),
-  ) as ContentPackage;
-const main = readContent('content.json');
-const backend = readContent('content.backend-nodejs.json');
+const readData = (name: string): unknown =>
+  JSON.parse(readFileSync(new URL(`../../data/${name}`, import.meta.url), 'utf8'));
+const main = readData('content.json') as ContentPackage;
+const backend = readData('content.backend-nodejs.json') as ContentPackage;
+const { vacancies } = readData('vacancies.backend-nodejs.json') as VacanciesPackage;
 const bank = new Map([...main.questions, ...backend.questions].map((q) => [q.prompt, q]));
 const profession = 'backend-nodejs';
 const junior = backend.profiles.find(({ level }) => level === 'JUNIOR')!;
@@ -80,6 +80,7 @@ const frontendState = async () => ({
 beforeAll(async () => {
   await prisma.$executeRaw`TRUNCATE professions, skills, users RESTART IDENTITY CASCADE`;
   await importContent(prisma, main);
+  await importVacancies(prisma, readData('vacancies.json'));
   await publishProfile(prisma, { profession: 'frontend', level: 'TRAINEE' });
   await publishProfile(prisma, { profession: 'frontend', level: 'JUNIOR' });
 });
@@ -109,13 +110,23 @@ describe('профілі Backend (Node.js)', () => {
     }
   });
 
-  it('без вакансій ваги після публікації дорівнюють експертним', async () => {
+  it('вакансії Backend не змінюють Frontend, а ваги після публікації відповідають ALG-01', async () => {
+    const before = await prisma.vacancy.count({ where: { profession: { key: 'frontend' } } });
+    expect(await importVacancies(prisma, { vacancies })).toEqual({
+      vacancies: { created: vacancies.length, updated: 0, unchanged: 0 },
+    });
+    expect(await prisma.vacancy.count({ where: { profession: { key: 'frontend' } } })).toBe(before);
+
     for (const { level, skills } of backend.profiles) {
+      const sample = vacancies.filter((vacancy) => vacancy.level === level);
       const { sampleSize, weights } = await publishProfile(prisma, { profession, level });
-      expect(sampleSize).toBe(0);
-      expect(new Map(weights.map(({ skill, weight }) => [skill, weight]))).toEqual(
-        new Map(skills.map(({ skill, expertWeight }) => [skill, expertWeight])),
-      );
+      expect(sampleSize).toBe(sample.length);
+      expect(weights).toHaveLength(skills.length);
+      for (const { skill, weight } of weights) {
+        const { expertWeight } = skills.find((item) => item.skill === skill)!;
+        const count = sample.filter((vacancy) => vacancy.skills.includes(skill)).length;
+        expect(weight, skill).toBeCloseTo(0.5 * (count / sample.length) + 0.5 * expertWeight);
+      }
     }
   });
 

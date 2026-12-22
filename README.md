@@ -217,9 +217,15 @@ npm run import:vacancies --prefix backend -- data/vacancies.json
 
 ```powershell
 npm run import:content --prefix backend -- data/content.backend-nodejs.json
+npm run import:vacancies --prefix backend -- data/vacancies.backend-nodejs.json
 ```
 
-Профілі лишаються в стані Draft. Не публікуйте їх у робочій БД, доки немає вакансій Backend: ваги фіксуються під час публікації, і без вибірки їх визначить лише експертна оцінка. Публікацію й повний цикл перевіряє `npm run test:db` в окремій БД.
+Після імпорту профілі мають стан Draft. Вакансії імпортують до публікації, бо ваги фіксуються саме тоді й потім не змінюються:
+
+```powershell
+npm run profile:publish --prefix backend -- backend-nodejs TRAINEE
+npm run profile:publish --prefix backend -- backend-nodejs JUNIOR
+```
 
 ### Пілотний набір
 
