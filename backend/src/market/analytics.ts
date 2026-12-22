@@ -1,6 +1,7 @@
 import type { PrismaClient } from '../generated/prisma/client.js';
 import type { Level } from '../generated/prisma/enums.js';
-import { loadSampleScope, loadVacancySample } from './profile-weights.js';
+import { loadSampleScope, loadVacancySample, type SampleFilter } from './profile-weights.js';
+import { describeSkillSet, rankCombinations, type SkillCombination } from './skill-combinations.js';
 import { countSkillFrequencies, MIN_SAMPLE_SIZE } from './skill-weights.js';
 
 export interface ProfessionOption {
@@ -9,6 +10,17 @@ export interface ProfessionOption {
   levels: Level[];
   /** Роки публікації вакансій, від найновішого. */
   years: number[];
+  /** Навички, згадані у вакансіях професії, за назвою: варіанти для пошуку. */
+  skills: SkillName[];
+}
+
+export interface SkillName {
+  key: string;
+  name: string;
+}
+
+export interface NamedCombination extends Omit<SkillCombination, 'skills'> {
+  skills: SkillName[];
 }
 
 export interface MarketAnalytics {
@@ -21,45 +33,82 @@ export interface MarketAnalytics {
   period: { from: string; to: string } | null;
   /** share — частка вакансій, у яких згадано навичку (D). */
   skills: { key: string; name: string; vacancyCount: number; share: number }[];
+  /** Найпоширеніші комбінації з двох і трьох навичок. */
+  pairs: NamedCombination[];
+  triples: NamedCombination[];
 }
+
+export interface SkillSetAnalytics {
+  sampleSize: number;
+  minSampleSize: number;
+  skills: SkillName[];
+  /** Вакансії, у яких згадано всі вибрані навички. */
+  vacancyCount: number;
+  /** Support; null для порожньої вибірки. */
+  share: number | null;
+  /** confidence — частка серед вакансій із набором, share — серед усіх. */
+  companions: (SkillName & { vacancyCount: number; confidence: number; share: number })[];
+}
+
+export interface AnalyticsFilter {
+  profession: string;
+  level: Level;
+  year?: number;
+}
+
+/** Скільки комбінацій кожного розміру віддаємо. */
+const COMBINATION_LIMIT = 20;
 
 const LEVEL_ORDER: Level[] = ['TRAINEE', 'JUNIOR'];
 
 /** Лише професії, для яких є опрацьовані вакансії з відомим рівнем. */
 export async function listProfessions(prisma: PrismaClient): Promise<ProfessionOption[]> {
+  const where = { skillsProcessed: true, level: { not: null } };
   const [professions, groups] = await Promise.all([
     prisma.profession.findMany({ orderBy: { id: 'asc' } }),
-    prisma.vacancy.groupBy({
-      by: ['professionId', 'level', 'publishedAt'],
-      where: { skillsProcessed: true, level: { not: null } },
-    }),
+    prisma.vacancy.groupBy({ by: ['professionId', 'level', 'publishedAt'], where }),
   ]);
+  const skills = new Map(
+    await Promise.all(
+      [...new Set(groups.map(({ professionId }) => professionId))].map(
+        async (professionId) =>
+          [
+            professionId,
+            await prisma.skill.findMany({
+              where: { vacancies: { some: { vacancy: { ...where, professionId } } } },
+              select: { key: true, name: true },
+            }),
+          ] as const,
+      ),
+    ),
+  );
 
   return professions.flatMap(({ id, key, name }) => {
     const own = groups.filter((group) => group.professionId === id);
     if (own.length === 0) return [];
     const levels = LEVEL_ORDER.filter((level) => own.some((group) => group.level === level));
     const years = new Set(own.flatMap((group) => group.publishedAt?.getUTCFullYear() ?? []));
-    return [{ key, name, levels, years: [...years].sort((a, b) => b - a) }];
+    return [
+      {
+        key,
+        name,
+        levels,
+        years: [...years].sort((a, b) => b - a),
+        skills: (skills.get(id) ?? []).sort((a, b) => a.name.localeCompare(b.name)),
+      },
+    ];
   });
 }
 
 /** Повертає null, якщо такої професії немає. Порожня вибірка помилкою не є. */
 export async function getMarketAnalytics(
   prisma: PrismaClient,
-  { profession, level, year }: { profession: string; level: Level; year?: number },
+  query: AnalyticsFilter,
 ): Promise<MarketAnalytics | null> {
-  const filter = {
-    profession,
-    level,
-    ...(year !== undefined && {
-      publishedFrom: new Date(Date.UTC(year, 0, 1)),
-      publishedTo: new Date(Date.UTC(year, 11, 31)),
-    }),
-  };
+  const filter = toSampleFilter(query);
 
   const [known, vacancies, { sources, from, to }, skills] = await Promise.all([
-    prisma.profession.findUnique({ where: { key: profession }, select: { id: true } }),
+    prisma.profession.findUnique({ where: { key: query.profession }, select: { id: true } }),
     loadVacancySample(prisma, filter),
     loadSampleScope(prisma, filter),
     prisma.skill.findMany({ select: { key: true, name: true } }),
@@ -67,6 +116,12 @@ export async function getMarketAnalytics(
   if (!known) return null;
 
   const { sampleSize, vacancyCounts } = countSkillFrequencies(vacancies);
+  const names = new Map(skills.map(({ key, name }) => [key, name]));
+  const rank = (size: number): NamedCombination[] =>
+    rankCombinations(vacancies, size, COMBINATION_LIMIT).map((combination) => ({
+      ...combination,
+      skills: combination.skills.map((key) => ({ key, name: names.get(key)! })),
+    }));
 
   return {
     sampleSize,
@@ -79,6 +134,49 @@ export async function getMarketAnalytics(
         return vacancyCount ? [{ key, name, vacancyCount, share: vacancyCount / sampleSize }] : [];
       })
       .sort((a, b) => b.vacancyCount - a.vacancyCount || a.name.localeCompare(b.name)),
+    pairs: rank(2),
+    triples: rank(3),
+  };
+}
+
+/**
+ * Спільні згадки вибраних навичок і навички, які трапляються разом із ними.
+ * Навичка каталогу без згадок дає нуль, а не помилку.
+ */
+export async function getSkillSetAnalytics(
+  prisma: PrismaClient,
+  { skills: selected, ...query }: AnalyticsFilter & { skills: string[] },
+): Promise<SkillSetAnalytics | 'UNKNOWN_PROFESSION' | 'UNKNOWN_SKILL'> {
+  const [known, vacancies, catalog] = await Promise.all([
+    prisma.profession.findUnique({ where: { key: query.profession }, select: { id: true } }),
+    loadVacancySample(prisma, toSampleFilter(query)),
+    prisma.skill.findMany({ select: { key: true, name: true } }),
+  ]);
+  if (!known) return 'UNKNOWN_PROFESSION';
+  const names = new Map(catalog.map(({ key, name }) => [key, name]));
+  if (!selected.every((key) => names.has(key))) return 'UNKNOWN_SKILL';
+
+  const { companions, ...stats } = describeSkillSet(vacancies, selected);
+  return {
+    ...stats,
+    minSampleSize: MIN_SAMPLE_SIZE,
+    skills: selected.map((key) => ({ key, name: names.get(key)! })),
+    companions: companions.map(({ skill, ...companion }) => ({
+      key: skill,
+      name: names.get(skill)!,
+      ...companion,
+    })),
+  };
+}
+
+function toSampleFilter({ profession, level, year }: AnalyticsFilter): SampleFilter {
+  return {
+    profession,
+    level,
+    ...(year !== undefined && {
+      publishedFrom: new Date(Date.UTC(year, 0, 1)),
+      publishedTo: new Date(Date.UTC(year, 11, 31)),
+    }),
   };
 }
 
