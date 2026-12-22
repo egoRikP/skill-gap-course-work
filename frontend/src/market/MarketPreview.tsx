@@ -1,11 +1,16 @@
+import { Link } from 'react-router';
 import { Panel } from '../components/Panel';
-import { formatPeriod, formatSources, formatVacancies } from '../format';
+import { formatPeriod, formatShare, formatSources, formatVacancies } from '../format';
 import { useApi } from '../useApi';
 import { ShareBar, SkeletonBar } from './ShareBar';
 import { analyticsPath, type MarketAnalytics } from './types';
 
-const PREVIEW_PATH = analyticsPath({ profession: 'frontend', level: 'JUNIOR' });
+const PREVIEW = { profession: 'frontend', level: 'JUNIOR' } as const;
+const PREVIEW_PATH = analyticsPath(PREVIEW);
 const PREVIEW_SIZE = 5;
+/** Приклад комбінації: основа HTML, CSS і JavaScript разом очевидна, а React — ні. */
+const ANCHOR = 'react';
+const COMPANIONS_SIZE = 3;
 
 /** Реальні частоти на головній; якщо даних немає, блок не показуємо. */
 export function MarketPreview() {
@@ -14,6 +19,7 @@ export function MarketPreview() {
   if (state.status === 'success' && state.data.skills.length === 0) return null;
 
   const data = state.status === 'success' ? state.data : undefined;
+  const combination = data && anchorCombination(data);
   return (
     <Panel aria-labelledby="preview-title" aria-busy={!data} className="p-5 sm:p-6">
       <p className="text-sm text-muted">Затребувані навички</p>
@@ -34,6 +40,43 @@ export function MarketPreview() {
               </li>
             ))}
       </ul>
+      {!data && (
+        <div className="mt-4 grid h-33 content-center gap-4 border-t border-line pt-4">
+          <SkeletonBar className="w-1/2" />
+          <SkeletonBar />
+          <SkeletonBar />
+        </div>
+      )}
+      {combination && (
+        <section
+          aria-labelledby="companions-title"
+          className="mt-4 border-t border-line pt-4 text-sm"
+        >
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 id="companions-title">
+              У вакансіях із <strong className="font-semibold">{combination.name}</strong> також
+              згадують
+            </h3>
+            <Link
+              to={`/analytics?${new URLSearchParams({ ...PREVIEW, view: 'combinations', skills: ANCHOR })}`}
+              aria-label={`Детальніше про комбінації з ${combination.name}`}
+              className="shrink-0 font-semibold text-primary hover:underline"
+            >
+              Детальніше
+            </Link>
+          </div>
+          <ul className="mt-3 grid grid-cols-3 gap-2">
+            {combination.companions.map(({ key, name, confidence }) => (
+              <li key={key} className="rounded-control bg-tint px-1 py-2 text-center sm:px-3 sm:text-left">
+                <span className="block text-lg font-bold tracking-tight tabular-nums">
+                  {formatShare(confidence)}
+                </span>
+                <span className="block text-xs break-words sm:text-sm">{name}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p className="mt-4 min-h-12 border-t border-line pt-3 text-xs text-muted">
         {data && (
           <>
@@ -53,4 +96,21 @@ export function MarketPreview() {
       </p>
     </Panel>
   );
+}
+
+/**
+ * Найчастіші супутники ANCHOR. Пари вже впорядковані за частотою, а основа в них спільна, тож
+ * порядок ймовірностей такий самий. За малої кількості вакансій ймовірність нестабільна.
+ */
+function anchorCombination({ skills, pairs, minSampleSize }: MarketAnalytics) {
+  const anchor = skills.find(({ key }) => key === ANCHOR);
+  if (!anchor || anchor.vacancyCount < minSampleSize) return null;
+  const companions = pairs
+    .filter(({ skills: pair }) => pair.some(({ key }) => key === ANCHOR))
+    .slice(0, COMPANIONS_SIZE)
+    .map(({ skills: pair, vacancyCount }) => ({
+      ...pair.find(({ key }) => key !== ANCHOR)!,
+      confidence: vacancyCount / anchor.vacancyCount,
+    }));
+  return companions.length > 0 ? { name: anchor.name, companions } : null;
 }
