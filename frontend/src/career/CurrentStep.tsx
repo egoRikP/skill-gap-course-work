@@ -97,18 +97,16 @@ export function CurrentStep(props: CurrentStepProps) {
       title={step.topic.name}
       text={describeStep(step)}
       facts={
-        <>
-          <Facts
-            current={step.confirmedLevel}
-            required={step.targetLevel}
-            notes={[
-              describeGrowth(step, topic?.potential, isAssessed ? skillGap.confirmedMatch : null),
-              prerequisiteNote(step),
-            ]}
-          />
-          <PrintedPriority priority={step.priority} />
-        </>
+        <Facts
+          current={step.confirmedLevel}
+          required={step.targetLevel}
+          notes={[
+            describeGrowth(step, topic?.potential, isAssessed ? skillGap.confirmedMatch : null),
+            prerequisiteNote(step),
+          ]}
+        />
       }
+      printed={<PrintedPriority priority={step.priority} />}
       reason={isPostponed(step) ? [] : stepReason(step, roadmap, skillGap)}
       action={
         step.type === 'LEARNING' ? (
@@ -201,6 +199,8 @@ interface StepProps {
   /** Чому рекомендуємо саме цю тему. */
   reason?: string[];
   facts?: ReactNode;
+  /** Лише для друкованого звіту. */
+  printed?: ReactNode;
   action: ReactNode;
   notice?: ReactNode;
 }
@@ -212,6 +212,7 @@ function Step({
   text,
   reason = [],
   facts,
+  printed,
   action,
   notice,
 }: StepProps) {
@@ -251,6 +252,7 @@ function Step({
         ) : (
           facts
         )}
+        {printed}
       </div>
       <div className="grid gap-2 print:hidden">{action}</div>
       {notice && <div className="col-span-full">{notice}</div>}
