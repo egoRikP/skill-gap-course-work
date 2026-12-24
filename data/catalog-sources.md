@@ -37,6 +37,24 @@
 
 Ринкові частоти рахуються за [вибіркою Backend](vacancies-provenance.md#вибірка-backend-nodejs-kan-45). Для навички `jest` у профілі Junior задано експертну вагу 0,6.
 
+## Data Analyst
+
+Структуру та ваги `content.data-analyst.json` підготовлено за допомогою AI на основі [вибірки 2025–2026](vacancies-provenance.md#data-analyst). Власник перевіряє їх перед публікацією: після неї змінити їх не можна. Тема й навичка `sql-basics` / `sql` належать пакету Backend.
+
+| Ключ теми | Навичка | Джерело для визначення змісту |
+| --- | --- | --- |
+| `spreadsheets-basics` | `excel` | [Microsoft: Overview of formulas in Excel](https://support.microsoft.com/en-us/office/overview-of-formulas-in-excel-ecfdc708-9162-49e8-b993-c311f47ca173) |
+| `statistics-basics` | `statistics` | [OpenStax: Introductory Statistics 2e](https://openstax.org/books/introductory-statistics-2e/pages/2-introduction) |
+| `data-viz-basics` | `data-visualization` | [Wilke: Fundamentals of Data Visualization](https://clauswilke.com/dataviz/) |
+| `data-quality` | `data-quality` | [The Government Data Quality Framework](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework) |
+| `sql-analytics` | `sql` | [PostgreSQL: Window Functions](https://www.postgresql.org/docs/current/tutorial-window.html) |
+| `python-basics` | `python` | [The Python Tutorial](https://docs.python.org/3/tutorial/introduction.html) |
+| `bi-modeling` | `powerbi` | [Power BI: star schema](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema) |
+| `pandas-basics` | `python` | [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html) |
+| `metrics-experiments` | `statistics` | [Miller: How Not To Run an A/B Test](https://www.evanmiller.org/how-not-to-run-an-ab-test.html) |
+
+SQL (0,9/1,0) та Excel (0,9/0,9) мають найбільші ваги як щоденні інструменти аналітика. Python (0,5/0,7), Power BI (0,6/0,8) і якість даних (0,5/0,7) розрізняють очікування Trainee та Junior. Tableau, Looker, R і ETL є в каталозі лише для аналітики ринку: окрема тема Tableau повторювала б поняття Power BI.
+
 ## Пілотний набір
 
 Пілотна пара: `html-basics` → `css-basics`. Вона замкнена за передумовами. Двотемний Draft-профіль у `content.pilot.json` призначений тільки для ізольованої dev-БД. Він має окрему професію `frontend-pilot`, тому навіть помилковий імпорт поверх основного каталогу не змінить профіль Frontend Trainee. Банк питань і матеріали описано в [question-bank.md](question-bank.md).

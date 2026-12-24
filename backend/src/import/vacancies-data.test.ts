@@ -73,3 +73,36 @@ describe('KAN-45: історична вибірка Backend (Node.js)', () => {
     expect([explicit('TRAINEE'), explicit('JUNIOR')]).toEqual([31, 140]);
   });
 });
+
+describe.each([{ profession: 'data-analyst', dictionaries: ['data-analyst'] }])(
+  'вибірка 2025–2026: $profession',
+  ({ profession, dictionaries }) => {
+    const sample = parsePackage(
+      vacanciesSchema,
+      readData(`vacancies.${profession}.json`),
+    ).vacancies;
+    const known = ['backend-nodejs', ...dictionaries].flatMap((name) =>
+      Object.keys(readData(`skill-aliases.${name}.json`) as Record<string, string[]>),
+    );
+
+    it('відповідає контракту імпортера та словникам навичок', () => {
+      const catalog = {
+        professions: new Set([profession]),
+        skills: new Set([...Object.keys(aliases), ...known]),
+      };
+      expect(validateVacancies({ vacancies: sample }, catalog)).toEqual([]);
+      expect(sample.every((vacancy) => vacancy.skillsProcessed)).toBe(true);
+    });
+
+    it('містить лише вакансії 2025–2026 років зі Stapply', () => {
+      expect(new Set(sample.map(({ source }) => source))).toEqual(
+        new Set(['stapply-job-postings']),
+      );
+      expect(sample.filter((v) => !/^202[56]-/.test(v.publishedAt ?? ''))).toEqual([]);
+    });
+
+    it.each(['TRAINEE', 'JUNIOR'])('рівень %s перевищує поріг ALG-01', (level) => {
+      expect(sample.filter((v) => v.level === level).length).toBeGreaterThanOrEqual(30);
+    });
+  },
+);

@@ -112,3 +112,60 @@ python scripts/audit_vacancies.py <шлях-до-parquet> --per-group 10
 python scripts/prepare_vacancies.py <шлях-до-parquet> --profession backend-nodejs
 python scripts/audit_vacancies.py <шлях-до-parquet> --vacancies data/vacancies.backend-nodejs.json
 ```
+
+## Вибірки 2025–2026 (Stapply)
+
+### Джерело та права
+
+- Джерело: [Stapply Job Postings](https://huggingface.co/datasets/stapply/job-postings) — оголошення, зібрані з кар'єрних сторінок компаній. Ліцензія датасету: **CC0 1.0**.
+- Зафіксований revision: `1c8e44644134d3817b6403343e30667c01323a3a`, знімок від 19.12.2026: 15 parquet-файлів, 8 765 349 записів. Скрипт читає лише потрібні стовпці й частини файлів, тому завантажувати всі 5,6 ГБ не потрібно.
+- У Git включено лише ID, назву, рівень, дату публікації та виявлені навички. Описи й компанії залишаються в локальному файлі, який не комітять.
+- Знімок містить переважно вакансії, **відкриті наприкінці 2026 року**. Тому 2025 рік представлено слабко: це дата публікації оголошень, які ще не закрито, а не рівномірна вибірка за два роки.
+
+### Правила відбору
+
+`scripts/prepare_stapply.py` працює у два кроки: `fetch` зберігає локальний файл із кандидатами, `build` створює вибірку.
+
+- Дата публікації — від 01.01.2025 до 31.12.2026. Записи без дати пропущено.
+- Рівень береться з назви (`EXPLICIT`). `intern`, `trainee`, `apprentice`, `working student`, `co-op`, `placement` — Trainee; `junior`, `entry level`, `graduate`, `new grad`, `associate`, `Engineer I` — Junior. Назви з ознаками обох рівнів або з `Senior`, `Lead`, `Manager`, `II` виключено.
+- Вимоги до стажу, які суперечать рівню, виключають запис за тим самим правилом, що й у вибірці Djinni.
+- Залишено лише англомовні описи: словник навичок розрахований на них.
+- Одне оголошення для кількох міст рахується один раз: повтори відкинуто за назвою й компанією, а потім за текстом опису.
+- Кожна назва належить щонайбільше одному напряму, тому вибірки не мають спільних записів.
+
+### Data Analyst
+
+Вибірка — `vacancies.data-analyst.json`, SHA256 `d144952ce830589148a10b3f33d98c3b0d1c2d68576db1eb66afe6b01bcdccf5`. Назва має містити Data, BI, Business Intelligence, Reporting або Analytics Analyst чи Power BI Developer. Введення даних, управління даними, клінічні та інженерні ролі виключено.
+
+| Рівень | `N` | з них 2026 року |
+| --- | ---: | ---: |
+| Data Analyst Trainee | **142** | 139 |
+| Data Analyst Junior | **187** | 181 |
+
+Кількість вакансій із навичкою `n_s`:
+
+| Рівень | SQL | Excel | Візуалізація | Якість даних | Power BI | Статистика | Python |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trainee (`N=142`) | 70 | 86 | 91 | 68 | 66 | 57 | 60 |
+| Junior (`N=187`) | 116 | 107 | 106 | 104 | 83 | 83 | 74 |
+
+Лише для аналітики ринку: Tableau (23 / 44), ETL і сховища даних (15 / 40), R (20 / 26), Looker (5 / 23), Git (3 / 12).
+
+- **Excel** охоплює Google Sheets і згадки `spreadsheets`; дієслово `excel` не враховується.
+- **Візуалізація** — згадки `visualization` і `dashboard`, тож вона часто збігається з Power BI чи Tableau.
+- **Якість даних** — `data quality`, `cleaning`, `validation`, `integrity`, `accuracy`. Це вид роботи, а не інструмент.
+- 23 вакансії не мають жодної навички словника; вони входять до `N`.
+- `Associate` у частині компаній означає не початковий рівень. Правило про стаж відсіює лише ті записи, де стаж указано.
+
+За допомогою AI переглянуто всі назви та 40 записів: по 20 для кожного рівня, детерміновано за SHA256 зовнішнього ID.
+
+### Відтворення
+
+```powershell
+python -m pip install -r scripts/requirements-data.txt
+python scripts/prepare_stapply.py fetch <локальний-файл.jsonl.gz>
+python scripts/prepare_stapply.py build <локальний-файл.jsonl.gz> --profession data-analyst
+python scripts/prepare_stapply.py audit <локальний-файл.jsonl.gz> --profession data-analyst
+```
+
+`fetch` передає близько 5 ГБ і триває приблизно 10 хвилин; обліковий запис Hugging Face не потрібен. Файл містить сирі описи, тому зберігайте його поза репозиторієм.

@@ -13,19 +13,33 @@ import type { RoadmapView } from '../src/roadmap/roadmaps.js';
 import { jwtSecret } from './access.js';
 
 /**
- * KAN-45: пакет Backend проходить увесь шлях на справжніх даних і наявних алгоритмах.
- * Кроки йдуть один за одним, тому БД між ними не очищується.
+ * Кожен пакет даних проходить увесь шлях на справжніх даних і наявних алгоритмах.
+ * Кроки одного пакета йдуть один за одним, тому БД між ними не очищується.
  */
 const appOrigin = 'http://localhost:5173';
 const app = createApp({ prisma, appOrigin, jwtSecret });
 const readData = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../data/${name}`, import.meta.url), 'utf8'));
 const main = readData('content.json') as ContentPackage;
-const backend = readData('content.backend-nodejs.json') as ContentPackage;
-const { vacancies } = readData('vacancies.backend-nodejs.json') as VacanciesPackage;
-const bank = new Map([...main.questions, ...backend.questions].map((q) => [q.prompt, q]));
-const profession = 'backend-nodejs';
-const junior = backend.profiles.find(({ level }) => level === 'JUNIOR')!;
+
+const load = (profession: string) => ({
+  profession,
+  content: readData(`content.${profession}.json`) as ContentPackage,
+  vacancies: (readData(`vacancies.${profession}.json`) as VacanciesPackage).vacancies,
+});
+const backend = load('backend-nodejs');
+const dataAnalyst = load('data-analyst');
+
+/** `after` — пакети, які імпортують раніше; `shared` — базова тема, уже підтверджена в іншому напрямі. */
+const packages = [
+  { ...backend, after: [], shared: { profession: 'frontend', topic: 'js-basics' } },
+  { ...dataAnalyst, after: [backend], shared: { profession: 'backend-nodejs', topic: 'sql-basics' } },
+];
+const bank = new Map(
+  [main, ...packages.map(({ content }) => content)]
+    .flatMap(({ questions }) => questions)
+    .map((q) => [q.prompt, q]),
+);
 
 /** Кожна діагностика — десятки запитів, тому стандартних 5 секунд може не вистачити. */
 const SLOW = 30_000;
@@ -77,22 +91,34 @@ const frontendState = async () => ({
   }),
 });
 
-beforeAll(async () => {
-  await prisma.$executeRaw`TRUNCATE professions, skills, users RESTART IDENTITY CASCADE`;
-  await importContent(prisma, main);
-  await importVacancies(prisma, readData('vacancies.json'));
-  await publishProfile(prisma, { profession: 'frontend', level: 'TRAINEE' });
-  await publishProfile(prisma, { profession: 'frontend', level: 'JUNIOR' });
-});
+const publish = async (profession: string) => {
+  await publishProfile(prisma, { profession, level: 'TRAINEE' });
+  await publishProfile(prisma, { profession, level: 'JUNIOR' });
+};
 
 afterAll(() => prisma.$disconnect());
 
-describe('профілі Backend (Node.js)', () => {
+describe.each(packages)('профілі $profession', ({ profession, content, vacancies, after, shared }) => {
+  const junior = content.profiles.find(({ level }) => level === 'JUNIOR')!;
+
+  beforeAll(async () => {
+    cookie = '';
+    await prisma.$executeRaw`TRUNCATE professions, skills, users RESTART IDENTITY CASCADE`;
+    await importContent(prisma, main);
+    await importVacancies(prisma, readData('vacancies.json'));
+    await publish('frontend');
+    for (const earlier of after) {
+      await importContent(prisma, earlier.content);
+      await importVacancies(prisma, { vacancies: earlier.vacancies });
+      await publish(earlier.profession);
+    }
+  }, SLOW);
+
   it('імпорт створює готові Draft і не змінює опублікованого Frontend', async () => {
     const before = await frontendState();
-    const result = await importContent(prisma, backend);
+    const result = await importContent(prisma, content);
     for (const [list, counts] of Object.entries(result)) {
-      const created = backend[list as keyof ContentPackage]?.length ?? 0;
+      const created = content[list as keyof ContentPackage]?.length ?? 0;
       expect(counts, list).toEqual({ created, updated: 0, unchanged: 0 });
     }
     expect(await frontendState()).toEqual(before);
@@ -105,19 +131,19 @@ describe('профілі Backend (Node.js)', () => {
   });
 
   it('повторний імпорт нічого не змінює', async () => {
-    for (const counts of Object.values(await importContent(prisma, backend))) {
+    for (const counts of Object.values(await importContent(prisma, content))) {
       expect(counts).toMatchObject({ created: 0, updated: 0 });
     }
   });
 
-  it('вакансії Backend не змінюють Frontend, а ваги після публікації відповідають ALG-01', async () => {
+  it('вакансії не змінюють Frontend, а ваги після публікації відповідають ALG-01', async () => {
     const before = await prisma.vacancy.count({ where: { profession: { key: 'frontend' } } });
     expect(await importVacancies(prisma, { vacancies })).toEqual({
       vacancies: { created: vacancies.length, updated: 0, unchanged: 0 },
     });
     expect(await prisma.vacancy.count({ where: { profession: { key: 'frontend' } } })).toBe(before);
 
-    for (const { level, skills } of backend.profiles) {
+    for (const { level, skills } of content.profiles) {
       const sample = vacancies.filter((vacancy) => vacancy.level === level);
       const { sampleSize, weights } = await publishProfile(prisma, { profession, level });
       expect(sampleSize).toBe(sample.length);
@@ -133,22 +159,21 @@ describe('профілі Backend (Node.js)', () => {
   it('початкова діагностика охоплює базові теми, а рівень спільної теми зберігається', async () => {
     const credentials = { email: 'student@example.com', password: 'correct horse' };
     expect((await api('post', '/auth/register', credentials)).status).toBe(201);
-    await api('put', '/career/goal', { profession: 'frontend', level: 'JUNIOR' });
-    await diagnose('js-basics', 1);
+    await api('put', '/career/goal', { profession: shared.profession, level: 'JUNIOR' });
+    await diagnose(shared.topic, 1);
 
     const { goal } = (await api('put', '/career/goal', { profession, level: 'JUNIOR' })).body;
     const initial = goal.initialTopics as { key: string; confirmedLevel: number | null }[];
     expect(new Map(initial.map((topic) => [topic.key, topic.confirmedLevel]))).toEqual(
-      new Map([
-        ['js-basics', 1],
-        ['node-basics', null],
-        ['http-rest', null],
-        ['sql-basics', null],
-      ]),
+      new Map(
+        junior.topics
+          .filter(({ isBase }) => isBase)
+          .map(({ topic }) => [topic, topic === shared.topic ? 1 : null]),
+      ),
     );
   });
 
-  it.each(backend.topics.map(({ key }) => key))(
+  it.each(content.topics.map(({ key }) => key))(
     'тема %s: банку вистачає для кількох діагностик поспіль',
     async (topic) => {
       // Разом ці маршрути охоплюють усі п'ять складностей.
@@ -186,7 +211,7 @@ describe('профілі Backend (Node.js)', () => {
     }
 
     // Рекомендований порядок ставить передумови перед залежними темами.
-    for (const { key, prerequisites } of backend.topics) {
+    for (const { key, prerequisites } of content.topics) {
       for (const prerequisite of prerequisites.filter((item) => learned.includes(item))) {
         expect(learned.indexOf(prerequisite), `${prerequisite} → ${key}`).toBeLessThan(
           learned.indexOf(key),

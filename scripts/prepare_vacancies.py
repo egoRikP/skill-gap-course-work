@@ -121,13 +121,18 @@ def classify_level(title: str, experience: str) -> tuple[str | None, str]:
     return None, "UNKNOWN"
 
 
-def conflicts_with_description(level: str, level_source: str, description: str) -> bool:
-    years = [
+def required_years(description: str) -> list[float]:
+    """Lower bounds of the experience the description asks for."""
+    return [
         float(match.group(1).replace(",", "."))
         for match in YEARS.finditer(description)
         if not NOT_EXPERIENCE_BEFORE.search(description[: match.start()][-60:])
         and not NOT_EXPERIENCE_AFTER.search(description[match.end() :][:60])
     ]
+
+
+def conflicts_with_description(level: str, level_source: str, description: str) -> bool:
+    years = required_years(description)
     if not years:
         return False
     # Explicit titles have priority, but clearly senior requirements contradict entry-level roles.

@@ -227,6 +227,17 @@ npm run profile:publish --prefix backend -- backend-nodejs TRAINEE
 npm run profile:publish --prefix backend -- backend-nodejs JUNIOR
 ```
 
+### Data Analyst
+
+Профілі використовують тему SQL із пакета Backend, тому порядок такий: `content.json`, `content.backend-nodejs.json`, `content.data-analyst.json`. Профілі Backend публікувати для цього не обов'язково.
+
+```powershell
+npm run import:content --prefix backend -- data/content.data-analyst.json
+npm run import:vacancies --prefix backend -- data/vacancies.data-analyst.json
+npm run profile:publish --prefix backend -- data-analyst TRAINEE
+npm run profile:publish --prefix backend -- data-analyst JUNIOR
+```
+
 ### Пілотний набір
 
 `data/content.pilot.json` — дві теми з питаннями й матеріалами для розробки діагностики. Його завантажують лише в окрему БД, а не в робочу:
