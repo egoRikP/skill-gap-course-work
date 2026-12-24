@@ -45,34 +45,3 @@ export function LevelScale({ current, required, hasStatus = false }: LevelScaleP
     </div>
   );
 }
-
-/** Пояснення поділок для переліків зі шкалами. */
-export function LevelLegend() {
-  return (
-    <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-      <span className="inline-flex items-center gap-1.5">
-        <span aria-hidden="true" className={`h-2 w-5 rounded-full ${CONFIRMED}`} />
-        підтверджено
-      </span>
-      <span className="inline-flex items-center gap-1.5">
-        <span aria-hidden="true" className="h-2 w-5 rounded-full bg-success" />
-        вимогу виконано
-      </span>
-      <span className="inline-flex items-center gap-1.5">
-        <span aria-hidden="true" className={`h-2 w-5 rounded-full ${REQUIRED}`} />
-        ще потрібно
-      </span>
-      <span className="inline-flex items-center gap-1.5">
-        <span
-          aria-hidden="true"
-          className="h-2 w-5 rounded-full border border-dashed border-control"
-        />
-        рівень невідомий, це не 0
-      </span>
-      <span className="inline-flex items-center gap-1.5">
-        <span aria-hidden="true" className={`w-5 rounded-full ${UNNEEDED}`} />
-        для цілі не потрібно
-      </span>
-    </p>
-  );
-}

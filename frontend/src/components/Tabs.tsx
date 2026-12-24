@@ -4,7 +4,8 @@ interface TabsProps<Key extends string> {
   /** Префікс id: вкладки — `${id}-${key}`, вміст — `${id}-panel`. */
   id: string;
   label: string;
-  tabs: readonly { key: Key; label: string }[];
+  /** count — скільки записів у вкладці. */
+  tabs: readonly { key: Key; label: string; count?: number }[];
   value: Key;
   onChange: (key: Key) => void;
   /** Лінія — розділи сторінки, капсула — перемикач усередині розділу. */
@@ -13,7 +14,7 @@ interface TabsProps<Key extends string> {
 
 const LIST = {
   line: 'grid auto-cols-fr grid-flow-col',
-  pill: '-ml-1 flex gap-1',
+  pill: '-ml-1 flex flex-wrap gap-1',
 };
 const TAB = {
   line: 'border-b-2 border-line px-2 aria-selected:border-primary sm:text-base',
@@ -48,7 +49,7 @@ export function Tabs<Key extends string>({
       onKeyDown={onKeyDown}
       className={LIST[variant]}
     >
-      {tabs.map(({ key, label: text }) => (
+      {tabs.map(({ key, label: text, count }) => (
         <button
           key={key}
           type="button"
@@ -61,6 +62,14 @@ export function Tabs<Key extends string>({
           className={`min-h-11 text-sm font-semibold text-muted hover:text-primary aria-selected:text-primary ${TAB[variant]}`}
         >
           {text}
+          {count !== undefined && (
+            <>
+              {' '}
+              <span className="ml-1 rounded-full bg-track px-2 py-0.5 text-xs text-muted-strong tabular-nums">
+                {count}
+              </span>
+            </>
+          )}
         </button>
       ))}
     </div>

@@ -1,4 +1,5 @@
 import { formatCount, formatFrequency, formatList } from '../format';
+import { isPostponed } from './step';
 import type { Roadmap, RoadmapStep, SkillGap, SkillGapTopic } from './types';
 
 const isHigher = (a: number, b: number) => a - b > 1e-9;
@@ -29,17 +30,11 @@ export function stepReason(step: RoadmapStep, roadmap: Roadmap, skillGap: SkillG
     topic.gap === null
       ? `Тему ще не оцінено, тому її пріоритет визначає вага навички ${topic.skill}.`
       : `До потрібного рівня бракує ${formatCount(topic.gap, ['рівня', 'рівнів', 'рівнів'])}. Пріоритет залежить від цієї прогалини та ваги навички ${topic.skill}.`;
-  return [`${missing} Вищого пріоритету зараз не має жодна незавершена тема.`, ...weightSource(topic, skillGap)];
-}
-
-/** Карти ще немає: початкові теми сервер упорядковує лише за вагою навички. */
-export function initialReason(topicKey: string, skillGap: SkillGap): string[] {
-  const topic = skillGap.topics.find(({ key }) => key === topicKey);
-  if (!topic) return [];
-  return [
-    `Це базова тема. Такі теми пропонуємо за вагою навички; тут це ${topic.skill}.`,
-    ...weightSource(topic, skillGap),
-  ];
+  // Відкладені теми можуть мати вищий пріоритет, але вони, схоже, вже відомі.
+  const scope = roadmap.steps.some(isPostponed)
+    ? 'жодна тема, яку варто вчити чи перевірити зараз'
+    : 'жодна незавершена тема';
+  return [`${missing} Вищого пріоритету не має ${scope}.`, ...weightSource(topic, skillGap)];
 }
 
 /** З чого складається вага W: частота впливає на неї лише за достатньої вибірки (ALG-01). */

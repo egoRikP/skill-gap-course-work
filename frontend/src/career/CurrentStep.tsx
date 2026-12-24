@@ -1,52 +1,42 @@
 import type { ReactNode } from 'react';
 import { Button, ButtonLink } from '../components/Button';
 import { Icon } from '../components/Icon';
-import { LevelScale } from '../components/LevelScale';
 import { ErrorNotice } from '../components/Notice';
-import { Panel } from '../components/Panel';
 import type { Attempt } from '../diagnostics/types';
 import { useDiagnosticsState } from '../diagnostics/useOpenDiagnostics';
+import { formatShare } from '../format';
 import { PrintedPriority } from './PriorityDetails';
-import { initialReason, stepReason } from './reason';
-import type { StartCheck } from './TopicCard';
-import type { InitialTopic, Roadmap, SkillGap, SkillGapTopic } from './types';
+import { stepReason } from './reason';
+import { isPostponed, prerequisiteNote, stepAction, stepGain } from './step';
+import type { Roadmap, RoadmapStep, SkillGap } from './types';
 import { useGenerateRoadmap } from './useGenerateRoadmap';
+import type { TopicCheck } from './useTopicCheck';
 
 interface CurrentStepProps {
   roadmap: Roadmap;
   skillGap: SkillGap;
   attempt: Attempt | null;
-  /** Перша неоцінена початкова тема. */
-  firstTopic: InitialTopic | undefined;
-  check: StartCheck;
+  check: TopicCheck;
   onGenerated: (roadmap: Roadmap) => void;
   onChangeGoal: () => void;
+  /** Перший рядок карти; без карти це окремий блок. */
+  isRow?: boolean;
 }
 
 /** Одна рекомендована дія за фактичним станом; незавершена перевірка має пріоритет. */
 export function CurrentStep(props: CurrentStepProps) {
-  const { roadmap, skillGap, attempt, firstTopic, check, onGenerated, onChangeGoal } = props;
+  const { roadmap, skillGap, attempt, check, onGenerated, onChangeGoal, isRow = false } = props;
   const diagnosticsState = useDiagnosticsState();
-  const factsOf = (key: string) => {
-    const topic = skillGap.topics.find((item) => item.key === key);
-    const step = roadmap.steps.find((item) => item.topic.key === key);
-    if (!topic) return null;
-    return (
-      <Facts
-        topic={topic}
-        priority={step?.priority ?? topic.priority}
-        prerequisites={step?.prerequisites ?? []}
-      />
-    );
-  };
 
   if (attempt) {
+    const topic = skillGap.topics.find(({ key }) => key === attempt.topic.key);
     return (
       <Step
+        isRow={isRow}
         label="Продовжити перевірку"
         title={attempt.topic.name}
-        facts={factsOf(attempt.topic.key)}
         text="Завершіть розпочату перевірку. Ваші відповіді збережено."
+        facts={topic && <Facts current={topic.confirmedLevel} required={topic.requiredLevel} />}
         action={
           <ButtonLink to="/goal/diagnostics" state={diagnosticsState}>
             Продовжити перевірку <Icon name="arrow" className="size-4" />
@@ -55,24 +45,29 @@ export function CurrentStep(props: CurrentStepProps) {
       />
     );
   }
-  if (roadmap.status === 'NOT_GENERATED') {
-    if (roadmap.canGenerate) return <Generate onGenerated={onGenerated} />;
-    if (!firstTopic) return null;
+  if (roadmap.startCheck?.status === 'ACTIVE') {
     return (
-      <CheckStep
-        topic={firstTopic}
-        facts={factsOf(firstTopic.key)}
-        text="Почніть із короткої перевірки знань: від 4 до 9 питань. Після неї можна сформувати дорожню карту."
-        reason={initialReason(firstTopic.key, skillGap)}
-        check={check}
+      <Step
+        isRow={isRow}
+        label="Продовжити перевірку"
+        title="Стартова перевірка"
+        text="Ваші відповіді збережено. Продовжіть або завершіть раніше, щоб побачити дорожню карту."
+        action={
+          <ButtonLink to="/goal/start-check">
+            Продовжити перевірку <Icon name="arrow" className="size-4" />
+          </ButtonLink>
+        }
       />
     );
   }
+  if (roadmap.status === 'NOT_GENERATED') return <Generate onGenerated={onGenerated} />;
+
   // Незавершені кроки сервер повертає першими, за порядком виконання.
   const step = roadmap.steps.find(({ status }) => status === 'PENDING');
   if (!step) {
     return (
       <Step
+        isRow={isRow}
         label="Ціль досягнуто"
         title="Усі вимоги виконано"
         text="Перевірки підтвердили потрібний рівень з усіх тем вашої цілі."
@@ -80,61 +75,87 @@ export function CurrentStep(props: CurrentStepProps) {
       />
     );
   }
-  if (step.type === 'DIAGNOSTIC') {
-    return (
-      <CheckStep
-        topic={step.topic}
-        facts={factsOf(step.topic.key)}
-        text="Ваш рівень ще невідомий. Перевірка покаже, чи треба вивчати тему."
-        reason={stepReason(step, roadmap, skillGap)}
-        check={check}
-      />
-    );
-  }
+
+  const topic = skillGap.topics.find(({ key }) => key === step.topic.key);
+  const isAssessed = skillGap.topics.some(({ gap }) => gap !== null);
+  const label = stepAction(step);
+  const arrow = <Icon name="arrow" className="size-4" />;
+  const checkButton = (text: string, isPrimary: boolean) => (
+    <Button
+      variant={isPrimary ? 'primary' : 'quiet'}
+      className={isPrimary ? '' : 'text-primary'}
+      disabled={check.isPending}
+      onClick={() => check.start(step.topic.key)}
+    >
+      {text} {isPrimary && arrow}
+    </Button>
+  );
   return (
     <Step
-      label="Рекомендоване навчання"
+      isRow={isRow}
+      label="Наступний крок"
       title={step.topic.name}
-      text="Опрацюйте матеріали й потренуйтеся. Якщо вже знаєте тему, на її сторінці можна одразу перевірити знання знову."
-      reason={stepReason(step, roadmap, skillGap)}
-      facts={factsOf(step.topic.key)}
-      action={
-        <ButtonLink to={`/goal/topics/${step.topic.key}`}>
-          Вивчити тему <Icon name="arrow" className="size-4" />
-        </ButtonLink>
+      text={describeStep(step)}
+      facts={
+        <Facts
+          current={step.confirmedLevel}
+          required={step.targetLevel}
+          notes={[
+            describeGrowth(step, topic?.potential, isAssessed ? skillGap.confirmedMatch : null),
+            prerequisiteNote(step),
+          ]}
+        />
       }
+      printed={<PrintedPriority priority={step.priority} />}
+      reason={isPostponed(step) ? [] : stepReason(step, roadmap, skillGap)}
+      action={
+        step.type === 'LEARNING' ? (
+          <>
+            <ButtonLink to={`/goal/topics/${step.topic.key}`}>
+              {label} {arrow}
+            </ButtonLink>
+            {checkButton(
+              step.confirmedLevel === null ? 'Перевірити знання' : 'Перевірити знання знову',
+              false,
+            )}
+          </>
+        ) : (
+          checkButton(label, true)
+        )
+      }
+      notice={check.noticeFor(step.topic.key)}
     />
   );
 }
 
-function CheckStep({
-  topic,
-  text,
-  reason,
-  facts,
-  check,
-}: {
-  topic: { key: string; name: string };
-  text: string;
-  reason: string[];
-  facts: ReactNode;
-  check: StartCheck;
-}) {
-  return (
-    <Step
-      label="Наступний крок"
-      title={topic.name}
-      text={text}
-      reason={reason}
-      facts={facts}
-      action={
-        <Button disabled={check.isPending} onClick={() => check.start(topic.key)}>
-          Перевірити знання <Icon name="arrow" className="size-4" />
-        </Button>
-      }
-      notice={check.noticeFor(topic.key)}
-    />
-  );
+/** Що дасть вивчення теми; match — null, доки відповідність не підтверджено. */
+function describeGrowth(
+  step: RoadmapStep,
+  potential: number | undefined,
+  match: number | null,
+): string | null {
+  const gain = stepGain(step, potential);
+  if (!gain || match === null) return gain;
+  return `Відповідність зросте з ${formatShare(match)} до ${formatShare(match + potential!)} після підтвердження рівня ${step.targetLevel}`;
+}
+
+/** Одне речення: чому така дія. */
+function describeStep({ signal, type }: RoadmapStep): string {
+  switch (signal) {
+    case 'NOT_STUDIED':
+      return 'Ви ще не вивчали цю тему, почніть із матеріалу.';
+    case 'WEAK':
+      return 'На старті тема викликала труднощі, почніть із матеріалу.';
+    case 'MIXED':
+      return 'На старті правильна одна відповідь із двох, повна перевірка уточнить рівень.';
+    case 'GOOD':
+    case 'DEFERRED':
+      return 'Ви, схоже, знаєте цю тему, повна перевірка підтвердить рівень.';
+    default:
+      return type === 'LEARNING'
+        ? 'Тут є прогалина: опрацюйте матеріал, а потім перевірте знання знову.'
+        : 'Рівень ще невідомий, перевірка покаже, чи треба вивчати тему.';
+  }
 }
 
 function Generate({ onGenerated }: { onGenerated: (roadmap: Roadmap) => void }) {
@@ -143,7 +164,7 @@ function Generate({ onGenerated }: { onGenerated: (roadmap: Roadmap) => void }) 
     <Step
       label="Можна рухатися далі"
       title="Сформуйте дорожню карту"
-      text="Ми розташуємо теми в рекомендованому порядку й відкриємо матеріали. Неоцінені теми теж увійдуть до карти."
+      text="Стартову перевірку вже пройдено. Ми розташуємо теми в рекомендованому порядку й відкриємо матеріали."
       action={
         <Button disabled={isPending} onClick={() => void generate()}>
           {isPending ? 'Формуємо…' : 'Сформувати дорожню карту'}
@@ -154,27 +175,23 @@ function Generate({ onGenerated }: { onGenerated: (roadmap: Roadmap) => void }) 
   );
 }
 
-/** Стан теми: у карті її немає, тож рівні й залежності показуємо тут, зокрема для друку. */
-function Facts({
-  topic,
-  priority,
-  prerequisites,
-}: {
-  topic: SkillGapTopic;
-  priority: number;
-  prerequisites: string[];
-}) {
+interface FactsProps {
+  current: number | null;
+  required: number;
+  notes?: (string | null)[];
+}
+
+function Facts({ current, required, notes = [] }: FactsProps) {
   return (
-    <div className="mt-3 grid gap-1.5 text-sm text-muted">
-      <p>{topic.skill}</p>
-      <LevelScale current={topic.confirmedLevel} required={topic.requiredLevel} />
-      {prerequisites.length > 0 && <p>Бажано спершу: {prerequisites.join(', ')}</p>}
-      <PrintedPriority priority={priority} />
-    </div>
+    <p className="mt-1 text-sm text-muted">
+      {current === null ? 'Рівень не оцінено' : `Ваш рівень: ${current}`} · потрібен {required}
+      {notes.filter(Boolean).map((note) => ` · ${note}`)}
+    </p>
   );
 }
 
 interface StepProps {
+  isRow?: boolean;
   /** Що це за дія: стан користувача, а не назва теми. */
   label: string;
   title: string;
@@ -182,36 +199,63 @@ interface StepProps {
   /** Чому рекомендуємо саме цю тему. */
   reason?: string[];
   facts?: ReactNode;
+  /** Лише для друкованого звіту. */
+  printed?: ReactNode;
   action: ReactNode;
   notice?: ReactNode;
 }
 
-function Step({ label, title, text, reason = [], facts, action, notice }: StepProps) {
+function Step({
+  isRow = false,
+  label,
+  title,
+  text,
+  reason = [],
+  facts,
+  printed,
+  action,
+  notice,
+}: StepProps) {
+  const Heading = isRow ? 'h3' : 'h2';
   return (
-    <Panel
+    <section
       aria-labelledby="current-step-title"
-      className="grid break-inside-avoid gap-4 border-primary p-5 sm:p-6"
+      className={`grid break-inside-avoid gap-x-6 gap-y-3 px-5 sm:grid-cols-[1fr_auto] sm:items-center sm:px-6 ${
+        isRow
+          ? 'border-l-4 border-primary bg-tint py-4 sm:pl-5'
+          : 'rounded-panel border border-primary bg-surface py-5 sm:py-6'
+      }`}
     >
-      <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6">
-        <div className="min-w-0">
-          <p className="text-sm font-semibold text-primary">{label}</p>
-          <h2
-            id="current-step-title"
-            className="mt-0.5 text-xl font-bold tracking-tight break-words sm:text-[23px]"
-          >
-            {title}
-          </h2>
-          <p className="mt-1 max-w-2xl text-muted">{text}</p>
-          {facts}
-          {reason.length > 0 && (
-            <p className="mt-3 max-w-2xl text-sm text-muted">
-              <strong className="font-semibold text-ink">Чому ця тема?</strong> {reason.join(' ')}
-            </p>
-          )}
-        </div>
-        <div className="grid print:hidden">{action}</div>
+      <div className="min-w-0">
+        <p className="text-sm font-semibold text-primary">{label}</p>
+        <Heading
+          id="current-step-title"
+          className="mt-0.5 text-lg font-bold tracking-tight break-words sm:text-xl"
+        >
+          {title}
+        </Heading>
+        <p className="mt-1 max-w-2xl text-sm text-muted">{text}</p>
+        {reason.length > 0 ? (
+          <>
+            <details className="group -mb-2 text-sm text-muted print:hidden">
+              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 font-semibold text-primary [&::-webkit-details-marker]:hidden">
+                Чому ця тема?
+                <Icon name="down" className="size-4 group-open:rotate-180" />
+              </summary>
+              <div className="max-w-2xl pb-2">
+                <p>{reason.join(' ')}</p>
+                {facts}
+              </div>
+            </details>
+            <div className="hidden print:block">{facts}</div>
+          </>
+        ) : (
+          facts
+        )}
+        {printed}
       </div>
-      {notice}
-    </Panel>
+      <div className="grid gap-2 print:hidden">{action}</div>
+      {notice && <div className="col-span-full">{notice}</div>}
+    </section>
   );
 }

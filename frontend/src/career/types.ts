@@ -28,6 +28,8 @@ export interface SkillGapTopic extends InitialTopic {
   /** null — розрив невідомий, бо тему не оцінено. */
   gap: number | null;
   priority: number;
+  /** Наскільки зросте відповідність цілі, якщо підтвердити потрібний рівень, 0–1. */
+  potential: number;
 }
 
 /** Вибірка, за якою під час публікації профілю зафіксовано частоти й ваги. */
@@ -67,12 +69,19 @@ export interface CareerGoal {
   initialTopics: InitialTopic[];
 }
 
+/** Попередній висновок стартової перевірки; підтвердженим рівнем він не є. */
+export type StartSignal = 'NOT_STUDIED' | 'WEAK' | 'MIXED' | 'GOOD' | 'DEFERRED' | 'WAITING';
+
 export interface RoadmapStep {
   topic: { key: string; name: string; skill: string };
   type: 'DIAGNOSTIC' | 'LEARNING';
   status: 'PENDING' | 'COMPLETED';
   targetLevel: number;
   confirmedLevel: number | null;
+  /** null — висновку немає або рівень уже підтверджено. */
+  signal: StartSignal | null;
+  /** Для DEFERRED — назва теми, завдяки якій перевірку відкладено. */
+  deferredBy: string | null;
   /** Теми з незавершеними кроками, після яких варто починати це навчання. */
   prerequisites: string[];
   priority: number;
@@ -85,8 +94,10 @@ export interface Roadmap {
   profession: { key: string; name: string };
   level: Level;
   status: 'NOT_GENERATED' | 'ACTIVE' | 'COMPLETED';
-  /** Чи оцінено хоча б одну тему початкової діагностики. */
+  /** Чи пройдено стартову перевірку або оцінено початкову тему. */
   canGenerate: boolean;
+  /** null — стартову перевірку ще не починали. */
+  startCheck: { status: 'ACTIVE' | 'COMPLETED'; checkedTopics: number } | null;
   /** Незавершені кроки за порядком виконання, далі завершені. */
   steps: RoadmapStep[];
 }

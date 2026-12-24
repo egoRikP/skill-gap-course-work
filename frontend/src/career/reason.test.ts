@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initialReason, stepReason } from './reason';
+import { stepReason } from './reason';
 import type { Roadmap, RoadmapStep, SkillGap, SkillGapTopic } from './types';
 
 const topic = (key: string, gap: number | null, priority: number): SkillGapTopic => ({
@@ -11,6 +11,7 @@ const topic = (key: string, gap: number | null, priority: number): SkillGapTopic
   confirmedLevel: gap === null ? null : 3 - gap,
   gap,
   priority,
+  potential: 0.1,
 });
 const step = (key: string, priority: number, prerequisites: string[] = []): RoadmapStep => ({
   topic: { key, name: `Тема ${key}`, skill: 'React' },
@@ -18,6 +19,8 @@ const step = (key: string, priority: number, prerequisites: string[] = []): Road
   status: 'PENDING',
   targetLevel: 3,
   confirmedLevel: 1,
+  signal: null,
+  deferredBy: null,
   prerequisites,
   priority,
   position: 1,
@@ -73,10 +76,4 @@ describe('stepReason', () => {
     const text = explain([step('a', 0.7)], skillGap([topic('a', null, 0.7)], 30));
     expect(text).toContain('%');
   });
-});
-
-it('початкову тему пояснює вагою навички', () => {
-  const text = initialReason('a', skillGap([topic('a', null, 0.7)])).join(' ');
-  expect(text).toContain('Це базова тема');
-  expect(text).toContain('порівну');
 });

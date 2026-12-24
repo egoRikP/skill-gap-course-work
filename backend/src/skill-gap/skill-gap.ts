@@ -16,6 +16,8 @@ export interface TopicAssessment {
   gap: number | null;
   /** P_i = W_s · G_i / R_i; для неоціненої теми — пріоритет діагностики W_s. */
   priority: number;
+  /** Наскільки зросте C_min, якщо підтвердити потрібний рівень, 0–1. */
+  potential: number;
 }
 
 export interface SkillGap<T extends TopicRequirement> {
@@ -47,20 +49,28 @@ export function assessSkillGap<T extends TopicRequirement>(topics: readonly T[])
   const topicCounts = new Map<number, number>();
   for (const { skillId } of topics) topicCounts.set(skillId, (topicCounts.get(skillId) ?? 0) + 1);
 
-  let total = 0;
+  const topicWeight = ({ skillId, skillWeight }: T) => skillWeight / topicCounts.get(skillId)!;
+  const total = topics.reduce((sum, topic) => sum + topicWeight(topic), 0);
+
   let assessed = 0;
   let matched = 0;
   const assessments = topics.map((topic) => {
-    const { skillId, skillWeight, requiredLevel, confirmedLevel } = topic;
-    const topicWeight = skillWeight / topicCounts.get(skillId)!;
-    total += topicWeight;
-    if (confirmedLevel === null) return { ...topic, gap: null, priority: skillWeight };
-
-    assessed += topicWeight;
+    const { skillWeight, requiredLevel, confirmedLevel } = topic;
+    const share = topicWeight(topic) / total;
+    if (confirmedLevel === null) {
+      return { ...topic, gap: null, priority: skillWeight, potential: share };
+    }
+    assessed += topicWeight(topic);
     // Надлишок знань не компенсує прогалин в інших темах.
-    matched += topicWeight * Math.min(1, confirmedLevel / requiredLevel);
+    const match = Math.min(1, confirmedLevel / requiredLevel);
+    matched += topicWeight(topic) * match;
     const gap = Math.max(0, requiredLevel - confirmedLevel);
-    return { ...topic, gap, priority: (skillWeight * gap) / requiredLevel };
+    return {
+      ...topic,
+      gap,
+      priority: (skillWeight * gap) / requiredLevel,
+      potential: share * (1 - match),
+    };
   });
 
   return { topics: assessments, coverage: assessed / total, confirmedMatch: matched / total };

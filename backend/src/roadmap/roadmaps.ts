@@ -1,11 +1,16 @@
 import { lockUser } from '../auth/users.js';
 import { findCurrentGoal, type CareerGoal } from '../career/goals.js';
-import { loadConfirmedLevels } from '../diagnostics/confirmed-levels.js';
+import type { StartSignal } from '../diagnostics/start-check.js';
+import {
+  findStartCheck,
+  loadStartResults,
+  type StartSummary,
+} from '../diagnostics/start-results.js';
 import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
 import type { RoadmapStepStatus, RoadmapStepType } from '../generated/prisma/enums.js';
 import { HttpError } from '../http.js';
 import { loadSkillGap } from '../skill-gap/load-skill-gap.js';
-import { buildRoadmap } from './build-roadmap.js';
+import { planSteps } from './plan-steps.js';
 
 type Tx = Prisma.TransactionClient;
 
@@ -14,8 +19,10 @@ export interface RoadmapView {
   level: CareerGoal['level'];
   /** NOT_GENERATED — ціль обрано, але плану ще немає. */
   status: 'NOT_GENERATED' | 'ACTIVE' | 'COMPLETED';
-  /** Чи оцінено хоча б одну тему початкової діагностики: без цього план не сформувати. */
+  /** Чи пройдено стартову перевірку або оцінено початкову тему: без цього план не сформувати. */
   canGenerate: boolean;
+  /** Стартова перевірка цілі; null — ще не починали. */
+  startCheck: StartSummary | null;
   generatedAt: Date | null;
   completedAt: Date | null;
   /** Незавершені кроки в рекомендованому порядку, далі завершені. */
@@ -25,6 +32,10 @@ export interface RoadmapView {
     status: RoadmapStepStatus;
     targetLevel: number;
     confirmedLevel: number | null;
+    /** Попередній висновок стартової перевірки; null — його немає або рівень уже підтверджено. */
+    signal: StartSignal | null;
+    /** Для DEFERRED — назва теми, завдяки якій перевірку відкладено. */
+    deferredBy: string | null;
     /** Назви тем з незавершеними кроками, після яких варто починати це навчання. */
     prerequisites: string[];
     priority: number;
@@ -74,15 +85,22 @@ async function readRoadmap(prisma: Tx, userId: number): Promise<RoadmapView | nu
   });
   if (!goal || !roadmap) return null;
 
-  const confirmedLevels = await loadConfirmedLevels(prisma, userId);
+  const { topics } = (await loadSkillGap(prisma, userId))!;
+  const topicById = new Map(topics.map((topic) => [topic.topicId, topic]));
+  const { summary, results } = await loadStartResults(prisma, userId, topics);
+  const signalOf = (topicId: number) => results.get(topicId)?.signal ?? null;
   const { generatedAt, completedAt, steps } = roadmap;
   const pending = steps.filter(({ status }) => status === 'PENDING');
+  /** Передумова, яку, схоже, вже знають, іншим темам не заважає. */
+  const isPostponed = (topicId: number) => ['GOOD', 'DEFERRED'].includes(signalOf(topicId) ?? '');
   /** Ті самі активні залежності, що й в ALG-04, у порядку плану. */
-  const activePrerequisites = ({ type, status, topic }: (typeof steps)[number]) =>
-    type === 'LEARNING' && status === 'PENDING'
+  const activePrerequisites = ({ type, status, topic, topicId }: (typeof steps)[number]) =>
+    (type === 'LEARNING' || signalOf(topicId) === 'WAITING') && status === 'PENDING'
       ? pending
-          .filter((step) =>
-            topic.prerequisites.some(({ prerequisiteId }) => prerequisiteId === step.topicId),
+          .filter(
+            (step) =>
+              !isPostponed(step.topicId) &&
+              topic.prerequisites.some(({ prerequisiteId }) => prerequisiteId === step.topicId),
           )
           .map((step) => step.topic.name)
       : [];
@@ -90,7 +108,8 @@ async function readRoadmap(prisma: Tx, userId: number): Promise<RoadmapView | nu
     profession: goal.profession,
     level: goal.level,
     status: !generatedAt ? 'NOT_GENERATED' : completedAt ? 'COMPLETED' : 'ACTIVE',
-    canGenerate: hasAssessedInitialTopic(goal),
+    canGenerate: hasAssessedInitialTopic(goal) || summary?.status === 'COMPLETED',
+    startCheck: summary,
     generatedAt,
     completedAt,
     steps: steps.map((step) => ({
@@ -98,7 +117,9 @@ async function readRoadmap(prisma: Tx, userId: number): Promise<RoadmapView | nu
       type: step.type,
       status: step.status,
       targetLevel: step.targetLevel,
-      confirmedLevel: confirmedLevels.get(step.topicId) ?? null,
+      confirmedLevel: topicById.get(step.topicId)?.confirmedLevel ?? null,
+      signal: signalOf(step.topicId),
+      deferredBy: topicById.get(results.get(step.topicId)?.deferredBy ?? 0)?.name ?? null,
       prerequisites: activePrerequisites(step),
       priority: step.priority,
       position: step.position,
@@ -120,12 +141,9 @@ export function generateRoadmap(prisma: PrismaClient, userId: number): Promise<R
     await lockUser(tx, userId);
     const goal = await findCurrentGoal(tx, userId);
     if (!goal) throw new HttpError(409, 'GOAL_REQUIRED', 'Спершу оберіть професійну ціль');
-    if (!hasAssessedInitialTopic(goal)) {
-      throw new HttpError(
-        409,
-        'DIAGNOSTICS_REQUIRED',
-        'Спершу перевірте знання хоча б з однієї початкової теми',
-      );
+    const isChecked = (await findStartCheck(tx, userId))?.status === 'COMPLETED';
+    if (!isChecked && !hasAssessedInitialTopic(goal)) {
+      throw new HttpError(409, 'DIAGNOSTICS_REQUIRED', 'Спершу пройдіть стартову перевірку');
     }
     await tx.roadmap.updateMany({
       where: { ...isCurrent(userId), generatedAt: null },
@@ -137,7 +155,8 @@ export function generateRoadmap(prisma: PrismaClient, userId: number): Promise<R
 }
 
 /**
- * Приводить сформований план у відповідність до підтверджених рівнів (ALG-03 і ALG-04).
+ * Приводить сформований план у відповідність до підтверджених рівнів (ALG-03 і ALG-04)
+ * та попередніх висновків стартової перевірки (ALG-05).
  * Викликається в транзакції з lockUser. Поки плану немає, нічого не робить;
  * архівовані плани не змінює.
  */
@@ -151,7 +170,8 @@ export async function rebuildRoadmap(tx: Tx, userId: number): Promise<void> {
 
   const now = new Date();
   const roadmapId = roadmap.id;
-  const planned = buildRoadmap(skillGap.topics);
+  const { results } = await loadStartResults(tx, userId, skillGap.topics);
+  const planned = planSteps(skillGap.topics, results);
 
   // На тему припадає один крок: він змінює тип, завершується або відкривається знову.
   for (const [index, { topicId, type, requiredLevel, effectivePriority }] of planned.entries()) {

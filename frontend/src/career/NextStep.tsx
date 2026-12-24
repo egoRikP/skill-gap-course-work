@@ -10,6 +10,7 @@ import { useAttemptAction } from '../diagnostics/useAttemptAction';
 import { formatCount } from '../format';
 import { useDiagnosticsState, useOpenDiagnostics } from '../diagnostics/useOpenDiagnostics';
 import { useApi } from '../useApi';
+import { stepAction } from './step';
 import type { Roadmap, RoadmapStep, SkillGap } from './types';
 import { useGenerateRoadmap } from './useGenerateRoadmap';
 
@@ -77,15 +78,25 @@ function Step({ roadmap, attempt }: { roadmap: Roadmap; attempt: Attempt | null 
       </StepText>
     );
   }
+  if (roadmap.startCheck?.status === 'ACTIVE') {
+    return (
+      <StepText
+        title="Завершіть стартову перевірку"
+        text="Надані відповіді збережено, можна продовжити з того самого питання."
+      >
+        <ButtonLink to="/goal/start-check">Продовжити перевірку</ButtonLink>
+      </StepText>
+    );
+  }
   if (roadmap.status === 'NOT_GENERATED') {
     return roadmap.canGenerate ? (
       <GenerateStep />
     ) : (
       <StepText
-        title="Перевірте свої знання"
-        text="Почніть з однієї початкової теми, і зможете сформувати дорожню карту."
+        title="Пройдіть стартову перевірку"
+        text="До 14 питань з усіх тем цілі, і ми складемо дорожню карту."
       >
-        <ButtonLink to="/goal">Обрати тему</ButtonLink>
+        <ButtonLink to="/goal/start-check">Почати</ButtonLink>
       </StepText>
     );
   }
@@ -105,27 +116,32 @@ function Step({ roadmap, attempt }: { roadmap: Roadmap; attempt: Attempt | null 
   return (
     <StepText
       title={`Вивчіть тему: ${step.topic.name}`}
-      text={`Ваш рівень: ${step.confirmedLevel}, потрібен ${step.targetLevel}. Після навчання перевірте знання знову.`}
+      text={
+        step.confirmedLevel === null
+          ? 'Почніть з матеріалу, а після практики підтвердьте рівень.'
+          : `Ваш рівень: ${step.confirmedLevel}, потрібен ${step.targetLevel}. Після навчання перевірте знання знову.`
+      }
     >
-      <ButtonLink to={`/goal/topics/${step.topic.key}`}>Вивчити тему</ButtonLink>
+      <ButtonLink to={`/goal/topics/${step.topic.key}`}>{stepAction(step)}</ButtonLink>
     </StepText>
   );
 }
 
-function DiagnosticStep({ step: { topic, targetLevel } }: { step: RoadmapStep }) {
+function DiagnosticStep({ step }: { step: RoadmapStep }) {
+  const { topic, targetLevel } = step;
   const openDiagnostics = useOpenDiagnostics();
   const action = useAttemptAction(openDiagnostics);
   return (
     <StepText
       title={`Оцініть тему: ${topic.name}`}
-      text={`Рівень ще невідомий, для цілі потрібен ${targetLevel}.`}
+      text={`Рівень ще не підтверджено, для цілі потрібен ${targetLevel}.`}
       notice={<AttemptError action={action} />}
     >
       <Button
         disabled={action.isPending}
         onClick={() => void action.run('', { topic: topic.key }, openDiagnostics)}
       >
-        Перевірити знання
+        {stepAction(step)}
       </Button>
     </StepText>
   );
@@ -138,7 +154,7 @@ function GenerateStep() {
   return (
     <StepText
       title="Сформуйте дорожню карту"
-      text="Оцінених тем уже достатньо. Неоцінені теж увійдуть до карти."
+      text="Даних уже достатньо. Неоцінені теми теж увійдуть до карти."
       notice={error && <ErrorNotice>{error}</ErrorNotice>}
     >
       <Button disabled={isPending} onClick={() => void generate()}>

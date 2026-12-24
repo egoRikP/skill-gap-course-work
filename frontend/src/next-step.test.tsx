@@ -16,6 +16,8 @@ const step = (type: string, changes: object = {}) => ({
   status: 'PENDING',
   targetLevel: 4,
   confirmedLevel: type === 'LEARNING' ? 1 : null,
+  signal: null,
+  deferredBy: null,
   prerequisites: [],
   priority: 1,
   position: 1,
@@ -23,7 +25,16 @@ const step = (type: string, changes: object = {}) => ({
   ...changes,
 });
 const roadmap = (changes: object) =>
-  ok({ roadmap: { ...GOAL, status: 'ACTIVE', canGenerate: true, steps: [], ...changes } });
+  ok({
+    roadmap: {
+      ...GOAL,
+      status: 'ACTIVE',
+      canGenerate: true,
+      startCheck: null,
+      steps: [],
+      ...changes,
+    },
+  });
 
 beforeEach(() => {
   replies['/api/auth/me'] = ok({ user: { id: 1, email: 'user@example.com', role: 'USER' } });
@@ -56,9 +67,18 @@ describe('наступний крок на головній', () => {
 
   it.each([
     [
-      'Перевірте свої знання',
+      'Пройдіть стартову перевірку',
       { status: 'NOT_GENERATED', canGenerate: false },
-      '/goal',
+      '/goal/start-check',
+    ],
+    [
+      'Завершіть стартову перевірку',
+      {
+        status: 'NOT_GENERATED',
+        canGenerate: false,
+        startCheck: { status: 'ACTIVE', checkedTopics: 1 },
+      },
+      '/goal/start-check',
     ],
     ['Вивчіть тему: DOM', { steps: [step('LEARNING')] }, '/goal/topics/dom'],
     [
@@ -92,7 +112,10 @@ describe('наступний крок на головній', () => {
     replies[ROADMAP] = roadmap({ steps: [step('DIAGNOSTIC')] });
     replies['POST /api/diagnostics/attempts'] = ok({ attempt: {} });
     const router = open('/');
-    await userEvent.click((await block('Оцініть тему: DOM')).getByRole('button'));
+    const button = (await block('Оцініть тему: DOM')).getByRole('button');
+    // Далі сторінка перевірки читає вже розпочату спробу; її вміст тут не важливий.
+    replies['/api/diagnostics/attempts/active'] = 'offline';
+    await userEvent.click(button);
     expect(router.state.location.pathname).toBe('/goal/diagnostics');
     const [, init] = fetchMock.mock.calls.find(([, options]) => options?.method === 'POST')!;
     expect(init!.body).toBe(JSON.stringify({ topic: 'dom' }));

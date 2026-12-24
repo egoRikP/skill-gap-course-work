@@ -1,78 +1,68 @@
-import { LevelLegend } from '../components/LevelScale';
-import { ProgressBar } from '../components/ProgressBar';
 import { formatCount, formatShare } from '../format';
-import type { SkillGap } from './types';
+import { isPostponed } from './step';
+import type { Roadmap, SkillGap } from './types';
 
-/** Прогрес цілі: один головний показник і скільки тем у кожному стані. */
-export function Progress({ skillGap }: { skillGap: SkillGap }) {
+/**
+ * Що людина вже знає: одна поділка — одна тема. Числа збігаються з вкладками карти.
+ * «Схоже, знаю» — висновок стартової перевірки, тож до підтвердженого його не додаємо.
+ */
+export function Progress({ skillGap, roadmap }: { skillGap: SkillGap; roadmap: Roadmap }) {
   const { topics, coverage, confirmedMatch } = skillGap;
-  const unknown = topics.filter(({ gap }) => gap === null).length;
-  const satisfied = topics.filter(({ gap }) => gap === 0).length;
-  const assessed = topics.length - unknown;
+  const isAssessed = topics.some(({ gap }) => gap !== null);
+  const hasMap = roadmap.status !== 'NOT_GENERATED';
+  const known = topics.filter(({ gap }) => gap === 0).length;
+  const likely = roadmap.steps.filter(
+    (step) => step.status === 'PENDING' && isPostponed(step),
+  ).length;
+  const rest = topics.length - known - likely;
+  // Без карти ще не відомо, що з неоціненого треба опрацювати.
+  const unknown = hasMap ? 0 : topics.filter(({ gap }) => gap === null).length;
+  const groups = [
+    { label: 'Знаю', count: known, color: 'bg-success' },
+    { label: 'Схоже, знаю', count: likely, color: 'bg-success-line' },
+    { label: 'Опрацювати', count: rest - unknown, color: 'bg-gap' },
+    { label: 'Не перевірено', count: unknown, color: 'bg-line' },
+  ].filter(({ label, count }) => count > 0 || label === 'Знаю');
 
   return (
-    <div className="grid min-w-0 content-start gap-4">
-      {assessed > 0 ? (
-        <div className="grid gap-2">
-          <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-semibold">Підтверджена відповідність цілі</h3>
-            <p className="text-2xl font-bold tracking-tight tabular-nums">
+    <div className="grid gap-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h3 className="font-semibold">
+          Мої знання{' '}
+          <span className="font-normal text-muted">
+            · {formatCount(topics.length, ['тема', 'теми', 'тем'])}
+          </span>
+        </h3>
+        {/* До першої повної перевірки 0 % сприймалися б як результат. */}
+        {isAssessed && (
+          <p className="text-sm text-muted">
+            Відповідність цілі{' '}
+            <span className="ml-1 text-2xl font-bold tracking-tight text-ink tabular-nums">
               {formatShare(confirmedMatch)}
-            </p>
-          </div>
-          <div className="flex">
-            <ProgressBar share={confirmedMatch} />
-          </div>
-        </div>
-      ) : (
-        // Без жодної перевірки 0 % сприймалися б як результат.
-        <p className="text-muted">
-          Ваш рівень ще невідомий. Відповідність цілі з’явиться після першої перевірки знань.
-        </p>
-      )}
-      <dl className="grid grid-cols-3 gap-3">
-        <Count term="Вимогу виконано" value={satisfied} color="text-success" />
-        <Count term="Є прогалини" value={topics.length - unknown - satisfied} color="text-warning" />
-        <Count term="Не оцінено" value={unknown} color="text-muted-strong" />
-      </dl>
-      <div className={`text-sm text-muted ${assessed > 0 ? '-mb-3' : ''}`}>
-        <p>
-          Оцінено {assessed} з {formatCount(topics.length, ['теми', 'тем', 'тем'])}
-        </p>
-        {assessed > 0 && (
-          <>
-            <details className="print:hidden">
-              <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold hover:text-primary">
-                Що означають ці показники?
-              </summary>
-              <div className="grid max-w-2xl gap-2 pb-1">
-                <p>
-                  Відповідність цілі показує, яку частину вимог уже підтвердили перевірки знань.
-                  Неоцінені теми її не збільшують, але це не означає, що ви їх не знаєте.
-                </p>
-                <p>
-                  Оцінені теми охоплюють {formatShare(coverage)} вимог, якщо враховувати важливість
-                  навичок.
-                </p>
-                <p>Ваш рівень теми — від 0 до 5, потрібний — від 1 до 5. Поділки шкали:</p>
-                <LevelLegend />
-              </div>
-            </details>
-            <p className="hidden print:block">
-              Зважене покриття перевірками: {formatShare(coverage)}
-            </p>
-          </>
+            </span>
+          </p>
         )}
       </div>
-    </div>
-  );
-}
-
-function Count({ term, value, color }: { term: string; value: number; color: string }) {
-  return (
-    <div className="flex flex-col-reverse justify-end">
-      <dt className="text-sm text-muted">{term}</dt>
-      <dd className={`text-2xl font-bold tabular-nums ${color}`}>{value}</dd>
+      <div aria-hidden="true" className="flex gap-1">
+        {groups.flatMap(({ label, count, color }) =>
+          Array.from({ length: count }, (_, index) => (
+            <span key={`${label}-${index}`} className={`h-2.5 flex-1 rounded-full ${color}`} />
+          )),
+        )}
+      </div>
+      <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        {groups.map(({ label, count, color }) => (
+          <li key={label} className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className={`size-2.5 rounded-full ${color}`} />
+            <span>
+              {label} <span className="font-semibold tabular-nums">{count}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="hidden text-sm text-muted print:block">
+        Зважене покриття перевірками: {formatShare(coverage)}
+      </p>
     </div>
   );
 }
