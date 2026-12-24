@@ -238,6 +238,17 @@ npm run profile:publish --prefix backend -- data-analyst TRAINEE
 npm run profile:publish --prefix backend -- data-analyst JUNIOR
 ```
 
+### Full Stack
+
+Профілі складено з тем Frontend і Backend, тому пакет імпортують після `content.json` і `content.backend-nodejs.json`. Рівні, підтверджені в цих напрямах, зберігаються.
+
+```powershell
+npm run import:content --prefix backend -- data/content.full-stack.json
+npm run import:vacancies --prefix backend -- data/vacancies.full-stack.json
+npm run profile:publish --prefix backend -- full-stack TRAINEE
+npm run profile:publish --prefix backend -- full-stack JUNIOR
+```
+
 ### Пілотний набір
 
 `data/content.pilot.json` — дві теми з питаннями й матеріалами для розробки діагностики. Його завантажують лише в окрему БД, а не в робочу:

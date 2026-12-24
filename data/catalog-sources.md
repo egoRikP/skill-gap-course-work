@@ -55,6 +55,12 @@
 
 SQL (0,9/1,0) та Excel (0,9/0,9) мають найбільші ваги як щоденні інструменти аналітика. Python (0,5/0,7), Power BI (0,6/0,8) і якість даних (0,5/0,7) розрізняють очікування Trainee та Junior. Tableau, Looker, R і ETL є в каталозі лише для аналітики ринку: окрема тема Tableau повторювала б поняття Power BI.
 
+## Full Stack
+
+`content.full-stack.json` поєднує теми пакетів Frontend і Backend: 12 тем для Trainee і 17 для Junior. Нова тема `fullstack-integration` (навичка `rest-api`) охоплює взаємодію клієнта й сервера; джерело змісту — [MDN: Client-Server Overview](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview).
+
+Структуру та ваги підготовлено за допомогою AI на основі [вибірки 2025–2026](vacancies-provenance.md#full-stack); власник перевіряє їх перед публікацією. JavaScript має вагу 1,0 як спільна мова обох частин, React і Node.js — 0,8/0,9. HTML і CSS (0,7) важать менше, ніж у Frontend. Jest і Docker (0,5) є лише в Junior. MongoDB додано до пакета Backend тільки для аналітики ринку.
+
 ## Пілотний набір
 
 Пілотна пара: `html-basics` → `css-basics`. Вона замкнена за передумовами. Двотемний Draft-профіль у `content.pilot.json` призначений тільки для ізольованої dev-БД. Він має окрему професію `frontend-pilot`, тому навіть помилковий імпорт поверх основного каталогу не змінить профіль Frontend Trainee. Банк питань і матеріали описано в [question-bank.md](question-bank.md).

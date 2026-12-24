@@ -126,13 +126,26 @@ MENTIONS_NODE = re.compile(r"\bnode\b|\bnode\.?js\b", re.IGNORECASE)
 WORD = re.compile(r"[^\W\d_]+")
 TAG = re.compile(r"<[^>]+>")
 
-ALIASES = [Path("data/skill-aliases.json"), Path("data/skill-aliases.backend-nodejs.json")]
+# The first two dictionaries also build the Djinni samples, so new technologies go to the third one.
+ALIASES = [
+    Path("data/skill-aliases.json"),
+    Path("data/skill-aliases.backend-nodejs.json"),
+    Path("data/skill-aliases.stapply.json"),
+]
 # Extra dictionary, skills shown for the profession and output of each sample.
 SAMPLES = {
     "data-analyst": (
         [Path("data/skill-aliases.data-analyst.json")],
         "sql excel statistics data-visualization python powerbi data-quality tableau looker r etl git".split(),
         Path("data/vacancies.data-analyst.json"),
+    ),
+    "full-stack": (
+        [],
+        (
+            "html css javascript react git typescript angular vue nextjs redux rest-api graphql nodejs jest "
+            "express sql docker mongodb"
+        ).split(),
+        Path("data/vacancies.full-stack.json"),
     ),
 }
 

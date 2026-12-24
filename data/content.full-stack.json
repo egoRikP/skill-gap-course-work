@@ -1,0 +1,866 @@
+{
+  "skills": [],
+  "topics": [
+    {
+      "key": "fullstack-integration",
+      "name": "Зв'язок клієнта й сервера",
+      "skill": "rest-api",
+      "prerequisites": [
+        "react-state",
+        "express-basics"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "skills": [
+        {
+          "skill": "javascript",
+          "expertWeight": 1
+        },
+        {
+          "skill": "react",
+          "expertWeight": 0.8
+        },
+        {
+          "skill": "nodejs",
+          "expertWeight": 0.8
+        },
+        {
+          "skill": "html",
+          "expertWeight": 0.7
+        },
+        {
+          "skill": "css",
+          "expertWeight": 0.7
+        },
+        {
+          "skill": "sql",
+          "expertWeight": 0.7
+        },
+        {
+          "skill": "rest-api",
+          "expertWeight": 0.7
+        },
+        {
+          "skill": "git",
+          "expertWeight": 0.6
+        },
+        {
+          "skill": "typescript",
+          "expertWeight": 0.5
+        },
+        {
+          "skill": "express",
+          "expertWeight": 0.5
+        }
+      ],
+      "topics": [
+        {
+          "topic": "js-basics",
+          "requiredLevel": 2,
+          "isBase": true
+        },
+        {
+          "topic": "react-basics",
+          "requiredLevel": 2,
+          "isBase": true
+        },
+        {
+          "topic": "node-basics",
+          "requiredLevel": 2,
+          "isBase": true
+        },
+        {
+          "topic": "sql-basics",
+          "requiredLevel": 2,
+          "isBase": true
+        },
+        {
+          "topic": "html-basics",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "css-basics",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "git-basics",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "js-async",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "http-rest",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "typescript-basics",
+          "requiredLevel": 1,
+          "isBase": false
+        },
+        {
+          "topic": "react-state",
+          "requiredLevel": 1,
+          "isBase": false
+        },
+        {
+          "topic": "express-basics",
+          "requiredLevel": 1,
+          "isBase": false
+        }
+      ]
+    },
+    {
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "skills": [
+        {
+          "skill": "javascript",
+          "expertWeight": 1
+        },
+        {
+          "skill": "react",
+          "expertWeight": 0.9
+        },
+        {
+          "skill": "nodejs",
+          "expertWeight": 0.9
+        },
+        {
+          "skill": "sql",
+          "expertWeight": 0.9
+        },
+        {
+          "skill": "rest-api",
+          "expertWeight": 0.9
+        },
+        {
+          "skill": "typescript",
+          "expertWeight": 0.8
+        },
+        {
+          "skill": "html",
+          "expertWeight": 0.7
+        },
+        {
+          "skill": "css",
+          "expertWeight": 0.7
+        },
+        {
+          "skill": "git",
+          "expertWeight": 0.7
+        },
+        {
+          "skill": "express",
+          "expertWeight": 0.7
+        },
+        {
+          "skill": "jest",
+          "expertWeight": 0.5
+        },
+        {
+          "skill": "docker",
+          "expertWeight": 0.5
+        }
+      ],
+      "topics": [
+        {
+          "topic": "js-basics",
+          "requiredLevel": 3,
+          "isBase": true
+        },
+        {
+          "topic": "react-basics",
+          "requiredLevel": 3,
+          "isBase": true
+        },
+        {
+          "topic": "node-basics",
+          "requiredLevel": 3,
+          "isBase": true
+        },
+        {
+          "topic": "sql-basics",
+          "requiredLevel": 3,
+          "isBase": true
+        },
+        {
+          "topic": "html-basics",
+          "requiredLevel": 3,
+          "isBase": false
+        },
+        {
+          "topic": "css-basics",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "git-basics",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "js-async",
+          "requiredLevel": 3,
+          "isBase": false
+        },
+        {
+          "topic": "http-rest",
+          "requiredLevel": 3,
+          "isBase": false
+        },
+        {
+          "topic": "typescript-basics",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "react-state",
+          "requiredLevel": 3,
+          "isBase": false
+        },
+        {
+          "topic": "express-basics",
+          "requiredLevel": 3,
+          "isBase": false
+        },
+        {
+          "topic": "sql-design",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "api-security",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "api-testing",
+          "requiredLevel": 2,
+          "isBase": false
+        },
+        {
+          "topic": "docker-basics",
+          "requiredLevel": 1,
+          "isBase": false
+        },
+        {
+          "topic": "fullstack-integration",
+          "requiredLevel": 2,
+          "isBase": false
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "key": "fullstack-integration-d1-1",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "React-застосунок працює в браузері, Express — на сервері. Як браузер отримує дані з PostgreSQL?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Напряму: React підключається до PostgreSQL за паролем"
+        },
+        {
+          "key": "b",
+          "text": "Через JSX, який сервер надсилає до бази"
+        },
+        {
+          "key": "c",
+          "text": "Через HTTP-запит до API, а запит до бази виконує сервер"
+        },
+        {
+          "key": "d",
+          "text": "Через файл `package.json`, який читає браузер"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d1-2",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 1,
+      "prompt": "Де виконується код обробника `onClick` у React-компоненті?",
+      "options": [
+        {
+          "key": "a",
+          "text": "У браузері користувача"
+        },
+        {
+          "key": "b",
+          "text": "У Node.js під час збирання"
+        },
+        {
+          "key": "c",
+          "text": "На сервері Express"
+        },
+        {
+          "key": "d",
+          "text": "У базі даних"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://react.dev/learn/responding-to-events",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d1-3",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 1,
+      "prompt": "Які завдання має виконувати сервер, а не лише інтерфейс? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Перевіряти права на зміну даних"
+        },
+        {
+          "key": "b",
+          "text": "Перевіряти коректність отриманих значень"
+        },
+        {
+          "key": "c",
+          "text": "Показувати анімацію завантаження"
+        },
+        {
+          "key": "d",
+          "text": "Перемикати відкриту вкладку меню"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d2-1",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Під час розробки інтерфейс працює на `localhost:5173`, API — на `localhost:3000`. Що дає проксі `/api` у налаштуваннях Vite?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Запити до API зберігаються у файлі для зібраної версії"
+        },
+        {
+          "key": "b",
+          "text": "Браузер звертається до однієї адреси, а Vite передає запити API"
+        },
+        {
+          "key": "c",
+          "text": "Сервер API автоматично перезапускається після змін"
+        },
+        {
+          "key": "d",
+          "text": "API починає працювати всередині браузера без сервера"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://vite.dev/config/server-options",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d2-2",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Форма перевіряє довжину пароля в браузері. Чи потрібна така сама перевірка на сервері?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Ні, бо сервер побачить лише зашифрований пароль"
+        },
+        {
+          "key": "b",
+          "text": "Так, але лише якщо користувач вимкнув CSS"
+        },
+        {
+          "key": "c",
+          "text": "Ні, бо браузер уже гарантував правильність даних"
+        },
+        {
+          "key": "d",
+          "text": "Так, бо запит можна надіслати й без цієї форми"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d2-3",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 2,
+      "prompt": "Сторінка показує список із API. Які стани інтерфейсу варто передбачити, крім готового списку? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Міграцію бази даних"
+        },
+        {
+          "key": "b",
+          "text": "Завантаження"
+        },
+        {
+          "key": "c",
+          "text": "Помилку запиту"
+        },
+        {
+          "key": "d",
+          "text": "Збирання проєкту"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://react.dev/learn/reacting-to-input-with-state",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d3-1",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "У React читають ключ платіжного сервісу з `import.meta.env.VITE_SECRET_KEY`. Чому це небезпечно?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Vite видаляє змінні з назвою `SECRET` під час збирання"
+        },
+        {
+          "key": "b",
+          "text": "Змінні середовища доступні лише в Node.js, тому буде помилка"
+        },
+        {
+          "key": "c",
+          "text": "Ключ зберігається в cookie й надсилається всім сайтам"
+        },
+        {
+          "key": "d",
+          "text": "Значення потрапляє в зібраний файл, який може прочитати кожен"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://vite.dev/guide/env-and-mode",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d3-2",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Інтерфейс на `https://app.example.com` викликає API на `https://api.example.org`, яке визначає користувача за cookie. Чого бракує запиту?\n\n```js\nawait fetch('https://api.example.org/profile');\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Заголовка `Cookie`, доданого вручну з `document.cookie`"
+        },
+        {
+          "key": "b",
+          "text": "Параметра `{ method: 'COOKIE' }`"
+        },
+        {
+          "key": "c",
+          "text": "Заголовка `Accept: application/cookie`"
+        },
+        {
+          "key": "d",
+          "text": "Параметра `{ credentials: 'include' }`"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d3-3",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 3,
+      "prompt": "Після створення задачі через `POST /api/tasks` список на екрані не змінився. Які рішення покажуть нову задачу? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Замінити `POST` на `GET` із тими самими даними"
+        },
+        {
+          "key": "b",
+          "text": "Додати нову задачу до масиву через `tasks.push(task)` без оновлення стану"
+        },
+        {
+          "key": "c",
+          "text": "Додати задачу з відповіді сервера до стану"
+        },
+        {
+          "key": "d",
+          "text": "Повторно завантажити список після успішного `POST`"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "explanation": null,
+      "source": "https://react.dev/learn/updating-arrays-in-state",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d4-1",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Зібраний React-застосунок із клієнтською маршрутизацією роздає Express. Перехід усередині працює, а оновлення сторінки `/profile` повертає 404. Чому?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Vite має працювати на сервері разом з Express"
+        },
+        {
+          "key": "b",
+          "text": "Браузер забороняє оновлювати сторінки, створені через React"
+        },
+        {
+          "key": "c",
+          "text": "Сервер шукає ресурс `/profile` і не повертає `index.html` для таких адрес"
+        },
+        {
+          "key": "d",
+          "text": "React видаляє маршрут `/profile` після першого відкриття"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://expressjs.com/en/starter/static-files.html",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d4-2",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 4,
+      "prompt": "Спільний тип `User` описано в TypeScript, а код робить `const user = (await response.json()) as User`. Що буде, якщо сервер поверне об'єкт без поля `email`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Код виконається далі, а `user.email` дорівнюватиме `undefined`"
+        },
+        {
+          "key": "b",
+          "text": "TypeScript зупинить виконання й покаже помилку типу в браузері"
+        },
+        {
+          "key": "c",
+          "text": "Поле `email` отримає порожній рядок згідно з типом"
+        },
+        {
+          "key": "d",
+          "text": "`response.json()` відхилить `Promise` через невідповідність типу"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d4-3",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "Кнопка «Оплатити» спрацювала двічі, і створилося два замовлення. Які заходи доречні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Збільшити час відповіді сервера"
+        },
+        {
+          "key": "b",
+          "text": "Приймати на сервері унікальний ключ операції та відхиляти повтор"
+        },
+        {
+          "key": "c",
+          "text": "Вимикати кнопку, доки триває запит"
+        },
+        {
+          "key": "d",
+          "text": "Замінити `POST` на `GET`, бо він безпечніший"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d5-1",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Інтерфейс одразу позначає задачу виконаною, не чекаючи відповіді. Сервер повернув 500. Що має зробити код?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Повернути попередній стан і повідомити про помилку"
+        },
+        {
+          "key": "b",
+          "text": "Залишити позначку: сервер збереже зміну пізніше сам"
+        },
+        {
+          "key": "c",
+          "text": "Перезавантажити сервер і приховати задачу"
+        },
+        {
+          "key": "d",
+          "text": "Записати зміну напряму в базу даних із браузера"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": null,
+      "source": "https://react.dev/reference/react/useOptimistic",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d5-2",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "SINGLE",
+      "difficulty": 5,
+      "prompt": "Нова версія API перейменувала поле `name` на `fullName`. Після оновлення сервера частина користувачів бачить порожні імена, доки не перезавантажить сторінку. Як уникнути цього?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Перейменувати поле також у CSS і HTML застосунку"
+        },
+        {
+          "key": "b",
+          "text": "Певний час повертати обидва поля, а старе прибрати пізніше"
+        },
+        {
+          "key": "c",
+          "text": "Оновлювати базу даних раніше за сервер на кілька хвилин"
+        },
+        {
+          "key": "d",
+          "text": "Заборонити браузерам кешувати відповіді API"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": null,
+      "source": "https://martinfowler.com/bliki/ParallelChange.html",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-d5-3",
+      "topic": "fullstack-integration",
+      "purpose": "DIAGNOSTIC",
+      "format": "MULTIPLE",
+      "difficulty": 5,
+      "prompt": "Сторінка робить один запит на список із 100 замовлень, а потім ще 100 запитів по імена клієнтів. Які рішення зменшать затримку? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Надсилати ті самі 100 запитів послідовно, а не паралельно"
+        },
+        {
+          "key": "b",
+          "text": "Повертати імена клієнтів разом зі списком через `JOIN`"
+        },
+        {
+          "key": "c",
+          "text": "Показувати замовлення сторінками, наприклад по 20"
+        },
+        {
+          "key": "d",
+          "text": "Збільшити тайм-аут кожного запиту"
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "explanation": null,
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/What_is_web_performance",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-p2-1",
+      "topic": "fullstack-integration",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 2,
+      "prompt": "Запит до API повернув 401, бо сесія закінчилася. Що має зробити інтерфейс?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Показати порожній список, ніби даних немає"
+        },
+        {
+          "key": "b",
+          "text": "Повторювати запит без зупинки"
+        },
+        {
+          "key": "c",
+          "text": "Видалити обліковий запис користувача"
+        },
+        {
+          "key": "d",
+          "text": "Запропонувати користувачу ввійти знову"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "401 означає, що сервер не знає, хто робить запит. Порожній список ввів би користувача в оману. Після входу зручно повернути його на ту саму сторінку.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-p3-1",
+      "topic": "fullstack-integration",
+      "purpose": "PRACTICE",
+      "format": "SINGLE",
+      "difficulty": 3,
+      "prompt": "Сервер повернув 400 і тіло `{\"errors\": {\"email\": \"Некоректна адреса\"}}`. Як найкраще показати це у формі?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Показати загальний напис «Щось пішло не так»"
+        },
+        {
+          "key": "b",
+          "text": "Перезавантажити сторінку й очистити форму"
+        },
+        {
+          "key": "c",
+          "text": "Записати помилку лише в консоль браузера"
+        },
+        {
+          "key": "d",
+          "text": "Поруч із полем email, зберігши введені значення"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "explanation": "Структурована відповідь дозволяє зв'язати помилку з полем. Введені дані зберігають, щоб користувач виправив лише одне значення. `fetch` не вважає 400 помилкою, тому код має перевірити `response.ok`.",
+      "source": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "active": true
+    },
+    {
+      "key": "fullstack-integration-p4-1",
+      "topic": "fullstack-integration",
+      "purpose": "PRACTICE",
+      "format": "MULTIPLE",
+      "difficulty": 4,
+      "prompt": "API та інтерфейс працюють на одному домені: `/api/...` — Express, решта — зібраний React. Які твердження правильні? Оберіть усі правильні варіанти.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Для запитів до `/api` не потрібні заголовки CORS"
+        },
+        {
+          "key": "b",
+          "text": "`fetch('/api/users')` потребує повної адреси з доменом"
+        },
+        {
+          "key": "c",
+          "text": "Перевіряти права на сервері вже не потрібно"
+        },
+        {
+          "key": "d",
+          "text": "Маршрути API мають бути оголошені раніше за повернення `index.html` для решти адрес"
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "explanation": "Однакове джерело (протокол, домен і порт) не підпадає під обмеження CORS, а cookie надсилається типово. Якщо «загальний» маршрут стоїть першим, API поверне HTML замість JSON.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "active": true
+    }
+  ],
+  "materials": [
+    {
+      "key": "fullstack-integration-article",
+      "topic": "fullstack-integration",
+      "type": "ARTICLE",
+      "title": "Клієнт і сервер разом: запити, стани та розгортання",
+      "body": "Full Stack застосунок має дві частини. React працює в браузері користувача, Express — на сервері. Код браузера може прочитати й змінити будь-хто, тому базу даних, ключі та перевірку прав тримають на сервері.\n\n## Запит від інтерфейсу\n\n```js\nconst response = await fetch('/api/tasks');\nif (!response.ok) throw new Error(`HTTP ${response.status}`);\nconst tasks = await response.json();\n```\n\nЕкран має щонайменше чотири стани: завантаження, помилка, порожній список і дані. Після зміни на сервері оновіть стан: додайте об'єкт із відповіді або завантажте список знову.\n\n## Подвійна перевірка\n\nПеревірка у формі потрібна для зручності, на сервері — для безпеки. Запит можна надіслати й без форми. Помилки полів повертайте структуровано, щоб показати їх поруч із полями.\n\nТип TypeScript існує лише під час збирання. `as User` нічого не перевіряє, тому відповідь зовнішнього API варто перевіряти схемою.\n\n## Одна адреса чи дві\n\nУ розробці інтерфейс і API мають різні порти. Проксі Vite передає `/api` на сервер, тож браузер бачить одну адресу. Якщо домени різні й у роботі, потрібні налаштування CORS на сервері та `credentials: 'include'` у `fetch`, щоб надсилати cookie.\n\nКоли Express сам роздає зібраний React, для адрес клієнтської маршрутизації він повертає `index.html`. Маршрути `/api` оголошують раніше.\n\n## Змінні середовища\n\nУсе, що починається з `VITE_`, потрапляє в зібраний файл. Секретів там бути не може.\n\n## Повтори й оновлення\n\n- Кнопку вимикають, доки триває запит, а важливу операцію позначають унікальним ключем, щоб сервер відхилив повтор.\n- Оптимістичне оновлення показує результат одразу, але після помилки повертає попередній стан.\n- Під час зміни API стара версія інтерфейсу ще відкрита в чиїхось вкладках. Спершу додають нове поле, а старе прибирають пізніше.\n- Замість окремого запиту на кожен рядок сервер повертає пов'язані дані разом.",
+      "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview"
+    },
+    {
+      "key": "fullstack-integration-link",
+      "topic": "fullstack-integration",
+      "type": "LINK",
+      "title": "MDN: Client-Server Overview",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview"
+    }
+  ]
+}

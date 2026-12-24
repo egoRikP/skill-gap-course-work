@@ -153,5 +153,12 @@ class SampleTest(unittest.TestCase):
                 self.assertNotIn(skill, detect_skills(text, aliases))
 
 
+class DictionaryTest(unittest.TestCase):
+    def test_every_skill_has_an_alias(self) -> None:
+        for profession, (aliases, skills, _) in SAMPLES.items():
+            with self.subTest(profession=profession):
+                self.assertLessEqual(set(skills), set(load_aliases(*ALIASES, *aliases)))
+
+
 if __name__ == "__main__":
     unittest.main()

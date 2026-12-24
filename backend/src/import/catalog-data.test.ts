@@ -26,6 +26,7 @@ const packages: {
     topicCounts: [8, 10],
     perLevel: { 'spreadsheets-basics': 5, 'statistics-basics': 5, 'data-viz-basics': 5 },
   },
+  { name: 'Full Stack', content: readContent('content.full-stack.json'), topicCounts: [12, 17], perLevel: {} },
 ];
 const topics = new Map(content.topics.map((topic) => [topic.key, topic]));
 const emptyState: CatalogState = {

@@ -74,14 +74,14 @@ describe('KAN-45: історична вибірка Backend (Node.js)', () => {
   });
 });
 
-describe.each([{ profession: 'data-analyst', dictionaries: ['data-analyst'] }])(
-  'вибірка 2025–2026: $profession',
-  ({ profession, dictionaries }) => {
+describe.each(['data-analyst', 'full-stack'])(
+  'вибірка 2025–2026: %s',
+  (profession) => {
     const sample = parsePackage(
       vacanciesSchema,
       readData(`vacancies.${profession}.json`),
     ).vacancies;
-    const known = ['backend-nodejs', ...dictionaries].flatMap((name) =>
+    const known = ['backend-nodejs', 'stapply', 'data-analyst'].flatMap((name) =>
       Object.keys(readData(`skill-aliases.${name}.json`) as Record<string, string[]>),
     );
 

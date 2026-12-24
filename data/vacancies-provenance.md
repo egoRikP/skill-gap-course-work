@@ -133,6 +133,8 @@ python scripts/audit_vacancies.py <шлях-до-parquet> --vacancies data/vacan
 - Одне оголошення для кількох міст рахується один раз: повтори відкинуто за назвою й компанією, а потім за текстом опису.
 - Кожна назва належить щонайбільше одному напряму, тому вибірки не мають спільних записів.
 
+Навички визначають наявні словники, а нові технології — [окремий](skill-aliases.stapply.json): так вибірки Djinni відтворюються без змін.
+
 ### Data Analyst
 
 Вибірка — `vacancies.data-analyst.json`, SHA256 `d144952ce830589148a10b3f33d98c3b0d1c2d68576db1eb66afe6b01bcdccf5`. Назва має містити Data, BI, Business Intelligence, Reporting або Analytics Analyst чи Power BI Developer. Введення даних, управління даними, клінічні та інженерні ролі виключено.
@@ -158,6 +160,24 @@ python scripts/audit_vacancies.py <шлях-до-parquet> --vacancies data/vacan
 - `Associate` у частині компаній означає не початковий рівень. Правило про стаж відсіює лише ті записи, де стаж указано.
 
 За допомогою AI переглянуто всі назви та 40 записів: по 20 для кожного рівня, детерміновано за SHA256 зовнішнього ID.
+
+### Full Stack
+
+Вибірка — `vacancies.full-stack.json`, SHA256 `7926d67ae474969ffd1a0f188ea2a6cc77b64cb2cb1689ab34e230a9f2d77f6f`. Назва має містити Full Stack або MERN без іншої мови чи платформи (Java, .NET, PHP, Python, Salesforce тощо). Опис має згадувати Node.js або JavaScript/TypeScript разом із React, Angular чи Vue: так вибірка відповідає профілю з React і Node.js. Через це правило вилучено 60 записів з іншими технологіями.
+
+| Рівень | `N` | з них 2026 року |
+| --- | ---: | ---: |
+| Full Stack Trainee | **91** | 81 |
+| Full Stack Junior | **72** | 69 |
+
+| Рівень | JavaScript | React | Node.js | TypeScript | SQL | REST API | Git | CSS | HTML | Docker | Express | Jest |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trainee (`N=91`) | 65 | 83 | 63 | 51 | 48 | 51 | 55 | 45 | 39 | 22 | 19 | 5 |
+| Junior (`N=72`) | 48 | 59 | 45 | 52 | 47 | 41 | 38 | 32 | 28 | 21 | 5 | 6 |
+
+Лише для аналітики ринку: Angular (18 / 23), Next.js (18 / 19), MongoDB (20 / 13), Vue.js (15 / 15), GraphQL (9 / 7), Redux (8 / 2).
+
+Частоти JavaScript, React і Node.js дещо завищує саме правило відбору. За допомогою AI переглянуто всі назви та 40 записів, по 20 для кожного рівня.
 
 ### Відтворення
 
