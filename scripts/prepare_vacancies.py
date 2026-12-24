@@ -69,7 +69,7 @@ SAMPLES = {
     "frontend": ([Path("data/skill-aliases.json")], Path("data/vacancies.2020-2023.json")),
     "backend-nodejs": (
         [Path("data/skill-aliases.json"), Path("data/skill-aliases.backend-nodejs.json")],
-        Path("data/vacancies.backend-nodejs.json"),
+        Path("data/vacancies.backend-nodejs.2020-2023.json"),
     ),
 }
 COLUMNS = [

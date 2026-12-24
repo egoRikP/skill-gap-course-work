@@ -47,7 +47,7 @@ describe('KAN-14: історична вибірка Frontend', () => {
 });
 
 describe('KAN-45: історична вибірка Backend (Node.js)', () => {
-  const backend = readSample('vacancies.backend-nodejs.json');
+  const backend = readSample('vacancies.backend-nodejs.2020-2023.json');
   const backendAliases = readData('skill-aliases.backend-nodejs.json') as Record<string, string[]>;
 
   it('відповідає контракту імпортера та словникам навичок', () => {
@@ -78,7 +78,7 @@ describe('KAN-45: історична вибірка Backend (Node.js)', () => {
 /** Файл вибірки кожного напряму: Frontend — базовий, тому без суфікса. */
 const sampleFile = (profession: string) =>
   profession === 'frontend' ? 'vacancies.json' : `vacancies.${profession}.json`;
-const current = ['frontend', 'data-analyst', 'full-stack'];
+const current = ['frontend', 'backend-nodejs', 'data-analyst', 'full-stack'];
 
 describe.each(current)('вибірка 2025–2026: %s', (profession) => {
   const sample = readSample(sampleFile(profession));

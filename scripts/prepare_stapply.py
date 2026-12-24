@@ -132,6 +132,13 @@ ALIASES = [
     Path("data/skill-aliases.backend-nodejs.json"),
     Path("data/skill-aliases.stapply.json"),
 ]
+# Found by hand: backend and Node are mentioned in passing, the work itself is C++, GPU or network research.
+NOT_BACKEND = {
+    "019fae48-55e0-7ddc-b3ed-cc16a7f3597f",
+    "01a1c5dd-b6d4-7ca2-aff1-a07a76d75e50",
+    "01a1ea0f-9c07-783a-9533-3578cd74fa68",
+    "01a1feba-93d3-7d8d-b292-2f4e71f5623a",
+}
 # Extra dictionary, skills shown for the profession and output of each sample.
 SAMPLES = {
     "frontend": (
@@ -141,6 +148,14 @@ SAMPLES = {
             "graphql nodejs webpack jest figma tailwind"
         ).split(),
         Path("data/vacancies.json"),
+    ),
+    "backend-nodejs": (
+        [],
+        (
+            "nodejs javascript typescript sql git rest-api express docker jest react nextjs angular vue graphql "
+            "mongodb nestjs redis aws kubernetes"
+        ).split(),
+        Path("data/vacancies.backend-nodejs.json"),
     ),
     "data-analyst": (
         [Path("data/skill-aliases.data-analyst.json")],
@@ -372,7 +387,7 @@ def build(rows: list[dict], profession: str, alias_paths: list[Path], skills: li
     counts, seen, result = Counter(), set(), []
     for row in rows:
         text = plain_text(row["description"])
-        if not belongs_to(profession, row["title"], text):
+        if row["id"] in NOT_BACKEND or not belongs_to(profession, row["title"], text):
             continue
         counts["candidates"] += 1
         if not is_english(text):

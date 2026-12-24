@@ -213,12 +213,12 @@ npm run import:vacancies --prefix backend -- data/vacancies.json
 
 ### Оновлення вибірки до 2025–2026
 
-`data/vacancies.json` містить вакансії 2025–2026 років зі Stapply. Попередню вибірку Djinni за 2020–2023 роки збережено в `data/vacancies.2020-2023.json`; імпортувати її не потрібно.
+`data/vacancies.json` і `data/vacancies.backend-nodejs.json` містять вакансії 2025–2026 років зі Stapply. Попередні вибірки Djinni збережено у файлах `*.2020-2023.json`; імпортувати їх не потрібно.
 
-У новій БД достатньо звичайного імпорту. Якщо БД уже містить вакансії Djinni, імпорт їх не видалить, і аналітика змішає обидві вибірки. Щоб залишити лише нову, після імпорту один раз видаліть старі записи:
+У новій БД достатньо звичайного імпорту. Якщо БД уже містить вакансії Djinni, імпорт їх не видалить, і аналітика змішає обидві вибірки. Щоб залишити лише нову, після імпорту обох файлів один раз видаліть старі записи:
 
 ```powershell
-docker compose exec db psql -U skillgap -d skillgap -c "DELETE FROM vacancies WHERE source = 'djinni-recruitment-english' AND profession_id = (SELECT id FROM professions WHERE key = 'frontend');"
+docker compose exec db psql -U skillgap -d skillgap -c "DELETE FROM vacancies WHERE source = 'djinni-recruitment-english';"
 ```
 
 Вимоги й ваги вже опублікованих профілів від цього не зміняться: їх зафіксовано під час публікації за попередньою вибіркою.
