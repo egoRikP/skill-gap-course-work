@@ -37,6 +37,12 @@ const packages: {
     topicCounts: [12, 17],
     perLevel: {},
   },
+  {
+    name: 'AI/ML Engineer',
+    content: readContent('content.ai-ml-engineer.json'),
+    topicCounts: [8, 11],
+    perLevel: {},
+  },
 ];
 const topics = new Map(content.topics.map((topic) => [topic.key, topic]));
 const emptyState: CatalogState = {

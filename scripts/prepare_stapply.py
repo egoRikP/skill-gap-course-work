@@ -170,6 +170,14 @@ SAMPLES = {
         ).split(),
         Path("data/vacancies.full-stack.json"),
     ),
+    "ai-ml-engineer": (
+        [Path("data/skill-aliases.data-analyst.json"), Path("data/skill-aliases.ai-ml-engineer.json")],
+        (
+            "python machine-learning statistics scikit-learn pytorch llm rag sql git ai-agents tensorflow "
+            "computer-vision docker kubernetes aws azure r"
+        ).split(),
+        Path("data/vacancies.ai-ml-engineer.json"),
+    ),
 }
 
 

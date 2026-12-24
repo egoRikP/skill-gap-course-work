@@ -78,11 +78,11 @@ describe('KAN-45: історична вибірка Backend (Node.js)', () => {
 /** Файл вибірки кожного напряму: Frontend — базовий, тому без суфікса. */
 const sampleFile = (profession: string) =>
   profession === 'frontend' ? 'vacancies.json' : `vacancies.${profession}.json`;
-const current = ['frontend', 'backend-nodejs', 'data-analyst', 'full-stack'];
+const current = ['frontend', 'backend-nodejs', 'data-analyst', 'full-stack', 'ai-ml-engineer'];
 
 describe.each(current)('вибірка 2025–2026: %s', (profession) => {
   const sample = readSample(sampleFile(profession));
-  const known = ['backend-nodejs', 'stapply', 'data-analyst'].flatMap((name) =>
+  const known = ['backend-nodejs', 'stapply', 'data-analyst', 'ai-ml-engineer'].flatMap((name) =>
     Object.keys(readData(`skill-aliases.${name}.json`) as Record<string, string[]>),
   );
 

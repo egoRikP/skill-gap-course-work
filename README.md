@@ -261,6 +261,17 @@ npm run profile:publish --prefix backend -- full-stack TRAINEE
 npm run profile:publish --prefix backend -- full-stack JUNIOR
 ```
 
+### AI/ML Engineer
+
+Профілі використовують теми Frontend, Backend і Data Analyst, тому пакет імпортують останнім:
+
+```powershell
+npm run import:content --prefix backend -- data/content.ai-ml-engineer.json
+npm run import:vacancies --prefix backend -- data/vacancies.ai-ml-engineer.json
+npm run profile:publish --prefix backend -- ai-ml-engineer TRAINEE
+npm run profile:publish --prefix backend -- ai-ml-engineer JUNIOR
+```
+
 ### Пілотний набір
 
 `data/content.pilot.json` — дві теми з питаннями й матеріалами для розробки діагностики. Його завантажують лише в окрему БД, а не в робочу:

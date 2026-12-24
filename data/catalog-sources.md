@@ -61,6 +61,21 @@ SQL (0,9/1,0) та Excel (0,9/0,9) мають найбільші ваги як �
 
 Структуру та ваги підготовлено за допомогою AI на основі [вибірки 2025–2026](vacancies-provenance.md#full-stack); власник перевіряє їх перед публікацією. JavaScript має вагу 1,0 як спільна мова обох частин, React і Node.js — 0,8/0,9. HTML і CSS (0,7) важать менше, ніж у Frontend. Jest і Docker (0,5) є лише в Junior. MongoDB додано до пакета Backend тільки для аналітики ринку.
 
+## AI/ML Engineer
+
+Структуру та ваги `content.ai-ml-engineer.json` підготовлено за допомогою AI на основі [вибірки 2025–2026](vacancies-provenance.md#aiml-engineer); власник перевіряє їх перед публікацією.
+
+| Ключ теми | Навичка | Джерело для визначення змісту |
+| --- | --- | --- |
+| `ml-basics` | `machine-learning` | [Google: Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) |
+| `ml-evaluation` | `machine-learning` | [Google: Classification — Accuracy, recall, precision](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall) |
+| `sklearn-workflow` | `scikit-learn` | [scikit-learn: Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html) |
+| `neural-networks` | `pytorch` | [PyTorch: Optimizing Model Parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html) |
+| `llm-basics` | `llm` | [Prompt Engineering Guide: Elements of a Prompt](https://www.promptingguide.ai/introduction/elements) |
+| `rag-basics` | `rag` | [Hugging Face: Advanced RAG on Hugging Face documentation](https://huggingface.co/learn/cookbook/en/advanced_rag) |
+
+Python (1,0/1,0) і машинне навчання (0,9/1,0) — основа ролі. LLM згадано приблизно в половині вакансій Trainee, тому `llm-basics` є і в цьому профілі, але з рівнем 1 і вагою 0,5. PyTorch, RAG і SQL входять лише до Junior. TensorFlow, комп’ютерний зір, AI-агенти та Azure додано тільки для аналітики ринку.
+
 ## Пілотний набір
 
 Пілотна пара: `html-basics` → `css-basics`. Вона замкнена за передумовами. Двотемний Draft-профіль у `content.pilot.json` призначений тільки для ізольованої dev-БД. Він має окрему професію `frontend-pilot`, тому навіть помилковий імпорт поверх основного каталогу не змінить профіль Frontend Trainee. Банк питань і матеріали описано в [question-bank.md](question-bank.md).

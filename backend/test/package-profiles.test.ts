@@ -30,6 +30,7 @@ const load = (profession: string) => ({
 const backend = load('backend-nodejs');
 const dataAnalyst = load('data-analyst');
 const fullStack = load('full-stack');
+const aiEngineer = load('ai-ml-engineer');
 
 /** `after` — пакети, які імпортують раніше; `shared` — базова тема, уже підтверджена в іншому напрямі. */
 const packages = [
@@ -40,6 +41,11 @@ const packages = [
     shared: { profession: 'backend-nodejs', topic: 'sql-basics' },
   },
   { ...fullStack, after: [backend], shared: { profession: 'frontend', topic: 'js-basics' } },
+  {
+    ...aiEngineer,
+    after: [backend, dataAnalyst],
+    shared: { profession: 'data-analyst', topic: 'statistics-basics' },
+  },
 ];
 const bank = new Map(
   [main, ...packages.map(({ content }) => content)]
