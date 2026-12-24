@@ -28,6 +28,19 @@ export interface CareerGoal {
   }[];
 }
 
+/** Ціль з архіву: останній період, коли вона була поточною. */
+export interface PreviousGoal {
+  profession: { key: string; name: string };
+  level: Level;
+  selectedAt: Date;
+  archivedAt: Date;
+  /** Коли виконано всі вимоги; null — ціль не завершено. */
+  completedAt: Date | null;
+  topicCount: number;
+  /** Скільки тем цілі підтверджено на потрібному рівні зараз, а не на час архівування. */
+  knownTopicCount: number;
+}
+
 const profession = { select: { key: true, name: true } };
 
 /** Профілі, які можна обрати ціллю. */
@@ -105,6 +118,47 @@ export async function findCurrentGoal(
       }),
     ),
   };
+}
+
+/** Попередні цілі від найновішої, кожен профіль один раз; поточної серед них немає. */
+export async function listPreviousGoals(
+  prisma: PrismaClient,
+  userId: number,
+): Promise<PreviousGoal[]> {
+  // Поточна ціль одна, тому порядок ID збігається з порядком архівування.
+  const roadmaps = await prisma.roadmap.findMany({
+    where: {
+      userId,
+      archivedAt: { not: null },
+      profile: { roadmaps: { none: { userId, archivedAt: null } } },
+    },
+    orderBy: { id: 'desc' },
+    distinct: ['profileId'],
+    select: {
+      createdAt: true,
+      archivedAt: true,
+      completedAt: true,
+      profile: {
+        select: {
+          level: true,
+          profession,
+          topics: { select: { topicId: true, requiredLevel: true } },
+        },
+      },
+    },
+  });
+  const confirmedLevels = await loadConfirmedLevels(prisma, userId);
+  return roadmaps.map(({ createdAt, archivedAt, completedAt, profile }) => ({
+    profession: profile.profession,
+    level: profile.level,
+    selectedAt: createdAt,
+    archivedAt: archivedAt!,
+    completedAt,
+    topicCount: profile.topics.length,
+    knownTopicCount: profile.topics.filter(
+      ({ topicId, requiredLevel }) => (confirmedLevels.get(topicId) ?? 0) >= requiredLevel,
+    ).length,
+  }));
 }
 
 /**

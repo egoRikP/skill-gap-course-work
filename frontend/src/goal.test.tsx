@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { errorReply, open, setupApi } from './testing';
@@ -7,6 +7,7 @@ const { fetchMock, replies } = setupApi();
 
 const GOAL = '/api/career/goal';
 const PROFILES = '/api/career/profiles';
+const PREVIOUS = '/api/career/goals/previous';
 const frontend = { key: 'frontend', name: 'Frontend' };
 const backend = { key: 'backend', name: 'Backend' };
 
@@ -37,6 +38,7 @@ beforeEach(() => {
     body: { user: { id: 1, email: 'user@example.com', role: 'USER' } },
   };
   replies[GOAL] = { status: 200, body: { goal: null } };
+  replies[PREVIOUS] = { status: 200, body: { goals: [] } };
   replies[PROFILES] = {
     status: 200,
     body: {
@@ -79,17 +81,17 @@ describe('сторінка цілі', () => {
     expect(value('Професійний рівень')).toBe('TRAINEE');
   });
 
-  it('попереджає про втрату дорожньої карти лише за зміни цілі та дозволяє скасувати', async () => {
+  it('попереджає про наслідки лише за зміни цілі та дозволяє скасувати', async () => {
     replies[GOAL] = goal('TRAINEE');
     open('/goal');
     await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
     const save = await screen.findByRole<HTMLButtonElement>('button', { name: 'Зберегти ціль' });
     expect(value('Професійний рівень')).toBe('TRAINEE');
     expect(save.disabled).toBe(true);
-    expect(screen.queryByText(/стане недоступною/)).toBeNull();
+    expect(screen.queryByText(/перейде до попередніх/)).toBeNull();
 
     await userEvent.selectOptions(screen.getByLabelText('Професійний рівень'), 'JUNIOR');
-    expect(screen.getByText(/стане недоступною.*Підтверджені рівні збережуться/)).toBeDefined();
+    expect(screen.getByText(/перейде до попередніх.*Підтверджені рівні збережуться/)).toBeDefined();
 
     await userEvent.click(screen.getByRole('button', { name: 'Скасувати' }));
     expect(screen.getByRole('heading', { name: 'Frontend · Trainee' })).toBeDefined();
@@ -108,6 +110,80 @@ describe('сторінка цілі', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Зберегти ціль' }));
     await screen.findByRole('heading', { name: 'Frontend · Junior' });
     expect(reads()).toBe(before + 1);
+  });
+
+  describe('попередні цілі', () => {
+    const previous = (profession: object, level: string, extra = {}) => ({
+      profession,
+      level,
+      selectedAt: '2026-12-01T10:00:00.000Z',
+      archivedAt: '2026-12-20T10:00:00.000Z',
+      completedAt: null,
+      topicCount: 10,
+      knownTopicCount: 3,
+      ...extra,
+    });
+    const openArchive = async () => {
+      open('/goal');
+      await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
+      const section = await screen.findByRole('region', { name: 'Попередні цілі' });
+      return within(section).getAllByRole('listitem').map((item) => within(item));
+    };
+
+    beforeEach(() => {
+      replies[GOAL] = goal('TRAINEE');
+      replies[PREVIOUS] = {
+        status: 200,
+        body: {
+          goals: [
+            previous(frontend, 'JUNIOR'),
+            previous({ key: 'qa', name: 'QA' }, 'TRAINEE', {
+              archivedAt: '2026-12-01T12:00:00.000Z',
+              completedAt: '2026-12-01T11:00:00.000Z',
+              knownTopicCount: 10,
+            }),
+          ],
+        },
+      };
+    });
+
+    it('показує період, результат і чи можна повернутися', async () => {
+      const [first, second] = await openArchive();
+      expect(first!.getByText('Frontend · Junior')).toBeDefined();
+      expect(first!.getByText('1 грудня 2026 р. – 20 грудня 2026 р.')).toBeDefined();
+      expect(first!.getByText('Зараз підтверджено 3 з 10 тем')).toBeDefined();
+      expect(first!.queryByText(/Ціль досягнуто/)).toBeNull();
+
+      expect(second!.getByText('1 грудня 2026 р.')).toBeDefined();
+      expect(second!.getByText(/Ціль досягнуто/)).toBeDefined();
+      // Профіль зняли з публікації.
+      expect(second!.getByText('Більше недоступна')).toBeDefined();
+      expect(second!.queryByRole('button')).toBeNull();
+    });
+
+    it('повертає до цілі, а помилку показує біля неї', async () => {
+      replies[`PUT ${GOAL}`] = errorReply(404, 'PROFILE_NOT_FOUND', 'Профіль недоступний');
+      const [first] = await openArchive();
+      const button = first!.getByRole('button', { name: 'Повернутися до цілі Frontend · Junior' });
+      await userEvent.click(button);
+      expect((await first!.findByRole('alert')).textContent).toContain('Профіль недоступний');
+
+      replies[`PUT ${GOAL}`] = goal('JUNIOR');
+      await userEvent.click(button);
+      const heading = await screen.findByRole('heading', { name: 'Frontend · Junior' });
+      expect(document.activeElement).toBe(heading);
+      expect(saved().at(-1)![1]!.body).toBe(
+        JSON.stringify({ profession: 'frontend', level: 'JUNIOR' }),
+      );
+    });
+
+    it('без попередніх цілей розділу немає', async () => {
+      replies[PREVIOUS] = { status: 200, body: { goals: [] } };
+      open('/goal');
+      await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
+      await screen.findByRole('button', { name: 'Зберегти ціль' });
+      expect(screen.queryByText('Попередні цілі')).toBeNull();
+    });
   });
 
   it('після помилки збереження лишає вибір і показує причину', async () => {
