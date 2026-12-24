@@ -8,7 +8,7 @@ import { findLearningTopic } from '../learning/topics.js';
 import { findRoadmap, generateRoadmap } from '../roadmap/roadmaps.js';
 import { loadSkillGap } from '../skill-gap/load-skill-gap.js';
 import { z } from '../validation.js';
-import { findCurrentGoal, listCareerProfiles, selectGoal } from './goals.js';
+import { findCurrentGoal, listCareerProfiles, listPreviousGoals, selectGoal } from './goals.js';
 
 const goalSchema = z.strictObject({ profession: z.string().min(1), level: z.enum(Level) });
 /** Порожній selected — питання пропущено. */
@@ -32,6 +32,10 @@ export function careerRoutes({ prisma, jwtSecret }: AppDeps): Router {
 
   router.get('/goal', async (_req, res) => {
     res.json({ goal: await findCurrentGoal(prisma, currentUser(res).id) });
+  });
+
+  router.get('/goals/previous', async (_req, res) => {
+    res.json({ goals: await listPreviousGoals(prisma, currentUser(res).id) });
   });
 
   router.put('/goal', async (req, res) => {

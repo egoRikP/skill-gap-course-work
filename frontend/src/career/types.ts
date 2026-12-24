@@ -14,6 +14,17 @@ export interface CareerProfile extends ProfileRef {
   topicCount: number;
 }
 
+/** Ціль з архіву: останній період, коли вона була поточною. */
+export interface PreviousGoal extends ProfileRef {
+  selectedAt: string;
+  archivedAt: string;
+  /** null — не всі вимоги було виконано. */
+  completedAt: string | null;
+  topicCount: number;
+  /** Скільки тем підтверджено на потрібному рівні зараз. */
+  knownTopicCount: number;
+}
+
 export interface InitialTopic {
   key: string;
   name: string;

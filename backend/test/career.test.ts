@@ -59,6 +59,7 @@ describe('кар\'єрна ціль', () => {
     for (const response of [
       await request(app).get('/api/career/profiles'),
       await request(app).get('/api/career/goal'),
+      await request(app).get('/api/career/goals/previous'),
       await request(app).put('/api/career/goal').set('Origin', appOrigin).send(junior),
     ]) {
       expect(response.status).toBe(401);
@@ -122,6 +123,50 @@ describe('кар\'єрна ціль', () => {
     await choose(junior);
     const roadmaps = await prisma.roadmap.findMany({ orderBy: { id: 'asc' } });
     expect(roadmaps.map(({ archivedAt }) => archivedAt === null)).toEqual([false, false, true]);
+  });
+
+  it('показує попередні цілі з поточним прогресом, а чужі та поточну — ні', async () => {
+    await publish('JUNIOR');
+    await publish('TRAINEE');
+    const previous = async (sid = cookie) => (await get('goals/previous', sid)).body.goals;
+    const { id: topicId } = await prisma.topic.findUniqueOrThrow({ where: { key: 'js-basics' } });
+    const assess = (level: number) =>
+      prisma.testAttempt.create({
+        data: { userId: 1, topicId, status: 'COMPLETED', level, items: [], finishedAt: new Date() },
+      });
+
+    await choose(junior);
+    expect(await previous()).toEqual([]);
+    await assess(3);
+    await choose(trainee);
+    // Потрібен рівень 4.
+    expect(await previous()).toEqual([
+      {
+        profession: { key: 'frontend', name: 'Frontend' },
+        level: 'JUNIOR',
+        selectedAt: expect.any(String),
+        archivedAt: expect.any(String),
+        completedAt: null,
+        topicCount: 3,
+        knownTopicCount: 0,
+      },
+    ]);
+    // Рівень, підтверджений уже для іншої цілі, теж рахуємо.
+    await assess(4);
+    expect(await previous()).toMatchObject([{ level: 'JUNIOR', knownTopicCount: 1 }]);
+
+    // Після повернення ціль знову поточна, а повторний вибір не дублює її в архіві.
+    await choose(junior);
+    expect(await previous()).toMatchObject([{ level: 'TRAINEE' }]);
+    await choose(trainee);
+    const last = await prisma.roadmap.findFirstOrThrow({
+      where: { archivedAt: { not: null } },
+      orderBy: { id: 'desc' },
+    });
+    expect(await previous()).toMatchObject([
+      { level: 'JUNIOR', selectedAt: last.createdAt.toISOString() },
+    ]);
+    expect(await previous(await signIn('other@example.com'))).toEqual([]);
   });
 
   it('одночасні запити лишають одну поточну ціль', async () => {

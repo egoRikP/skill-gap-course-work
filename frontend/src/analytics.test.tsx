@@ -361,7 +361,7 @@ describe('кнопка цілі', () => {
     open('/analytics');
     await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
     expect(screen.getByText('Змінити ціль з «Frontend · Trainee» на «Frontend · Junior»?')).toBeDefined();
-    expect(screen.getByText(/дорожня карта стане недоступною/)).toBeDefined();
+    expect(screen.getByText(/Поточна ціль перейде до попередніх/)).toBeDefined();
     const cancel = screen.getByRole('button', { name: 'Скасувати' });
     expect(document.activeElement).toBe(cancel);
     await userEvent.click(cancel);
