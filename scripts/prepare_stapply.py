@@ -134,6 +134,14 @@ ALIASES = [
 ]
 # Extra dictionary, skills shown for the profession and output of each sample.
 SAMPLES = {
+    "frontend": (
+        [],
+        (
+            "html css javascript react git typescript angular vue nextjs redux rxjs sass bootstrap jquery rest-api "
+            "graphql nodejs webpack jest figma tailwind"
+        ).split(),
+        Path("data/vacancies.json"),
+    ),
     "data-analyst": (
         [Path("data/skill-aliases.data-analyst.json")],
         "sql excel statistics data-visualization python powerbi data-quality tableau looker r etl git".split(),
@@ -143,7 +151,7 @@ SAMPLES = {
         [],
         (
             "html css javascript react git typescript angular vue nextjs redux rest-api graphql nodejs jest "
-            "express sql docker mongodb"
+            "express sql docker mongodb tailwind"
         ).split(),
         Path("data/vacancies.full-stack.json"),
     ),

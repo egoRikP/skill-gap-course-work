@@ -1,3 +1,4 @@
 {
-  "mongodb": ["(?<![\\w])mongo(?:[ ]?db|ose)?(?![\\w])"]
+  "mongodb": ["(?<![\\w])mongo(?:[ ]?db|ose)?(?![\\w])"],
+  "tailwind": ["(?<![\\w])tailwind(?:[ -]?css)?(?![\\w])"]
 }

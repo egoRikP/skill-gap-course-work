@@ -26,7 +26,8 @@
     { "key": "nodejs", "name": "Node.js" },
     { "key": "webpack", "name": "Webpack" },
     { "key": "jest", "name": "Jest" },
-    { "key": "figma", "name": "Figma" }
+    { "key": "figma", "name": "Figma" },
+    { "key": "tailwind", "name": "Tailwind CSS" }
   ],
   "topics": [
     { "key": "html-basics", "name": "Основи HTML", "skill": "html", "prerequisites": [] },

@@ -19,14 +19,24 @@ const packages: {
   /** Питань на рівень складності, якщо їх більше за три. */
   perLevel: Record<string, number>;
 }[] = [
-  { name: 'Backend (Node.js)', content: readContent('content.backend-nodejs.json'), topicCounts: [8, 13], perLevel: {} },
+  {
+    name: 'Backend (Node.js)',
+    content: readContent('content.backend-nodejs.json'),
+    topicCounts: [8, 13],
+    perLevel: {},
+  },
   {
     name: 'Data Analyst',
     content: readContent('content.data-analyst.json'),
     topicCounts: [8, 10],
     perLevel: { 'spreadsheets-basics': 5, 'statistics-basics': 5, 'data-viz-basics': 5 },
   },
-  { name: 'Full Stack', content: readContent('content.full-stack.json'), topicCounts: [12, 17], perLevel: {} },
+  {
+    name: 'Full Stack',
+    content: readContent('content.full-stack.json'),
+    topicCounts: [12, 17],
+    perLevel: {},
+  },
 ];
 const topics = new Map(content.topics.map((topic) => [topic.key, topic]));
 const emptyState: CatalogState = {
@@ -41,16 +51,17 @@ const emptyState: CatalogState = {
 describe('KAN-13: каталог Frontend', () => {
   it('відповідає контракту імпортера та не має помилкових посилань і циклів', () => {
     expect(validateContent(content, emptyState)).toEqual([]);
-    expect(findCycle(new Map(content.topics.map((topic) => [topic.key, topic.prerequisites])))).toBeNull();
+    expect(
+      findCycle(new Map(content.topics.map((topic) => [topic.key, topic.prerequisites]))),
+    ).toBeNull();
     expect(content.professions).toHaveLength(5);
     expect(content.topics).toHaveLength(10);
   });
 
   it('обидва профілі охоплюють десять тем і замкнені за передумовами', () => {
-    expect(content.profiles.map(({ profession, level }) => `${profession}/${level}`).sort()).toEqual([
-      'frontend/JUNIOR',
-      'frontend/TRAINEE',
-    ]);
+    expect(
+      content.profiles.map(({ profession, level }) => `${profession}/${level}`).sort(),
+    ).toEqual(['frontend/JUNIOR', 'frontend/TRAINEE']);
 
     for (const profile of content.profiles) {
       const includedTopics = new Set(profile.topics.map(({ topic }) => topic));
@@ -82,9 +93,7 @@ describe('KAN-13: каталог Frontend', () => {
     }
     const trainee = content.profiles.find(({ level }) => level === 'TRAINEE')!;
     for (const requirement of pilotContent.profiles[0]!.topics) {
-      expect(trainee.topics.find(({ topic }) => topic === requirement.topic)).toEqual(
-        requirement,
-      );
+      expect(trainee.topics.find(({ topic }) => topic === requirement.topic)).toEqual(requirement);
     }
   });
 
@@ -129,7 +138,10 @@ describe.each(
   it('містить лише нові записи й не торкається спільного контенту', () => {
     for (const list of ['professions', 'skills', 'topics', 'questions', 'materials'] as const) {
       const shared = new Set(before.flatMap((p) => p[list].map(({ key }) => key)));
-      expect(added[list].filter(({ key }) => shared.has(key)), list).toEqual([]);
+      expect(
+        added[list].filter(({ key }) => shared.has(key)),
+        list,
+      ).toEqual([]);
     }
     const prompts = new Set(before.flatMap((p) => p.questions.map(({ prompt }) => prompt)));
     expect(added.questions.filter(({ prompt }) => prompts.has(prompt))).toEqual([]);
@@ -148,8 +160,8 @@ describe.each(
   });
 
   it('вимоги Junior не нижчі за Trainee', () => {
-    const [trainee, junior] = (['TRAINEE', 'JUNIOR'] as const).map(
-      (level) => added.profiles.find((profile) => profile.level === level)!,
+    const [trainee, junior] = (['TRAINEE', 'JUNIOR'] as const).map((level) =>
+      added.profiles.find((profile) => profile.level === level)!,
     );
     const levels = new Map(junior!.topics.map((t) => [t.topic, t.requiredLevel]));
     for (const { topic, requiredLevel } of trainee!.topics) {
@@ -180,7 +192,9 @@ describe.each([
       Array(5).fill(perLevel),
     );
     expect(count(topic, 'PRACTICE')).toBeGreaterThanOrEqual(2);
-    expect(materials.some((material) => material.topic === topic && material.type === 'ARTICLE')).toBe(true);
+    expect(
+      materials.some((material) => material.topic === topic && material.type === 'ARTICLE'),
+    ).toBe(true);
   });
 
   it('не має однакових питань', () => {

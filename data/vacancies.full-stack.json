@@ -118,6 +118,7 @@
         "nodejs",
         "react",
         "sql",
+        "tailwind",
         "typescript"
       ],
       "skillsProcessed": true
@@ -177,6 +178,7 @@
         "redux",
         "rest-api",
         "sql",
+        "tailwind",
         "typescript",
         "vue"
       ],
@@ -680,6 +682,7 @@
         "nextjs",
         "react",
         "redux",
+        "tailwind",
         "typescript"
       ],
       "skillsProcessed": true
@@ -718,6 +721,7 @@
         "git",
         "nodejs",
         "sql",
+        "tailwind",
         "typescript",
         "vue"
       ],
@@ -1072,7 +1076,8 @@
         "nodejs",
         "react",
         "rest-api",
-        "sql"
+        "sql",
+        "tailwind"
       ],
       "skillsProcessed": true
     },
@@ -1272,7 +1277,8 @@
         "css",
         "nodejs",
         "react",
-        "sql"
+        "sql",
+        "tailwind"
       ],
       "skillsProcessed": true
     },
@@ -1691,7 +1697,8 @@
         "nextjs",
         "nodejs",
         "react",
-        "rest-api"
+        "rest-api",
+        "tailwind"
       ],
       "skillsProcessed": true
     },
@@ -1795,7 +1802,8 @@
         "javascript",
         "nextjs",
         "nodejs",
-        "react"
+        "react",
+        "tailwind"
       ],
       "skillsProcessed": true
     },
@@ -2274,6 +2282,7 @@
         "react",
         "rest-api",
         "sql",
+        "tailwind",
         "typescript"
       ],
       "skillsProcessed": true
@@ -2524,6 +2533,7 @@
         "redux",
         "rest-api",
         "sql",
+        "tailwind",
         "typescript"
       ],
       "skillsProcessed": true
@@ -2579,6 +2589,7 @@
         "react",
         "rest-api",
         "sql",
+        "tailwind",
         "typescript"
       ],
       "skillsProcessed": true

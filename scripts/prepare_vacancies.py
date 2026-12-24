@@ -66,7 +66,7 @@ SENIOR_ROLE_IN_DESCRIPTION = {
 MOJIBAKE = re.compile(r"(?:Ð.|Ñ.){2,}")
 # Alias dictionaries and output of each sample. Backend adds its own skills, so Frontend stays reproducible.
 SAMPLES = {
-    "frontend": ([Path("data/skill-aliases.json")], Path("data/vacancies.json")),
+    "frontend": ([Path("data/skill-aliases.json")], Path("data/vacancies.2020-2023.json")),
     "backend-nodejs": (
         [Path("data/skill-aliases.json"), Path("data/skill-aliases.backend-nodejs.json")],
         Path("data/vacancies.backend-nodejs.json"),
