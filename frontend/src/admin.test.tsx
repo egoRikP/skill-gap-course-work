@@ -26,7 +26,7 @@ const published = { status: 'PUBLISHED', publishedAt: '2026-12-20T10:00:00.000Z'
 
 const jsonFile = (name = 'content.json') => new File(['{}'], name, { type: 'application/json' });
 const contentForm = async () => {
-  const input = await screen.findByLabelText<HTMLInputElement>(/content\.json/);
+  const input = await screen.findByLabelText<HTMLInputElement>('Каталог і навчальний контент');
   return { input, submit: within(input.closest('form')!).getByRole('button') };
 };
 const posts = () => fetchMock.mock.calls.filter(([, init]) => init?.method === 'POST');
@@ -64,7 +64,13 @@ describe('доступ до адміністрування', () => {
 describe('імпорт', () => {
   it('надсилає файл, показує звіт і перечитує профілі', async () => {
     replies[PROFILES] = list();
-    replies[CONTENT] = ok({ result: { questions: { created: 3, updated: 2, unchanged: 1 } } });
+    replies[CONTENT] = ok({
+      result: {
+        questions: { created: 3, updated: 2, unchanged: 1 },
+        topics: { created: 0, updated: 0, unchanged: 4 },
+        materials: { created: 0, updated: 0, unchanged: 0 },
+      },
+    });
     open('/admin');
     expect(await screen.findByText('Профілів ще немає')).toBeDefined();
 
@@ -76,8 +82,20 @@ describe('імпорт', () => {
 
     expect(await screen.findByText('Імпорт завершено: content.json')).toBeDefined();
     expect(screen.getByRole('row', { name: 'Питання 3 2 1' })).toBeDefined();
+    expect(screen.getByRole('row', { name: 'Теми 0 0 4' })).toBeDefined();
+    expect(screen.queryByRole('row', { name: /^Матеріали/ })).toBeNull();
     expect(posts()[0]?.[1]?.body).toBe(file);
-    expect(await screen.findByRole('heading', { name: 'Frontend · Trainee' })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Frontend Trainee' })).toBeDefined();
+  });
+
+  it('повідомляє, що файл нічого не змінив', async () => {
+    replies[CONTENT] = ok({ result: { questions: { created: 0, updated: 0, unchanged: 7 } } });
+    open('/admin');
+    const { input, submit } = await contentForm();
+    await userEvent.upload(input, jsonFile());
+    await userEvent.click(submit);
+    expect(await screen.findByText('Змін не виявлено: content.json')).toBeDefined();
+    expect(screen.queryByRole('table')).toBeNull();
   });
 
   it('показує всі місця помилок і просить вибрати файл знову', async () => {
@@ -146,7 +164,8 @@ describe('профілі', () => {
     for (const status of ['Чернетка', 'Опубліковано', 'В архіві']) {
       expect(screen.getByText(status)).toBeDefined();
     }
-    expect(screen.getAllByText(/Опубліковано 20 грудня 2026.*102 вакансії/)).toHaveLength(2);
+    expect(screen.getAllByText(/^Опубліковано 20 грудня 2026/)).toHaveLength(2);
+    expect(screen.getAllByText('102 вакансії у вибірці')).toHaveLength(3);
     expect(screen.queryByRole('button', { name: /^Опублікувати/ })).toBeNull();
   });
 
