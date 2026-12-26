@@ -50,16 +50,14 @@ function Goal({ initial }: { initial: CareerGoal | null }) {
 
   if (isEditing || !goal) {
     return (
-      <Panel>
-        <GoalForm
-          current={goal}
-          onCancel={() => setIsEditing(false)}
-          onSaved={(saved) => {
-            setGoal(saved);
-            setIsEditing(false);
-          }}
-        />
-      </Panel>
+      <GoalForm
+        current={goal}
+        onCancel={() => setIsEditing(false)}
+        onSaved={(saved) => {
+          setGoal(saved);
+          setIsEditing(false);
+        }}
+      />
     );
   }
 

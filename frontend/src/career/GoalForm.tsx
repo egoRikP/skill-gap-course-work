@@ -5,6 +5,7 @@ import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { ErrorNotice } from '../components/Notice';
+import { Panel } from '../components/Panel';
 import { Select } from '../components/Select';
 import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { formatCount } from '../format';
@@ -30,19 +31,31 @@ interface GoalFormProps {
 export function GoalForm(props: GoalFormProps) {
   const state = useApi<{ profiles: CareerProfile[] }>('/career/profiles');
 
-  if (state.status === 'loading') return <LoadingState />;
+  if (state.status === 'loading') {
+    return (
+      <Panel>
+        <LoadingState />
+      </Panel>
+    );
+  }
   if (state.status === 'error') {
-    return <LoadError title="Не вдалося завантажити професії" retry={state.retry} />;
+    return (
+      <Panel>
+        <LoadError title="Не вдалося завантажити професії" retry={state.retry} />
+      </Panel>
+    );
   }
   const { profiles } = state.data;
   if (profiles.length === 0) {
     return (
-      <StateBox
-        heading="h2"
-        icon="inbox"
-        title="Доступних професій ще немає"
-        message="Вимоги й питання для професій ще готуються. Завітайте пізніше."
-      />
+      <Panel>
+        <StateBox
+          heading="h2"
+          icon="inbox"
+          title="Доступних професій ще немає"
+          message="Вимоги й питання для професій ще готуються. Завітайте пізніше."
+        />
+      </Panel>
     );
   }
   return <ProfilePicker profiles={profiles} {...props} />;
@@ -97,51 +110,53 @@ function ProfilePicker({
   };
 
   return (
-    <>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          void save(selected, 'form');
-        }}
-        className="grid gap-4 p-5 sm:p-6"
-      >
-        <h2 ref={heading} tabIndex={-1} className="text-xl font-bold tracking-tight outline-none">
-          {current ? 'Змінити ціль' : 'Оберіть професію та рівень'}
-        </h2>
-        {!current && (
-          <p className="-mt-2 text-muted">
-            Ми покажемо, які знання для цього потрібні, і допоможемо перевірити свої.
-          </p>
-        )}
-        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-          <Select
-            label="Професія"
-            value={selected.profession.key}
-            onChange={changeProfession}
-            options={[...professions].map(([value, label]) => ({ value, label }))}
-          />
-          <Select
-            label="Професійний рівень"
-            value={selected.level}
-            onChange={(level) => setSelected(levels.find((item) => item.level === level)!)}
-            options={levels.map(({ level }) => ({ value: level, label: LEVEL_NAMES[level] }))}
-            hint={LEVEL_HINTS[selected.level]}
-          />
-        </div>
-        <ProfileSummary profile={selected} />
-        {current && !isUnchanged && <GoalChangeWarning />}
-        {error?.source === 'form' && <ErrorNotice>{error.message}</ErrorNotice>}
-        <div className="flex flex-wrap gap-2.5">
-          <Button type="submit" disabled={pending !== null || isUnchanged}>
-            {pending === 'form' ? 'Збереження…' : current ? 'Зберегти ціль' : 'Обрати ціль'}
-          </Button>
-          {current && (
-            <Button variant="quiet" disabled={pending !== null} onClick={onCancel}>
-              Скасувати
-            </Button>
+    <div className="grid grid-cols-1 gap-6">
+      <Panel>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            void save(selected, 'form');
+          }}
+          className="grid gap-4 p-5 sm:p-6"
+        >
+          <h2 ref={heading} tabIndex={-1} className="text-xl font-bold tracking-tight outline-none">
+            {current ? 'Змінити ціль' : 'Оберіть професію та рівень'}
+          </h2>
+          {!current && (
+            <p className="-mt-2 text-muted">
+              Ми покажемо, які знання для цього потрібні, і допоможемо перевірити свої.
+            </p>
           )}
-        </div>
-      </form>
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+            <Select
+              label="Професія"
+              value={selected.profession.key}
+              onChange={changeProfession}
+              options={[...professions].map(([value, label]) => ({ value, label }))}
+            />
+            <Select
+              label="Професійний рівень"
+              value={selected.level}
+              onChange={(level) => setSelected(levels.find((item) => item.level === level)!)}
+              options={levels.map(({ level }) => ({ value: level, label: LEVEL_NAMES[level] }))}
+              hint={LEVEL_HINTS[selected.level]}
+            />
+          </div>
+          <ProfileSummary profile={selected} />
+          {current && !isUnchanged && <GoalChangeWarning />}
+          {error?.source === 'form' && <ErrorNotice>{error.message}</ErrorNotice>}
+          <div className="flex flex-wrap gap-2.5">
+            <Button type="submit" disabled={pending !== null || isUnchanged}>
+              {pending === 'form' ? 'Збереження…' : current ? 'Зберегти ціль' : 'Обрати ціль'}
+            </Button>
+            {current && (
+              <Button variant="quiet" disabled={pending !== null} onClick={onCancel}>
+                Скасувати
+              </Button>
+            )}
+          </div>
+        </form>
+      </Panel>
       {current && (
         <PreviousGoals
           profiles={profiles}
@@ -150,7 +165,7 @@ function ProfilePicker({
           onReturn={(goal) => void save(goal, goal)}
         />
       )}
-    </>
+    </div>
   );
 }
 
@@ -161,7 +176,7 @@ function ProfileSummary({
   profile: CareerProfile;
 }) {
   return (
-    <div className="border-y border-line pt-2 pb-4">
+    <div>
       <div className="flex flex-wrap items-center gap-x-3">
         <h3 className="font-semibold">
           {formatCount(topicCount, ['навчальна тема', 'навчальні теми', 'навчальних тем'])}

@@ -166,7 +166,7 @@ describe('сторінка цілі', () => {
       const [first, second] = await openArchive();
       expect(first!.getByText('Frontend · Junior')).toBeDefined();
       expect(first!.getByText('1 грудня 2026 р. – 20 грудня 2026 р.')).toBeDefined();
-      expect(first!.getByText('Зараз підтверджено 3 з 10 тем')).toBeDefined();
+      expect(first!.getByText('Підтверджено 3 з 10 тем')).toBeDefined();
       expect(first!.queryByText(/Ціль досягнуто/)).toBeNull();
 
       expect(second!.getByText('1 грудня 2026 р.')).toBeDefined();
