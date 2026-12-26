@@ -19,11 +19,22 @@ export interface AppDeps {
   google?: GoogleConfig | undefined;
   /** Зібраний frontend, який віддає сам backend; у розробці його замінює Vite. */
   frontend?: { dir: string; origin: string } | undefined;
+  /** Кількість проксі перед сервером; без цього req.ip — адреса проксі, а не клієнта. */
+  trustProxy?: number;
 }
 
 export function createApp(deps: AppDeps) {
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', deps.trustProxy ?? 0);
+  // Сторінки не можна вбудувати в чужий сайт, а тип файлу браузер не вгадує.
+  app.use((_req, res, next) => {
+    res.set({
+      'Content-Security-Policy': "frame-ancestors 'none'",
+      'X-Content-Type-Options': 'nosniff',
+    });
+    next();
+  });
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });

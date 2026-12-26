@@ -7,6 +7,5 @@
 backend/src/generated
 .git
 .claude
-.design-reference
 .report-assets
 docs

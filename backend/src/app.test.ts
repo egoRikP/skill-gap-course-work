@@ -14,6 +14,13 @@ describe('API', () => {
     expect(response.body).toEqual({ status: 'ok' });
   });
 
+  it('забороняє вбудовувати сторінки й вгадувати тип файлу', async () => {
+    const { headers } = await request(app).get('/api/health');
+    expect(headers['content-security-policy']).toBe("frame-ancestors 'none'");
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    expect(headers['x-powered-by']).toBeUndefined();
+  });
+
   it('невідомий маршрут повертає JSON 404', async () => {
     const response = await request(app).get('/api/unknown');
     expect(response.status).toBe(404);

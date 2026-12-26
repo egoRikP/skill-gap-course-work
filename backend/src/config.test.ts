@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { parseAppOrigin, parseGoogleConfig, parseJwtSecret, parsePort, requireEnv } from './config.js';
+import {
+  parseAppOrigin,
+  parseGoogleConfig,
+  parseJwtSecret,
+  parsePort,
+  parseTrustProxy,
+  requireEnv,
+} from './config.js';
 
 describe('parsePort', () => {
   it('використовує 3000, якщо PORT не задано', () => {
@@ -13,6 +20,18 @@ describe('parsePort', () => {
 
   it.each(['abc', '0', '65536', '3000.5'])('відхиляє "%s"', (value) => {
     expect(() => parsePort(value)).toThrow('PORT');
+  });
+});
+
+describe('parseTrustProxy', () => {
+  it('без значення не довіряє жодному проксі', () => {
+    expect(parseTrustProxy(undefined)).toBe(0);
+    expect(parseTrustProxy(' ')).toBe(0);
+    expect(parseTrustProxy('1')).toBe(1);
+  });
+
+  it.each(['true', '-1', '1.5', '10.0.0.1'])('відхиляє %s', (value) => {
+    expect(() => parseTrustProxy(value)).toThrow('TRUST_PROXY');
   });
 });
 

@@ -43,12 +43,17 @@ function NavItems({ className }: { className: string }) {
 }
 
 function GuestActions() {
+  const { pathname, state } = useLocation();
+  // Між входом і реєстрацією зберігаємо сторінку, на яку гість має повернутися.
+  const from: unknown = pathname === '/login' || pathname === '/register' ? state : null;
   return (
     <>
-      <ButtonLink to="/login" variant="quiet">
+      <ButtonLink to="/login" state={from} variant="quiet">
         Увійти
       </ButtonLink>
-      <ButtonLink to="/register">Зареєструватися</ButtonLink>
+      <ButtonLink to="/register" state={from}>
+        Зареєструватися
+      </ButtonLink>
     </>
   );
 }

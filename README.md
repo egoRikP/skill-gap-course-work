@@ -1,15 +1,15 @@
 # Skill-Gap
 
-Вебсервіс аналізу вимог вакансій та персонального плану розвитку (курсова робота).
+Курсова робота «Вебсервіс аналізу вимог ІТ-вакансій та побудови персональної дорожньої карти розвитку навичок (Skill-Gap)».
 
 ## Структура
 
 - `frontend/` — React, TypeScript, Vite, Tailwind CSS
 - `backend/` — Node.js, Express, TypeScript, Prisma
-- `data/` — підготовлені JSON-дані
-- `scripts/` — допоміжні скрипти
+- `data/` — підготовлені JSON-дані, їхнє [походження](data/vacancies-provenance.md) та [джерела каталогу](data/catalog-sources.md)
+- `scripts/` — скрипти підготовки вибірок вакансій (Python)
 - `Dockerfile`, `compose.yaml` — запуск у Docker
-- `docs/design/DESIGN_SYSTEM.md` — правила інтерфейсу
+- `docs/` — [правила інтерфейсу](docs/design/DESIGN_SYSTEM.md), [результати тестування](docs/testing-results.md), завершені плани й аудити (`archive/`)
 
 ## Системні вимоги
 
@@ -74,13 +74,10 @@ Copy-Item .env.example .env
 docker compose --profile app up -d --build --wait
 ```
 
-Завантажте дані та створіть облікові записи:
+Завантажте дані всіх п'яти професій і створіть облікові записи (`admin:create` і `demo:create` запитають пароль):
 
 ```powershell
-docker compose exec app npm run import:content -- ../data/content.json
-docker compose exec app npm run import:vacancies -- ../data/vacancies.json
-docker compose exec app npm run profile:publish -- frontend TRAINEE
-docker compose exec app npm run profile:publish -- frontend JUNIOR
+docker compose exec app npm run data:load
 docker compose exec app npm run admin:create -- admin@example.com
 docker compose exec app npm run demo:create -- demo@example.com
 ```
@@ -91,16 +88,13 @@ docker compose exec app npm run demo:create -- demo@example.com
 
 ### Початкові дані
 
-Ваги навичок фіксуються під час публікації, тому вакансії імпортують раніше.
-
 ```powershell
-npm run import:content --prefix backend -- data/content.json
-npm run import:vacancies --prefix backend -- data/vacancies.json
-npm run profile:publish --prefix backend -- frontend TRAINEE
-npm run profile:publish --prefix backend -- frontend JUNIOR
+npm run data:load --prefix backend
 ```
 
-Після цього доступні аналітика, вибір цілі, діагностика й навчання. Опублікований профіль змінити не можна, тому спершу перегляньте питання в `data/content.json`.
+Команда імпортує каталог і вакансії Frontend, Backend (Node.js), Data Analyst, Full Stack та AI/ML Engineer, а потім публікує їхні профілі Trainee і Junior. Після цього доступні аналітика, вибір цілі, діагностика й навчання.
+
+Повторний запуск безпечний: дублікатів не створює, а вже опубліковані профілі не змінює. Опублікований профіль змінити не можна, тому питання й вимоги в `data/` переглядають до запуску. Окремі пакети завантажують [командами імпорту](#імпорт-даних).
 
 ### Демонстраційні облікові записи
 
@@ -141,9 +135,11 @@ npm run demo:create --prefix backend -- demo@example.com
 | Файл | Змінна | Призначення |
 | --- | --- | --- |
 | `.env` | `APP_PORT` | порт застосунку в Docker, типово `3000` |
+| `.env` | `APP_ORIGIN` | публічна адреса застосунку в Docker, типово `http://localhost:<APP_PORT>`; див. [«Публічне розгортання»](#публічне-розгортання) |
 | `.env` | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT` | параметри контейнера PostgreSQL |
 | `backend/.env` | `PORT` | порт backend, типово `3000` |
 | `backend/.env` | `APP_ORIGIN` | адреса frontend у розробці, типово `http://localhost:5173`; запити, що змінюють стан, приймаються лише з неї та з адреси самого сервера |
+| `backend/.env` або `.env` для Docker | `TRUST_PROXY` | кількість проксі перед сервером, типово `0`; без проксі не змінюйте, інакше обмеження спроб входу можна обійти |
 | `backend/.env` | `DATABASE_URL` | підключення до БД, обов'язкова |
 | `backend/.env` або `.env` для Docker | `JWT_SECRET` | ключ підпису access-токенів, від 32 символів; якщо не задано, сервер створює новий під час запуску, а вхід користувачів зберігається |
 | `backend/.env` або `.env` для Docker | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | [вхід через Google](#вхід-через-google); без них кнопки немає, вхід за паролем працює |
@@ -151,6 +147,39 @@ npm run demo:create --prefix backend -- demo@example.com
 | `frontend/.env` | `BACKEND_URL` | адреса backend для dev-проксі, типово `http://localhost:3000` |
 
 Значення `POSTGRES_*` мають збігатися з `DATABASE_URL` і `TEST_DATABASE_URL`, а `PORT` — з `BACKEND_URL`. Файли `.env` не додаються до Git.
+
+## Публічне розгортання
+
+Застосунок працює за зворотним проксі (nginx, Caddy тощо), яке приймає HTTPS і передає запити на `127.0.0.1:<APP_PORT>`. Порти застосунку й PostgreSQL Compose відкриває лише для самого сервера.
+
+1. Перед першим запуском задайте в `.env`:
+
+| Змінна | Значення |
+| --- | --- |
+| `APP_ORIGIN` | адреса сайту без шляху, наприклад `https://skill-gap.example`; з `https` cookie передаються лише захищеним з'єднанням |
+| `TRUST_PROXY` | `1`, якщо проксі одне |
+| `JWT_SECRET` | випадковий рядок від 32 символів |
+| `POSTGRES_PASSWORD` | власний пароль із літер і цифр: він входить до адреси підключення. Після створення БД зміна в `.env` на неї не діє |
+
+Випадкове значення для ключа чи пароля:
+
+```powershell
+docker run --rm node:24-slim node -p "crypto.randomBytes(32).toString('hex')"
+```
+
+2. Налаштуйте проксі: сертифікат, перенаправлення HTTP на HTTPS, заголовок `Strict-Transport-Security` і передавання `X-Forwarded-For`. Розмір запиту — від 10 МБ, якщо потрібен імпорт через `/admin`.
+3. Запустіть застосунок і завантажте дані, як у [способі 2](#спосіб-2-усе-в-docker-compose). Обліковий запис адміністратора створіть із надійним паролем; `demo:create` на публічному сервері не потрібен.
+4. Для входу через Google додайте `https://<домен>/api/auth/google/callback` до Authorized redirect URIs.
+5. Перевірте `https://<домен>/api/health` і вхід.
+
+Стан застосунку показує `docker compose --profile app ps`, журнал — `docker compose logs app`. Резервна копія БД:
+
+```powershell
+docker compose exec db sh -c 'pg_dump -U $POSTGRES_USER -Fc $POSTGRES_DB > /tmp/skillgap.dump'
+docker compose cp db:/tmp/skillgap.dump skillgap.dump
+```
+
+Обмеження: спроби входу рахує один процес у пам'яті, тому запускайте один екземпляр застосунку. Частоту реєстрацій застосунок не обмежує, за потреби її обмежують на проксі.
 
 ## Запуск для розробки
 
@@ -215,7 +244,7 @@ npm run import:vacancies --prefix backend -- data/vacancies.json
 
 `data/vacancies.json` і `data/vacancies.backend-nodejs.json` містять вакансії 2025–2026 років зі Stapply. Попередні вибірки Djinni збережено у файлах `*.2020-2023.json`; імпортувати їх не потрібно.
 
-У новій БД достатньо звичайного імпорту. Якщо БД уже містить вакансії Djinni, імпорт їх не видалить, і аналітика змішає обидві вибірки. Щоб залишити лише нову, після імпорту обох файлів один раз видаліть старі записи:
+У новій БД достатньо `data:load`. Якщо БД уже містить вакансії Djinni, імпорт їх не видалить, і аналітика змішає обидві вибірки. Щоб залишити лише нову, після імпорту один раз видаліть старі записи:
 
 ```powershell
 docker compose exec db psql -U skillgap -d skillgap -c "DELETE FROM vacancies WHERE source = 'djinni-recruitment-english';"
@@ -223,54 +252,19 @@ docker compose exec db psql -U skillgap -d skillgap -c "DELETE FROM vacancies WH
 
 Вимоги й ваги вже опублікованих профілів від цього не зміняться: їх зафіксовано під час публікації за попередньою вибіркою.
 
-### Backend (Node.js)
+### Пакети професій
 
-`data/content.backend-nodejs.json` — окремий пакет із профілями Backend Trainee і Junior. Він посилається на спільні теми, тому його імпортують після `data/content.json`:
+`npm run data:load --prefix backend` завантажує всі пакети в потрібному порядку. Окремо їх імпортують і публікують у тому самому порядку, бо наступні посилаються на теми попередніх:
 
-```powershell
-npm run import:content --prefix backend -- data/content.backend-nodejs.json
-npm run import:vacancies --prefix backend -- data/vacancies.backend-nodejs.json
-```
+| № | Професія | Ключ | Файли в `data/` |
+| --- | --- | --- | --- |
+| 1 | Frontend | `frontend` | `content.json`, `vacancies.json` |
+| 2 | Backend (Node.js) | `backend-nodejs` | `content.backend-nodejs.json`, `vacancies.backend-nodejs.json` |
+| 3 | Data Analyst | `data-analyst` | `content.data-analyst.json`, `vacancies.data-analyst.json` |
+| 4 | Full Stack | `full-stack` | `content.full-stack.json`, `vacancies.full-stack.json` |
+| 5 | AI/ML Engineer | `ai-ml-engineer` | `content.ai-ml-engineer.json`, `vacancies.ai-ml-engineer.json` |
 
-Після імпорту профілі мають стан Draft. Вакансії імпортують до публікації, бо ваги фіксуються саме тоді й потім не змінюються:
-
-```powershell
-npm run profile:publish --prefix backend -- backend-nodejs TRAINEE
-npm run profile:publish --prefix backend -- backend-nodejs JUNIOR
-```
-
-### Data Analyst
-
-Профілі використовують тему SQL із пакета Backend, тому порядок такий: `content.json`, `content.backend-nodejs.json`, `content.data-analyst.json`. Профілі Backend публікувати для цього не обов'язково.
-
-```powershell
-npm run import:content --prefix backend -- data/content.data-analyst.json
-npm run import:vacancies --prefix backend -- data/vacancies.data-analyst.json
-npm run profile:publish --prefix backend -- data-analyst TRAINEE
-npm run profile:publish --prefix backend -- data-analyst JUNIOR
-```
-
-### Full Stack
-
-Профілі складено з тем Frontend і Backend, тому пакет імпортують після `content.json` і `content.backend-nodejs.json`. Рівні, підтверджені в цих напрямах, зберігаються.
-
-```powershell
-npm run import:content --prefix backend -- data/content.full-stack.json
-npm run import:vacancies --prefix backend -- data/vacancies.full-stack.json
-npm run profile:publish --prefix backend -- full-stack TRAINEE
-npm run profile:publish --prefix backend -- full-stack JUNIOR
-```
-
-### AI/ML Engineer
-
-Профілі використовують теми Frontend, Backend і Data Analyst, тому пакет імпортують останнім:
-
-```powershell
-npm run import:content --prefix backend -- data/content.ai-ml-engineer.json
-npm run import:vacancies --prefix backend -- data/vacancies.ai-ml-engineer.json
-npm run profile:publish --prefix backend -- ai-ml-engineer TRAINEE
-npm run profile:publish --prefix backend -- ai-ml-engineer JUNIOR
-```
+Рівні зі спільних тем, підтверджені в одному напрямі, діють і в інших.
 
 ### Пілотний набір
 
@@ -323,3 +317,11 @@ npm run check --prefix frontend
 ### Тести frontend
 
 `npm test --prefix frontend` запускає тести інтерфейсу в jsdom; backend для них не потрібен, відповіді API підмінюються.
+
+### Тести скриптів даних
+
+Потрібен Python 3; у CI не входять:
+
+```powershell
+python -m unittest discover -s scripts -p "test_*.py"
+```

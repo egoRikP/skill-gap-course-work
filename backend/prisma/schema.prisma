@@ -385,7 +385,7 @@ model StartCheck {
   status     StartCheckStatus  @default(ACTIVE)
   /// Копії показаних питань з ключами та відповідями (StartItem); останнє без відповіді — поточне
   items      Json
-  /// ID тем, які користувач позначив «Не вивчав»
+  /// ID тем, яких користувач не вивчав: не позначені на початку або пропущені
   notStudied Int[]             @map("not_studied")
   startedAt  DateTime          @default(now()) @map("started_at") @db.Timestamptz(3)
   finishedAt DateTime?         @map("finished_at") @db.Timestamptz(3)

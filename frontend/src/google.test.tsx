@@ -21,9 +21,9 @@ describe('вхід через Google', () => {
   it('переходить на Google і пам’ятає сторінку, яку хотів відкрити гість', async () => {
     replies['/api/auth/google'] = available;
     replies['/api/auth/google/login'] = { status: 200, body: { url: URL } };
-    open('/goal/roadmap?a=1#b');
+    open('/goal/start-check?a=1#b');
     await userEvent.click(await screen.findByRole('button', { name: 'Увійти через Google' }));
-    expect(JSON.parse(bodyOf('/api/auth/google/login')!)).toEqual({ from: '/goal/roadmap?a=1#b' });
+    expect(JSON.parse(bodyOf('/api/auth/google/login')!)).toEqual({ from: '/goal/start-check?a=1#b' });
     expect(assign).toHaveBeenCalledExactlyOnceWith(URL);
   });
 
@@ -72,27 +72,27 @@ describe('підтвердження створення акаунта', () => {
   beforeEach(() => {
     replies[SIGNUP] = {
       status: 200,
-      body: { signup: { email: 'new@example.com', from: '/goal/roadmap' } },
+      body: { signup: { email: 'new@example.com', from: '/goal/start-check' } },
     };
   });
   const click = async (name: string) =>
     userEvent.click(await screen.findByRole('button', { name }));
 
   it('показує пошту Google і створює акаунт лише після згоди', async () => {
-    replies['POST /api/auth/google/signup'] = { status: 201, body: { from: '/goal/roadmap' } };
+    replies['POST /api/auth/google/signup'] = { status: 201, body: { from: '/goal/start-check' } };
     open('/login?google=confirm');
     expect(await screen.findByText('new@example.com')).toBeDefined();
     expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'POST' && init.body)).toBe(false);
     expect(assign).not.toHaveBeenCalled();
     await click('Створити акаунт');
-    expect(assign).toHaveBeenCalledExactlyOnceWith('/goal/roadmap');
+    expect(assign).toHaveBeenCalledExactlyOnceWith('/goal/start-check');
   });
 
   it('дозволяє вибрати інший Google-акаунт', async () => {
     replies['/api/auth/google/login'] = { status: 200, body: { url: URL } };
     open('/login?google=confirm');
     await click('Вибрати інший Google-акаунт');
-    expect(JSON.parse(bodyOf('/api/auth/google/login')!)).toEqual({ from: '/goal/roadmap' });
+    expect(JSON.parse(bodyOf('/api/auth/google/login')!)).toEqual({ from: '/goal/start-check' });
     expect(assign).toHaveBeenCalledExactlyOnceWith(URL);
   });
 
@@ -102,6 +102,9 @@ describe('підтвердження створення акаунта', () => {
     await click('Скасувати');
     expect(await screen.findByLabelText('Пароль')).toBeDefined();
     expect(router.state.location.search).toBe('');
+    expect(router.state.location.state).toEqual({
+      from: { pathname: '/goal/start-check', search: '', hash: '' },
+    });
   });
 
   it('пояснює помилку створення', async () => {
