@@ -11,7 +11,8 @@ import {
 import { prisma } from './db.js';
 
 const port = parsePort(process.env.PORT);
-const appOrigin = parseAppOrigin(process.env.APP_ORIGIN);
+// На Render публічна адреса відома й без налаштування; власний домен задають через APP_ORIGIN.
+const appOrigin = parseAppOrigin(process.env.APP_ORIGIN || process.env.RENDER_EXTERNAL_URL);
 const jwtSecret = parseJwtSecret(process.env.JWT_SECRET);
 const google = parseGoogleConfig(process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_CLIENT_SECRET);
 const trustProxy = parseTrustProxy(process.env.TRUST_PROXY);

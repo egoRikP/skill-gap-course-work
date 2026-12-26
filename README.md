@@ -8,7 +8,7 @@
 - `backend/` — Node.js, Express, TypeScript, Prisma
 - `data/` — підготовлені JSON-дані, їхнє [походження](data/vacancies-provenance.md) та [джерела каталогу](data/catalog-sources.md)
 - `scripts/` — скрипти підготовки вибірок вакансій (Python)
-- `Dockerfile`, `compose.yaml` — запуск у Docker
+- `Dockerfile`, `compose.yaml` — запуск у Docker; `render.yaml` — [деплой на Render](#деплой-на-render)
 - `docs/` — [правила інтерфейсу](docs/design/DESIGN_SYSTEM.md), [результати тестування](docs/testing-results.md), завершені плани й аудити (`archive/`)
 
 ## Системні вимоги
@@ -150,7 +150,7 @@ npm run demo:create --prefix backend -- demo@example.com
 
 ## Публічне розгортання
 
-Застосунок працює за зворотним проксі (nginx, Caddy тощо), яке приймає HTTPS і передає запити на `127.0.0.1:<APP_PORT>`. Порти застосунку й PostgreSQL Compose відкриває лише для самого сервера.
+Є два варіанти: [Render](#деплой-на-render) або власний сервер, описаний нижче. На власному сервері застосунок працює за зворотним проксі (nginx, Caddy тощо), яке приймає HTTPS і передає запити на `127.0.0.1:<APP_PORT>`. Порти застосунку й PostgreSQL Compose відкриває лише для самого сервера.
 
 1. Перед першим запуском задайте в `.env`:
 
@@ -180,6 +180,33 @@ docker compose cp db:/tmp/skillgap.dump skillgap.dump
 ```
 
 Обмеження: спроби входу рахує один процес у пам'яті, тому запускайте один екземпляр застосунку. Частоту реєстрацій застосунок не обмежує, за потреби її обмежують на проксі.
+
+### Деплой на Render
+
+`render.yaml` створює безкоштовні вебсервіс і PostgreSQL 18 у Франкфурті. HTTPS, адресу сайту, `DATABASE_URL` і `JWT_SECRET` Render задає сам, міграції застосовуються під час старту.
+
+1. У [Render Dashboard](https://dashboard.render.com/) виберіть **New → Blueprint**, репозиторій і гілку `main`, перегляньте ресурси й підтвердьте створення.
+2. Дочекайтеся стану **Live** і відкрийте `https://<сервіс>.onrender.com/api/health`.
+3. Завантажте дані зі свого комп'ютера: консолі на безкоштовному тарифі немає. Потрібні Node.js і `npm run setup`. Скопіюйте **External Database URL** зі сторінки БД і вставте на запит першої команди, щоб пароль не потрапив до історії термінала:
+
+```powershell
+$env:DATABASE_URL = (Read-Host 'External Database URL') + '?sslmode=verify-full'
+npm run data:load --prefix backend
+npm run admin:create --prefix backend -- admin@example.com
+Remove-Item Env:DATABASE_URL
+```
+
+Не пропускайте останню команду: доки змінну задано, усі команди в цьому терміналі працюють із публічною БД.
+
+4. Закрийте зовнішній доступ до БД: на її сторінці приберіть усі адреси з **Inbound IP rules**. Сервіс використовує внутрішнє з'єднання й працюватиме далі.
+5. Для входу через Google додайте сервісу змінні `GOOGLE_CLIENT_ID` і `GOOGLE_CLIENT_SECRET`, а в Google Cloud Console — адресу `https://<сервіс>.onrender.com/api/auth/google/callback`.
+
+Після злиття в `main` нова версія розгортається автоматично, щойно CI успішний. Для власного домену задайте сервісу `APP_ORIGIN`.
+
+Обмеження безкоштовного тарифу:
+
+- після 15 хвилин без запитів сервер засинає, перше відкриття триває близько хвилини; перед демонстрацією відкрийте сайт заздалегідь;
+- БД перестає працювати через 30 днів після створення, а ще через 14 днів видаляється, якщо не перейти на платний план; резервних копій Render не робить.
 
 ## Запуск для розробки
 
