@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type Ref } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Button } from '../components/Button';
 import { ErrorNotice } from '../components/Notice';
 import { Panel } from '../components/Panel';
@@ -14,7 +14,7 @@ import { CurrentStep } from './CurrentStep';
 import { GoalSkills } from './GoalSkills';
 import { Progress } from './Progress';
 import { RoadmapPanel } from './RoadmapPanel';
-import type { CareerGoal, Roadmap, SkillGap } from './types';
+import { SHOW_MAP, type CareerGoal, type Roadmap, type SkillGap } from './types';
 import { useGenerateRoadmap } from './useGenerateRoadmap';
 import { useTopicCheck } from './useTopicCheck';
 
@@ -129,6 +129,16 @@ function Path({ roadmap, setRoadmap, skillGap, attempt, onChangeGoal, reload }: 
     isFirstRender.current = false;
   }, [isGenerated]);
 
+  // Після стартової перевірки результат — карта, а вона нижче першого екрана телефона.
+  const showMap = (useLocation().state as Partial<typeof SHOW_MAP> | null)?.showMap === true;
+  useEffect(() => {
+    if (!showMap || !map.current) return;
+    map.current.scrollIntoView({ block: 'start' });
+    map.current.focus({ preventScroll: true });
+    // Оновлення сторінки не має прокручувати її знову.
+    void navigate('/goal', { replace: true, state: null, preventScrollReset: true });
+  }, [showMap, navigate]);
+
   // Незавершена перевірка важливіша за порядок карти, а стартова не належить жодній темі.
   const pending = roadmap.steps.filter(({ status }) => status === 'PENDING');
   const next = roadmap.startCheck?.status === 'ACTIVE' ? undefined : pending[0];
@@ -154,7 +164,11 @@ function Path({ roadmap, setRoadmap, skillGap, attempt, onChangeGoal, reload }: 
       {needsStart ? (
         <StartIntro
           topics={skillGap.topics.filter(({ gap }) => gap === null)}
-          onStarted={({ question }) => (question ? void navigate('/goal/start-check') : reload())}
+          onStarted={({ question }) => {
+            if (question) return void navigate('/goal/start-check');
+            void navigate('/goal', { replace: true, state: SHOW_MAP, preventScrollReset: true });
+            reload();
+          }}
           onStale={reload}
         >
           {roadmap.canGenerate && <GenerateWithoutCheck onGenerated={setRoadmap} />}

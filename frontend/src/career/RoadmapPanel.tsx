@@ -67,12 +67,18 @@ export function RoadmapPanel({
       ref={sectionRef}
       tabIndex={-1}
       aria-labelledby="map-title"
-      className="overflow-hidden outline-none"
+      className="scroll-mt-20 overflow-hidden outline-none"
     >
       <div className="px-5 pt-5 pb-4 sm:px-6">
         <h2 id="map-title" className="text-xl font-bold tracking-tight sm:text-[23px]">
           Дорожня карта
         </h2>
+        {roadmap.startCheck?.status === 'COMPLETED' &&
+          skillGap.topics.every(({ gap }) => gap === null) && (
+            <p className="mt-1 text-sm text-muted">
+              Це попередня оцінка. Рівень підтверджує перевірка теми.
+            </p>
+          )}
         {roadmap.startCheck === null && unknown > 2 && (
           <p className="mt-2 flex flex-wrap items-center gap-x-3 text-sm print:hidden">
             Не хочете перевіряти кожну тему окремо?

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   evaluateStartCheck,
+  findNotStudied,
   MAX_START_QUESTIONS,
+  maxStartQuestions,
   nextStartTopic,
   type StartEvidence,
   type StartTopic,
@@ -86,6 +88,33 @@ describe('попередні висновки', () => {
   });
 });
 
+describe('позначки «вже вивчав»', () => {
+  it('непозначені теми невивчені, а основи позначених лишаються відкритими', () => {
+    expect(findNotStudied(CHAIN, new Set([2]))).toEqual([3, 4]);
+    expect(findNotStudied(CHAIN, new Set())).toEqual([1, 2, 3, 4]);
+    expect(findNotStudied(CHAIN, all(CHAIN))).toEqual([]);
+  });
+
+  it('позначена тема отримує питання без позначених основ', () => {
+    const notStudied = new Set(findNotStudied(CHAIN, new Set([3])));
+    expect(nextStartTopic(CHAIN, { answers: [], notStudied }, all(CHAIN))).toBe(2);
+  });
+
+  it('уже підтверджену тему невивченою не вважає', () => {
+    const topics = [topic(1, [], { confirmedLevel: 2 }), topic(2)];
+    expect(findNotStudied(topics, new Set())).toEqual([2]);
+  });
+
+  it('межа питань залежить від відкритих тем і враховує вже надані відповіді', () => {
+    expect(maxStartQuestions(CHAIN, evidence({}))).toBe(8);
+    expect(maxStartQuestions(CHAIN, evidence({}, [3, 4]))).toBe(4);
+    const skipped = { answers: [{ topicId: 4, isCorrect: true }], notStudied: new Set([4]) };
+    expect(maxStartQuestions(CHAIN, skipped)).toBe(7);
+    const many = Array.from({ length: 20 }, (_, index) => topic(index + 1));
+    expect(maxStartQuestions(many, evidence({}))).toBe(MAX_START_QUESTIONS);
+  });
+});
+
 describe('вибір теми', () => {
   const next = (topics: StartTopic[], given: StartEvidence, available = all(topics)) =>
     nextStartTopic(topics, given, available);
@@ -126,7 +155,7 @@ describe('вибір теми', () => {
     }
     expect(answers).toHaveLength(MAX_START_QUESTIONS);
     // «Не вивчав» посеред теми лишає непарну кількість відповідей.
-    const odd = { answers: answers.slice(0, 13), notStudied: new Set([answers[12]!.topicId]) };
+    const odd = { answers: answers.slice(0, 23), notStudied: new Set([answers[22]!.topicId]) };
     expect(next(topics, odd)).toBeNull();
   });
 });

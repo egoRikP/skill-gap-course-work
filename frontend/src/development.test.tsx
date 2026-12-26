@@ -246,18 +246,22 @@ describe('карти ще немає', () => {
     await userEvent.click(panel.getByRole('button', { name: 'Почати перевірку' }));
     expect(router.state.location.pathname).toBe('/goal/start-check');
     const [, init] = fetchMock.mock.calls.find(([, options]) => options?.method === 'POST')!;
-    expect(init!.body).toBe(JSON.stringify({ notStudied: ['grid'] }));
+    expect(init!.body).toBe(JSON.stringify({ studied: ['grid'] }));
   });
 
   it('якщо не вивчено жодної теми, одразу показує карту', async () => {
     setNoRoadmap(false);
     replies[`POST ${START}`] = ok({ startCheck: { question: null } });
-    open('/goal');
+    const router = open('/goal');
     const panel = await current('Стартова перевірка');
-    for (const box of panel.getAllByRole('checkbox')) await userEvent.click(box);
+    await userEvent.click(panel.getByRole('button', { name: 'Позначити всі' }));
+    expect(panel.getByRole('button', { name: 'Почати перевірку' })).toBeDefined();
+    await userEvent.click(panel.getByRole('button', { name: 'Зняти всі позначки' }));
     replies[ROADMAP] = roadmap();
     await userEvent.click(panel.getByRole('button', { name: 'Показати дорожню карту' }));
-    expect(await map()).toBeDefined();
+    const section = await screen.findByRole('region', { name: 'Дорожня карта' });
+    await waitFor(() => expect(document.activeElement).toBe(section));
+    expect(router.state.location.state).toBeNull();
   });
 
   it('маючи підтверджені рівні, карту можна сформувати й без неї', async () => {
