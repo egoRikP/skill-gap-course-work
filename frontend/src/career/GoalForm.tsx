@@ -1,15 +1,24 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { ApiError, send } from '../api';
+import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
+import { Icon } from '../components/Icon';
 import { ErrorNotice } from '../components/Notice';
 import { Select } from '../components/Select';
 import { LoadError, LoadingState, StateBox } from '../components/StateBox';
 import { formatCount } from '../format';
-import { LEVEL_NAMES } from '../market/types';
+import { LEVEL_NAMES, type Level } from '../market/types';
 import { useApi } from '../useApi';
 import { GoalChangeWarning } from './GoalChangeWarning';
 import { PreviousGoals } from './PreviousGoals';
 import { isSameProfile, type CareerGoal, type CareerProfile, type ProfileRef } from './types';
+
+/** Вимоги тем за шкалою питань: Trainee — переважно рівні 1–2, Junior — 2–3. */
+const LEVEL_HINTS: Record<Level, string> = {
+  TRAINEE: 'Основи: розуміти базові поняття й застосовувати прості правила.',
+  JUNIOR: 'Глибші знання: поєднувати кілька правил у типових завданнях.',
+};
 
 interface GoalFormProps {
   current: CareerGoal | null;
@@ -52,6 +61,14 @@ function ProfilePicker({
   const [pending, setPending] = useState<ProfileRef | 'form' | null>(null);
   const [error, setError] = useState<{ source: ProfileRef | 'form'; message: string } | null>(null);
 
+  const heading = useRef<HTMLHeadingElement>(null);
+  const isChange = current !== null;
+
+  // Кнопка «Змінити ціль» зникла, тому фокус переводимо на форму, яку вона відкрила.
+  useEffect(() => {
+    if (isChange) heading.current?.focus({ preventScroll: true });
+  }, [isChange]);
+
   const professions = new Map(profiles.map(({ profession }) => [profession.key, profession.name]));
   const levels = profiles.filter(({ profession }) => profession.key === selected.profession.key);
   const isUnchanged = isSameProfile(selected, current);
@@ -88,7 +105,7 @@ function ProfilePicker({
         }}
         className="grid gap-4 p-5 sm:p-6"
       >
-        <h2 className="text-xl font-bold tracking-tight">
+        <h2 ref={heading} tabIndex={-1} className="text-xl font-bold tracking-tight outline-none">
           {current ? 'Змінити ціль' : 'Оберіть професію та рівень'}
         </h2>
         {!current && (
@@ -108,12 +125,10 @@ function ProfilePicker({
             value={selected.level}
             onChange={(level) => setSelected(levels.find((item) => item.level === level)!)}
             options={levels.map(({ level }) => ({ value: level, label: LEVEL_NAMES[level] }))}
+            hint={LEVEL_HINTS[selected.level]}
           />
         </div>
-        <dl className="grid gap-x-6 gap-y-1 border-t border-line pt-4 text-sm sm:grid-cols-[120px_1fr] sm:gap-y-2">
-          <Detail term="Навички">{selected.skills.join(', ')}</Detail>
-          <Detail term="Обсяг">{formatCount(selected.topicCount, ['тема', 'теми', 'тем'])}</Detail>
-        </dl>
+        <ProfileSummary profile={selected} />
         {current && !isUnchanged && <GoalChangeWarning />}
         {error?.source === 'form' && <ErrorNotice>{error.message}</ErrorNotice>}
         <div className="flex flex-wrap gap-2.5">
@@ -139,11 +154,32 @@ function ProfilePicker({
   );
 }
 
-function Detail({ term, children }: { term: string; children: ReactNode }) {
+/** Що вивчатиме користувач; саму ціль уже видно в полях вибору. */
+function ProfileSummary({
+  profile: { profession, level, skills, topicCount },
+}: {
+  profile: CareerProfile;
+}) {
   return (
-    <>
-      <dt className="text-muted">{term}</dt>
-      <dd className="mb-2 font-semibold break-words sm:mb-0">{children}</dd>
-    </>
+    <div className="border-y border-line pt-2 pb-4">
+      <div className="flex flex-wrap items-center gap-x-3">
+        <h3 className="font-semibold">
+          {formatCount(topicCount, ['навчальна тема', 'навчальні теми', 'навчальних тем'])}
+        </h3>
+        <Link
+          to={`/analytics?${new URLSearchParams({ profession: profession.key, level })}`}
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+        >
+          Переглянути вимоги вакансій <Icon name="arrow" className="size-4" />
+        </Link>
+      </div>
+      <ul aria-label="Технології" className="flex flex-wrap gap-1.5">
+        {skills.map((skill) => (
+          <li key={skill}>
+            <Badge tone="neutral">{skill}</Badge>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

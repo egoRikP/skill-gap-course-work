@@ -63,7 +63,7 @@ describe('сторінка цілі', () => {
     replies[`PUT ${GOAL}`] = goal('JUNIOR');
     open('/goal');
     await userEvent.selectOptions(await screen.findByLabelText('Професійний рівень'), 'JUNIOR');
-    expect(screen.getByText('10 тем')).toBeDefined();
+    expect(screen.getByText('10 навчальних тем')).toBeDefined();
     expect(screen.queryByRole('button', { name: 'Скасувати' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Обрати ціль' }));
 
@@ -72,6 +72,20 @@ describe('сторінка цілі', () => {
     expect(saved()[0]![1]!.body).toBe(
       JSON.stringify({ profession: 'frontend', level: 'JUNIOR' }),
     );
+  });
+
+  it('за замовчуванням пропонує перший профіль, пояснює рівень і веде до його вимог', async () => {
+    open('/goal');
+    const level = await screen.findByLabelText('Професійний рівень');
+    expect([value('Професія'), value('Професійний рівень')]).toEqual(['frontend', 'TRAINEE']);
+    const hint = () => document.getElementById(level.getAttribute('aria-describedby')!)!.textContent;
+    const link = () => screen.getByRole('link', { name: 'Переглянути вимоги вакансій' });
+    expect(hint()).toMatch(/^Основи/);
+    expect(link().getAttribute('href')).toBe('/analytics?profession=frontend&level=TRAINEE');
+
+    await userEvent.selectOptions(level, 'JUNIOR');
+    expect(hint()).toMatch(/^Глибші знання/);
+    expect(link().getAttribute('href')).toBe('/analytics?profession=frontend&level=JUNIOR');
   });
 
   it('після зміни професії лишає доступний для неї рівень', async () => {
@@ -86,6 +100,7 @@ describe('сторінка цілі', () => {
     open('/goal');
     await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
     const save = await screen.findByRole<HTMLButtonElement>('button', { name: 'Зберегти ціль' });
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Змінити ціль' }));
     expect(value('Професійний рівень')).toBe('TRAINEE');
     expect(save.disabled).toBe(true);
     expect(screen.queryByText(/перейде до попередніх/)).toBeNull();
