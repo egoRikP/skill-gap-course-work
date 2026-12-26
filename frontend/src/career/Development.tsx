@@ -54,40 +54,39 @@ function Loader({
   return (
     <div className="grid gap-4 sm:gap-5">
       <Panel aria-labelledby="goal-title" className="divide-y divide-line">
-        <div className="grid divide-y divide-line md:grid-cols-2 md:divide-x md:divide-y-0">
-          <div className="min-w-0 px-5 py-4 sm:px-6">
-            <p className="text-sm text-muted">Поточна професійна ціль</p>
-            <h2
-              id="goal-title"
-              ref={headingRef}
-              tabIndex={-1}
-              className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xl font-bold tracking-tight outline-none sm:text-[23px]"
-            >
-              {goal.profession.name} <Badge tone="neutral">{LEVEL_NAMES[goal.level]}</Badge>
-            </h2>
-            <p className="hidden text-sm text-muted print:block">
-              Звіт сформовано {formatDate(new Date())}
-            </p>
-            <div className="mt-2.5 flex flex-wrap gap-2 print:hidden">
+        <div className="grid gap-4 px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5">
+            <div className="min-w-0">
+              <h2
+                id="goal-title"
+                ref={headingRef}
+                tabIndex={-1}
+                className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-2xl font-bold tracking-tight outline-none sm:text-[28px]"
+              >
+                {goal.profession.name} <Badge tone="neutral">{LEVEL_NAMES[goal.level]}</Badge>
+              </h2>
+              <p className="hidden text-sm text-muted print:block">
+                Звіт сформовано {formatDate(new Date())}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 print:hidden">
               <Button variant="secondary" onClick={onChangeGoal}>
                 Змінити ціль
               </Button>
               {isReady && roadmap.status !== 'NOT_GENERATED' && (
-                <Button variant="quiet" onClick={() => window.print()}>
+                <Button variant="quiet" onClick={() => window.print()} className="sm:-mr-4">
                   <Icon name="printer" className="size-4" /> Звіт
                 </Button>
               )}
             </div>
           </div>
-          <div className="grid min-w-0 content-center px-5 py-4 sm:px-6">
-            {isReady ? (
-              <Progress skillGap={skillGap} roadmap={roadmap} />
-            ) : isLoading ? (
-              <LoadingState />
-            ) : (
-              <LoadError title="Не вдалося завантажити прогрес" retry={reload} />
-            )}
-          </div>
+          {isReady ? (
+            <Progress skillGap={skillGap} roadmap={roadmap} />
+          ) : isLoading ? (
+            <LoadingState />
+          ) : (
+            <LoadError title="Не вдалося завантажити прогрес" retry={reload} />
+          )}
         </div>
         {isReady && (
           <div className="px-5 py-4 sm:px-6">
