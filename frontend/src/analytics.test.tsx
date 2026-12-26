@@ -408,6 +408,18 @@ describe('кнопка цілі', () => {
       replies['/api/auth/me'] = errorReply(401, 'UNAUTHENTICATED', 'Потрібно увійти');
     });
 
+    it.each(['banner', 'main'])('зберігає вибір між входом і реєстрацією (%s)', async (area) => {
+      const router = open('/analytics?level=TRAINEE');
+      await userEvent.click(await screen.findByRole('link', { name: 'Обрати як ціль' }));
+      const { state } = router.state.location;
+      expect(state).toMatchObject({ from: { search: '?profession=frontend&level=TRAINEE' } });
+      for (const [name, path] of [['Увійти', '/login'], ['Зареєструватися', '/register']] as const) {
+        const links = await within(screen.getByRole(area)).findAllByRole('link', { name });
+        await userEvent.click(links[0]!);
+        expect(router.state.location).toMatchObject({ pathname: path, state });
+      }
+    });
+
     it('веде до реєстрації, а після неї повертає ті самі професію та рівень', async () => {
       replies[`POST ${REGISTER}`] = {
         status: 201,

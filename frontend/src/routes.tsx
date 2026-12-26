@@ -1,4 +1,4 @@
-import { Navigate, type RouteObject } from 'react-router';
+import type { RouteObject } from 'react-router';
 import { GuestOnly, RequireAdmin, RequireUser } from './auth/guards';
 import { Button } from './components/Button';
 import { Layout } from './components/Layout';
@@ -50,11 +50,6 @@ export const routes: RouteObject[] = [
           { path: 'goal/diagnostics', element: <DiagnosticsPage /> },
           { path: 'goal/topics/:key', element: <TopicPage /> },
           { path: 'goal/topics/:key/practice', element: <PracticePage /> },
-          // Попередні сторінки розділу об'єднано: збережені посилання мають працювати.
-          ...['goal/plan', 'goal/roadmap', 'goal/skill-gap'].map((path) => ({
-            path,
-            element: <Navigate to="/goal" replace />,
-          })),
           { path: 'profile', element: <ProfilePage /> },
           { element: <RequireAdmin />, children: [{ path: 'admin', element: <AdminPage /> }] },
         ],

@@ -301,6 +301,18 @@ describe('карти ще немає', () => {
     expect(link.getAttribute('href')).toBe('/goal/start-check');
   });
 
+  it('коли всі теми вже оцінено, стартової перевірки не пропонує', async () => {
+    setLevels({ css: 4, html: 5 });
+    setNoRoadmap(true);
+    replies[`POST ${ROADMAP}`] = roadmap({ status: 'COMPLETED', steps: [] });
+    open('/goal');
+    const panel = await current('Сформуйте дорожню карту');
+    expect(panel.getByText(/стартова перевірка не потрібна/)).toBeDefined();
+    expect(screen.queryByRole('region', { name: 'Стартова перевірка' })).toBeNull();
+    await userEvent.click(panel.getByRole('button', { name: 'Сформувати дорожню карту' }));
+    expect(await current('Усі вимоги виконано')).toBeDefined();
+  });
+
   it('після повернення до цілі нову перевірку не вимагає', async () => {
     setNoRoadmap(true, { status: 'COMPLETED', checkedTopics: 5 });
     open('/goal');
@@ -584,16 +596,6 @@ describe('завершені теми', () => {
 });
 
 describe('навігація', () => {
-  it.each(['/goal/plan', '/goal/roadmap', '/goal/skill-gap'])(
-    'попередня адреса %s веде на об’єднану сторінку',
-    async (path) => {
-      const router = open(path);
-      expect(await map()).toBeDefined();
-      expect(router.state.location.pathname).toBe('/goal');
-      expect(screen.queryByRole('navigation', { name: 'Розділи розвитку' })).toBeNull();
-    },
-  );
-
   it('гостя переводить на вхід', async () => {
     replies['/api/auth/me'] = errorReply(401, 'UNAUTHENTICATED', 'Потрібно увійти');
     const router = open('/goal');

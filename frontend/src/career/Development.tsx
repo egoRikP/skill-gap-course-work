@@ -146,7 +146,10 @@ function Path({ roadmap, setRoadmap, skillGap, attempt, onChangeGoal, reload }: 
   const currentKey = attempt?.topic.key ?? next?.topic.key;
   const hasMap = isGenerated && pending.length > 0;
   const completed = skillGap.topics.filter(({ gap }) => gap === 0);
-  const needsStart = !isGenerated && roadmap.startCheck === null && !attempt;
+  const unassessed = skillGap.topics.filter(({ gap }) => gap === null);
+  // Коли всі теми вже оцінено, питати немає про що: карту можна формувати одразу.
+  const needsStart =
+    !isGenerated && roadmap.startCheck === null && !attempt && unassessed.length > 0;
 
   const currentStep = (
     <CurrentStep
@@ -164,7 +167,7 @@ function Path({ roadmap, setRoadmap, skillGap, attempt, onChangeGoal, reload }: 
     <>
       {needsStart ? (
         <StartIntro
-          topics={skillGap.topics.filter(({ gap }) => gap === null)}
+          topics={unassessed}
           onStarted={({ question }) => {
             if (question) return void navigate('/goal/start-check');
             void navigate('/goal', { replace: true, state: SHOW_MAP, preventScrollReset: true });

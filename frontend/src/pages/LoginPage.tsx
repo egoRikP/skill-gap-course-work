@@ -1,7 +1,8 @@
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
+import { Link, parsePath, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { login } from '../api';
 import { AuthForm } from '../auth/AuthForm';
 import { GoogleSignup } from '../auth/GoogleSignup';
+import type { FromState } from '../auth/guards';
 import { Button } from '../components/Button';
 import { LoadingState, StateBox } from '../components/StateBox';
 import { useApi } from '../useApi';
@@ -41,7 +42,9 @@ function ConfirmSignup() {
   if (!signup) {
     return <LoginForm initialError="Час на підтвердження минув. Почніть вхід через Google ще раз." />;
   }
-  return <GoogleSignup {...signup} onCancel={() => navigate('/login', { replace: true })} />;
+  const { pathname = '/goal', search = '', hash = '' } = parsePath(signup.from);
+  const state: FromState = { from: { pathname, search, hash } };
+  return <GoogleSignup {...signup} onCancel={() => navigate('/login', { replace: true, state })} />;
 }
 
 function LoginForm({ initialError }: { initialError?: string }) {

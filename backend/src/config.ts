@@ -13,6 +13,15 @@ export function parsePort(value: string | undefined): number {
   return port;
 }
 
+/** Скільки проксі стоїть перед сервером: від цього залежить обмеження спроб входу за IP. */
+export function parseTrustProxy(value: string | undefined): number {
+  const count = Number(value?.trim() || 0);
+  if (!Number.isInteger(count) || count < 0) {
+    throw new Error(`TRUST_PROXY має бути кількістю проксі (0, 1, …), отримано: "${value}"`);
+  }
+  return count;
+}
+
 export function requireEnv(name: string): string {
   const value = process.env[name]?.trim();
   if (!value) throw new Error(`Не задано змінну середовища ${name} (див. .env.example)`);

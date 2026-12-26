@@ -64,6 +64,14 @@ describe('стартова перевірка', () => {
     expect(posted()).toEqual([['', { studied: ['git'] }]]);
   });
 
+  it('коли всі теми вже оцінено, повертає до «Мій розвиток»', async () => {
+    replies['/api/career/skill-gap'] = ok({ skillGap: { topics: [topic('html', 0)] } });
+    replies[START] = ok({ startCheck: null });
+    const router = open(PAGE);
+    await vi.waitFor(() => expect(router.state.location.pathname).toBe('/goal'));
+    expect(posted()).toEqual([]);
+  });
+
   it('проходить питання й відкриває «Мій розвиток»', async () => {
     replies[`${START}/answers`] = check(2, { answeredCount: 1 });
     const router = open(PAGE);

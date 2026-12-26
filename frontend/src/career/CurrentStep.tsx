@@ -70,7 +70,9 @@ export function CurrentStep(props: CurrentStepProps) {
       />
     );
   }
-  if (roadmap.status === 'NOT_GENERATED') return <Generate onGenerated={onGenerated} />;
+  if (roadmap.status === 'NOT_GENERATED') {
+    return <Generate hasStartCheck={roadmap.startCheck !== null} onGenerated={onGenerated} />;
+  }
 
   // Незавершені кроки сервер повертає першими, за порядком виконання.
   const step = roadmap.steps.find(({ status }) => status === 'PENDING');
@@ -175,13 +177,18 @@ function describeStep({ signal, type }: RoadmapStep): string {
   }
 }
 
-function Generate({ onGenerated }: { onGenerated: (roadmap: Roadmap) => void }) {
+interface GenerateProps {
+  hasStartCheck: boolean;
+  onGenerated: (roadmap: Roadmap) => void;
+}
+
+function Generate({ hasStartCheck, onGenerated }: GenerateProps) {
   const { generate, isPending, error } = useGenerateRoadmap(onGenerated);
   return (
     <Step
       label="Можна рухатися далі"
       title="Сформуйте дорожню карту"
-      text="Стартову перевірку вже пройдено. Ми розташуємо теми в рекомендованому порядку й відкриємо матеріали."
+      text={`${hasStartCheck ? 'Стартову перевірку вже пройдено' : 'Рівень з усіх тем уже визначено, стартова перевірка не потрібна'}. Ми розташуємо теми в рекомендованому порядку й відкриємо матеріали.`}
       action={
         <Button disabled={isPending} onClick={() => void generate()}>
           {isPending ? 'Формуємо…' : 'Сформувати дорожню карту'}

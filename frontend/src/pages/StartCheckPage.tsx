@@ -65,7 +65,11 @@ interface CheckProps {
 
 function Check({ initial, topics, onStale }: CheckProps) {
   const [check, setCheck] = useState(initial);
-  if (!check) return <StartIntro topics={topics} onStarted={setCheck} onStale={onStale} />;
+  if (!check) {
+    // Усі теми вже оцінено: перевіряти нічого.
+    if (topics.length === 0) return <Navigate to="/goal" replace />;
+    return <StartIntro topics={topics} onStarted={setCheck} onStale={onStale} />;
+  }
   if (!check.question) return <Navigate to="/goal" replace state={SHOW_MAP} />;
   return (
     <Question

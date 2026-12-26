@@ -160,6 +160,22 @@ describe('вхід', () => {
     expect(setCookies(wrongPassword)).toEqual([]);
   });
 
+  it.each([
+    { trustProxy: 1, status: 401, name: 'за проксі рахує спроби кожного клієнта окремо' },
+    { trustProxy: 0, status: 429, name: 'без проксі не вірить X-Forwarded-For' },
+  ])('$name', async ({ trustProxy, status }) => {
+    const target = request(createApp({ prisma, appOrigin, jwtSecret, trustProxy }));
+    const login = (ip: string) =>
+      target
+        .post('/api/auth/login')
+        .set('Origin', appOrigin)
+        .set('X-Forwarded-For', ip)
+        .send({ ...credentials, password: 'wrong password' });
+    for (let i = 0; i < 10; i++) await login('203.0.113.1');
+    expect((await login('203.0.113.1')).status).toBe(429);
+    expect((await login('203.0.113.2')).status).toBe(status);
+  });
+
   it('після десяти невдалих спроб відхиляє навіть правильний пароль', async () => {
     const limited = request(createApp({ prisma, appOrigin, jwtSecret }));
     const login = (password: string) =>
