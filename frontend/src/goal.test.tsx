@@ -67,7 +67,7 @@ describe('сторінка цілі', () => {
     expect(screen.queryByRole('button', { name: 'Скасувати' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Обрати ціль' }));
 
-    const heading = await screen.findByRole('heading', { name: 'Frontend · Junior' });
+    const heading = await screen.findByRole('heading', { name: 'Frontend Junior' });
     expect(document.activeElement).toBe(heading);
     expect(saved()[0]![1]!.body).toBe(
       JSON.stringify({ profession: 'frontend', level: 'JUNIOR' }),
@@ -109,7 +109,7 @@ describe('сторінка цілі', () => {
     expect(screen.getByText(/перейде до попередніх.*Підтверджені рівні збережуться/)).toBeDefined();
 
     await userEvent.click(screen.getByRole('button', { name: 'Скасувати' }));
-    expect(screen.getByRole('heading', { name: 'Frontend · Trainee' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'Frontend Trainee' })).toBeDefined();
     expect(saved()).toHaveLength(0);
   });
 
@@ -123,7 +123,7 @@ describe('сторінка цілі', () => {
       fetchMock.mock.calls.filter(([path]) => String(path) === '/api/career/skill-gap').length;
     const before = reads();
     await userEvent.click(screen.getByRole('button', { name: 'Зберегти ціль' }));
-    await screen.findByRole('heading', { name: 'Frontend · Junior' });
+    await screen.findByRole('heading', { name: 'Frontend Junior' });
     expect(reads()).toBe(before + 1);
   });
 
@@ -185,7 +185,7 @@ describe('сторінка цілі', () => {
 
       replies[`PUT ${GOAL}`] = goal('JUNIOR');
       await userEvent.click(button);
-      const heading = await screen.findByRole('heading', { name: 'Frontend · Junior' });
+      const heading = await screen.findByRole('heading', { name: 'Frontend Junior' });
       expect(document.activeElement).toBe(heading);
       expect(saved().at(-1)![1]!.body).toBe(
         JSON.stringify({ profession: 'frontend', level: 'JUNIOR' }),
@@ -222,6 +222,6 @@ describe('сторінка цілі', () => {
     const retry = await screen.findByRole('button', { name: 'Спробувати ще раз' });
     replies[GOAL] = goal('TRAINEE');
     await userEvent.click(retry);
-    expect(await screen.findByRole('heading', { name: 'Frontend · Trainee' })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Frontend Trainee' })).toBeDefined();
   });
 });

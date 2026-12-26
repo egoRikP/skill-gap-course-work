@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { Link } from 'react-router';
 import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
-import { formatFrequency, formatPeriod, formatSources, formatVacancies } from '../format';
+import { formatCount, formatFrequency, formatPeriod, formatSources, formatVacancies } from '../format';
 import { Bar } from '../market/ShareBar';
 import type { ProfileSample, SkillGap } from './types';
 
@@ -38,13 +38,13 @@ export function GoalSkills({ skillGap }: { skillGap: SkillGap }) {
           onClick={() => setIsExpanded(!isExpanded)}
           className="-mx-4 text-primary print:hidden"
         >
-          {isExpanded ? 'Згорнути' : `Детальніше: усі ${skills.length}`}
+          {isExpanded ? 'Згорнути' : `Усі ${formatCount(skills.length, ['технологія', 'технології', 'технологій'])}`}
           <Icon name="down" className={`size-4 ${isExpanded ? 'rotate-180' : ''}`} />
         </Button>
       </div>
       <ul
         id={id}
-        className={`mt-3 gap-x-7 gap-y-4 sm:grid-cols-3 ${isExpanded ? 'grid' : 'hidden sm:grid print:grid'}`}
+        className={`mt-2.5 gap-x-7 gap-y-4 sm:grid-cols-3 ${isExpanded ? 'grid' : 'hidden sm:grid print:grid'}`}
       >
         {skills.map(({ key, name, marketShare }, index) => (
           <li
@@ -95,8 +95,7 @@ function SampleNote({ sample, isExpanded }: { sample: ProfileSample; isExpanded:
   }
   return (
     <div className="text-sm text-muted">
-      {/* На телефоні в згорнутому вигляді часток не видно. */}
-      <p className={isExpanded ? '' : 'hidden sm:block print:block'}>
+      <p className={isExpanded ? '' : 'hidden print:block'}>
         Частка вакансій, у яких згадано технологію.
       </p>
       <p>

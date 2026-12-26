@@ -105,9 +105,9 @@ const started = () =>
     .map(([, init]) => String(init!.body));
 
 const current = async (title: string) => within(await screen.findByRole('region', { name: title }));
-/** Підсумок «Мої знання»: підписи з кількістю тем. */
+/** Підсумок знань: підписи з кількістю тем. */
 const knowledge = async () =>
-  within((await screen.findByRole('heading', { name: /^Мої знання/ })).closest('section')!)
+  within((await screen.findByRole('heading', { name: /^(Відповідність цілі|Мої знання)$/ })).closest('section')!)
     .getAllByRole('list')[0]!
     .textContent!.replace(/\s+/g, ' ');
 const map = async () => within(await screen.findByRole('region', { name: 'Дорожня карта' }));
@@ -136,11 +136,21 @@ describe('ціль і прогрес', () => {
   it('показує ціль, відповідність і скільки тем вчити й перевірити', async () => {
     open('/goal');
     await screen.findByRole('heading', { level: 1, name: 'Мій розвиток' });
-    const goal = await current('Frontend · Junior');
+    const goal = await current('Frontend Junior');
     expect(await goal.findByText(/^41\s?%$/)).toBeDefined();
     expect(await knowledge()).toBe('Підтверджено 1Вивчити 2Перевірити 2');
     expect(screen.getByRole('tab', { name: 'Підтверджено 1' })).toBeDefined();
     expect(screen.getByRole('tab', { name: 'Опрацювати 4' })).toBeDefined();
+  });
+
+  it('пояснює, чим відсоток відрізняється від кількості підтверджених тем', async () => {
+    open('/goal');
+    const button = await screen.findByRole('button', { name: 'Що означає відсоток' });
+    const hint = screen.getByText(/частково досягнуті рівні/);
+    expect(hint.className).toContain('hidden');
+    await userEvent.click(button);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(hint.className).not.toContain('hidden');
   });
 
   it('зважене покриття показує лише в друкованому звіті', async () => {
@@ -157,14 +167,14 @@ describe('ціль і прогрес', () => {
     expect(screen.queryByText(/Відповідність цілі/)).toBeNull();
     expect(screen.queryByText(/^0\s?%$/)).toBeNull();
     expect(screen.queryByText(/Ваш рівень: 0/)).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Друк' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Звіт' })).toBeNull();
   });
 
   it('друкує звіт', async () => {
     const print = vi.fn();
     vi.stubGlobal('print', print);
     open('/goal');
-    await userEvent.click(await screen.findByRole('button', { name: 'Друк' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Звіт' }));
     expect(print).toHaveBeenCalledOnce();
   });
 
@@ -172,7 +182,7 @@ describe('ціль і прогрес', () => {
     replies[ROADMAP] = errorReply(500, 'INTERNAL_ERROR', 'Помилка');
     open('/goal');
     const retry = await screen.findByRole('button', { name: 'Спробувати ще раз' });
-    expect(screen.getByRole('heading', { name: 'Frontend · Junior' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'Frontend Junior' })).toBeDefined();
     replies[ROADMAP] = roadmap();
     await userEvent.click(retry);
     expect(await map()).toBeDefined();
@@ -191,7 +201,7 @@ describe('технології цілі', () => {
     const block = await skills();
     const last = block.getAllByRole('listitem')[3]!;
     expect(last.className).toContain('hidden print:grid');
-    await userEvent.click(block.getByRole('button', { name: 'Детальніше: усі 4' }));
+    await userEvent.click(block.getByRole('button', { name: 'Усі 4 технології' }));
     expect(last.className).not.toContain('hidden');
     expect(block.getByRole('button', { name: 'Згорнути' })).toBeDefined();
   });

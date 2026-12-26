@@ -1,3 +1,5 @@
+import { useId, useState } from 'react';
+import { Icon } from '../components/Icon';
 import { formatCount, formatShare } from '../format';
 import type { Roadmap, SkillGap } from './types';
 
@@ -7,6 +9,9 @@ import type { Roadmap, SkillGap } from './types';
  */
 export function Progress({ skillGap, roadmap }: { skillGap: SkillGap; roadmap: Roadmap }) {
   const { topics, coverage, confirmedMatch } = skillGap;
+  const [isHintOpen, setIsHintOpen] = useState(false);
+  const hintId = useId();
+  // До першої повної перевірки 0 % сприймалися б як результат.
   const isAssessed = topics.some(({ gap }) => gap !== null);
   const hasMap = roadmap.status !== 'NOT_GENERATED';
   const known = topics.filter(({ gap }) => gap === 0).length;
@@ -21,24 +26,40 @@ export function Progress({ skillGap, roadmap }: { skillGap: SkillGap; roadmap: R
   ].filter(({ label, count }) => count > 0 || label === 'Підтверджено');
 
   return (
-    <div className="grid gap-3">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h3 className="font-semibold">
-          Мої знання{' '}
-          <span className="ml-1 text-sm font-normal text-muted">
-            {formatCount(topics.length, ['тема', 'теми', 'тем'])}
-          </span>
-        </h3>
-        {/* До першої повної перевірки 0 % сприймалися б як результат. */}
-        {isAssessed && (
+    <div className="grid gap-2.5">
+      <div className="flex items-start justify-between gap-x-4">
+        <div className="min-w-0">
+          <div className="flex items-center">
+            <h3 className="font-semibold">{isAssessed ? 'Відповідність цілі' : 'Мої знання'}</h3>
+            {isAssessed && (
+              <button
+                type="button"
+                aria-label="Що означає відсоток"
+                aria-expanded={isHintOpen}
+                aria-controls={hintId}
+                onClick={() => setIsHintOpen(!isHintOpen)}
+                className="-my-2.5 grid size-11 place-items-center rounded-control text-muted hover:text-primary print:hidden"
+              >
+                <Icon name="info" className="size-4" />
+              </button>
+            )}
+          </div>
           <p className="text-sm text-muted">
-            Відповідність цілі{' '}
-            <span className="ml-1 text-2xl font-bold tracking-tight text-ink tabular-nums">
-              {formatShare(confirmedMatch)}
-            </span>
+            {formatCount(topics.length, ['навчальна тема', 'навчальні теми', 'навчальних тем'])}
+          </p>
+        </div>
+        {isAssessed && (
+          <p className="text-4xl leading-none font-bold tracking-tight text-primary tabular-nums">
+            {formatShare(confirmedMatch)}
           </p>
         )}
       </div>
+      {isAssessed && (
+        <p id={hintId} className={`text-sm text-muted ${isHintOpen ? '' : 'hidden'}`}>
+          Відсоток враховує важливість тем і частково досягнуті рівні. «Підтверджено» — це лише
+          теми, у яких ви досягли потрібного рівня.
+        </p>
+      )}
       <div aria-hidden="true" className="flex gap-1">
         {groups.flatMap(({ label, count, color }) =>
           Array.from({ length: count }, (_, index) => (
