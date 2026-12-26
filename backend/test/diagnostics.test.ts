@@ -105,8 +105,9 @@ describe('діагностична спроба', () => {
 
   it('показує вимогу лише поточної цілі', async () => {
     expect((await start()).requiredLevel).toBe(4);
+    const attempt = await start();
     await prisma.roadmap.updateMany({ data: { archivedAt: new Date() } });
-    expect((await getActive()).body.attempt.requiredLevel).toBeNull();
+    expect((await post(`/${attempt.id}/abort`)).body.attempt.requiredLevel).toBeNull();
   });
 
   it('починається зі складності 2 і не передає клієнту ключів', async () => {
@@ -392,6 +393,53 @@ describe('обмеження', () => {
   it('відхиляє некоректний ID', async () => {
     expect((await post('/abc/abort')).status).toBe(400);
     expect((await post('/99999999999/abort')).status).toBe(400);
+  });
+});
+
+describe('незавершена спроба після зміни цілі', () => {
+  /** Друга ціль містить лише js-basics. */
+  beforeEach(async () => {
+    const { professionId } = await prisma.professionProfile.findFirstOrThrow();
+    await prisma.professionProfile.create({
+      data: {
+        professionId,
+        level: 'TRAINEE',
+        status: 'PUBLISHED',
+        publishedAt: new Date(),
+        sampleSize: 0,
+        topics: { create: { topicId: await topicId('js-basics'), requiredLevel: 2 } },
+      },
+    });
+  });
+  const switchTo = (level: 'TRAINEE' | 'JUNIOR') =>
+    selectGoal(prisma, userId, { profession: 'frontend', level });
+
+  it('з теми поза новою ціллю не показується й не блокує перевірок', async () => {
+    const old = await play('+', await start('html-basics'));
+    await switchTo('TRAINEE');
+    expect((await getActive()).body).toEqual({ attempt: null });
+
+    const current = await start('js-basics');
+    expect((await getActive()).body.attempt.id).toBe(current.id);
+    expect(await prisma.testAttempt.findUniqueOrThrow({ where: { id: old.id } })).toMatchObject({
+      status: 'ABORTED',
+      level: null,
+    });
+  });
+
+  it('продовжується після повернення до попередньої цілі', async () => {
+    const old = await play('+', await start('html-basics'));
+    await switchTo('TRAINEE');
+    // Невдалий старт не перериває відкладеної спроби.
+    expect((await post('', { topic: 'html-basics' })).body.error.code).toBe('TOPIC_NOT_AVAILABLE');
+    await switchTo('JUNIOR');
+    expect((await getActive()).body.attempt).toEqual(old);
+  });
+
+  it('зі спільної теми лишається активною', async () => {
+    const shared = await start('js-basics');
+    await switchTo('TRAINEE');
+    expect((await getActive()).body.attempt).toMatchObject({ id: shared.id, requiredLevel: 2 });
   });
 });
 

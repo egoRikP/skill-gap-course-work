@@ -61,6 +61,9 @@ type AttemptRow = TestAttempt & {
   topic: { key: string; name: string; profiles: { requiredLevel: number }[] };
 };
 
+/** Після зміни цілі незавершена спроба може лишитися з теми, якої в новій цілі немає. */
+const isInCurrentGoal = ({ topic }: AttemptRow) => topic.profiles.length > 0;
+
 // items записує лише цей модуль, тому структура відома.
 const itemsOf = (attempt: Pick<TestAttempt, 'items'>) => attempt.items as unknown as AttemptItem[];
 const toJson = (items: AttemptItem[]) => items as unknown as Prisma.InputJsonValue;
@@ -187,6 +190,7 @@ function changeAttempts<T>(
   });
 }
 
+/** Незавершена спроба з теми поточної цілі. */
 export async function findActiveAttempt(
   prisma: PrismaClient,
   userId: number,
@@ -195,10 +199,13 @@ export async function findActiveAttempt(
     where: { userId, status: 'ACTIVE' },
     include: withTopic(userId),
   });
-  return attempt && toView(attempt);
+  return attempt && isInCurrentGoal(attempt) ? toView(attempt) : null;
 }
 
-/** Починає діагностику теми поточної цілі або повертає вже розпочату спробу з цієї теми. */
+/**
+ * Починає діагностику теми поточної цілі або повертає вже розпочату спробу з цієї теми.
+ * Спробу з теми поза ціллю перериває: завершити її з карти вже не можна.
+ */
 export function startAttempt(
   prisma: PrismaClient,
   userId: number,
@@ -209,8 +216,8 @@ export function startAttempt(
       where: { userId, status: 'ACTIVE' },
       include: withTopic(userId),
     });
-    if (active?.topic.key === topicKey) return toView(active);
-    if (active) {
+    if (active && isInCurrentGoal(active)) {
+      if (active.topic.key === topicKey) return toView(active);
       throw new HttpError(
         409,
         'ACTIVE_ATTEMPT_EXISTS',
@@ -228,6 +235,7 @@ export function startAttempt(
     if (!topic) {
       throw new HttpError(404, 'TOPIC_NOT_AVAILABLE', 'Ця тема не входить до вашої поточної цілі');
     }
+    if (active) await abort(tx, active);
     return createAttempt(tx, userId, topic.id);
   });
 }
