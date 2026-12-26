@@ -5,6 +5,7 @@ import { ShowAllButton } from '../components/ShowAllButton';
 import { LoadError } from '../components/StateBox';
 import { formatFrequency, formatList, formatNumber } from '../format';
 import { useApi } from '../useApi';
+import { LearningIcon, LearningLegend } from './Learning';
 import { Bar, SkeletonBar } from './ShareBar';
 import { SkillSearch } from './SkillSearch';
 import type { SkillCombination, SkillName, SkillSetAnalytics } from './types';
@@ -14,6 +15,8 @@ const VISIBLE_COMPANIONS = 8;
 interface ExploreSkillsProps {
   skills: SkillName[];
   selected: SkillName[];
+  /** Ключі навичок, доступних для навчання у вибраному профілі. */
+  learnable: ReadonlySet<string>;
   onChange: (selected: SkillName[]) => void;
   /** Готові набори для початку, доки нічого не вибрано. */
   suggestions?: SkillCombination[];
@@ -25,6 +28,7 @@ interface ExploreSkillsProps {
 export function ExploreSkills({
   skills,
   selected,
+  learnable,
   onChange,
   suggestions = [],
   path,
@@ -76,7 +80,9 @@ export function ExploreSkills({
           </ul>
         </div>
       )}
-      {data && data.vacancyCount > 0 && <Companions key={path} companions={data.companions} />}
+      {data && data.vacancyCount > 0 && (
+        <Companions key={path} companions={data.companions} learnable={learnable} />
+      )}
     </>
   );
 }
@@ -127,7 +133,10 @@ function Result({ data, selected }: SkillSetProps) {
 }
 
 /** Confidence кожної супутньої технології поруч із її загальною частотою. */
-function Companions({ companions }: Pick<SkillSetAnalytics, 'companions'>) {
+function Companions({
+  companions,
+  learnable,
+}: Pick<SkillSetAnalytics, 'companions'> & { learnable: ReadonlySet<string> }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const visible = isExpanded ? companions : companions.slice(0, VISIBLE_COMPANIONS);
 
@@ -143,11 +152,19 @@ function Companions({ companions }: Pick<SkillSetAnalytics, 'companions'>) {
           <p className="mt-1 text-sm text-muted">
             Як часто їх згадують у вакансіях із вибраними технологіями.
           </p>
+          {visible.some(({ key }) => learnable.has(key)) && (
+            <div className="mt-2">
+              <LearningLegend />
+            </div>
+          )}
           <ol id="companions" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {visible.map(({ key, name, confidence, share }) => (
               <li key={key} className="rounded-control border border-line p-3 sm:p-4">
                 <p className="flex items-baseline justify-between gap-3">
-                  <span className="min-w-0 font-semibold break-words">{name}</span>
+                  <span className="flex min-w-0 gap-1.5">
+                    <span className="min-w-0 font-semibold break-words">{name}</span>
+                    {learnable.has(key) && <LearningIcon />}
+                  </span>
                   <span className="text-xl font-bold tracking-tight text-primary tabular-nums sm:text-2xl">
                     {formatFrequency(confidence)}
                   </span>

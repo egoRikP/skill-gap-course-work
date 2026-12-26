@@ -3,6 +3,7 @@ import { Icon } from '../components/Icon';
 import { ShowAllButton } from '../components/ShowAllButton';
 import { Tabs } from '../components/Tabs';
 import { formatCount, formatFrequency, formatVacancies } from '../format';
+import { LearningIcon, LearningLegend } from './Learning';
 import { Bar, SkeletonBar } from './ShareBar';
 import type { MarketAnalytics, SkillCombination, SkillName } from './types';
 
@@ -18,11 +19,13 @@ type RankingKey = (typeof RANKINGS)[number]['key'];
 interface MarketOverviewProps {
   /** Немає, доки дані завантажуються. */
   data?: MarketAnalytics;
+  /** Ключі навичок, доступних для навчання у вибраному профілі. */
+  learnable: ReadonlySet<string>;
   onSelect: (skills: SkillName[]) => void;
 }
 
 /** Рейтинги навичок і комбінацій; натискання на картку відкриває її в аналізі комбінацій. */
-export function MarketOverview({ data, onSelect }: MarketOverviewProps) {
+export function MarketOverview({ data, learnable, onSelect }: MarketOverviewProps) {
   const [ranking, setRanking] = useState<RankingKey>('skills');
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -32,21 +35,23 @@ export function MarketOverview({ data, onSelect }: MarketOverviewProps) {
       ? data?.skills.map((skill) => ({ ...skill, skills: [skill] }))
       : data?.[ranking];
   const visible = isExpanded ? items : items?.slice(0, VISIBLE_ITEMS);
+  const hasLearning = ranking === 'skills' && visible?.some(({ skills }) => learnable.has(skills[0]!.key));
 
   return (
     <section aria-labelledby="overview-title" aria-busy={!data}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 id="overview-title" className="text-xl font-bold tracking-tight sm:text-2xl">
+        <h2 id="overview-title" className="text-lg font-bold tracking-tight sm:text-2xl">
           Найчастіше згадувані технології
         </h2>
         {data && (
-          <p className="text-sm text-muted">
+          <p className="text-sm text-muted max-sm:hidden">
             {formatCount(data.skills.length, ['технологія', 'технології', 'технологій'])}
           </p>
         )}
       </div>
-      <p className="mt-1 mb-3 text-sm text-muted">
-        Частка вакансій, де їх згадано. Картка відкриває супутні технології.
+      <p className="mt-1 mb-2 text-sm text-muted sm:mb-3">
+        Частка вакансій, де їх згадано.
+        <span className="max-sm:hidden"> Картка відкриває супутні технології.</span>
       </p>
       <Tabs
         id="ranking"
@@ -63,8 +68,13 @@ export function MarketOverview({ data, onSelect }: MarketOverviewProps) {
         role="tabpanel"
         id="ranking-panel"
         aria-labelledby={`ranking-${ranking}`}
-        className="mt-3"
+        className="mt-2 sm:mt-3"
       >
+        {hasLearning && (
+          <div className="mb-2 sm:mb-3">
+            <LearningLegend />
+          </div>
+        )}
         {items?.length === 0 && (
           <p className="py-6 text-sm text-muted">
             У цій вибірці немає комбінацій, які повторюються.
@@ -77,6 +87,7 @@ export function MarketOverview({ data, onSelect }: MarketOverviewProps) {
                   key={item.skills.map(({ key }) => key).join()}
                   item={item}
                   place={index + 1}
+                  isLearnable={ranking === 'skills' && learnable.has(item.skills[0]!.key)}
                   onSelect={onSelect}
                 />
               ))
@@ -106,10 +117,12 @@ export function MarketOverview({ data, onSelect }: MarketOverviewProps) {
 function Item({
   item: { skills, share, vacancyCount },
   place,
+  isLearnable,
   onSelect,
 }: {
   item: SkillCombination;
   place: number;
+  isLearnable: boolean;
   onSelect: (skills: SkillName[]) => void;
 }) {
   return (
@@ -125,6 +138,7 @@ function Item({
         >
           {skills.map(({ name }) => name).join(' + ')}
         </button>
+        {isLearnable && <LearningIcon />}
       </div>
       {/* mt-auto вирівнює числа, якщо назва сусідньої комбінації довша. */}
       <span className="mt-auto text-xl font-bold tracking-tight tabular-nums sm:text-2xl">

@@ -200,7 +200,7 @@ describe('технології цілі', () => {
     open('/goal');
     const block = await skills();
     const row = block.getByRole('listitem');
-    expect(row.textContent).toMatch(/64,6\s?%/);
+    expect(row.textContent).toMatch(/65\s?%/);
     expect(row.textContent).toContain('виконано 1 · прогалини 2 · не оцінено 2');
     expect(block.getByText(/1.086 вакансій · Djinni · січень 2020 – вересень 2023/)).toBeDefined();
     expect(block.queryByText(/нестабільні/)).toBeNull();

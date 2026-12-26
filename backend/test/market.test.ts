@@ -69,8 +69,28 @@ describe('GET /api/market/professions', () => {
         levels: ['TRAINEE', 'JUNIOR'],
         years: [2023, 2022],
         skills: [{ key: 'javascript', name: 'JavaScript' }],
+        profiles: [],
       },
     ]);
+  });
+
+  it('називає опубліковані профілі та навички, які в них вивчають', async () => {
+    await importVacancies(prisma, { vacancies: vacancies(1) });
+    const { topics, level } = await prisma.professionProfile.findFirstOrThrow({
+      where: { profession: { key: 'frontend' } },
+      include: { topics: { include: { topic: { include: { skill: true } } } } },
+    });
+    const draft = await request(app).get('/api/market/professions');
+    expect(draft.body.professions[0].profiles).toEqual([]);
+
+    await prisma.professionProfile.updateMany({
+      where: { profession: { key: 'frontend' }, level },
+      data: { status: 'PUBLISHED', publishedAt: new Date(), sampleSize: 0 },
+    });
+    const response = await request(app).get('/api/market/professions');
+    const skills = [...new Set(topics.map(({ topic }) => topic.skill.key))].sort();
+    expect(skills.length).toBeGreaterThan(0);
+    expect(response.body.professions[0].profiles).toEqual([{ level, skills }]);
   });
 
   it('без вакансій повертає порожній список', async () => {

@@ -7,6 +7,8 @@ export interface ProfessionOption {
   years: number[];
   /** Навички, які можна вибрати в пошуку. */
   skills: SkillName[];
+  /** Профілі, які можна обрати ціллю; skills — ключі навичок, доступних для навчання. */
+  profiles: { level: Level; skills: string[] }[];
 }
 
 export interface SkillName {
