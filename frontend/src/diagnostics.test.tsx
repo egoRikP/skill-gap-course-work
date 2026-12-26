@@ -69,7 +69,7 @@ const setPlan = (status: string) => {
   replies['/api/career/roadmap'] = ok({ roadmap: { status, steps: [] } });
 };
 const links = () =>
-  within(screen.getByRole('region', { name: /рівень|Рівень|Тему/ }))
+  within(screen.getByRole('region'))
     .getAllByRole('link')
     .map((link) => [link.textContent, link.getAttribute('href')]);
 
@@ -127,14 +127,14 @@ describe('спроба', () => {
     const prompt = await screen.findByText('Питання №2');
     expect(document.activeElement?.contains(prompt)).toBe(true);
     expect(screen.getByRole<HTMLInputElement>('radio', { name: 'Другий' }).checked).toBe(false);
-    expect(screen.getByText(/^Питання 2 ·/)).toBeDefined();
+    expect(screen.getByText('Питання 2, усього від 4 до 9')).toBeDefined();
 
     replies[`${ATTEMPTS}/7/answers`] = finished(2);
     await click('Не знаю');
-    const heading = await screen.findByRole('heading', { name: 'Ваш рівень: 2' });
+    const heading = await screen.findByRole('heading', { name: 'Потрібно поглибити знання' });
     expect(document.activeElement).toBe(heading);
-    expect(screen.getByText(/потрібен вищий рівень/)).toBeDefined();
-    expect(screen.queryByText(/Було/)).toBeNull();
+    expect(screen.getByText('2 з 5')).toBeDefined();
+    expect(screen.getByText('Потрібен рівень 3. Прогалина: 1 рівень.')).toBeDefined();
     expect(screen.getByText(/достатньо, щоб сформувати дорожню карту/)).toBeDefined();
     expect(links()).toEqual([
       ['До мого розвитку', '/goal'],
@@ -161,7 +161,7 @@ describe('спроба', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: 'Перший' }));
     await userEvent.click(screen.getByRole('checkbox', { name: 'Другий' }));
     await click('Відповісти');
-    expect(await screen.findByRole('heading', { name: 'Рівень 1 поки не підтверджено' })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Варто почати з основ' })).toBeDefined();
     expect(posted()).toEqual([['/7/answers', { questionId: 1, selected: ['a'] }]]);
   });
 
@@ -208,15 +208,20 @@ describe('спроба', () => {
     await vi.waitFor(() => expect(router.state.location.pathname).toBe('/goal'));
   });
 
-  it('починає тему заново', async () => {
-    replies[ACTIVE] = attempt(1, { answeredCount: 2 });
-    replies[`${ATTEMPTS}/7/restart`] = attempt(3, { id: 8 });
-    open(PAGE);
-    await click('Почати заново');
-    await click('Так, почати заново');
-    expect(await screen.findByText('Питання №3')).toBeDefined();
-    expect(screen.getByText(/^Питання 1 ·/)).toBeDefined();
-  });
+  it.each([
+    [2, 0, true],
+    [2, 1, false],
+    [0, 0, false],
+    [null, 0, false],
+  ])(
+    'рівень %j, відповідей %i: попередження про заміну рівня — %j',
+    async (previousLevel, answeredCount, isShown) => {
+      replies[ACTIVE] = attempt(1, { previousLevel, answeredCount });
+      open(PAGE);
+      await screen.findByText('Питання №1');
+      expect(screen.queryByText(/Новий результат замінить його/) !== null).toBe(isShown);
+    },
+  );
 
   it.each([
     ['/goal', 2, ['Вивчити тему', 'До мого розвитку']],
@@ -228,8 +233,8 @@ describe('спроба', () => {
     replies[`${ATTEMPTS}/7/answers`] = finished(level);
     const router = openFrom(from);
     await click('Не знаю');
-    await screen.findByRole('heading', { name: `Ваш рівень: ${level}` });
-    expect(screen.getByText(/Дорожню карту вже оновлено/)).toBeDefined();
+    await screen.findByText(`${level} з 5`);
+    expect(screen.getByText('Дорожню карту оновлено.')).toBeDefined();
     expect(links().map(([label]) => label)).toEqual(labels);
     // Наступний крок визначає план, а не перелік початкових тем.
     expect(screen.queryByRole('button', { name: /^Далі/ })).toBeNull();
@@ -256,13 +261,14 @@ describe('спроба', () => {
   });
 
   it.each([
-    [1, 3, 'Було 1 → стало 3', 'Вимогу вашої цілі виконано'],
-    [0, 2, 'Було 0 → стало 2', 'потрібен вищий рівень'],
-    [2, 2, 'Рівень не змінився: 2', 'потрібен вищий рівень'],
+    [1, 3, 'Вимогу цілі виконано', 'Потрібен рівень 3. Попередній рівень: 1.'],
+    [5, 1, 'Потрібно поглибити знання', 'Потрібен рівень 3. Прогалина: 2 рівні. Попередній рівень: 5.'],
+    [2, 2, 'Потрібно поглибити знання', 'Потрібен рівень 3. Прогалина: 1 рівень.'],
+    [2, 0, 'Варто почати з основ', 'Потрібен рівень 3. Прогалина: 3 рівні. Попередній рівень: 2.'],
   ])(
-    'після повторної діагностики з %i до %i порівнює рівні',
-    async (previousLevel, level, text, verdict) => {
-      replies[ACTIVE] = attempt(1);
+    'повторна перевірка з %i до %i: «%s»',
+    async (previousLevel, level, verdict, text) => {
+      replies[ACTIVE] = attempt(1, { previousLevel });
       replies[`${ATTEMPTS}/7/answers`] = attempt(null, {
         status: 'COMPLETED',
         answeredCount: 4,
@@ -271,8 +277,8 @@ describe('спроба', () => {
       });
       open(PAGE);
       await click('Не знаю');
-      expect(await screen.findByText(text)).toBeDefined();
-      expect(screen.getByText(new RegExp(verdict))).toBeDefined();
+      expect(await screen.findByRole('heading', { name: verdict })).toBeDefined();
+      expect(screen.getByText(text)).toBeDefined();
     },
   );
 

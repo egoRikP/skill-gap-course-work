@@ -39,7 +39,7 @@ export interface AttemptView {
   question: (Pick<AttemptItem, 'format' | 'prompt' | 'options'> & { id: number }) | null;
   /** Підтверджений рівень; null, якщо спроба не дала оцінки. */
   level: number | null;
-  /** У результаті повторної діагностики — рівень до неї; інакше null. */
+  /** Рівень, підтверджений до цієї спроби; null, якщо тему ще не оцінювали або спробу перервано. */
   previousLevel: number | null;
 }
 
@@ -90,6 +90,12 @@ function toView(attempt: AttemptRow, previousLevel: number | null = null): Attem
   };
 }
 
+/** Незавершена спроба разом із рівнем, який вона може змінити. */
+async function toActiveView(db: PrismaClient | Tx, attempt: AttemptRow): Promise<AttemptView> {
+  const levels = await loadConfirmedLevels(db, attempt.userId);
+  return toView(attempt, levels.get(attempt.topicId) ?? null);
+}
+
 /** Наступний крок за відповідями спроби; питання, яких користувач ще не бачив, ідуть першими. */
 async function nextStep(tx: Tx, userId: number, topicId: number, items: AttemptItem[]) {
   const attempts = await tx.testAttempt.findMany({
@@ -133,7 +139,7 @@ async function createAttempt(tx: Tx, userId: number, topicId: number): Promise<A
     data: { userId, topicId, items: toJson([toItem(step.question)]) },
     include: withTopic(userId),
   });
-  return toView(attempt);
+  return toActiveView(tx, attempt);
 }
 
 /** Спроба користувача, яку ще можна змінити; чужа виглядає як неіснуюча. */
@@ -199,7 +205,7 @@ export async function findActiveAttempt(
     where: { userId, status: 'ACTIVE' },
     include: withTopic(userId),
   });
-  return attempt && isInCurrentGoal(attempt) ? toView(attempt) : null;
+  return attempt && isInCurrentGoal(attempt) ? toActiveView(prisma, attempt) : null;
 }
 
 /**
@@ -217,7 +223,7 @@ export function startAttempt(
       include: withTopic(userId),
     });
     if (active && isInCurrentGoal(active)) {
-      if (active.topic.key === topicKey) return toView(active);
+      if (active.topic.key === topicKey) return toActiveView(tx, active);
       throw new HttpError(
         409,
         'ACTIVE_ATTEMPT_EXISTS',
@@ -272,7 +278,8 @@ export function answerQuestion(
       case 'insufficient':
         return toView(await abort(tx, attempt, answered));
       case 'question':
-        return toView(
+        return toActiveView(
+          tx,
           await tx.testAttempt.update({
             where: { id: attempt.id },
             data: { items: toJson([...answered, toItem(step.question)]) },

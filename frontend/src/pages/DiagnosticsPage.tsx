@@ -93,7 +93,7 @@ function Diagnostics({ initialTopics, hasPlan, activeAttempt, onStale }: Diagnos
       <>
         <PageHeading
           title="Перевірка знань"
-          intro="Складність питань залежить від ваших відповідей. Якщо не знаєте, не вгадуйте. Відповіді зберігаються: продовжити можна пізніше."
+          intro="Результат визначить ваш рівень. Складність залежить від відповідей, тому не вгадуйте. Продовжити можна пізніше."
         />
         <QuestionPanel
           key={`${attempt.id}-${attempt.question.id}`}

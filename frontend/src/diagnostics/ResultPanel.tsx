@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { InitialTopic } from '../career/types';
 import { Button, ButtonLink } from '../components/Button';
-import { LevelScale } from '../components/LevelScale';
+import { LevelBar } from '../components/LevelScale';
 import { Panel } from '../components/Panel';
 import { formatCount } from '../format';
 import { AttemptError } from './AttemptError';
@@ -19,33 +19,40 @@ interface ResultPanelProps {
   onStale: () => void;
 }
 
-function titleOf(level: number | null): string {
+function titleOf({ level, requiredLevel }: Attempt): string {
   if (level === null) return 'Тему не оцінено';
-  return level === 0 ? 'Рівень 1 поки не підтверджено' : `Ваш рівень: ${level}`;
+  if (level === 0) return 'Варто почати з основ';
+  if (requiredLevel === null) return 'Рівень визначено';
+  return level >= requiredLevel ? 'Вимогу цілі виконано' : 'Потрібно поглибити знання';
 }
 
-function describe(level: number | null, required: number | null): string {
+/** Вимога цілі, прогалина до неї та попередній рівень, якщо він змінився. */
+function describe({ level, requiredLevel, previousLevel }: Attempt): string {
   if (level === null) {
     return 'Для цієї теми забракло питань, тому рівень не визначено. Попередня оцінка, якщо вона була, не змінилася.';
   }
-  if (level === 0) return 'Варто почати цю тему з основ.';
-  if (required === null) return 'Рівень знань теми підтверджено.';
-  return level >= required
-    ? 'Вимогу вашої цілі виконано.'
-    : 'Для вашої цілі потрібен вищий рівень.';
-}
-
-function compare(previous: number, level: number): string {
-  return previous === level ? `Рівень не змінився: ${level}` : `Було ${previous} → стало ${level}`;
+  const parts = [];
+  if (requiredLevel !== null) {
+    parts.push(`Потрібен рівень ${requiredLevel}.`);
+    if (level < requiredLevel) {
+      parts.push(
+        `Прогалина: ${formatCount(requiredLevel - level, ['рівень', 'рівні', 'рівнів'])}.`,
+      );
+    }
+  }
+  if (previousLevel !== null && previousLevel !== level) {
+    parts.push(`Попередній рівень: ${previousLevel}.`);
+  }
+  return parts.join(' ');
 }
 
 /** Як результат вплинув на план. */
 function describePlan({ attempt, hasPlan, canGenerate }: ResultPanelProps): string {
   if (attempt.level === null) return '';
-  if (hasPlan) return attempt.requiredLevel === null ? '' : ' Дорожню карту вже оновлено.';
+  if (hasPlan) return attempt.requiredLevel === null ? '' : 'Дорожню карту оновлено.';
   return canGenerate
-    ? ' Оцінених тем уже достатньо, щоб сформувати дорожню карту.'
-    : ' Щоб сформувати дорожню карту, перевірте ще хоча б одну початкову тему.';
+    ? 'Оцінених тем уже достатньо, щоб сформувати дорожню карту.'
+    : 'Щоб сформувати дорожню карту, перевірте ще хоча б одну початкову тему.';
 }
 
 const DEVELOPMENT = { to: '/goal', label: 'До мого розвитку' };
@@ -63,6 +70,7 @@ export function ResultPanel(props: ResultPanelProps) {
   const { attempt, next, onStart, onStale } = props;
   const action = useAttemptAction(onStale);
   const { run, isPending } = action;
+  const plan = describePlan(props);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
 
@@ -76,20 +84,22 @@ export function ResultPanel(props: ResultPanelProps) {
           tabIndex={-1}
           className="mt-0.5 text-xl font-bold tracking-tight outline-none sm:text-[23px]"
         >
-          {titleOf(attempt.level)}
+          {titleOf(attempt)}
         </h2>
-        {attempt.level !== null && attempt.previousLevel !== null && (
-          <p className="mt-1 font-semibold">{compare(attempt.previousLevel, attempt.level)}</p>
-        )}
       </div>
       {attempt.level !== null && (
-        <LevelScale current={attempt.level} required={attempt.requiredLevel ?? undefined} />
+        <div className="grid gap-2">
+          <p className="flex items-baseline gap-2">
+            <span className="text-sm text-muted">Ваш рівень</span>{' '}
+            <span className="text-3xl font-bold tracking-tight">{attempt.level} з 5</span>
+          </p>
+          <LevelBar current={attempt.level} required={attempt.requiredLevel ?? undefined} />
+        </div>
       )}
-      <p className="text-muted">
-        {describe(attempt.level, attempt.requiredLevel)} Надано{' '}
-        {formatCount(attempt.answeredCount, ['відповідь', 'відповіді', 'відповідей'])}.
-        {describePlan(props)}
-      </p>
+      <div className="grid gap-1 text-muted">
+        <p>{describe(attempt)}</p>
+        {plan && <p>{plan}</p>}
+      </div>
       <AttemptError action={action} />
       <div className="flex flex-wrap gap-2.5">
         {next && (

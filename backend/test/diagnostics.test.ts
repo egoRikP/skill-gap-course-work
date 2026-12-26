@@ -298,7 +298,13 @@ describe('переривання й повторна діагностика', ()
 
   it('новий результат замінює рівень, а історія зберігається', async () => {
     expect((await play('++++++', await start())).previousLevel).toBeNull();
-    expect(await play('--++', await start())).toMatchObject({ level: 1, previousLevel: 5 });
+    // Рівень, який може змінитися, видно ще до результату.
+    const repeated = await start();
+    expect(repeated).toMatchObject({ level: null, previousLevel: 5 });
+    expect((await getActive()).body.attempt).toEqual(repeated);
+    const answered = await play('-', repeated);
+    expect(answered.previousLevel).toBe(5);
+    expect(await play('-++', answered)).toMatchObject({ level: 1, previousLevel: 5 });
     expect([...(await loadConfirmedLevels(prisma, userId)).values()]).toEqual([1]);
     const history = await prisma.testAttempt.findMany({ orderBy: { id: 'asc' } });
     expect(history.map(({ level }) => level)).toEqual([5, 1]);

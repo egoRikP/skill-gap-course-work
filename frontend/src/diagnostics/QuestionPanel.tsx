@@ -16,17 +16,6 @@ interface QuestionPanelProps {
   onStale: () => void;
 }
 
-const CONFIRMATIONS = {
-  abort: {
-    text: 'Перервати перевірку? Відповіді цієї спроби не дадуть оцінки, а попередній рівень не зміниться.',
-    button: 'Так, перервати',
-  },
-  restart: {
-    text: 'Почати тему заново? Відповіді цієї спроби не буде враховано.',
-    button: 'Так, почати заново',
-  },
-};
-
 /** Поточне питання спроби. Для кожного питання потрібен новий key. */
 export function QuestionPanel({
   attempt,
@@ -36,13 +25,9 @@ export function QuestionPanel({
   onAborted,
   onStale,
 }: QuestionPanelProps) {
-  const [confirming, setConfirming] = useState<keyof typeof CONFIRMATIONS | null>(null);
+  const [isAborting, setIsAborting] = useState(false);
   // Після скасування фокус повертаємо на кнопку, з якої почали.
-  const [lastAsked, setLastAsked] = useState<keyof typeof CONFIRMATIONS | null>(null);
-  const ask = (action: keyof typeof CONFIRMATIONS) => {
-    setLastAsked(action);
-    setConfirming(action);
-  };
+  const [wasAsked, setWasAsked] = useState(false);
   const { run, isPending, error } = useAttemptAction(onStale);
 
   return (
@@ -52,9 +37,18 @@ export function QuestionPanel({
           {attempt.topic.name}
         </h2>
         <p className="text-sm text-muted">
-          Питання {attempt.answeredCount + 1} · усього буде від 4 до 9
+          Питання {attempt.answeredCount + 1}, усього від 4 до 9
         </p>
       </div>
+      {/* Нижче за 0 рівень не впаде, тому попереджаємо лише про вищий. */}
+      {attempt.answeredCount === 0 && !!attempt.previousLevel && (
+        <div className="px-5 pt-5 sm:px-6 sm:pt-6">
+          <WarningNotice>
+            Ваш поточний рівень: {attempt.previousLevel}. Новий результат замінить його, навіть якщо
+            він нижчий.
+          </WarningNotice>
+        </div>
+      )}
       <QuestionForm
         question={question}
         isPending={isPending}
@@ -64,28 +58,25 @@ export function QuestionPanel({
         }
       />
       <div className="border-t border-line px-5 py-3 sm:px-6">
-        {confirming ? (
+        {isAborting ? (
           <div className="grid gap-3 py-1">
-            <WarningNotice>{CONFIRMATIONS[confirming].text}</WarningNotice>
+            <WarningNotice>
+              Перервати перевірку? Відповіді цієї спроби не дадуть оцінки, а попередній рівень не
+              зміниться.
+            </WarningNotice>
             <div className="flex flex-wrap gap-2.5">
               <Button
                 variant="secondary"
                 disabled={isPending}
-                onClick={() =>
-                  void run(
-                    `/${attempt.id}/${confirming}`,
-                    {},
-                    confirming === 'abort' ? onAborted : onChange,
-                  )
-                }
+                onClick={() => void run(`/${attempt.id}/abort`, {}, onAborted)}
               >
-                {CONFIRMATIONS[confirming].button}
+                Так, перервати
               </Button>
               <Button
                 variant="quiet"
                 autoFocus
                 disabled={isPending}
-                onClick={() => setConfirming(null)}
+                onClick={() => setIsAborting(false)}
               >
                 Продовжити перевірку
               </Button>
@@ -98,19 +89,14 @@ export function QuestionPanel({
             </ButtonLink>
             <Button
               variant="quiet"
-              autoFocus={lastAsked === 'abort'}
+              autoFocus={wasAsked}
               disabled={isPending}
-              onClick={() => ask('abort')}
+              onClick={() => {
+                setWasAsked(true);
+                setIsAborting(true);
+              }}
             >
               Перервати без результату
-            </Button>
-            <Button
-              variant="quiet"
-              autoFocus={lastAsked === 'restart'}
-              disabled={isPending}
-              onClick={() => ask('restart')}
-            >
-              Почати заново
             </Button>
           </div>
         )}

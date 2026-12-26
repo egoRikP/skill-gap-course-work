@@ -16,16 +16,6 @@ interface LevelScaleProps {
 
 /** Шкала рівня знань; поруч завжди текст, тому сама шкала прихована від скринрідерів. */
 export function LevelScale({ current, required, hasStatus = false }: LevelScaleProps) {
-  const isSatisfied = current !== null && required !== undefined && current >= required;
-  const look = (level: number) => {
-    if (current !== null && level <= current) {
-      return `h-2 ${isSatisfied ? 'bg-success' : CONFIRMED}`;
-    }
-    if (current === null && level <= (required ?? LEVELS.length)) {
-      return 'h-2 border border-dashed border-control';
-    }
-    return level <= (required ?? 0) ? `h-2 ${REQUIRED}` : UNNEEDED;
-  };
   return (
     <div className="grid gap-1.5">
       <p className="text-sm font-semibold">
@@ -37,11 +27,28 @@ export function LevelScale({ current, required, hasStatus = false }: LevelScaleP
           </span>
         )}
       </p>
-      <div aria-hidden="true" className="flex h-2 items-center gap-1">
-        {LEVELS.map((level) => (
-          <span key={level} className={`${SEGMENT} ${look(level)}`} />
-        ))}
-      </div>
+      <LevelBar current={current} required={required} />
+    </div>
+  );
+}
+
+/** Лише поділки шкали: рівень має бути підписано поруч. */
+export function LevelBar({ current, required }: Pick<LevelScaleProps, 'current' | 'required'>) {
+  const isSatisfied = current !== null && required !== undefined && current >= required;
+  const look = (level: number) => {
+    if (current !== null && level <= current) {
+      return `h-2 ${isSatisfied ? 'bg-success' : CONFIRMED}`;
+    }
+    if (current === null && level <= (required ?? LEVELS.length)) {
+      return 'h-2 border border-dashed border-control';
+    }
+    return level <= (required ?? 0) ? `h-2 ${REQUIRED}` : UNNEEDED;
+  };
+  return (
+    <div aria-hidden="true" className="flex h-2 items-center gap-1">
+      {LEVELS.map((level) => (
+        <span key={level} className={`${SEGMENT} ${look(level)}`} />
+      ))}
     </div>
   );
 }
