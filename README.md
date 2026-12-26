@@ -187,19 +187,22 @@ docker compose cp db:/tmp/skillgap.dump skillgap.dump
 
 1. У [Render Dashboard](https://dashboard.render.com/) виберіть **New → Blueprint**, репозиторій і гілку `main`, перегляньте ресурси й підтвердьте створення.
 2. Дочекайтеся стану **Live** і відкрийте `https://<сервіс>.onrender.com/api/health`.
-3. Завантажте дані зі свого комп'ютера: консолі на безкоштовному тарифі немає. Потрібні Node.js і `npm run setup`. Скопіюйте **External Database URL** зі сторінки БД і вставте на запит першої команди, щоб пароль не потрапив до історії термінала:
+3. Завантажте дані зі свого комп'ютера: консолі на безкоштовному тарифі немає. Потрібні Node.js і `npm run setup`. Скопіюйте **External Database URL** зі сторінки БД і вставте на запит. Він містить пароль і лишиться на екрані, тому потім закрийте термінал:
 
 ```powershell
-$env:DATABASE_URL = (Read-Host 'External Database URL') + '?sslmode=verify-full'
-npm run data:load --prefix backend
-npm run admin:create --prefix backend -- admin@example.com
-Remove-Item Env:DATABASE_URL
+try { $env:DATABASE_URL = (Read-Host 'External Database URL').Trim() + '?sslmode=verify-full'; npm.cmd run data:load --prefix backend } finally { Remove-Item Env:DATABASE_URL }
 ```
 
-Не пропускайте останню команду: доки змінну задано, усі команди в цьому терміналі працюють із публічною БД.
+Так само створіть адміністратора:
 
-4. Закрийте зовнішній доступ до БД: на її сторінці приберіть усі адреси з **Inbound IP rules**. Сервіс використовує внутрішнє з'єднання й працюватиме далі.
-5. Для входу через Google додайте сервісу змінні `GOOGLE_CLIENT_ID` і `GOOGLE_CLIENT_SECRET`, а в Google Cloud Console — адресу `https://<сервіс>.onrender.com/api/auth/google/callback`.
+```powershell
+try { $env:DATABASE_URL = (Read-Host 'External Database URL').Trim() + '?sslmode=verify-full'; npm.cmd run admin:create --prefix backend -- (Read-Host 'Email') } finally { Remove-Item Env:DATABASE_URL }
+```
+
+4. Обмежте зовнішній доступ до БД: на її сторінці видаліть `0.0.0.0/0` з **Inbound IP rules**. Сервіс використовує внутрішнє з'єднання й працюватиме далі, а дані можна імпортувати через `/admin`. Для команд зі свого комп'ютера додайте лише власну адресу, наприклад `203.0.113.5/32`.
+5. Для входу через Google додайте сервісу змінні `GOOGLE_CLIENT_ID` і `GOOGLE_CLIENT_SECRET`, а в Google Cloud Console — адресу `https://<сервіс>.onrender.com/api/auth/google/callback`. Google застосовує її за час від кількох хвилин; доти можлива помилка `redirect_uri_mismatch`.
+
+`TRUST_PROXY=3` підібрано на працюючому сервісі: Render не публікує кількість своїх проксі. Якщо одинадцята неправильна спроба входу з тією самою поштою не дає `429`, значення треба підібрати знову.
 
 Після злиття в `main` нова версія розгортається автоматично, щойно CI успішний. Для власного домену задайте сервісу `APP_ORIGIN`.
 
