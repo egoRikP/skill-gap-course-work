@@ -1,0 +1,12 @@
+{
+  "excel": ["(?<![\\w])(?-i:Excel|EXCEL)(?![\\w])(?!\\s+(?:in|at)\\b)", "(?<![\\w])(?:ms|microsoft)[ -]?excel(?![\\w])", "(?<![\\w])google sheets?(?![\\w])", "(?<![\\w])spreadsheets?(?![\\w])"],
+  "statistics": ["(?<![\\w])statistic(?:s|al|ally)?(?![\\w])", "(?<![\\w])(?:hypothesis|a/b)[ -]test(?:s|ing)?(?![\\w])"],
+  "data-visualization": ["(?<![\\w])visuali[sz](?:ation|ations|e|ing)(?![\\w])", "(?<![\\w])dashboards?(?![\\w])"],
+  "python": ["(?<![\\w])python(?:[ ]?3)?(?![\\w])"],
+  "powerbi": ["(?<![\\w])power[ -]?bi(?![\\w])"],
+  "data-quality": ["(?<![\\w])data[ -](?:quality|clean(?:ing|sing|up)|validation|integrity|accuracy)(?![\\w])", "(?<![\\w])clean(?:ing|se|sing)?,?(?: and)? (?:\\w+,? ){0,3}data(?:sets?)?(?![\\w])"],
+  "tableau": ["(?<![\\w])tableau(?![\\w])"],
+  "looker": ["(?<![\\w])looker(?![\\w])"],
+  "r": ["(?<![\\w&.])(?-i:R)(?=\\s*(?:[,/);]|(?-i:or|and|programming|studio)\\b))(?!\\s*(?:and|&)\\s*D\\b)(?!\\s*/\\s*D\\b)", "(?<![\\w])rstudio(?![\\w])", "(?:python|sql|sas)\\s*(?:,|/|or|and)\\s*(?-i:R)(?![\\w&])"],
+  "etl": ["(?<![\\w])(?:etl|elt)(?![\\w])", "(?<![\\w])data (?:pipelines?|warehous(?:e|es|ing))(?![\\w])"]
+}

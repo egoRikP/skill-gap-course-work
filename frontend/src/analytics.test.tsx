@@ -414,7 +414,7 @@ describe('блок на головній', () => {
     open('/');
     expect(await screen.findByText('81%')).toBeDefined();
     expect(
-      screen.getByText(/вибірка Djinni, 1.086 вакансій, січень 2020 – вересень 2023/),
+      screen.getByText(/Вибірка: Djinni, 1.086 вакансій, січень 2020 – вересень 2023/),
     ).toBeDefined();
     expect(screen.queryByText(/Вибірка мала/)).toBeNull();
   });
@@ -422,7 +422,7 @@ describe('блок на головній', () => {
   it('попереджає про малу вибірку й показує її без дат', async () => {
     replies[JUNIOR] = sample({ sampleSize: 12, period: null });
     open('/');
-    expect(await screen.findByText(/вибірка Djinni, 12 вакансій\. Вибірка мала/)).toBeDefined();
+    expect(await screen.findByText(/Вибірка: Djinni, 12 вакансій\. Вибірка мала/)).toBeDefined();
   });
 
   it('зникає, якщо даних немає', async () => {

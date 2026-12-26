@@ -211,6 +211,18 @@ npm run import:vacancies --prefix backend -- data/vacancies.json
 - Нові профілі мають стан Draft. Пакет, що змінює вимоги, ваги чи залежності профілю в стані Published або Archived, відхиляється.
 - Питання не видаляють, а вимикають через `"active": false`. Пакет, після якого тема Published-профілю матиме менше від мінімуму (3 діагностичні питання на кожну складність, 2 практичні, 1 матеріал), відхиляється; заміну додають у той самий файл.
 
+### Оновлення вибірки до 2025–2026
+
+`data/vacancies.json` і `data/vacancies.backend-nodejs.json` містять вакансії 2025–2026 років зі Stapply. Попередні вибірки Djinni збережено у файлах `*.2020-2023.json`; імпортувати їх не потрібно.
+
+У новій БД достатньо звичайного імпорту. Якщо БД уже містить вакансії Djinni, імпорт їх не видалить, і аналітика змішає обидві вибірки. Щоб залишити лише нову, після імпорту обох файлів один раз видаліть старі записи:
+
+```powershell
+docker compose exec db psql -U skillgap -d skillgap -c "DELETE FROM vacancies WHERE source = 'djinni-recruitment-english';"
+```
+
+Вимоги й ваги вже опублікованих профілів від цього не зміняться: їх зафіксовано під час публікації за попередньою вибіркою.
+
 ### Backend (Node.js)
 
 `data/content.backend-nodejs.json` — окремий пакет із профілями Backend Trainee і Junior. Він посилається на спільні теми, тому його імпортують після `data/content.json`:
@@ -225,6 +237,39 @@ npm run import:vacancies --prefix backend -- data/vacancies.backend-nodejs.json
 ```powershell
 npm run profile:publish --prefix backend -- backend-nodejs TRAINEE
 npm run profile:publish --prefix backend -- backend-nodejs JUNIOR
+```
+
+### Data Analyst
+
+Профілі використовують тему SQL із пакета Backend, тому порядок такий: `content.json`, `content.backend-nodejs.json`, `content.data-analyst.json`. Профілі Backend публікувати для цього не обов'язково.
+
+```powershell
+npm run import:content --prefix backend -- data/content.data-analyst.json
+npm run import:vacancies --prefix backend -- data/vacancies.data-analyst.json
+npm run profile:publish --prefix backend -- data-analyst TRAINEE
+npm run profile:publish --prefix backend -- data-analyst JUNIOR
+```
+
+### Full Stack
+
+Профілі складено з тем Frontend і Backend, тому пакет імпортують після `content.json` і `content.backend-nodejs.json`. Рівні, підтверджені в цих напрямах, зберігаються.
+
+```powershell
+npm run import:content --prefix backend -- data/content.full-stack.json
+npm run import:vacancies --prefix backend -- data/vacancies.full-stack.json
+npm run profile:publish --prefix backend -- full-stack TRAINEE
+npm run profile:publish --prefix backend -- full-stack JUNIOR
+```
+
+### AI/ML Engineer
+
+Профілі використовують теми Frontend, Backend і Data Analyst, тому пакет імпортують останнім:
+
+```powershell
+npm run import:content --prefix backend -- data/content.ai-ml-engineer.json
+npm run import:vacancies --prefix backend -- data/vacancies.ai-ml-engineer.json
+npm run profile:publish --prefix backend -- ai-ml-engineer TRAINEE
+npm run profile:publish --prefix backend -- ai-ml-engineer JUNIOR
 ```
 
 ### Пілотний набір

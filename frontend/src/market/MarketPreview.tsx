@@ -151,7 +151,7 @@ function Preview({ data, profession, anchor }: PreviewProps) {
       <p className="mt-4 min-h-12 border-t border-line pt-3 text-xs text-muted">
         {data && (
           <>
-            Частка вакансій, у яких згадано навичку. Історична вибірка{' '}
+            Частка вакансій, у яких згадано навичку. Вибірка:{' '}
             {[
               formatSources(data.sources),
               formatVacancies(data.sampleSize),
