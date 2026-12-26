@@ -1,0 +1,25 @@
+# Render Blueprint: безкоштовні вебсервіс і PostgreSQL. Порядок дій — у README, «Деплой на Render».
+databases:
+  - name: skill-gap-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: '18'
+
+services:
+  - type: web
+    name: skill-gap
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    # Нову версію розгортаємо лише після успішного CI.
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: skill-gap-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TRUST_PROXY
+        value: '1'

@@ -1,6 +1,6 @@
 # Походження вибірок вакансій
 
-Застосунок використовує вибірки [2025–2026 років](#вибірки-20252026-stapply). Попередні вибірки за 2020–2023 роки збережено для порівняння та відтворення: `vacancies.2020-2023.json` (Frontend) і `vacancies.backend-nodejs.2020-2023.json` (Backend).
+Застосунок використовує вибірки 2025–2026 років: [основну зі Stapply](#вибірки-20252026-stapply) і [доповнення з чотирьох інших джерел](#доповнення-20252026). Попередні вибірки за 2020–2023 роки збережено для порівняння та відтворення: `vacancies.2020-2023.json` (Frontend) і `vacancies.backend-nodejs.2020-2023.json` (Backend).
 
 # Вибірка Frontend 2020–2023, KAN-14
 
@@ -271,3 +271,16 @@ python scripts/prepare_stapply.py audit <локальний-файл.jsonl.gz> -
 ```
 
 `fetch` передає близько 5 ГБ і триває приблизно 10 хвилин; обліковий запис Hugging Face не потрібен. Файл містить сирі описи, тому зберігайте його поза репозиторієм.
+
+## Доповнення 2025–2026
+
+Файли `vacancies*.additional.json` додають 454 вакансії до 1247 зі Stapply, разом 1701. Відбір, перевірка на дублікати, обмеження й відтворення описані у [звіті](../research/vacancies-2025-2026/README.md). У Git є лише назва, ID, рівень, дата й виявлені навички.
+
+| Джерело | Автор датасету | Ліцензія | Вакансій |
+| --- | --- | --- | ---: |
+| [Open Jobs Daily](https://huggingface.co/datasets/Yigit-Karaman/open-jobs-daily) | Yigit-Karaman | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 366 |
+| [JobTech Historical ads](https://data.jobtechdev.se/annonser/historiska/) | JobTech, служба зайнятості Швеції | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 47 |
+| [EU Tech Jobs](https://huggingface.co/datasets/Aramente/eu-tech-jobs) | Aramente | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 29 |
+| [Job Market Intelligence Corpus](https://huggingface.co/datasets/Shifat2110724169/job-market-intel-corpus) | Shifat2110724169 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 12 |
+
+Зміни щодо оригіналів: відібрано вакансії п'яти професій початкового рівня, вилучено описи й компанії, навички визначено за словниками проєкту.

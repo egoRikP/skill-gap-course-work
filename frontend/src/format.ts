@@ -67,6 +67,10 @@ export function formatMonths(months: number[]): string {
 const SOURCE_NAMES: Record<string, string> = {
   'djinni-recruitment-english': 'Djinni',
   'stapply-job-postings': 'Stapply',
+  'open-jobs-daily': 'Open Jobs Daily',
+  'jobtech-historical-ads': 'JobTech',
+  'eu-tech-jobs': 'EU Tech Jobs',
+  'job-market-intel-corpus': 'Job Market Intelligence Corpus',
 };
 
 export const formatSources = (sources: string[]) =>

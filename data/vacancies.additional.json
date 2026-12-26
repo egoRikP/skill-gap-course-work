@@ -1,0 +1,532 @@
+{
+  "vacancies": [
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "0db7334289e9b411",
+      "title": "Frontend Software Engineer I",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-21",
+      "skills": [
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "bdd5d28c509d9ce7",
+      "title": "Working Student Frontend Engineer (m/f/d)",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-03-09",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "nextjs",
+        "react",
+        "rest-api",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "bfca292abf58c451",
+      "title": "Working Student Frontend Developer (m/f/d)",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-06",
+      "skills": [
+        "angular",
+        "bootstrap",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "cdad6cd2a45601f2",
+      "title": "Intern Frontend Engineer",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-14",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "jest",
+        "react",
+        "rest-api",
+        "tailwind",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "02eb88b4b85b9c600d59da98d9ac33cc87a8401e",
+      "title": "Associate Frontend Developer within eHealth",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-05-06",
+      "skills": [
+        "css",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "2d45350b0640cfbd2950a174dcbe00f16d928ffd",
+      "title": "Frontend Web Developer (1 year, entry level position)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-01-20",
+      "skills": [
+        "git"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "368e826f3664d918bf9cf6db5de507d09d11e93a",
+      "title": "Junior Frontend Engineer for Portfolio Brands",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-07-09",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "9487556369f8260556a6b3f1c0997963a561278c",
+      "title": "Junior Frontend Developer to big bank in Stockholm!",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-02-21",
+      "skills": [
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "d05010ded012794ad788bfa611a642f4643b8678",
+      "title": "Junior Frontend Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-13",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "d1d48648ec96d857b13884e7a93d804c411ce67b",
+      "title": "Junior software engineer with focus on frontend in Linköping",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-02-10",
+      "skills": [
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "db667e650e9dfbf11839aa00018e66081ea54d15",
+      "title": "Junior Front-End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-03-06",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "typescript",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "ec5214ac1e46cd3b286387df09d4d455459722fc",
+      "title": "Junior Frontend Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-09-08",
+      "skills": [
+        "angular",
+        "figma",
+        "javascript",
+        "react",
+        "tailwind",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:almedia:4f22740a-06a6-4683-977d-9e84303b4501",
+      "title": "Junior Frontend Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-17",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:dexmate:eac26b6f-1a53-441f-8e52-ee0a0b1bc119",
+      "title": "Frontend Engineer Intern",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-25",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:redpine:34b70ffb-3afd-4189-92ba-f375b4c956bd",
+      "title": "Technical Intern, Frontend Development",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-07",
+      "skills": [
+        "css",
+        "figma",
+        "git",
+        "html",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "tailwind",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "bamboohr:specteraerospace:120",
+      "title": "Front-End Software Developer Co-Op Spring 2027",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-16",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "crelate:acs:b0d7033e-00d4-4766-8388-efde0803f19c",
+      "title": "Front-End Developer I",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-31",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:epicgames:6173862004",
+      "title": "Frontend Programmer Intern",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:icapitalnetwork:8645574002",
+      "title": "UI Frontend Engineer - Associate",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-23",
+      "skills": [
+        "javascript",
+        "jest",
+        "react",
+        "redux"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:virtu:8657500002",
+      "title": "2027 Internship - Frontend Engineer (UI)",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-29",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:odaseva:10b6cf3c-d863-43db-a808-57afe76be620",
+      "title": "Front-end Developer Junior",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-04",
+      "skills": [
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:nielseniq:744000148192529",
+      "title": "Associate Software Engineer (Angular, RxJS)",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "jest",
+        "rxjs",
+        "sass",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:sixt:744000147839449",
+      "title": "Working Student (m/f/d) – Web Frontend Engineering",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-07",
+      "skills": [
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ukg:recruiting2.ultipro.com:VIS1012VISX:23e64b4e-ff01-4579-9e5a-835480ac7a51:e215c340-96f7-46c4-922f-4a45af62fb98",
+      "title": "Software Developer I - ReactJS",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-21",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:fioneer:44D612236D",
+      "title": "Cloud-Native Frontend Developer Intern (f/m/d)",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-13",
+      "skills": [
+        "angular",
+        "javascript",
+        "react",
+        "rest-api",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:translation-empire:20A1EFC581",
+      "title": "Junior Front End Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-02-24",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "jest",
+        "react",
+        "vue",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:translation-empire:4AAE5038D0",
+      "title": "Junior React JS Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-03-12",
+      "skills": [
+        "bootstrap",
+        "css",
+        "git",
+        "javascript",
+        "jest",
+        "nextjs",
+        "react",
+        "redux",
+        "rest-api",
+        "tailwind",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:translation-empire:E897A1F32C",
+      "title": "Junior Angular Developer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-03-12",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "rest-api",
+        "rxjs",
+        "sass",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:giro.wd10.myworkdayjobs.com:/job/Montreal-Rosemont/Hiver-2027---Stagiaire-en-dveloppement-web--Front-end_R-100000317",
+      "title": "Winter 2027 - Front-End Web Development Intern",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-05",
+      "skills": [
+        "css",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:lnw.wd5.myworkdayjobs.com:/job/Pune-India/Associate-Front-End-Engineer_R322534",
+      "title": "Associate Front-End Engineer",
+      "profession": "frontend",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jquery",
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:simon.wd1.myworkdayjobs.com:/job/Indianapolis-IN/Intern---Front-End-Developer--Computer-Science--Web-Development--or-Information-Sciences-Majors-_R13975",
+      "title": "Intern - Front End Developer (Computer Science, Web Development, or Information Sciences Majors)",
+      "profession": "frontend",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript"
+      ],
+      "skillsProcessed": true
+    }
+  ]
+}

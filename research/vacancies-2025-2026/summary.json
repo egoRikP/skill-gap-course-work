@@ -1,0 +1,356 @@
+{
+  "sources": {
+    "open-jobs-daily": {
+      "candidates": 1057,
+      "selection": {
+        "frontend": {
+          "candidates": 33,
+          "duplicate_content": 1,
+          "excluded_not_english_or_empty": 4
+        },
+        "backend-nodejs": {
+          "candidates": 313,
+          "duplicate_content": 1,
+          "excluded_conflicting_experience": 3,
+          "excluded_not_english_or_empty": 39,
+          "excluded_other_stack": 57,
+          "excluded_unknown_level": 169
+        },
+        "data-analyst": {
+          "candidates": 225,
+          "duplicate_content": 13,
+          "excluded_conflicting_experience": 12,
+          "excluded_not_english_or_empty": 28
+        },
+        "full-stack": {
+          "candidates": 120,
+          "duplicate_content": 1,
+          "excluded_conflicting_experience": 9,
+          "excluded_not_english_or_empty": 9,
+          "excluded_other_stack": 26
+        },
+        "ai-ml-engineer": {
+          "candidates": 285,
+          "duplicate_content": 20,
+          "excluded_conflicting_experience": 10,
+          "excluded_not_english_or_empty": 36
+        }
+      },
+      "duplicates": {
+        "same_posting_id_existing": 71,
+        "same_company_and_title_existing": 16,
+        "excluded_by_review": 44,
+        "similar_text_new": 14,
+        "similar_text_existing": 14,
+        "same_company_and_title_new": 6,
+        "same_text_existing": 6,
+        "same_text_new": 1
+      },
+      "accepted": {
+        "frontend/JUNIOR/2025": 3,
+        "frontend/JUNIOR/2026": 7,
+        "frontend/TRAINEE/2026": 9,
+        "backend-nodejs/JUNIOR/2025": 2,
+        "backend-nodejs/TRAINEE/2026": 15,
+        "backend-nodejs/JUNIOR/2026": 15,
+        "data-analyst/JUNIOR/2025": 6,
+        "data-analyst/TRAINEE/2025": 4,
+        "data-analyst/JUNIOR/2026": 61,
+        "data-analyst/TRAINEE/2026": 57,
+        "full-stack/TRAINEE/2025": 1,
+        "full-stack/TRAINEE/2026": 21,
+        "full-stack/JUNIOR/2026": 25,
+        "ai-ml-engineer/JUNIOR/2025": 4,
+        "ai-ml-engineer/TRAINEE/2025": 4,
+        "ai-ml-engineer/JUNIOR/2026": 64,
+        "ai-ml-engineer/TRAINEE/2026": 68
+      }
+    },
+    "jobtech-historical-ads": {
+      "candidates": 703,
+      "selection": {
+        "frontend": {
+          "candidates": 14,
+          "excluded_not_english_or_empty": 4
+        },
+        "backend-nodejs": {
+          "candidates": 495,
+          "excluded_conflicting_experience": 1,
+          "excluded_not_english_or_empty": 221,
+          "excluded_other_stack": 18,
+          "excluded_unknown_level": 252
+        },
+        "data-analyst": {
+          "candidates": 39,
+          "excluded_conflicting_experience": 1,
+          "excluded_not_english_or_empty": 22
+        },
+        "full-stack": {
+          "candidates": 14,
+          "excluded_not_english_or_empty": 6,
+          "excluded_other_stack": 4
+        },
+        "ai-ml-engineer": {
+          "candidates": 35,
+          "duplicate_content": 5,
+          "excluded_not_english_or_empty": 10
+        }
+      },
+      "duplicates": {
+        "same_company_and_title_new": 3,
+        "similar_text_new": 2,
+        "excluded_by_review": 1
+      },
+      "accepted": {
+        "frontend/JUNIOR/2025": 7,
+        "frontend/JUNIOR/2026": 1,
+        "backend-nodejs/JUNIOR/2025": 2,
+        "backend-nodejs/TRAINEE/2026": 1,
+        "data-analyst/JUNIOR/2025": 13,
+        "data-analyst/JUNIOR/2026": 3,
+        "full-stack/JUNIOR/2025": 2,
+        "full-stack/TRAINEE/2026": 1,
+        "full-stack/JUNIOR/2026": 1,
+        "ai-ml-engineer/JUNIOR/2025": 8,
+        "ai-ml-engineer/TRAINEE/2025": 4,
+        "ai-ml-engineer/JUNIOR/2026": 4
+      }
+    },
+    "eu-tech-jobs": {
+      "candidates": 299,
+      "selection": {
+        "frontend": {
+          "candidates": 5
+        },
+        "backend-nodejs": {
+          "candidates": 152,
+          "excluded_conflicting_experience": 1,
+          "excluded_not_english_or_empty": 3,
+          "excluded_other_stack": 18,
+          "excluded_unknown_level": 129
+        },
+        "data-analyst": {
+          "candidates": 12
+        },
+        "full-stack": {
+          "candidates": 16,
+          "excluded_not_english_or_empty": 3,
+          "excluded_other_stack": 8
+        },
+        "ai-ml-engineer": {
+          "candidates": 25,
+          "duplicate_content": 2,
+          "excluded_conflicting_experience": 1,
+          "excluded_not_english_or_empty": 1
+        }
+      },
+      "duplicates": {
+        "same_posting_id_existing": 3,
+        "same_posting_id_new": 4,
+        "similar_text_existing": 1,
+        "same_company_and_title_new": 2,
+        "similar_text_new": 4,
+        "same_company_and_title_existing": 1
+      },
+      "accepted": {
+        "frontend/TRAINEE/2026": 3,
+        "frontend/JUNIOR/2026": 1,
+        "data-analyst/TRAINEE/2025": 2,
+        "data-analyst/TRAINEE/2026": 4,
+        "data-analyst/JUNIOR/2026": 4,
+        "full-stack/JUNIOR/2026": 2,
+        "full-stack/TRAINEE/2026": 1,
+        "ai-ml-engineer/JUNIOR/2025": 2,
+        "ai-ml-engineer/TRAINEE/2025": 1,
+        "ai-ml-engineer/JUNIOR/2026": 3,
+        "ai-ml-engineer/TRAINEE/2026": 6
+      }
+    },
+    "job-market-intel-corpus": {
+      "candidates": 320,
+      "selection": {
+        "frontend": {
+          "candidates": 3
+        },
+        "backend-nodejs": {
+          "candidates": 168,
+          "excluded_conflicting_experience": 4,
+          "excluded_not_english_or_empty": 11,
+          "excluded_other_stack": 50,
+          "excluded_unknown_level": 102
+        },
+        "data-analyst": {
+          "candidates": 10,
+          "duplicate_content": 1,
+          "excluded_conflicting_experience": 1,
+          "excluded_not_english_or_empty": 2
+        },
+        "full-stack": {
+          "candidates": 9,
+          "excluded_conflicting_experience": 1,
+          "excluded_not_english_or_empty": 1,
+          "excluded_other_stack": 6
+        },
+        "ai-ml-engineer": {
+          "candidates": 28,
+          "excluded_conflicting_experience": 1,
+          "excluded_not_english_or_empty": 1
+        }
+      },
+      "duplicates": {
+        "same_posting_id_existing": 14,
+        "same_company_and_title_new": 3,
+        "excluded_by_review": 1,
+        "same_posting_id_new": 1,
+        "same_company_and_title_existing": 5,
+        "similar_text_existing": 1
+      },
+      "accepted": {
+        "data-analyst/TRAINEE/2026": 1,
+        "data-analyst/JUNIOR/2026": 2,
+        "ai-ml-engineer/TRAINEE/2026": 5,
+        "ai-ml-engineer/JUNIOR/2026": 4
+      }
+    }
+  },
+  "dateAgreement": {
+    "open-jobs-daily vs stapply-job-postings": {
+      "same or next day": 58,
+      "more": 13
+    },
+    "eu-tech-jobs vs stapply-job-postings": {
+      "same or next day": 3
+    },
+    "eu-tech-jobs vs open-jobs-daily": {
+      "same or next day": 4
+    },
+    "job-market-intel-corpus vs stapply-job-postings": {
+      "same or next day": 14
+    },
+    "job-market-intel-corpus vs eu-tech-jobs": {
+      "same or next day": 1
+    }
+  },
+  "table": {
+    "frontend/TRAINEE": {
+      "existing": {
+        "2025": 4,
+        "2026": 40,
+        "total": 44
+      },
+      "new": {
+        "2025": 0,
+        "2026": 12,
+        "total": 12
+      }
+    },
+    "frontend/JUNIOR": {
+      "existing": {
+        "2025": 5,
+        "2026": 40,
+        "total": 45
+      },
+      "new": {
+        "2025": 10,
+        "2026": 9,
+        "total": 19
+      }
+    },
+    "backend-nodejs/TRAINEE": {
+      "existing": {
+        "2025": 0,
+        "2026": 34,
+        "total": 34
+      },
+      "new": {
+        "2025": 0,
+        "2026": 16,
+        "total": 16
+      }
+    },
+    "backend-nodejs/JUNIOR": {
+      "existing": {
+        "2025": 3,
+        "2026": 44,
+        "total": 47
+      },
+      "new": {
+        "2025": 4,
+        "2026": 15,
+        "total": 19
+      }
+    },
+    "data-analyst/TRAINEE": {
+      "existing": {
+        "2025": 3,
+        "2026": 139,
+        "total": 142
+      },
+      "new": {
+        "2025": 6,
+        "2026": 62,
+        "total": 68
+      }
+    },
+    "data-analyst/JUNIOR": {
+      "existing": {
+        "2025": 6,
+        "2026": 181,
+        "total": 187
+      },
+      "new": {
+        "2025": 19,
+        "2026": 70,
+        "total": 89
+      }
+    },
+    "full-stack/TRAINEE": {
+      "existing": {
+        "2025": 10,
+        "2026": 81,
+        "total": 91
+      },
+      "new": {
+        "2025": 1,
+        "2026": 23,
+        "total": 24
+      }
+    },
+    "full-stack/JUNIOR": {
+      "existing": {
+        "2025": 3,
+        "2026": 69,
+        "total": 72
+      },
+      "new": {
+        "2025": 2,
+        "2026": 28,
+        "total": 30
+      }
+    },
+    "ai-ml-engineer/TRAINEE": {
+      "existing": {
+        "2025": 15,
+        "2026": 360,
+        "total": 375
+      },
+      "new": {
+        "2025": 9,
+        "2026": 79,
+        "total": 88
+      }
+    },
+    "ai-ml-engineer/JUNIOR": {
+      "existing": {
+        "2025": 7,
+        "2026": 203,
+        "total": 210
+      },
+      "new": {
+        "2025": 14,
+        "2026": 75,
+        "total": 89
+      }
+    }
+  }
+}

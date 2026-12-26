@@ -1,0 +1,973 @@
+{
+  "vacancies": [
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "4dd3c47670b54043",
+      "title": "Agentic Product Engineer | Junior | Full-stack | Saily",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-09",
+      "skills": [
+        "css",
+        "docker",
+        "graphql",
+        "nextjs",
+        "react",
+        "sql",
+        "tailwind",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "7fbec499da9664d2",
+      "title": "Agentic Product Engineer | Internship | Full-stack | Saily",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-09",
+      "skills": [
+        "css",
+        "docker",
+        "graphql",
+        "nextjs",
+        "react",
+        "sql",
+        "tailwind",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "959bd7c2cd8ac8ee",
+      "title": "Junior Fullstack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-09",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "31293777",
+      "title": "Full stack Developer INTERN",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-24",
+      "skills": [
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "31495615",
+      "title": "Entry Level: Agentic AI Full-Stack Developer-Telecom",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-18",
+      "skills": [
+        "docker",
+        "git",
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "97e712b41752aa7a2b2d8d5636bb96c0da1bd487",
+      "title": "Junior Full-Stack Developer - Evinova",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-07-03",
+      "skills": [
+        "docker",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "a6f9d853abdb3c991f66270f212282a9d6ae2bb9",
+      "title": "Junior fullstack utvecklare",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-04",
+      "skills": [
+        "docker",
+        "nextjs",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:Ontic:d50b6bea-876f-43fc-afb9-716efe9eca02",
+      "title": "Associate Software Engineer - Full Stack",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-27",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "mongodb",
+        "react",
+        "redux",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:allica-bank:82a8c032-e67a-4bc9-bd71-ffb3ef694a3d",
+      "title": "Graduate Fullstack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:composio:01e0e7ad-44a2-44e8-9340-64ca70eff491",
+      "title": "Fullstack Engineer, Product Team (New Grad)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-14",
+      "skills": [
+        "nextjs",
+        "react",
+        "tailwind",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:dryft:3f1c261d-9b65-412b-9f17-34b8968bdd78",
+      "title": "Full-Stack Engineering Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-02-05",
+      "skills": [
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:netic:bab5d1e5-e31b-42f0-9cef-334b1f17fed3",
+      "title": "Full-Stack Software Engineer (Product) - New Grad - 2026-2027",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-16",
+      "skills": [
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:remarcable-inc:a4f3aaaa-9469-42e8-a610-450d25eb5da7",
+      "title": "Full Stack Developer (Student Co-op)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "angular",
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:super.com:b2615f7e-c6d2-46d6-9699-5027da9b5757",
+      "title": "Software Engineering Intern (Full-Stack)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "angular",
+        "javascript",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:the-global-talent-co:fd1fa118-a3e2-4c7c-8181-25a7b92659f4",
+      "title": "Junior Full Stack Engineer – AI",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-06",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "bamboohr:flexspring:68",
+      "title": "Full Stack Developer co-op",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "graphql",
+        "javascript",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "bamboohr:specteraerospace:122",
+      "title": "Full Stack Developer Co-Op Spring 2027",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-16",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "breezy:telespazio-be:dea8f1c59d5301",
+      "title": "Full-Stack Internship Opportunity",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-02-09",
+      "skills": [
+        "git",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "eightfold:stmicroelectronics:563637173033501",
+      "title": "Internship – Full Stack Web Application Developer – ST eDesignSuite",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-03-13",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:appnovation:8607564002",
+      "title": "Associate Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-25",
+      "skills": [
+        "css",
+        "git",
+        "javascript",
+        "nextjs",
+        "react",
+        "redux",
+        "rest-api",
+        "sql",
+        "tailwind",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:breezecash:5412768008",
+      "title": "Full Stack Engineer - Junior",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:justanswer:8779869002",
+      "title": "Junior Full-Stack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "angular",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:nextinsurance66:7979090003",
+      "title": "Graduate Frontend / Full Stack Software Engineer – UpNEXT Program",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-27",
+      "skills": [
+        "angular",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:sage49:6131185004",
+      "title": "Software Engineering Intern (Full Stack) – Summer 2027",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-24",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:trueanomalyinc:5092069007",
+      "title": "Software Engineer I, Full Stack (New Grad)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-03-27",
+      "skills": [
+        "css",
+        "git",
+        "graphql",
+        "html",
+        "javascript",
+        "jest",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:xendit:7821207003",
+      "title": "Full Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-30",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:careers.keysight.com:53790",
+      "title": "Full Stack Development Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-17",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:careers.keysight.com:54165",
+      "title": "Full Stack Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "angular",
+        "docker",
+        "express",
+        "git",
+        "javascript",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:mactores:598c935b-f408-4491-93b6-94c95396bd5c",
+      "title": "Full Stack Product Engineer Intern, Agent Native",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-29",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nextjs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paylocity:0a932b3f-65a0-4207-b5be-70d84a78ecaa:4427573",
+      "title": "Full Stack Developer 1",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-17",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paylocity:e85e8980-8325-4e41-9404-be920804d97d:4482621",
+      "title": "Full Stack Software Engineer (Onboarding Systems) Co-op (Spring 2027)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.teksystems.com:TESYUSJP006215625ENUS",
+      "title": "Early Career - Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-11",
+      "skills": [
+        "angular",
+        "javascript",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.teksystems.com:TESYUSJP006215997ENUS",
+      "title": "Entry Level Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-11",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:www.yelp.careers:YELPUS14007EXTERNALENUS",
+      "title": "Entry Level Full Stack Engineer - Yelp Host (Remote Mexico)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-29",
+      "skills": [
+        "javascript",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:www.yelp.careers:YELPUS14025EXTERNALENUS",
+      "title": "Entry Level Full Stack Engineer - Chat Platform (Remote - Canada)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-07",
+      "skills": [
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:BoschGroup:744000141476667",
+      "title": "Mandatory Internship Full-Stack Development for Release Automation of Automotive Embedded Middleware Software",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-04",
+      "skills": [
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:BoschGroup:744000143271509",
+      "title": "Internship in the Field of Full Stack Engineering",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-13",
+      "skills": [
+        "angular",
+        "graphql",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:CHECK24:744000134809183",
+      "title": "(Junior) Full-Stack Developer (m/w/d) - IdentityCheck Platform",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-29",
+      "skills": [
+        "docker",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:CHECK24:744000137831358",
+      "title": "(Junior) Fullstack Developer (m/f/d) AurumCars",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-15",
+      "skills": [
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:WJCompany:744000142693899",
+      "title": "Jr. Full Stack Developer- Bilingual (Korean/ English)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-10",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "teamtailor:careers.yayloh.com:6448222",
+      "title": "Full-Stack Developer Internship",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-09-13",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ukg:recruiting.ultipro.com:COO5000COOP:89716f3e-90b1-4ae2-addd-f7e3010fabcd:d4faf005-274c-441c-80c9-2edc04753414",
+      "title": "Full-Stack Developer Co-op",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "express",
+        "mongodb",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:activate-interactive-pte-ltd:005FB31D2D",
+      "title": "Junior Full Stack Developer (NodeJS & ReactJS) - with BA exposure - GS26011",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-16",
+      "skills": [
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:konew-fintech:40CD9CB182",
+      "title": "Junior Analyst Programmer (Full Stack)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-07",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "redux",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:oocahq:D54A1BCE7B",
+      "title": "Full Stack Developer Internship",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [
+        "css",
+        "docker",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:talentpluto:D3050663DF",
+      "title": "Full Stack Engineering Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "javascript",
+        "nextjs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:amgen.wd1.myworkdayjobs.com:/job/India---Hyderabad/Associate-Software-Engineer--Full-Stack-_R-246001",
+      "title": "Associate Software Engineer - Full Stack",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:bah.wd1.myworkdayjobs.com:/job/McLean-VA/Full-Stack-Software-Engineer--Junior_R0248060",
+      "title": "Full Stack Software Engineer, Junior",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:blackrock.wd1.myworkdayjobs.com:/job/London-Greater-London/Full-Stack-Software-Engineer--Associate---Preqin-Engineering_R265817",
+      "title": "Full Stack Software Engineer, Associate – Preqin Engineering",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-13",
+      "skills": [
+        "graphql",
+        "mongodb",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:bmo.wd3.myworkdayjobs.com:/job/Toronto-ON-CAN/Associate--Full-Stack-Engineer_R250030896",
+      "title": "Associate, Full Stack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-15",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:capitalone.wd12.myworkdayjobs.com:/job/Toronto-ON/Intern--Full-Stack-Software-Engineer---Team-Integrated-Sprout---Winter-2027_R249010",
+      "title": "Intern, Full Stack Software Engineer - Team Sprout - Winter 2027",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:capitalone.wd12.myworkdayjobs.com:/job/Toronto-ON/Intern--Full-Stack-Software-Engineer---Team-Pickle---Winter-2027_R249013",
+      "title": "Intern, Full Stack Software Engineer - Team Pickle - Winter 2027",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:hitachi.wd1.myworkdayjobs.com:/job/Krakow-Lesser-Poland-Poland/Internship---Full-stack-Software-Engineer_R0142565-1",
+      "title": "Internship – Full-stack Software Engineer",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-27",
+      "skills": [
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:td.wd3.myworkdayjobs.com:/job/Toronto-Ontario/Associate-Software-Engineer--Fullstack-_R_1508672",
+      "title": "Associate Software Engineer (Fullstack)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "angular",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    }
+  ]
+}
