@@ -1,0 +1,8 @@
+{
+  "mongodb": ["(?<![\\w])mongo(?:[ ]?db|ose)?(?![\\w])"],
+  "tailwind": ["(?<![\\w])tailwind(?:[ -]?css)?(?![\\w])"],
+  "nestjs": ["(?<![\\w])nest(?:\\.js|js|[ ]js)(?![\\w])"],
+  "redis": ["(?<![\\w])redis(?![\\w])"],
+  "aws": ["(?<![\\w])aws(?![\\w])", "(?<![\\w])amazon web services(?![\\w])"],
+  "kubernetes": ["(?<![\\w])kubernetes(?![\\w])", "(?<![\\w])k8s(?![\\w])"]
+}

@@ -64,7 +64,10 @@ export function formatMonths(months: number[]): string {
   return first === last ? name(first) : `${name(first)} – ${name(last)}`;
 }
 
-const SOURCE_NAMES: Record<string, string> = { 'djinni-recruitment-english': 'Djinni' };
+const SOURCE_NAMES: Record<string, string> = {
+  'djinni-recruitment-english': 'Djinni',
+  'stapply-job-postings': 'Stapply',
+};
 
 export const formatSources = (sources: string[]) =>
   sources.map((source) => SOURCE_NAMES[source] ?? source).join(', ');

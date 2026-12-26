@@ -14,7 +14,7 @@ import pyarrow.parquet as parquet
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
-    parser.add_argument("--vacancies", type=Path, default=Path("data/vacancies.json"))
+    parser.add_argument("--vacancies", type=Path, default=Path("data/vacancies.2020-2023.json"))
     parser.add_argument("--per-group", type=int, default=10)
     args = parser.parse_args()
 

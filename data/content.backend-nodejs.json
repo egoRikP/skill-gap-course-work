@@ -11,6 +11,26 @@
     {
       "key": "docker",
       "name": "Docker"
+    },
+    {
+      "key": "mongodb",
+      "name": "MongoDB"
+    },
+    {
+      "key": "nestjs",
+      "name": "NestJS"
+    },
+    {
+      "key": "redis",
+      "name": "Redis"
+    },
+    {
+      "key": "aws",
+      "name": "AWS"
+    },
+    {
+      "key": "kubernetes",
+      "name": "Kubernetes"
     }
   ],
   "topics": [

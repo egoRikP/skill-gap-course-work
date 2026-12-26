@@ -1,0 +1,3106 @@
+{
+  "vacancies": [
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e0a02-4f00-72e4-9deb-12bb8cce921c",
+      "title": "Full Stack Engineer - Early Career",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-02-02",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e0a02-4f00-78b1-9a74-53b093a0d7ba",
+      "title": "New Grad Software Engineer (Full Stack)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-12-11",
+      "skills": [
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e0a02-4f00-79dd-a4af-808ec8c3513d",
+      "title": "Junior Fullstack Developer (m/f/d)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-05-28",
+      "skills": [
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e0a02-4f00-7b4c-b7b5-33a3a348f25b",
+      "title": "Software Engineer Intern (Fullstack)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-06-02",
+      "skills": [
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e0a02-4f00-7ddc-b457-4a99e36a72e8",
+      "title": "Full-Stack Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-06-11",
+      "skills": [
+        "css",
+        "javascript",
+        "react",
+        "redux",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e0a02-4f00-7e14-a02d-00541d2e1e6a",
+      "title": "Full Stack Developer (Graduate)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-16",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e0a02-4f00-7ee5-a234-f3f1c6a4e4bb",
+      "title": "Jr. Full Stack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-30",
+      "skills": [
+        "css",
+        "nodejs",
+        "react",
+        "sql",
+        "tailwind",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019ed4b9-c548-7078-81d1-0ac7be0c8237",
+      "title": "Full Stack Engineer, New Grad",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-14",
+      "skills": [
+        "nextjs",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019ed4b9-c548-7b63-a483-d1379443ec5b",
+      "title": "Full Stack Engineer, Early Career",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-20",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019fae48-55e0-75c6-aeb4-e98d3aaba8ba",
+      "title": "ETIC, FullStack Developer, Associate",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-28",
+      "skills": [
+        "angular",
+        "css",
+        "docker",
+        "express",
+        "git",
+        "graphql",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "redux",
+        "rest-api",
+        "sql",
+        "tailwind",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019fae48-55e0-77e2-868a-75507522d2bb",
+      "title": "Junior Full Stack Developer - Bilingual in Korean",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-15",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019fae48-55e0-7bd6-a2f6-6f8cbc019819",
+      "title": "ETIC, Full Stack Developer - Associate",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-02-25",
+      "skills": [
+        "docker",
+        "nextjs",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7009-a2a5-c63053429ef5",
+      "title": "Platform Full-Stack Engineer, New Grad 2027",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-14",
+      "skills": [
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-700f-89f5-31df8d01222f",
+      "title": "Software Engineering Intern, Full Stack (Summer 2027)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-06",
+      "skills": [
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-707f-bc9e-90bddd020526",
+      "title": "Junior Full Stack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-19",
+      "skills": [
+        "angular",
+        "git",
+        "javascript",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-70bd-b57f-ebea9fce98dd",
+      "title": "Graduate Academy – Full Stack & AI Assisted Development",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-20",
+      "skills": [
+        "javascript",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-70cd-b89c-2cce53980f12",
+      "title": "Software Engineer I (Fullstack) - Contract",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-17",
+      "skills": [
+        "angular",
+        "docker",
+        "git",
+        "javascript",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-73e8-bc27-8defa4522f7e",
+      "title": "[Cooperative Internship 2027] Full-stack Internship BKK",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-06",
+      "skills": [
+        "angular",
+        "graphql",
+        "javascript",
+        "react",
+        "redux",
+        "rest-api",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7452-a38a-ba85e3ab62e1",
+      "title": "Junior Fullstack Developer (React and NodeJS) - Hybrid Work Type",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-28",
+      "skills": [
+        "git",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7473-9962-0a3b3bd019de",
+      "title": "PEY - Junior Fullstack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-05",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7488-8186-46583c5cbb5d",
+      "title": "Associate Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-06",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7520-a0bf-a928a4ea668b",
+      "title": "INTERN - Full Stack Developer",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-06",
+      "skills": [
+        "docker",
+        "javascript",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7634-91a4-65bfba6ff5a0",
+      "title": "[Summer Internship 2027] Supply Full-stack Internship BKK",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-06",
+      "skills": [
+        "git",
+        "graphql",
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7648-ba76-246a0121e852",
+      "title": "Full Stack Engineering Intern - Summer 2027",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-05",
+      "skills": [
+        "angular",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7680-b0fc-47bc3d27d1a2",
+      "title": "Full Stack Software Engineer, New Grad - Quora (Remote)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-20",
+      "skills": [
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-76b9-bd0f-e4f334681ef6",
+      "title": "Internship - Software Engineer (Back, Fullstack)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-09-19",
+      "skills": [
+        "docker",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7748-86fc-9f482a8b91a7",
+      "title": "Fullstack Robotics Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-78c8-a15d-c8f02b720cdf",
+      "title": "Junior AI Full-Stack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-21",
+      "skills": [
+        "javascript",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-78df-8ed7-619d0ef96915",
+      "title": "Full Stack AI Engineer, Associate",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-07",
+      "skills": [
+        "angular",
+        "git",
+        "javascript",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-796f-9213-7cb22be52cb9",
+      "title": "Software Engineer Intern (Full-Stack & AI Agents) - Shanghai",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-04",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-79c0-b682-6f004be546ab",
+      "title": "[Summer Internship 2027] Full-stack Internship BKK",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-06",
+      "skills": [
+        "angular",
+        "graphql",
+        "javascript",
+        "react",
+        "redux",
+        "rest-api",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7c8d-8b30-81ad7ddcda9c",
+      "title": "Full-Stack Software Engineer (New Grad) – Remote",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-07",
+      "skills": [
+        "graphql",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7cb2-a118-6f281caa4232",
+      "title": "Full Stack Software Engineering Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-16",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7ed5-b060-101187701fbe",
+      "title": "Associate Fullstack Software Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-01",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "mongodb",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7f18-8a81-7262c03a98e6",
+      "title": "Junior Full-Stack Engineer, Gen AI @MarshTech",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-08",
+      "skills": [
+        "angular",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1d02a-7056-70a4-9ada-67d35c187420",
+      "title": "Junior Full-Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-15",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "nodejs",
+        "react",
+        "rest-api",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-7614-97cb-b4b70e7df56c",
+      "title": "Cloud Software Engineer (Full-Stack and AI) - Junior Level",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-12",
+      "skills": [
+        "angular",
+        "docker",
+        "graphql",
+        "javascript",
+        "react",
+        "rest-api",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-79cc-9a5a-06866300d92f",
+      "title": "Full Stack Engineer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-27",
+      "skills": [
+        "css",
+        "javascript",
+        "nextjs",
+        "react",
+        "redux",
+        "tailwind",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e4cd-0640-7419-8ee9-0c33ff3f5dbd",
+      "title": "Junior Full Stack Software Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-09",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e4cd-0640-75ef-9623-58bab8749323",
+      "title": "Software Engineer I - Full Stack",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-25",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "nodejs",
+        "sql",
+        "tailwind",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e4cd-0640-75fc-882f-63ce5174c242",
+      "title": "Junior Full-Stack Web Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-06",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nextjs",
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e4cd-0640-77cb-bd26-7c58d629471f",
+      "title": "Associate Full-stack Developer (LY-FS05)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-05",
+      "skills": [
+        "css",
+        "docker",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e4cd-0640-7a9f-9993-439952dba913",
+      "title": "Full Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-15",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-70db-9028-c58eb29c5d07",
+      "title": "Fullstack Software Engineer Internship (2027/2028)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-07",
+      "skills": [
+        "docker",
+        "git",
+        "jest",
+        "nextjs",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-71c5-8af7-9dd27f2841d9",
+      "title": "Associate Full Stack Software Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-30",
+      "skills": [
+        "docker",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-733f-82e5-99981b558993",
+      "title": "Full stack  Engineer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-28",
+      "skills": [
+        "express",
+        "mongodb",
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-73e0-8204-670b74d9e503",
+      "title": "Intern AI Full Stack Developer",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-25",
+      "skills": [
+        "angular",
+        "git",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-73eb-963b-c851290745a9",
+      "title": "Full Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-06",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-749d-bae5-5cf7fd74bd8f",
+      "title": "Junior Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-11",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-764f-b281-9048db1d8c57",
+      "title": "Junior Full-Stack Developer (AI & API Integration)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-02",
+      "skills": [
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7666-864c-a7940f93e0bf",
+      "title": "FULL STACK DEVELOPER INTERN",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7688-9e89-3c48fb29326d",
+      "title": "Full Stack Development Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-04",
+      "skills": [
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-769e-a91a-a3d66b5c67d5",
+      "title": "Associate Full Stack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-22",
+      "skills": [
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-76e8-8729-bdb077cb1434",
+      "title": "Junior Full Stack Engineer, Merchant Tools",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-11",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-77db-87af-387455c881c5",
+      "title": "Full Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-22",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7838-b414-d7fc2ac365f9",
+      "title": "Full-Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-30",
+      "skills": [
+        "css",
+        "docker",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7841-a20c-1f74ab8dab4c",
+      "title": "AI Engineer Intern (Full-Stack + Agentic AI)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-11",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7842-9a81-b151c75bc3ab",
+      "title": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-06",
+      "skills": [
+        "docker",
+        "graphql",
+        "mongodb",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "tailwind"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7868-bec4-764c924bc347",
+      "title": "Full Stack Engineer (ONLY FOR INTERNSHIP)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-02",
+      "skills": [
+        "git",
+        "nextjs",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-78b6-89d0-de21604757f2",
+      "title": "Full Stack AI Engineer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-07",
+      "skills": [
+        "nextjs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-78df-8397-46b68626d344",
+      "title": "Full Stack Developer (Internship to Job)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-05",
+      "skills": [
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7929-8961-05fc03248878",
+      "title": "Junior Full Stack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-19",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7968-bcc7-a40143dc9cdb",
+      "title": "Software Engineer (Full stack/Backend Engineer for Full-time/Intern/Potential Founder)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-23",
+      "skills": [
+        "angular",
+        "css",
+        "express",
+        "html",
+        "javascript",
+        "mongodb",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-79fa-9191-1d29c978a109",
+      "title": "Full Stack Engineer Intern (Remote)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-14",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7a13-9427-40a99c82361e",
+      "title": "Junior Fullstack Developer - AI Focus (IEFP)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-09",
+      "skills": [
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7aff-bb24-e45505fd61b4",
+      "title": "Full-stack Engineer, Internship (Summer 2026)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-23",
+      "skills": [
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7b57-a5b3-c306de17b7d2",
+      "title": "Full Stack Engineer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7b83-8b6c-832df40419ee",
+      "title": "Junior Full Stack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-11",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7ee7-bbef-ed652081ac59",
+      "title": "Unpaid Full Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-11",
+      "skills": [
+        "css",
+        "nodejs",
+        "react",
+        "sql",
+        "tailwind"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7f0e-aa9f-85224477f2e4",
+      "title": "MERN Stack Developer(Intern)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-27",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7f20-b228-bbefb9665943",
+      "title": "Entry-level Full-Stack Software Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-27",
+      "skills": [
+        "angular",
+        "docker",
+        "git",
+        "javascript",
+        "mongodb",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7fb7-b701-d8ad9186dbe0",
+      "title": "Full Stack Developer Internship (Clone)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "docker",
+        "git",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7fd0-85c2-ec752bac13c7",
+      "title": "AI Full Stack Engineer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-12",
+      "skills": [
+        "express",
+        "git",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ef10-91ef-7206-850e-e0e4b8d2fb21",
+      "title": "Full Stack Development Intern, Full-time Internship (Jan - June 2027)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "angular",
+        "css",
+        "docker",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ef10-91ef-7436-acd0-21b9a537ab96",
+      "title": "Full Stack Software Engineering Co-op (Applications) (Spring 2027)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ef10-91ef-761a-b4c4-b1dc6a0c5cd4",
+      "title": "Entry Level Full Stack Developer- $65K-$116K + 15% 401k",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-15",
+      "skills": [
+        "angular",
+        "docker",
+        "graphql",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ef10-91ef-7631-af87-cdc3269d9acf",
+      "title": "Junior Full-Stack Developer (m/f/x)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-19",
+      "skills": [
+        "git",
+        "javascript",
+        "mongodb",
+        "nextjs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ef10-91ef-78d2-8f6d-4f850bae218a",
+      "title": "Intern - Software Engineer Full Stack (Summer 2027)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-09",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ef10-91ef-7f82-8136-fb2d92a77fb6",
+      "title": "Jr. Full Stack Engineer | AI Agent Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-17",
+      "skills": [
+        "angular",
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f0fc-9628-710e-bc36-f21ad35f5350",
+      "title": "Software Engineer Intern - Front-End or Fullstack",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-21",
+      "skills": [
+        "angular",
+        "graphql",
+        "javascript",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f0fc-9628-7563-a0b6-a012482a8adc",
+      "title": "Full-Stack Software Development Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-30",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "jest",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f0fc-9628-7723-b4c6-23796a49b2f8",
+      "title": "Full Stack Software Engineer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-19",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-73b1-a1c8-a28ff720c9c4",
+      "title": "Co-op or Intern, Full-Stack Developer (January 2027)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "angular",
+        "javascript",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-7428-bbd6-43078884d781",
+      "title": "AI Agent R&D Trainee - Full-Stack Engineer - Bilingual Mandarin",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-18",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-7c25-801b-d2ddf569bbaa",
+      "title": "Junior Fullstack Software Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-15",
+      "skills": [
+        "git",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-7ca4-9edf-eb6f688223ec",
+      "title": "Full Stack Web Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-13",
+      "skills": [
+        "css",
+        "docker",
+        "express",
+        "graphql",
+        "html",
+        "javascript",
+        "mongodb",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-7e0f-b6c6-585ba6502e19",
+      "title": "Junior Full-Stack Software Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-15",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f994-3a70-7247-9e98-f058262d3d2a",
+      "title": "JUNIOR FULL STACK DEVELOPER",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-25",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1feba-93d3-7048-af54-04db04e29eb6",
+      "title": "Junior Full Stack Software Engineer AI and Cloud Applications",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-11",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1feba-93d3-7817-ac80-d0d1bb0d0dd4",
+      "title": "Full-Stack Developer Intern, MERN + Next.js (Remote)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-16",
+      "skills": [
+        "css",
+        "express",
+        "git",
+        "mongodb",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "tailwind"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a203aa-022a-75e0-95c3-c5b687a37690",
+      "title": "Junior Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-05-23",
+      "skills": [
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a203aa-022a-7748-b32d-462ea828d390",
+      "title": "Full Stack Developer Intern  (AI Focus)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-13",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a203aa-022a-7c86-b599-33f057f50ae5",
+      "title": "Full Stack Developer Internship",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-08-10",
+      "skills": [
+        "css",
+        "express",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a203aa-022a-7ca8-ab6a-df20c27c7cf9",
+      "title": "Full Stack Developer Intern (Unpaid) – Whitefield, Bangalore",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-12",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a203aa-022a-7cda-9509-c11223528ec4",
+      "title": "Remote Full Stack Developer Internship",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-15",
+      "skills": [
+        "css",
+        "express",
+        "html",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "tailwind"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a20df6-bc1e-7c5f-860a-90fcb8439394",
+      "title": "TrackingMore R&D Trainee - Full-Stack Engineer (Backend) - Bilingual Mandarin",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-23",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21354-0816-7f34-a99e-f6a2cdc5a3a6",
+      "title": "Internship: Full Stack Development",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-24",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7476-8697-a7fc5e374bb5",
+      "title": "Cloud Software Engineer (Full-Stack and AI) - Junior Level",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-12",
+      "skills": [
+        "angular",
+        "docker",
+        "graphql",
+        "javascript",
+        "react",
+        "rest-api",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7763-a731-218150281a53",
+      "title": "Full Stack Developer Intern - React JS",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-08",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7a81-8ca8-110a3fe7b0aa",
+      "title": "Full Stack Engineering Summer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-12",
+      "skills": [
+        "git",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7ad8-b5cf-888ed4fe5a94",
+      "title": "JUNIOR FULL STACK CLOUD DEVELOPER",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-13",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7fec-a307-2db623d6fd36",
+      "title": "Software Engineer Intern (Full stack)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-25",
+      "skills": [
+        "docker",
+        "nodejs",
+        "react",
+        "redux",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21d69-d144-708d-a494-575861e2da7a",
+      "title": "Junior Full Stack AI Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-26",
+      "skills": [
+        "jest",
+        "nextjs",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7045-8113-849ad0061987",
+      "title": "Full-Stack Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-14",
+      "skills": [
+        "css",
+        "javascript",
+        "react",
+        "redux",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7268-86d4-ec3298b17072",
+      "title": "Associate Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-14",
+      "skills": [
+        "git",
+        "nextjs",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-75e7-b665-b1ea934c7897",
+      "title": "Fullstack Software Engineer I",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-05",
+      "skills": [
+        "css",
+        "html",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-783a-8774-a60d06bdb69a",
+      "title": "Junior Full Stack AI Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-27",
+      "skills": [
+        "jest",
+        "nextjs",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7a45-89d1-e2cc20fa7971",
+      "title": "Associate Full Stack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-18",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7e9f-bda2-0b475c296614",
+      "title": "Associate Developer(Full Stack with AI)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "angular",
+        "css",
+        "docker",
+        "express",
+        "git",
+        "graphql",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23203-3efa-754f-95d6-79c6083f9804",
+      "title": "Junior Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-30",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23203-3efa-7df4-af06-5f2f39d91e6b",
+      "title": "Full Stack Developer Intern (AI + Frontend + Backend)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-16",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23729-9e8a-707a-9cf2-d61e6f64535d",
+      "title": "Full Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-20",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23729-9e8a-7351-8bb7-3ff23e5b7db5",
+      "title": "Full Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-29",
+      "skills": [
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23729-9e8a-78fe-8178-5c3273ee2bb2",
+      "title": "Full-Stack Developer Intern – Node.js & Next.js",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-11",
+      "skills": [
+        "git",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23729-9e8a-7969-bae9-0ba8380b7ea9",
+      "title": "Full Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "docker",
+        "git",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23729-9e8a-7e7f-a8e0-c2c2e9c7baeb",
+      "title": "Full-Stack Developer (Internship)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-27",
+      "skills": [
+        "git",
+        "nextjs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23729-9e8a-7e8b-91c0-5ecfe772bf6e",
+      "title": "Full Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-01",
+      "skills": [
+        "git",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23c4f-f938-716e-83d1-9d3a536107f1",
+      "title": "Junior MERN Stack Developer – Trichy",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23c4f-f938-7290-bcf9-8e5a739ce8f4",
+      "title": "Software Developer Intern - Full-Stack Development (May 2027 - 12 months)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23c4f-f938-74d9-ba83-fcee60a28e12",
+      "title": "Full-Stack Engineer - Internship",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-02",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "tailwind",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23c4f-f938-7d9b-af73-0798df178cc4",
+      "title": "Associate, Full-Stack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-02",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24176-560a-73ae-9243-11179c533cb4",
+      "title": "Working Student Product Management — Full-Stack Developer (m/f/d) Milwaukee®",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24176-560a-7dec-ad56-ac6eb2d490d2",
+      "title": "Working Student Product Management — Full-Stack Developer (m/f/d) Milwaukee®",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24176-560a-7f87-8bcb-fd9b5737584b",
+      "title": "Associate Full Stack Developer  (Node with Angular or React)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "redux",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-7113-9590-05ccb364bc65",
+      "title": "Mandatory/Voluntary Internship(Unpaid): Full-Stack Developer(Agentic) for AI SaaS",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-76e8-b21e-23f9e7c9d9e0",
+      "title": "Junior Software Engineer - Fullstack",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "angular",
+        "git",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-7c86-a884-93ad144faa72",
+      "title": "Full Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-21",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-7de3-93f8-41a3bd6ec7bd",
+      "title": "Fullstack + AI Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-733d-a048-f610e3682d1d",
+      "title": "Software Development Engineer Intern (Full Stack)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-30",
+      "skills": [
+        "graphql",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-736a-928a-ab26f28a28f2",
+      "title": "Full-Stack Web Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-7545-80da-351a26d40643",
+      "title": "Junior Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-19",
+      "skills": [
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-77ff-824d-16b6886fca8e",
+      "title": "Junior Full Stack Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [
+        "nextjs",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-7b0f-a52e-bb459b9e5d38",
+      "title": "Full-Stack Software Engineer (Co-op / extended internship)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-15",
+      "skills": [
+        "css",
+        "express",
+        "git",
+        "graphql",
+        "javascript",
+        "jest",
+        "nodejs",
+        "react",
+        "redux",
+        "rest-api",
+        "sql",
+        "tailwind",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-7c4d-b9a0-2cb3b4d68bcd",
+      "title": "Unpaid Internship: FrontEnd REACT/JS (FullStack) Fall Internship 2026",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-7f3e-88f6-17135d3c5880",
+      "title": "Software Engineering Intern (Full-Stack)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "docker",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a250e9-67c8-76e1-b90e-4645d9b0addd",
+      "title": "Technical Intern (AI & Full-stack)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-12",
+      "skills": [
+        "express",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "tailwind",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a250e9-67c8-7dfe-81b9-17a05ab82f3d",
+      "title": "Customer Support Intern – AI & Full Stack | Exaful",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-06",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-72d3-969d-9f8408494488",
+      "title": "Full Stack Software Engineer (Early Career)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-16",
+      "skills": [
+        "graphql",
+        "nextjs",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-7441-bf0e-15166e2d1849",
+      "title": "Intern- Full-stack Developer",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-26",
+      "skills": [
+        "git",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-776c-ab79-5dfada452190",
+      "title": "Intern Node.js Full-stack Engineer",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-7a91-9b88-68fa013afcfe",
+      "title": "Junior Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "git",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7225-9714-adfe946be766",
+      "title": "Junior Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-72a0-ac34-94e69e1bfca4",
+      "title": "Full Stack Engineering Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-08",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7694-82aa-d9f558f68e45",
+      "title": "Working Student Full Stack Developer (w/m/d)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-28",
+      "skills": [
+        "angular",
+        "docker",
+        "git",
+        "nodejs",
+        "react",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7a36-b580-a0a6c67f9737",
+      "title": "Full Stack Software Engineering Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-08",
+      "skills": [
+        "git",
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7b35-9513-5ab4bcbffcce",
+      "title": "Entry-Level Full Stack Engineer (or Externship)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-08",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25dee-4e5a-758f-b7fd-03522b051965",
+      "title": "Full Stack Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-29",
+      "skills": [
+        "git",
+        "javascript",
+        "nextjs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25fca-802b-7294-b44f-f535f63110e6",
+      "title": "Full Stack AI Developer Intern",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-09",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26804-511e-7c21-b8a4-3069bdad1528",
+      "title": "Software Engineering - Full Stack (Northeastern Co-op)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-10",
+      "skills": [
+        "angular",
+        "css",
+        "express",
+        "git",
+        "graphql",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "redux",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26883-e421-77bc-bdac-6f2894305de3",
+      "title": "Full Stack Software Engineering Internship",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-11",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a273cb-f1f7-7982-bf2e-98392fd46e33",
+      "title": "The Next Alpha 2027 - Full-Stack Developer Trainee Program",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-14",
+      "skills": [
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2764a-bbd2-72d1-9167-01bd8c745c31",
+      "title": "Intern, Full Stack Software Engineer - Team Sprout - Summer 2027",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2764a-bbd2-7770-8ed2-4005bbf12967",
+      "title": "Intern, Full Stack Software Engineer - Team Integrated Storefront - Summer 2027",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "nodejs",
+        "react",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2764a-bbd2-7771-b165-49eb737d350e",
+      "title": "Intern, Full Stack Software Engineer - Team Pickle - Summer 2027",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27754-d943-78ff-8858-19fca7b2f46c",
+      "title": "Associate FullStack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-04",
+      "skills": [
+        "angular",
+        "css",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27754-d943-7cfb-a741-54afaa8787ed",
+      "title": "Associate FullStack Developers-(Fresh Graduates)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-04",
+      "skills": [
+        "angular",
+        "css",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27877-1dfa-7a5c-85de-c2caa9567917",
+      "title": "Product Engineer Intern (UI/UX & Full-Stack)",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-12",
+      "skills": [
+        "nextjs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27bb8-a3f4-7913-a36e-c64b783da031",
+      "title": "Full Stack Developer (Fresher)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-11",
+      "skills": [
+        "angular",
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "mongodb",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27c2f-485f-7011-9f15-1a190b2fe7e5",
+      "title": "Junior Backend / Full-Stack Track Developer (AI-Driven)",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-23",
+      "skills": [
+        "angular",
+        "docker",
+        "git",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27ff9-bc1b-7f12-840d-17b288d7090c",
+      "title": "Junior Full Stack Developer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-09",
+      "skills": [
+        "nextjs",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28617-a149-7edf-b5d1-e05a27dd3e8b",
+      "title": "Full Stack Developer, Junior",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a286b4-5983-78f6-bd19-be8fea06f496",
+      "title": "Entry-Level Full-Stack Software Engineer",
+      "profession": "full-stack",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28af7-845d-7540-9388-fe7ba41c5aa5",
+      "title": "Software Engineer Full Stack / Backend I (Intern) – United States",
+      "profession": "full-stack",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    }
+  ]
+}

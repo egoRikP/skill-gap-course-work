@@ -1,0 +1,11 @@
+{
+  "machine-learning": ["(?<![\\w])machine[ -]learning(?![\\w])", "(?<![\\w])(?-i:ML|MLOps)(?![\\w])", "(?<![\\w])deep[ -]learning(?![\\w])"],
+  "scikit-learn": ["(?<![\\w])scikit(?:[ -]?learn)?(?![\\w])", "(?<![\\w])sklearn(?![\\w])"],
+  "pytorch": ["(?<![\\w])py[ ]?torch(?![\\w])"],
+  "llm": ["(?<![\\w])llms?(?![\\w])", "(?<![\\w])(?:large )?language models?(?![\\w])"],
+  "rag": ["(?<![\\w])(?-i:RAG)(?![\\w])", "(?<![\\w])retrieval[ -]augmented(?![\\w])"],
+  "ai-agents": ["(?<![\\w])(?:ai|llm|autonomous|intelligent)[ -]agents?(?![\\w])", "(?<![\\w])(?:multi-?agent|agentic)(?![\\w])"],
+  "tensorflow": ["(?<![\\w])tensor[ ]?flow(?![\\w])", "(?<![\\w])keras(?![\\w])"],
+  "computer-vision": ["(?<![\\w])computer vision(?![\\w])", "(?<![\\w])opencv(?![\\w])"],
+  "azure": ["(?<![\\w])azure(?![\\w])"]
+}

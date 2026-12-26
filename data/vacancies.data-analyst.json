@@ -1,0 +1,5311 @@
+{
+  "vacancies": [
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019bd4b2-7d90-7649-b92e-dba5d6386f15",
+      "title": "Junior Data Support Analyst-1-Year Contract",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-06-23",
+      "skills": [
+        "excel",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e0a02-4f00-7802-9336-60c35011f129",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-23",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e0a02-4f00-7982-bdba-b58e486cfe0d",
+      "title": "Business Data Analyst, Construction (Entry Level)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-20",
+      "skills": [
+        "data-quality",
+        "excel",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e5ba7-bca0-7003-93e3-5c0d1a6bc4b2",
+      "title": "Data Science Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-22",
+      "skills": [
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e5ba7-bca0-77db-b6cc-75d7874ac0e6",
+      "title": "Data Analytics Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-09",
+      "skills": [
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019e5ba7-bca0-7ad6-8905-61dc6d3be331",
+      "title": "Business Intelligence Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-24",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019ed4b9-c548-7341-a213-2fa07e6b0dba",
+      "title": "Student Internship: Data & Process Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "git",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019ed4b9-c548-7cbc-a1e7-efc99105f63e",
+      "title": "Data Analyst - Chinese Speaker (Extra-curricular Internship)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-15",
+      "skills": [
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019ed4b9-c548-7f2f-acc4-c995e0ed404b",
+      "title": "Graduate Data Analyst - Mandarin Speaking",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-01",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019fae48-55e0-701f-8a16-55be3eae2b73",
+      "title": "Associate Data Analyst – Looker, PowerBI, DAX, SQL, Python, R, SSAS, C#, .NET, GCP",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "looker",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019fae48-55e0-76ca-94bf-b46fdad322ac",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-05",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019fae48-55e0-77f5-9496-f86ed38640cb",
+      "title": "BI Business Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-14",
+      "skills": [
+        "data-visualization",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019fae48-55e0-7a3d-97de-aa83dcf9d27b",
+      "title": "Jr. Completions Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-24",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "019fae48-55e0-7d00-bfcf-3c08acfd7d68",
+      "title": "Data Analyst (Internship) (H1 2027)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-22",
+      "skills": [
+        "data-visualization",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7048-b4db-424053bb193f",
+      "title": "Intern, Product Management (Data Analyst) (Jan-Jul 2027 / Mar-Aug 2027)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-30",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-708c-8c5f-e89b4c6ef96e",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-14",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "looker",
+        "powerbi",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-70a1-9e92-c7e90c9df51b",
+      "title": "Data Analyst I, Innovation & Measurement Research, Exams",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-18",
+      "skills": [
+        "data-visualization",
+        "powerbi",
+        "python",
+        "r",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-70ac-a3fb-af0157dad363",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-22",
+      "skills": [
+        "data-quality",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-70d6-b1dd-5ec99616e930",
+      "title": "Transportation Data Analyst Intern - Summer 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-02",
+      "skills": [
+        "excel",
+        "python",
+        "r"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7165-88ea-0ea59f4e662f",
+      "title": "Data Monitoring Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-11",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-717b-9ee2-296a25c6483b",
+      "title": "Summer 2027 Intern - Data Analyst - Aftermarket",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-19",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7197-8a2a-3858d91c8b72",
+      "title": "Associate Data Analyst (New Graduate, Thai Speaking) (Marketing Analytics, Bangkok Based)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-11",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7215-a723-87b8765b6305",
+      "title": "Data Analyst - Jr.",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-24",
+      "skills": [
+        "data-quality",
+        "excel",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7277-a1e3-c579c94b0421",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-19",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "looker",
+        "powerbi",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-729b-8568-11016bd137c7",
+      "title": "Data Analyst - Internship",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-29",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-72da-a7ff-f88a9f98cd1b",
+      "title": "Associate Analytics Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7381-bc5f-c61dc2b75101",
+      "title": "OES Business Development Intern Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-13",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-73e0-9290-f9bf5be4d868",
+      "title": "Junior Data Pipeline Analyst - Snowflake Migration",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-06",
+      "skills": [
+        "data-quality",
+        "etl",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7463-819a-d27e85fec661",
+      "title": "(SPRING) Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "excel",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7497-a4a1-2689f959cb94",
+      "title": "Intern- Distribution, Logistics & Warehousing Quality Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-12",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-74ef-8e69-d82b6ddedc1f",
+      "title": "Sports Consultancy and Data Analyst Intern (Futures Sport & Entertainment)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-16",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-75de-8ee3-44714c7fdd52",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7617-8fd7-618d74579ca5",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-29",
+      "skills": [
+        "data-quality",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-773e-8763-fc75bb4c4a1e",
+      "title": "Data Analyst-Associate (On-Site)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-18",
+      "skills": [
+        "data-visualization",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7777-a35d-beff50bb3828",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-02",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-77ee-9ac4-c57932347c37",
+      "title": "Client Reporting Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-78ef-86c9-b8a1e21e892f",
+      "title": "Business Data Analyst 1",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-795a-bc51-019341d399b6",
+      "title": "Oliver Wyman - Data & Analytics Intern Analyst -  Amsterdam",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "python",
+        "r",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-797d-828a-5312fafa54a1",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-03-10",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-79a0-b698-90b3e24ab062",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-29",
+      "skills": [
+        "data-visualization",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-79ed-9bbe-7194d3640907",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-26",
+      "skills": [
+        "data-quality",
+        "data-visualization"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7a74-8349-980cb0bdbe94",
+      "title": "Data Analyst, Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-01",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7a91-adbc-2a4c98b8fcb4",
+      "title": "Product Marketing Data Analyst Intern, Summer 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-17",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7a94-9492-4f14a9d61ced",
+      "title": "DATA ANALYST I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-30",
+      "skills": [
+        "data-quality",
+        "etl",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7b7e-a44c-761d9ad35939",
+      "title": "Financial Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7c40-9f58-ac83dfc98aa7",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-30",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7cea-b134-4c44c15f6cbf",
+      "title": "Associate Data Research Analyst | Rajkot",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-30",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7cfa-b6c5-ff7fa502ec4f",
+      "title": "IT Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-24",
+      "skills": [
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7d03-86e3-748315c94f5f",
+      "title": "Manufacturing Data Analyst - Internship",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-30",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7d49-97a9-b5cc45279b76",
+      "title": "Data Analyst-Junior",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "data-quality",
+        "excel",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7d77-b63a-fda080e5f6f5",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-23",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "looker",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7d9c-9b3e-c286775554b4",
+      "title": "CLUB Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "excel",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7dad-9900-2c96a1c3537f",
+      "title": "Entry-Level Occupational Safety and Health Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-22",
+      "skills": [
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7ded-9c72-d48def0dcc7b",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-31",
+      "skills": [
+        "excel",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7e13-9f0a-00e6f153ae24",
+      "title": "Data Analyst - Intern - Financial Crime team",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-20",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7e30-833c-0f89426375bd",
+      "title": "Intern - Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-28",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7e9e-8ed3-c2dfc02a0085",
+      "title": "Summer 2027 Data Analyst Intern- Bachelor's (Santa Clara, CA)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7f8a-89f6-2161ced46d02",
+      "title": "Junior Data Analyst - Governance Data (Open to Fresh Graduates)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-14",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1c5dd-b6d4-7ff7-969e-77be1af77ba9",
+      "title": "Summer 2027 Intern: Data Support Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-14",
+      "skills": [
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1d02a-7056-7676-97f5-402cb2c9bbb1",
+      "title": "Intern, Trade Promotion Management Business and Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-19",
+      "skills": [
+        "data-quality",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1d02a-7056-7775-b0e8-0a48442e8a8d",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-11",
+      "skills": [
+        "data-visualization",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1d02a-7056-7a68-b786-1a4f6d67cda7",
+      "title": "Operations Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-26",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1d02a-7056-7ff3-b7af-ea5dbbe346be",
+      "title": "Portfolio Data Analyst Intern - Summer 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-10",
+      "skills": [
+        "data-quality",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-7089-b0f7-db1787b2bf31",
+      "title": "Junior Investment Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-10",
+      "skills": [
+        "data-quality",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-7206-a6b1-88cfd158fb0c",
+      "title": "Junior Marketing Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-30",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "git",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-72cc-be13-885ec0c2443e",
+      "title": "Reliability Data Analyst-Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-12",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-7582-8016-0611d95b52c4",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-17",
+      "skills": [
+        "data-visualization",
+        "looker",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-766b-9a86-21177423e06f",
+      "title": "Data Analyst - Intern - Financial Crime team",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-20",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-788f-86d9-775cf13b93a3",
+      "title": "Internship - Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-25",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "python",
+        "r",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-79a1-b9bf-97418fcba1ea",
+      "title": "Junior Business Intelligence Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-11",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-7bd7-b4ed-baec21fa03a8",
+      "title": "Data Analyst Associate - Group Service",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "r",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-7be5-a47e-87095a53767f",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-25",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-7bea-ba9c-bce9235221df",
+      "title": "Product Data Analyst Internship",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-07",
+      "skills": [
+        "data-quality",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-7c9d-a9e8-3401cba9c63b",
+      "title": "Trainee Data Analyst - Elevation Programme",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-13",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e051-53b2-7f7b-bf97-330bebf4bbea",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e4cd-0640-72e0-9684-6548df461657",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-25",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e4cd-0640-7e3b-a699-03609b2dd1bc",
+      "title": "Market Data Analyst Winter Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-12",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1e4cd-0640-7fd1-8d1d-97c4e0771c68",
+      "title": "2027  Fresh Grad Hire - Business Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-29",
+      "skills": [
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-729c-b4dd-d63a726f5d6e",
+      "title": "Analytics Graduate Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-08",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7329-b552-d11241c6db44",
+      "title": "BI Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-04",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-746f-9527-758e26cfad36",
+      "title": "Data Analyst Graduate",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-04-08",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "python",
+        "r",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-75f6-89a1-688b2902eb88",
+      "title": "Data Analyst I - Population Health Science & Policy Research (On Site)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-13",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "git",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-761e-b3f2-1a7639348e21",
+      "title": "Junior Data Science Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-05",
+      "skills": [
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7676-8148-1a4f83eadc56",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-01-01",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7690-9b60-e1a4917797a7",
+      "title": "2027 Summer PMO/Data Analyst Intern (Chicago, IL)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-14",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-77a0-9098-1a117299ff79",
+      "title": "Data Analyst Internship",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-16",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-782c-913a-18d93f613c28",
+      "title": "2027 Fresh Grad Hire - Business Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-22",
+      "skills": [
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7921-94e3-1aaa38e84de2",
+      "title": "Data Analyst-Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-02",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-792c-8a2c-a7fe1effcfa4",
+      "title": "Consultant Gig #1016–Sydney (or hybrid) Data Analyst, Student Remediation Program",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-07",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7a53-90ad-6535ce9ddcd9",
+      "title": "Junior Data Analyst - New York",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-23",
+      "skills": [
+        "data-visualization",
+        "git",
+        "looker",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7a83-90ec-02904a3f5e01",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-07",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "python",
+        "r",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7b2f-8b26-f5f8a08f100b",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-04",
+      "skills": [
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7bc9-8acc-c276415e4449",
+      "title": "Digital Marketing & Data Analyst - Associate - Automotive",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-24",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "looker",
+        "powerbi",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7c0d-b29d-1def397b9f79",
+      "title": "Junior Data Analyst (Commerce)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-05",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7d16-99ac-1be2e74e308c",
+      "title": "Technology and Innovation - Internship - Data Analyst - Business Solutions",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-28",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7d17-ba16-e82db571fa12",
+      "title": "Intern - Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-12",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7d94-a5b0-792ede0698d8",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-20",
+      "skills": [
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7e2a-8ef8-f2ef6ed1652f",
+      "title": "【New Graduates 2027】Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-02-17",
+      "skills": [
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7ea9-b2d6-9b8c0917d084",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-10",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "git",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7f30-b408-2ab1c76b5ae0",
+      "title": "Statutory Financial Reporting Analyst Associate",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-29",
+      "skills": [
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ea0f-9c07-7f31-a181-3293a08a64c4",
+      "title": "2027 Graduate - Data Analyst - Engagement Optimization",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ef10-91ef-7b18-9a2a-437b151bf3d1",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-02-05",
+      "skills": [
+        "data-quality",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ef10-91ef-7c82-9824-9c2dd14514b8",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-09",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1ef10-91ef-7dc2-9b40-de97d3387771",
+      "title": "Financial Data Analyst Junior/Junior+ [MX Finance]",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-16",
+      "skills": [
+        "data-quality",
+        "etl",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f0fc-9628-7447-b79f-63be332e6dfa",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-03",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f0fc-9628-75f5-b10c-704fdf16df4b",
+      "title": "AI Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-29",
+      "skills": [
+        "data-quality",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f0fc-9628-7602-a418-d2451d89128e",
+      "title": "Business Intelligence Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f0fc-9628-782b-aa58-4b7d7122b6f4",
+      "title": "Internship - CS HMI NPI Data Analyst Intern - Hsinchu",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-20",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-719a-898e-b453c38f5484",
+      "title": "Internship - Data Analyst and Lab Assistant (f/m/div)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-27",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-75aa-92a7-5db71aee0191",
+      "title": "Junior Technical Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-76ec-b04e-9262eb5d42fe",
+      "title": "Junior Data Analyst (Digital Experience)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-19",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-7798-8b1e-54c32c6d99f0",
+      "title": "Internship – Supply Chain Planning Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-01",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-7871-a3d6-be52fc145610",
+      "title": "Business Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-10",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-7c54-ae35-30adc3bf4ebf",
+      "title": "Junior Data Analyst (Global Meeting Services)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-26",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-7d29-aabd-20f826369999",
+      "title": "Sustainability Junior Data Analyst (Open to Fresh Graduates)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-19",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-7f14-8d01-9af7274875c7",
+      "title": "Associate Marketing Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-14",
+      "skills": [
+        "data-visualization",
+        "looker",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-7f82-bfe6-5e2c0f50d597",
+      "title": "Junior Power BI Developer  (f/m/d)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-17",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f7db-234a-7fbb-845c-09f03baa432a",
+      "title": "HR Data Analyst intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-28",
+      "skills": [
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f994-3a70-701d-9d56-fbe662ffdf57",
+      "title": "IT Systems & Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f994-3a70-72f7-8410-e343bda39d2a",
+      "title": "BUSINESS DATA ANALYST 1",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-04",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f994-3a70-73f8-92d1-7c8eb9e6b839",
+      "title": "Jr. Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-27",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f994-3a70-7637-8314-76687e70f6aa",
+      "title": "Oncology Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-16",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f994-3a70-7874-9b75-6ea9b91a21a5",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1f994-3a70-7da8-bf95-657aebd54b05",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-26",
+      "skills": [
+        "data-quality",
+        "excel",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1feba-93d3-7369-a549-ebc2e985c473",
+      "title": "2027 PowerFolio Data Analyst Intern - Houston Office",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1feba-93d3-7ba5-9c47-c24d39d0b42c",
+      "title": "Associate Data Analyst - Government Programs",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1feba-93d3-7e72-ae3e-b2418716fca4",
+      "title": "Air Transportation Data Analyst 1 - On-Site",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1feba-93d3-7e7a-9a1c-c7f76a12d862",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a1feba-93d3-7eb0-b2a2-beb546e73768",
+      "title": "Go2Grow Trainee - Business Intelligence Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a203aa-022a-7390-9041-cfbca6745055",
+      "title": "Junior Anti-Money Laundering (AML) / Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-18",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "excel",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a203aa-022a-78ed-a20a-ffa8546e086c",
+      "title": "Data Analyst Apprentice",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-02",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a203aa-022a-7931-8e5e-9c963b1d5d48",
+      "title": "F1-OPT Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-01-07",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a203aa-022a-7a1d-a983-dc51529644ba",
+      "title": "Data Analyst Internship",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-14",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a203aa-022a-7b60-a89a-f655b27d8846",
+      "title": "Data Analyst (Trainee Remote)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-03-02",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a203aa-022a-7ecc-aefb-a688f406a472",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-29",
+      "skills": [
+        "data-quality",
+        "data-visualization"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a208d0-5d71-7925-8f5b-237084a9cc4f",
+      "title": "Business Intelligence Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-22",
+      "skills": [
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a20df6-bc1e-7380-987e-ecf00bdbbca7",
+      "title": "Grid Data Operations Analyst Co-op (Spring 2027)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-23",
+      "skills": [
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a20df6-bc1e-7720-9937-a8be5b79b02a",
+      "title": "GIS Data Analyst / Developer​ - Associate",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-23",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a20df6-bc1e-79b1-b057-5538d9a886c5",
+      "title": "Junior Power BI Developer",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-02",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a20df6-bc1e-7a7b-abf6-9e7b60a58945",
+      "title": "Enterprise Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-23",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a20df6-bc1e-7ecb-8ab0-7433aceb4a6a",
+      "title": "GIS Data Analyst / Developer​ - Associate",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-23",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21354-0816-72f8-8bf4-7f0770bdabcd",
+      "title": "Jr. Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-24",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21354-0816-7a60-bd8f-541360025f2c",
+      "title": "Internship - Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-24",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21354-0816-7dd4-8b16-7e7a2d733c88",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21354-0816-7e13-8f94-2aadcbb56799",
+      "title": "IT Reporting Analyst I (Reports & Labels)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-24",
+      "skills": [
+        "data-quality",
+        "git",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-70a5-ada4-11eb6c12b4ed",
+      "title": "Data Analyst Internship (UNPAID)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-26",
+      "skills": [
+        "data-quality",
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-71ea-9c10-88942729cc8f",
+      "title": "DATA SUPPORT ANALYST INTERN",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-13",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7200-88d2-a9ad3b562790",
+      "title": "Data Quality Analyst - Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-07",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-72ce-9a4e-8b40faaf3f27",
+      "title": "Data Analyst Internship",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-25",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7344-b7c3-c34aa908cb0f",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-13",
+      "skills": [
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7356-8412-db8e633ad6bb",
+      "title": "Junior Data Analyst (Control and Audit)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-10",
+      "skills": [
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-75ac-971f-49690356705c",
+      "title": "Financial Data Analyst Internship",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-27",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-765d-be77-855147b5b507",
+      "title": "Junior Data Analyst (Data Collection and Verification)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-25",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7a19-867f-2b482f88e871",
+      "title": "Underwriting & Actuarial Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-19",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7adf-bd99-af3a1dd4e53e",
+      "title": "Business Data Analyst Intern - Hybrid",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-15",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7c0d-942c-3300a3168c3c",
+      "title": "Supply Chain Process and Data Analyst Intern (8160)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-10",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7cad-b396-f263ed36980a",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-17",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7ef5-a797-bf8a0a094a8f",
+      "title": "Jr. Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-13",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7f21-a5ef-f293f7bd3684",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-25",
+      "skills": [
+        "data-quality",
+        "etl",
+        "git",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21843-727f-7feb-93b2-722c9ec48125",
+      "title": "Data Analyst Internship",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-15",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21d69-d144-7406-98fc-80243c713351",
+      "title": "[CTG] Financial Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-26",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a21d69-d144-75b6-af0c-700866ef4dda",
+      "title": "Junior Data analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-27",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "python",
+        "r",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a22290-2a54-70cc-9d21-24004439d6fb",
+      "title": "Data Analyst Intern – English Speaking – BCN",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-27",
+      "skills": [
+        "data-visualization",
+        "git",
+        "looker",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a22290-2a54-7567-bab8-742572e5109a",
+      "title": "KERING Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-27",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a22290-2a54-7cd8-b0b0-bb09f806b4ac",
+      "title": "Product Data Analyst - Midcore & Puzzle Games - Internship",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-27",
+      "skills": [
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7088-b9f6-3635b1f08c4b",
+      "title": "Junior Data and Insights Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-26",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "r"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7118-8f24-33947a93995c",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-25",
+      "skills": [
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-712a-b6dd-53984fc155ab",
+      "title": "Data Analyst Intern (M&E & Impact Analytics)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-26",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7182-98c5-d069fe746cf7",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-07",
+      "skills": [
+        "data-quality",
+        "etl",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-72e2-bad5-f4c5a9e5277e",
+      "title": "Data Analyst Co-op",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-731b-853e-cb1efb9512e1",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7598-b15a-e75592e5d899",
+      "title": "Communications Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-22",
+      "skills": [
+        "data-visualization",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-765b-97d7-888904e042a1",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-14",
+      "skills": [
+        "git",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-78ea-8111-066813f01ae1",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-02",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "looker",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7a38-bf32-02f31aba2b31",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-16",
+      "skills": [
+        "excel",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7c10-b6f0-5232b9316263",
+      "title": "Junior Marketing Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-13",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "git",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7c79-b65a-50ee4b45e144",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-05",
+      "skills": [
+        "data-quality",
+        "data-visualization"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7cab-b426-b8abc45ddbbd",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-12",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7cfc-b974-177057d6cb31",
+      "title": "Junior Data Analyst (Data Collection and Verification)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-27",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a227b6-89ca-7d2e-9077-256caeddf594",
+      "title": "Junior Systems and Data Analyst – Manufacturing Operating",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-16",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a22ba8-3e9e-7dfb-91b7-a4e634a8c63f",
+      "title": "Marketing Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-29",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "looker",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23203-3efa-701e-ac0f-b6a8d18424e3",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-30",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23203-3efa-7355-8402-d8314e3bd849",
+      "title": "Regulatory Data Analyst - Summer 2027 (Co-op/Internship) - 10 Weeks",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-30",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23203-3efa-73af-9098-8e50286e7d4b",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-30",
+      "skills": [
+        "data-visualization",
+        "python",
+        "r",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23203-3efa-7d1e-8423-6c280a32fda1",
+      "title": "Data Services/SIS Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-30",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23729-9e8a-741c-914d-5cb8c0167eca",
+      "title": "LAO SC - Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-01",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23729-9e8a-7469-8830-845d83f0c407",
+      "title": "Operations and Change Management - Data Analyst Off-Cycle Internship (Jul - Dec 27)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-01",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23729-9e8a-75ca-923b-e7cc912c54e8",
+      "title": "Data Quality & Business Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-01",
+      "skills": [
+        "data-quality",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23729-9e8a-7835-b0e8-035a005c6d67",
+      "title": "Intern, Commercial Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-01",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23729-9e8a-7ba6-9532-a89a35774e32",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-01",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23c4f-f938-733f-b6ae-9e7b11d28f0e",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23c4f-f938-7486-b052-0de34fb567b2",
+      "title": "Junior BI Business Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-02",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23c4f-f938-7b57-bb8d-0f2601f5fd3c",
+      "title": "IM Entry Level Analyst Program: Client Reporting Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-02",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a23c4f-f938-7d2b-8bb6-24a9fb7692d2",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-02",
+      "skills": [
+        "data-visualization",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24176-560a-7094-a343-b7a5fdc52129",
+      "title": "Junior Operations & Regulatory Reporting Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24176-560a-7270-8c3a-9c9a02f54577",
+      "title": "Data Analyst- Entry Level",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "etl",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24176-560a-771f-bb72-5f1be578ac3b",
+      "title": "HR Technology Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24176-560a-7a54-8d45-0c7aaca11b9c",
+      "title": "Business Intelligence Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24176-560a-7bb6-99e5-66baf1b47ed5",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24176-560a-7c23-8419-b2b8d43fe2ed",
+      "title": "Business/Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "data-quality",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-70b2-a378-c19c52a29bd6",
+      "title": "Junior Data Analyst – Latin America",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "looker",
+        "python",
+        "r",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-71c2-9845-9bde8d0491cd",
+      "title": "Junior Data Analyst (Control and Audit)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-25",
+      "skills": [
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-721d-9a22-572e08b76feb",
+      "title": "Operational Data & Solutions Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-7235-b184-f46285d87a5a",
+      "title": "Junior Chemical Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-732a-8647-7c240cf3c624",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-73a2-a6bb-e806b8f99c22",
+      "title": "Junior BI Analyst (Finance Data)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "git",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-75c1-807e-70aa65cea8d5",
+      "title": "Transaction Reporting Team Analyst – Regulatory Reporting - Entry Level",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-75fd-8b8f-e107c1aad811",
+      "title": "Operational Data & Solutions Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-7608-b723-f4c45147a1da",
+      "title": "Graduate Sales Pricing Analytics Analyst (Bid Management Track)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-7896-8fa6-d2463b7790b7",
+      "title": "Entry-level Data Analyst (Excel, PowerBI)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-78c5-b2c8-26516b904600",
+      "title": "IT Data Analyst Intern– Summer 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-78e2-8acf-440c727f5aed",
+      "title": "Associate Business Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-06",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-790c-b382-5cd259f1f9cf",
+      "title": "GA Non Teaching: Enrollment Management & Student Affairs - Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-7911-8a74-e9d4bcf95bf0",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-79b6-b522-a019ee30d1bf",
+      "title": "Data Analyst & Business Intelligence – Early Career Position",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "powerbi",
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2469c-b264-7e56-8c67-88e970d7ccef",
+      "title": "Junior Martech Analyst (Data & Tracking)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-04",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-7031-b7ff-20a1d8730433",
+      "title": "Junior CRM Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-09-03",
+      "skills": [
+        "data-visualization",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-7106-b8c6-26863112249d",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-7ba2-a081-e7c7669581db",
+      "title": "Student Internship - Market Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-20",
+      "skills": [
+        "data-visualization"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-7bef-8348-547b1d4a0c52",
+      "title": "Jr. Customer Success Analyst (Data Focus)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-14",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-7c31-9aa2-8bc8ec6553fe",
+      "title": "Data Analyst I (Career growth Opportunity!)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-02",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a24bc3-0b11-7c5a-a942-e56dc721cb04",
+      "title": "Jr. Business Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-14",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a250e9-67c8-7e07-be09-41289895342a",
+      "title": "Junior data analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-03",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "git",
+        "looker",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-7306-9de3-744b96fd86f6",
+      "title": "Data Analyst Intern, Equities Execution Consulting – Winter 2027 (Co-op/Internship), Toronto",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "excel",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-74c7-9872-9db9ef296fb6",
+      "title": "2027 Internship - Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-751a-bca5-fc7352b57e00",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-7587-9047-cbf0346a4489",
+      "title": "Financial Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "etl",
+        "excel",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-75d6-aa29-4ec06f1b73d4",
+      "title": "Data Analytics Analyst 1",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-79cc-bfdd-08819fdd6322",
+      "title": "Associate Data Analyst & Steward",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-7add-9d9f-c7797feb85e6",
+      "title": "Intern, Business Intelligence Analyst Finance & HR Solutions",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "data-quality",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2560f-c935-7cf7-944f-4a1014933b07",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "looker",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7058-833f-17b49343e798",
+      "title": "2027 AI and Data Analyst Intern - Falls Church VA",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-09",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7084-9229-03aeb92b2b63",
+      "title": "Data Analyst I eDiscovery and Legal Operations",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-08",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-70cb-9bae-ae1d55d512ac",
+      "title": "Internship – Production Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-73b4-bddb-1b50dea57001",
+      "title": "Data Visualization Analyst Spring Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-09",
+      "skills": [
+        "data-visualization",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7431-8d93-08d06a8d6e24",
+      "title": "Associate Data Reconciliation Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-08",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7488-8ff4-649b70081cd9",
+      "title": "Business Analyst – Data & AI (Graduate Management Associate Programme)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-08",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7809-ac44-65d89bfc836d",
+      "title": "Business Analyst – Data & AI (Graduate Development Programme)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-08",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7844-8505-89fc24a72941",
+      "title": "Group DS Business Compliance Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-08",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7923-9b30-28407bba0855",
+      "title": "Business Intelligence Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-08",
+      "skills": [
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7ab1-a5a7-d893ac879187",
+      "title": "Working Student - Commercial Data Analyst (DE)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-03-03",
+      "skills": [
+        "data-visualization"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25b36-1ee4-7b77-b948-a45ed37dad43",
+      "title": "Data Analyst - Junior level",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-21",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25d5b-7d22-7494-9323-60f9c9ffe8b9",
+      "title": "Junior Data Analyst (Logistics)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-03-23",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "looker",
+        "powerbi",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25db1-157a-7368-b8e0-b6c14f952da3",
+      "title": "Student/Intern - Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-09",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25db1-157a-76b9-9c19-9069fd18a729",
+      "title": "Research Data Analyst 1",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-09",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25db4-639c-7a74-9f59-151324586928",
+      "title": "Consulting & Analytics Associate Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-09",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25db4-639c-7b69-9a5d-0cf4aec0eec9",
+      "title": "Investment Data Analyst Intern (Summer 2027)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-30",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25db4-639c-7e78-b657-f1b2c3663e42",
+      "title": "Associate Financial Data Analyst (Graduate Program) - Open for Fresh Graduates",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-09",
+      "skills": [
+        "data-quality",
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25ddb-0d47-7cb6-bd39-0ee263003bd8",
+      "title": "Internship - Marketing Data Analyst - Configurator & Digital Tools",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-09",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a25f66-22c5-714d-9089-9ea00fe45e4e",
+      "title": "Financial Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "etl",
+        "excel",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2628b-0636-7037-818d-8c77e7632d5b",
+      "title": "Intern - Business and Data Analyst (Jan 2027)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-10",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a262ea-2745-731b-ad6b-7c43c11654a0",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-10",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a262ea-2745-764e-a87b-ad05cf933abb",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-10",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26312-2730-7b6f-b969-59ecb4ae76ff",
+      "title": "Process Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-10",
+      "skills": [
+        "data-visualization",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a267b1-6096-73e5-aff9-65eede73843f",
+      "title": "Marketing & Data Analyst Apprentice (ABM) - Refeyn",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-11",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a267b1-6096-7cf2-906b-88968312cb90",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-11",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "git",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a267d9-2a7d-7f58-9af3-078f63f04ce3",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-11",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a267fe-c550-7994-93c1-77be033df3c1",
+      "title": "Real Estate Data Analyst - Internship Programme 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-11",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26804-511e-749d-8c2e-68ebb3f165c5",
+      "title": "Quantitative Analytics Analyst Graduate Programme 2027 Singapore",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-11",
+      "skills": [
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26804-511e-7a82-b807-6af5f9735563",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-11",
+      "skills": [
+        "data-visualization",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26804-511e-7e08-b0a7-6a3aa031447e",
+      "title": "HR Operations and Reporting Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-11",
+      "skills": [
+        "data-quality",
+        "excel",
+        "powerbi",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26883-e421-77eb-a3bf-ce231e54f136",
+      "title": "Data Analyst Associate",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-12",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26883-e421-78df-a606-2d7eef33b5ed",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-11",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26883-e421-7b14-a876-f949ca833eca",
+      "title": "Real Estate Data Analyst - Internship Programme 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-11",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26a16-b725-703d-8f51-9c5abad9c7c2",
+      "title": "Student Data Analyst III_On-Campus FWS",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-10",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "python",
+        "r",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26d52-973e-769a-b76b-0eec105caefe",
+      "title": "Graduate Research Assistant - Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-10",
+      "skills": [
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26d52-973e-7f78-9ac2-567608606c85",
+      "title": "Student Worker Data Analyst, AID",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-10",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a26d7c-7314-761e-b1f3-a25794dac5af",
+      "title": "Associate Data Analyst - Liberty (Reno)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-12",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2703d-a594-707c-ae89-a1da82c7fa78",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-14",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27215-8fe0-7d39-b404-195f7fab60d8",
+      "title": "IP Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-20",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a272c0-bd5a-7799-b74e-5e8ec5455305",
+      "title": "Reference Data Services Junior Analyst - Data Quality - EMEA Shift",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-14",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27475-be8c-7c27-9652-1facd5b9d342",
+      "title": "Data Analyst Associate",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-13",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "looker",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a274f5-e7d9-76df-bcfa-d9bfa3ae7f4a",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-quality",
+        "etl",
+        "git",
+        "looker",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a274f5-e7d9-7a07-89cf-c2407cc50967",
+      "title": "Macro Data Analyst Internship",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-14",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2756d-6f08-7d32-a398-6db29f447700",
+      "title": "Summer 2027 Student - Data Analyst, Commercial Banking",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a275ad-038d-780d-a779-db84621b040e",
+      "title": "GIS Data Analyst Co-op Spring 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-14",
+      "skills": [
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a275ae-c2af-79af-9da1-9e78447628e8",
+      "title": "Data Analyst Intern- On Site",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-14",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27752-276c-7075-9cee-b17d078f3c6b",
+      "title": "Procurement Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-14",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27752-276c-76e1-87f8-6f428c44120f",
+      "title": "Data & AI Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27754-d943-7440-8d57-c2f829f0e102",
+      "title": "Quantum Data Analyst Intern 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-18",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a277fa-c0a0-77b2-9d0b-8232437bb0d9",
+      "title": "Data & AI Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27903-1806-7cfd-af3c-83b33d48140b",
+      "title": "Data Analyst Intern - Group Service",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a279d7-7382-76b4-a46b-bbbaacd5bc4d",
+      "title": "Associate, Data Analyst & BI",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "data-visualization",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27a95-64d2-71d6-bd8e-3af7edb1d718",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27ac1-80fe-7b68-a2f1-2e2c7616de3f",
+      "title": "Junior SQL Data Lineage Analyst / Teradata SQL Developer",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27c6f-5b9c-721f-90aa-d3ab0eb916f7",
+      "title": "Student Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27c6f-5b9e-7709-bcf2-62e38a3387fd",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-04",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27c7a-1fcc-7563-991c-f03947337225",
+      "title": "Data Analyst I - Consumer Loan Analytics",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-15",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27df5-c783-71b9-b12a-81b6fcfdd376",
+      "title": "Associate - Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "excel",
+        "git",
+        "python",
+        "r",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27dfa-1f17-7822-b870-3cfd363a4998",
+      "title": "Sales Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27f0d-125f-769f-afed-ca2295cddbb4",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-07",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a27fd6-0334-79b5-a996-a4723fc6b428",
+      "title": "Data Business Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28030-a7fb-7084-9d98-036cce44993a",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28089-57e5-7700-8986-e896e4d29d24",
+      "title": "Data Analyst Asc - Early Career",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a280a0-5067-70d4-bed1-b5d12d673b83",
+      "title": "Finance Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-17",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a280b6-3e3c-70a3-ad08-977609a17086",
+      "title": "Retail Merchandising Data Analyst – Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a280d5-768b-7914-922d-96d4bf1e2d09",
+      "title": "Associate Business Intelligence Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28103-c1b4-742c-b7f6-c17cca232ac9",
+      "title": "Data Analyst Intern- Summer 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28199-2778-7189-9fee-73a76b0d1855",
+      "title": "Short-term Internship - Support & Services Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28199-2778-7373-8bb8-fedde51257f0",
+      "title": "Data Analytics Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-16",
+      "skills": [
+        "data-visualization",
+        "powerbi",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28384-772c-77f5-b67f-4b4f845d2470",
+      "title": "Junior GTM Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a283ea-f551-7f71-9622-b0aa6ed8ad72",
+      "title": "Data Analyst - Junior",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a284e1-2296-7fa5-9d19-41e890b43938",
+      "title": "Student Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a284fc-ded1-781a-909d-63989e4b9fd5",
+      "title": "Digitalisation & Data Analyst Intern - 12 month placement",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "data-visualization",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a284fc-ded1-7951-8b95-b8a40de76f73",
+      "title": "Digitalisation & Data Analyst Summer Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "data-visualization",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28545-5f80-7b87-b446-c4a119244bc8",
+      "title": "Data Analyst I - IT",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28545-dc78-795f-9a2e-07b79961cc5e",
+      "title": "Junior GTM Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a285d8-97b9-788d-8b7a-0fd70441da60",
+      "title": "Client Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28745-e19f-7747-b0ef-aa6e30293c05",
+      "title": "Client Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a287ea-330f-7d2c-acc3-58f6a5cd71e7",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a2896b-4d10-735a-b0d0-646b8a13ff92",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a289fe-7c07-73af-9227-3a5bd825b4a2",
+      "title": "Data Analyst I - Operations",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-17",
+      "skills": [
+        "data-quality",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28a06-60cc-7aa7-b569-23b19b6ff576",
+      "title": "Data Analyst I - UHC COVE Provider Experience",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28a06-f53b-7572-93ab-7666236e4b9e",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28a06-f53b-78df-b403-783a1141ee4a",
+      "title": "Data Analyst Operations Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28a06-f53b-78f8-a261-36163010ef91",
+      "title": "Junior Power BI Developer",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28a06-f53b-7cd6-bea1-1244bc5b1e1c",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28a26-50a9-78fb-ab74-c5dbcfc50620",
+      "title": "Associate HR Governance & Digital Process Specialist (Associate HR Power BI Developer)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28a6c-5de2-7ec1-8515-a8c4738c9374",
+      "title": "Off-Cycle Internship - Big Data Analyst - LCM Paris, March 2027 start",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "excel",
+        "python",
+        "r",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28ae2-1122-7d2b-b9cd-2fea428237a7",
+      "title": "Marketing Data & Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28ae2-1122-7f00-800c-2e343cfe9a02",
+      "title": "Galderma Summer 2027 Intern: Sales Capabilities Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-quality",
+        "powerbi",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28b46-cbf2-7ef6-b3c3-d142f62a3bb7",
+      "title": "Junior Business Intelligence Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28b47-5cc5-75e2-8a1a-a151c6ff8f79",
+      "title": "Associate HR Governance & Digital Process Specialist (Associate HR Power BI Developer)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28bde-3aaf-7e30-9f69-c33b39a00828",
+      "title": "APD Data/Reporting Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28bde-3aaf-7e9c-82dd-37eaca69ee24",
+      "title": "Business and Data Analyst (Full time, Paid Intern) - Special Projects Department",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28be3-4877-7c5a-a2b2-fb9f22083fcf",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "data-quality",
+        "excel",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28ccc-d5da-7517-8cca-c78f296ae9ce",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-18",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28ccc-d5da-7ad1-a468-8c77f9db1e1f",
+      "title": "Junior Business Intelligence Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-19",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "stapply-job-postings",
+      "externalId": "01a28ddb-4360-7e4e-99d4-604b6a1062c9",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-19",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    }
+  ]
+}

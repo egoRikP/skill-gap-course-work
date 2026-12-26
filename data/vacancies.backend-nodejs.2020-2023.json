@@ -1,0 +1,5276 @@
+{
+  "vacancies": [
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "00a6ccec-c66a-538a-a716-e1491ad592ea",
+      "title": "Junior Backend Node.js Developer (Nest.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "024eef84-5134-5429-8413-6196779de602",
+      "title": "Junior Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "html",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "02aa6079-5194-52a9-bc05-bae0d36924f2",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "angular",
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "jquery",
+        "nodejs",
+        "react",
+        "sass",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "02b085e9-f435-5ac8-82f4-51b0e4a91b66",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-03-01",
+      "skills": [
+        "git",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "03056228-f1a3-5470-a26c-c44d4ae9f18e",
+      "title": "Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "056caeb3-8a80-5983-9eaa-637b01c63a3e",
+      "title": "Junior NodeJS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "docker",
+        "nodejs",
+        "react",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "061d5193-99a4-5f68-8cb3-a7c7b4f0819f",
+      "title": "Back-end developer who wants to switch to Node.js",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "065f080c-11ff-53fd-9194-17c808b41f5c",
+      "title": "Node.js Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "08982455-fdb6-598a-b7a9-615027ad48a7",
+      "title": "Junior Node.JS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-10-01",
+      "skills": [
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "0adb9a54-a30b-5219-af7d-c3892d4bf2ba",
+      "title": "Intern NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "0b62fe3f-a186-5d87-a5d8-9ad896902ed0",
+      "title": "Trainee Node.js Engineer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "docker",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "0d929f92-e3b5-527e-a4e7-6a49ff722af0",
+      "title": "Strong junior node.js (nest.js) developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-07-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "0df13e91-90c3-5a89-bfc8-613d2af761bc",
+      "title": "Backend Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "express",
+        "graphql",
+        "nodejs",
+        "react",
+        "redux",
+        "sql",
+        "typescript",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "0eb4370a-ab25-566c-ad17-72b7883f5673",
+      "title": "Junior Strong NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-06-01",
+      "skills": [
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "0f6c185d-81bd-58b7-b5b5-52bb37ab22a7",
+      "title": "Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "0ffc4759-6e04-5879-9964-86ab7712f2e8",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "1072f40e-aa6f-5cbc-8a96-848b08fe40c8",
+      "title": "Node.JS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-09-01",
+      "skills": [
+        "docker",
+        "graphql",
+        "nodejs",
+        "react",
+        "redux",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "109aca9e-a47a-5cf4-bc1b-d78cede2e197",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "12a24999-edca-5057-8436-07b186308f6e",
+      "title": "Back-end Developer NodeJS (Long Term Project)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-08-01",
+      "skills": [
+        "css",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sass",
+        "sql",
+        "typescript",
+        "vue",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "12a65d52-c855-541b-8fad-39cda2ad80ad",
+      "title": "Backend/Nodejs Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-07-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "graphql",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "12db29de-e411-5f28-8dee-7d407e763e1f",
+      "title": "Junior Node.js developer (+ Express and Koa)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "1300f9d2-9099-5316-b189-596ccdeac033",
+      "title": "Nodejs Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-12-01",
+      "skills": [
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "14616529-1eca-5756-a3a3-94799796872b",
+      "title": "Junior Node.js Software Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "express",
+        "git",
+        "graphql",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "148d6907-83bb-5d41-9abe-d1310b0409d6",
+      "title": "Node.JS Backend developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-02-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "17cf271c-4e87-52f5-ac0a-30641ed59062",
+      "title": "Intern Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "18393018-4ad4-5a7b-a71d-e56bf57e9d87",
+      "title": "Trainee Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-08-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "18414b66-d467-51c1-a815-86653a660e38",
+      "title": "Intern NodeJS Developer [Looks]",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "185e9cee-3616-55e5-8d22-3d9aadeb2866",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-07-01",
+      "skills": [
+        "css",
+        "docker",
+        "javascript",
+        "nodejs",
+        "react",
+        "redux",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "18ea5f15-2509-5cb1-a29a-1d2a8d95b22a",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "figma",
+        "git",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "1c3d63e0-d60a-5ed4-a176-44af998034c4",
+      "title": "Backend Developer (Node.JS)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-12-01",
+      "skills": [
+        "angular",
+        "bootstrap",
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "1d9fa1ab-966c-53d7-bb77-75739046a4fa",
+      "title": "Nodejs developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "1ebe8129-d148-5f08-930b-fa411e2b7904",
+      "title": "Junior Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "express",
+        "graphql",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "1ef005d1-e1f0-5c52-a4d3-2aacdf03342a",
+      "title": "Trainee JS/Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-02-01",
+      "skills": [
+        "angular",
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "1f509d76-970a-5f70-b37c-d7ae2145f120",
+      "title": "Software Engineer — NodeJS",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-09-01",
+      "skills": [
+        "docker",
+        "express",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "1fecb5fd-3d58-5fe2-866d-1f03e9086245",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-10-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "204b18db-9f87-5cab-b007-f383e7a42d7e",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-01-01",
+      "skills": [
+        "angular",
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2149f78e-e367-52c9-9eb6-549c06155e8d",
+      "title": "Junior NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "21885dba-5279-5cf2-aa51-fa9b7f78a8f9",
+      "title": "Junior Back End Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-06-01",
+      "skills": [
+        "express",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "219b6f6a-6445-5a64-88f2-01a2c63700a6",
+      "title": "Node JS",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "git",
+        "graphql",
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "225330ec-3c06-5beb-b87d-ed05742b63c8",
+      "title": "Junior NodeJS Developer for DGN",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "237d0e03-3764-5f90-bb2d-a4c1b7b29b1f",
+      "title": "Strong Junior  Node.js developer on per-project basis",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "24685aa9-3720-5bf5-b38b-2b1c925b35a0",
+      "title": "Trainee Node developer (Node Development Course)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "sass",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "247a246b-ead2-5506-9003-6d49e04a65cc",
+      "title": "Node.js Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "249c7e4d-c65a-5400-8f83-85a687a06a82",
+      "title": "Back-end Node.JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "angular",
+        "graphql",
+        "jest",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "25489800-8eee-5d94-b732-67b551deb852",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-06-01",
+      "skills": [
+        "express",
+        "nextjs",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "28185af0-bbb2-5fcb-8192-de7eb00c89d1",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "287f3200-d491-5a09-9b6a-f88f204c248c",
+      "title": "Backend Developer Node.js",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "angular",
+        "css",
+        "express",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2a97703e-2683-5481-8274-948ff36cc0d4",
+      "title": "Junior NodeJs Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-08-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2ae41919-90ab-50c1-8e83-0626087f99da",
+      "title": "Junior Node.js Developer for Compass Digital, CA",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-03-01",
+      "skills": [
+        "git",
+        "nodejs",
+        "rest-api",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2ce6e8a4-01f2-5877-9f6c-a30e9a5709bb",
+      "title": "NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2dcc14fb-78da-5fff-940d-fa6b921693be",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "express",
+        "git",
+        "graphql",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2e1680cf-4a0d-5bac-805c-855d904c68ef",
+      "title": "Backend/Nodejs Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-06-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "graphql",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2e540cee-361c-563f-aad4-5681bb9c7bb2",
+      "title": "Strong Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-08-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2e9fd8ed-dbe2-5ea9-a186-ec025767fc98",
+      "title": "Junior NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "angular",
+        "css",
+        "docker",
+        "express",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2ecf41b6-9fc8-5777-9650-da69f701a10d",
+      "title": "Intern Node.js",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-12-01",
+      "skills": [
+        "angular",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2f410583-250c-5972-b70e-0ca7477cec37",
+      "title": "Backend Developer (node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-12-01",
+      "skills": [
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "2f4f6d95-3e99-562a-8331-4d066392f761",
+      "title": "Back-End (Node.js) Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-07-01",
+      "skills": [
+        "figma",
+        "git",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "300d0c1b-b020-5315-afa4-34158a0e09b9",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "304ec277-c05f-561f-9da7-9265b32b09ad",
+      "title": "Node.js Junior Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "angular",
+        "javascript",
+        "nodejs",
+        "redux",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "30a9a3c9-61c1-505a-88e4-bdc31d9d98b9",
+      "title": "Trainee Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-03-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "319c994a-cac9-5ad2-9827-c425178731e9",
+      "title": "Back-end nodejs developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-07-01",
+      "skills": [
+        "docker",
+        "javascript",
+        "jest",
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3288a850-56e7-521c-a7bb-8a768bf3c834",
+      "title": "Junior NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "32fc6191-2e77-5214-9278-e4dc93d981ce",
+      "title": "Junior NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-04-01",
+      "skills": [
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "34080ec3-6449-510a-afed-589b8919b00a",
+      "title": "Junior+ Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "angular",
+        "docker",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3485a374-1a50-5b40-9095-ca0af00f1878",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "348ba4ef-77ee-5ac9-a1c8-16c055e0bd45",
+      "title": "Junior Node JS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "redux",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "34e40b2c-a006-5762-b430-bfe0cc0fb0c7",
+      "title": "Junior Backend Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-07-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "34f01d5e-4f63-50c0-bcc8-ea20ba3fc4ab",
+      "title": "Trainee Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "docker",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "35cc8345-67cb-5c95-9317-1bad863436ed",
+      "title": "Node.js Intern",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "css",
+        "docker",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "35e23f89-d799-51c5-a601-3ed6ce081732",
+      "title": "Back-end Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jquery",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3658f095-68cb-5259-871a-01b8f8e6fc5f",
+      "title": "Node.js Developer For our Lviv Team",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-02-01",
+      "skills": [
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "36f9b474-b491-50f6-aaad-c9cae94bb3da",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-09-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3738fd75-f10a-564a-9139-2e1bc4fbe01a",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-06-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3971ab01-fe05-5f0b-b9d8-d5002a68e212",
+      "title": "Backend Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-09-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "39e2353a-243c-5068-9f08-b7ded8271576",
+      "title": "Node.js Developer Intern",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-12-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3a620682-5584-5008-b3ca-37ba470357f7",
+      "title": "Backend Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "docker",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3b125150-0fc5-5940-9f67-f7762e9aac1b",
+      "title": "Trainee Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3b1f664d-d952-510a-9231-4427d254209a",
+      "title": "Strong Junior Backend JS Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "docker",
+        "javascript",
+        "nodejs",
+        "react",
+        "redux",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3b2d9e73-9b24-57e0-a76b-a37224b1db69",
+      "title": "Junior Strong Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-07-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3b4b10d0-abca-5873-9483-92e62d00ce87",
+      "title": "Strong Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "git",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3bc8267b-18a1-5404-81e4-d2d052094dd8",
+      "title": "Junior Node.js Software Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-06-01",
+      "skills": [
+        "express",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3be47007-8ab1-58ff-813c-3d38dbf0afe0",
+      "title": "Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-09-01",
+      "skills": [
+        "git",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3c376e14-5f01-5f8b-90e0-1ee02442f1a4",
+      "title": "Junior javascript/Node.JS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3c817bc1-5661-5df1-8a84-704e16c62eb1",
+      "title": "Back-End Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3d75818b-5127-597e-80f9-478d75f934f9",
+      "title": "Strong junior NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-08-01",
+      "skills": [
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "3f62ce7d-bda8-57f7-ab99-fc27b52c69cf",
+      "title": "Strong Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "express",
+        "graphql",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "420ed959-fe5c-52e2-9734-fb5339a70006",
+      "title": "Junior Back-end Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-03-01",
+      "skills": [
+        "docker",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "422a0f53-01f6-5fe1-857a-005586e24826",
+      "title": "Junior Strong Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-01-01",
+      "skills": [
+        "express",
+        "jest",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4287fa27-af26-57e4-8ea6-f4c6222224c8",
+      "title": "Node.js Back-end Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "graphql",
+        "nodejs",
+        "react",
+        "rest-api",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4401ce98-539b-51e1-80e6-7cab3aa7f0f1",
+      "title": "Junior Node/Nest.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "448bdc75-1b5b-5056-b624-68ec311410d5",
+      "title": "Node.js Intern",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "angular",
+        "graphql",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "44cdcad3-988b-521c-bb57-f3c526c91332",
+      "title": "(Node.js, Express) Backend Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "express",
+        "jquery",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "450291a8-bc77-5720-8f79-8d2c2974f8af",
+      "title": "Back End Developer (NodeJS)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "45d1c8fb-9480-54ca-8015-a867fdbc8432",
+      "title": "Junior strong Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-08-01",
+      "skills": [
+        "express",
+        "git",
+        "graphql",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "46248427-8b58-57ee-9e3f-c31a1bdd883b",
+      "title": "Backend Web Developer (M/W/D)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "docker",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "46a8f40a-2811-543a-b6b8-e8fadade2fdc",
+      "title": "junior strong node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-01-01",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "47a68de6-0d42-53e1-9976-5fab2933fbdf",
+      "title": "Trainee Node.js Engineer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "47f7a346-14ae-5846-84f8-48acea4e472e",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "git",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "48358fe4-1e3b-5b90-8344-2dde7874aacf",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "docker",
+        "express",
+        "git",
+        "html",
+        "jquery",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "489e53b8-afcf-5f2c-8760-17af807316cf",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "angular",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4a13852e-8fc6-5326-893d-1582098227e1",
+      "title": "Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4a68c97f-d965-57d1-b23b-31a7ec4b318b",
+      "title": "Back-end developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "express",
+        "git",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4b63844e-100f-5a3b-b4d4-49f303ea8fb8",
+      "title": "Trainee Node.js Software Engineer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4baab51a-ed0d-5634-9beb-dcccb28204b2",
+      "title": "Back-End Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "css",
+        "docker",
+        "html",
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4c9e8312-7ce4-505a-b4ea-12dcf7141b2d",
+      "title": "NodeJS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-01-01",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4d02ed1c-71e5-5784-81f0-6e1219e34dd2",
+      "title": "Backend Developer (Node.js, SQL)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-02-01",
+      "skills": [
+        "git",
+        "graphql",
+        "javascript",
+        "jest",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4d32e95e-4a55-5e49-8f4f-d9a291f8d405",
+      "title": "Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4d3730e2-8160-5ae7-966b-c4dbac091bd0",
+      "title": "Junior Back-end developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "git",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4e6c9aba-0855-5bc8-b429-18edb9d11b1c",
+      "title": "Trainee NodeJS developer (IRC119707)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-06-01",
+      "skills": [
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4ed0c2a1-0556-5017-a94e-d9176da00ff9",
+      "title": "Node JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-12-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4ed2b85e-09fc-5218-92e4-905b52d51ef1",
+      "title": "Back-end (Node.js) developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-07-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "4ee7d650-acde-5a8c-b75e-2a483d8c183f",
+      "title": "Node JS Developer Junior",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "512fba30-de51-5e9c-829c-37090b763521",
+      "title": "Back-end Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "graphql",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "5307db3c-3d61-587a-a982-057834cf4eed",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "5367232d-25da-5561-9202-ff70234f130d",
+      "title": "Junior Back End Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-01-01",
+      "skills": [
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "540e7a44-ba23-5d95-91a8-30aa730ffb7f",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "angular",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "54efa4bb-75da-5ba6-b521-5fe42f52e126",
+      "title": "Junior Node.Js Developer (Service Saas Solution Project)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "556e58f6-34b8-519b-9c24-ea6110fd0fc2",
+      "title": "Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-07-01",
+      "skills": [
+        "express",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "55ba5851-554f-5481-84a9-f977e4cbe08e",
+      "title": "Junior Node.js Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "55fa034e-f23c-5b9d-877e-b468422f18f0",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-06-01",
+      "skills": [
+        "angular",
+        "docker",
+        "git",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "567042c7-4d78-5cf4-b70d-adede9d18163",
+      "title": "Intern Backend Engineer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "574300f4-4f8d-55fe-877c-2080cd19733d",
+      "title": "Strong Junior Backend Node.js Engineer (Nest.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-11-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "57c5edae-2c36-59ea-a584-c5d9733736ec",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "nodejs",
+        "react",
+        "redux"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "58c25dae-50c4-5266-9e14-cbbcfd0beec5",
+      "title": "Talented Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-08-01",
+      "skills": [
+        "graphql",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "59818fab-82d8-50f4-936c-3c213ea2de03",
+      "title": "Back-End Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "59f9780b-7079-593b-8377-8d9956e61a88",
+      "title": "Junior Strong NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "express",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "59fabe4a-c30f-56ca-8f06-8cac16e1f37f",
+      "title": "Node.js developer for a Search Aggregator and Comparison site",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "5bea0ec6-7224-58a1-9fac-d850ad92337c",
+      "title": "Junior Backend (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "5c48ee79-7a84-5999-85e4-69c791d2e108",
+      "title": "Junior Node.js Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "docker",
+        "express",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "5d87558f-403f-548e-80bd-349f326597ca",
+      "title": "Junior Node.JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "graphql",
+        "html",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "5f52158a-a671-517c-b51d-c1a6428ec424",
+      "title": "Junior Node.js Developer for BO Team",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-04-01",
+      "skills": [
+        "git",
+        "graphql",
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "606be149-d791-5481-92eb-0cd9fd8f03f4",
+      "title": "Back-end Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "javascript",
+        "jquery",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sass",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "60843e96-0a2b-5e15-8380-d0394f8cb304",
+      "title": "Junior Node.JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "610ac804-b089-513b-a1c8-2cdfd7ba9dd7",
+      "title": "Node JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "61ead706-c4ab-5c08-883a-d7fec872a3c3",
+      "title": "Junior Strong Node.js",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "css",
+        "git",
+        "graphql",
+        "html",
+        "javascript",
+        "jest",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6296e73f-e54a-51cd-baec-27c169910ad0",
+      "title": "Back End Developer (NodeJS)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-01-01",
+      "skills": [
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "642d53c0-4a04-5f74-8e4a-44e5a15559ad",
+      "title": "node.js розробник",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-03-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6510774a-d1f5-57e5-b6dc-037041daac94",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "jest",
+        "nodejs",
+        "react",
+        "sql",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "651e9f8a-ef41-56f5-88f1-6b7bd9f501ba",
+      "title": "junior/junior strong node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-04-01",
+      "skills": [
+        "docker",
+        "express",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "65fbe016-fce9-596e-bb1c-fd6e2c3520c5",
+      "title": "Node.js developer for a large platform",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "67836814-6675-57eb-9ef6-0dadf5eca08c",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-12-01",
+      "skills": [
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "680bbcec-f111-529a-ac2e-505c74116a85",
+      "title": "Junior Node.js Engineer (E-commerce)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "685ae936-2904-5c3f-ae01-9fb07a3439fd",
+      "title": "Junior Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "javascript",
+        "jest",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "69644159-9437-5e9c-8eb2-0b5672d89812",
+      "title": "Junior Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-09-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6b5e79e0-f3f4-5bc7-ac71-6ee36cce7d0a",
+      "title": "Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "graphql",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6ba64a93-530b-58ba-8d4c-a8a3713d958d",
+      "title": "Junior Node JS Developer (Ukraine, Kharkov!!!!!!)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "angular",
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6bbe2837-37c3-5647-a673-4d11b18a69eb",
+      "title": "Junior Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6c6686fc-fcfb-56e8-9b06-0156a7ca0879",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "docker",
+        "express",
+        "graphql",
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6ca2d1e7-234c-50da-a0c7-66f3135bc108",
+      "title": "Junior Node.js Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6dea85d9-bef4-5cc6-8914-07392f4fa978",
+      "title": "Back-End Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-03-01",
+      "skills": [
+        "docker",
+        "express",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6e1a40cb-48a6-549a-9319-6cbb4e533f97",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-06-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "6e850bfa-f308-5eb6-a155-9bac32f6c8b8",
+      "title": "Node.js developer (Location Poland)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-10-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "70b76fd2-b535-5875-afed-26497ce146f8",
+      "title": "Back-End Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "73fb1d58-51b3-5c05-80c3-76daca09694f",
+      "title": "Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-03-01",
+      "skills": [
+        "docker",
+        "express",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "749dc2b8-0b2d-5b9b-962f-86b2af50d5b8",
+      "title": "Junior Software Developer. NodeJS, Typescript",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "css",
+        "docker",
+        "html",
+        "nodejs",
+        "sass",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "751fb75c-de51-5b99-b693-14e7233153dd",
+      "title": "Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-11-01",
+      "skills": [
+        "angular",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "76a87427-9505-5434-a2d0-1ee5b1c738d2",
+      "title": "Junior Node.js Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "77cd7b2c-a82c-5a3f-af44-aa2d517ce05f",
+      "title": "Junior Node.Js Developer (Gaming Project)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "docker",
+        "express",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7832c736-786e-54ec-a490-3ca122b289de",
+      "title": "Junior NodeJS Engineer for E-Commerce project",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7899714b-7d3d-55a4-9fe7-241f1f11bd8b",
+      "title": "Junior Node.JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-11-01",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7a4bea02-ac85-58dd-b139-dc684f124fc3",
+      "title": "Associate Node.js Developer (1977)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7a67b097-59b7-58a4-a5c8-487517a6050f",
+      "title": "Back-end Developer (NodeJS) for AI Bot",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-05-01",
+      "skills": [
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7b37ed28-6e80-5386-891c-00d2bf0726ba",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-04-01",
+      "skills": [
+        "docker",
+        "express",
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7b973fcd-1214-5ac3-9802-1ae0eea74688",
+      "title": "Junior Node.js",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-09-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react",
+        "redux",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7bec2049-44d5-53e0-87b6-d8beed7a83f2",
+      "title": "Junior Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7c1e8fd5-34c1-5bfa-adb5-13bddff2e426",
+      "title": "Node.JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-07-01",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7d14ab06-8048-5f9a-94d6-d055680797da",
+      "title": "Node.js",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7d5919e5-1a0d-5a70-b3bb-176db105da35",
+      "title": "Backend Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-10-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "javascript",
+        "jest",
+        "nodejs",
+        "react",
+        "sql",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7d6b9be1-11fb-514a-b752-6943c16012ed",
+      "title": "Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7d7b7969-10fa-53b1-b1aa-43b0fd250103",
+      "title": "Junior Back End / Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7e15adfa-0cec-508d-b159-4b0a3a6a993b",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "jest",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "7f72865d-0ee0-5737-a04f-267be622ebc4",
+      "title": "Node Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-04-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "80b02d08-6931-536e-bfd6-0db8abebd86e",
+      "title": "Back-End Engineer (Education platform)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-07-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "816dae27-295b-5265-a4e9-8fc35680ff14",
+      "title": "Back-End Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "816de3b2-0cce-5e29-8073-55db80f851e7",
+      "title": "Backend Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "docker",
+        "git",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "819a1dfc-f716-5253-bdfe-0780d6fbe426",
+      "title": "Node JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "81fa973d-e993-5e50-a085-4f55e7a08bbe",
+      "title": "Node.js / Typescript & API software engineer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "825c1d5b-dc3c-5203-a465-daf21b3563d7",
+      "title": "Back-end NodeJS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-01-01",
+      "skills": [
+        "css",
+        "nodejs",
+        "rest-api",
+        "sass",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "83ce8233-3f65-56ac-b26d-368d8adb06fa",
+      "title": "Back-End (node.js) Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "850e0d62-867a-5932-8df1-86d3b12d629d",
+      "title": "Junior Node.js Backend Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-05-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "8a43a357-b737-5ae4-ad3d-32d9750d19a2",
+      "title": "Jr. Backend Node.js Developer (Product Startup, Equity)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-03-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "8ab602ce-0d76-5f44-a479-2a87c304af69",
+      "title": "Back-end Web Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "8b65ca9c-bebb-5bc1-864f-3b74ea03f6e8",
+      "title": "Junior Backend Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-04-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "8d538bf9-2e65-503f-96e5-513397a361da",
+      "title": "Node.Js Developer Intern, Ukraine",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-06-01",
+      "skills": [
+        "angular",
+        "docker",
+        "express",
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "8d79b395-e48d-5402-a96d-82ac7b2fd587",
+      "title": "Node.js",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "angular",
+        "docker",
+        "express",
+        "git",
+        "javascript",
+        "jest",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "8da98cdc-a59c-56bb-bccd-549fcf07faa8",
+      "title": "Back-end developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "8e9dcac5-c420-50a9-bc8e-4b3872956668",
+      "title": "Junior JavaScript/Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-08-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "8f6f6505-acaf-5200-bfdc-7d82e9fdab46",
+      "title": "JavaScript developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-05-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "90342cf0-7695-5b9e-8bb3-a346c45fb003",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "git",
+        "nodejs",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "90a0891e-da2a-5db7-95dc-0b58ecf29d01",
+      "title": "Node.js Backend developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-03-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "91e161e3-7f0b-570c-abb7-ea0e17ea7df9",
+      "title": "Node.js Developer (Keiki)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-08-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "91ee7c04-8b5e-51ef-9f16-877f94026da0",
+      "title": "Junior Back-End Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "926164d9-dab9-5d3a-85a2-d00e4f17014b",
+      "title": "Junior Strong Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-03-01",
+      "skills": [
+        "docker",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "928507c8-9468-508c-9d2c-d0da25a483ec",
+      "title": "Trainee Back-End Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-07-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "928c1223-290a-5c1d-9f26-deb1b2065023",
+      "title": "Back-end developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "docker",
+        "javascript",
+        "jest",
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "931cb3c9-b087-560d-91d1-b4e988d98439",
+      "title": "Node.js Developer (Jun/Jun+)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-01-01",
+      "skills": [
+        "angular",
+        "docker",
+        "git",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "939f979e-9082-55f8-b85d-b33dbb9246f8",
+      "title": "Junior node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-03-01",
+      "skills": [
+        "express",
+        "javascript",
+        "jest",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "948a6721-99f8-5e11-9c01-9d3fa6a93cab",
+      "title": "Integration Software Engineer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-04-01",
+      "skills": [
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "96775289-ffed-5aeb-b5e5-d422e4285408",
+      "title": "NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "97a04048-68c7-5d3d-9366-fc1b242cb58c",
+      "title": "Trainee Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9857dba8-1ebf-5814-821f-be269b92dfd0",
+      "title": "Junior BackEnd Developer (Node.Js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-08-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9a2d0c3b-1a7d-5d96-b26f-bba97af01751",
+      "title": "Junior Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9ac99ed3-b819-5a30-82f1-9bd949c88270",
+      "title": "Strong Junior Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-08-01",
+      "skills": [
+        "angular",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9b4920b6-4362-554f-97ea-22df46f11e52",
+      "title": "Back-End Node Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "angular",
+        "nodejs",
+        "react",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9d0f60ed-8bc1-55fc-9254-4fd6009620cd",
+      "title": "Junior Backend  Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-11-01",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9dedca67-b12b-59d8-ad56-a84e7a9e12ef",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-04-01",
+      "skills": [
+        "docker",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9f952c39-af25-5093-97f7-fb80b84710d2",
+      "title": "Strong Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-03-01",
+      "skills": [
+        "docker",
+        "express",
+        "graphql",
+        "javascript",
+        "jest",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "9fb06339-2c14-5be6-a3b3-90211e9c6e15",
+      "title": "Node.js Software Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-12-01",
+      "skills": [
+        "docker",
+        "git",
+        "graphql",
+        "javascript",
+        "jest",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a0598f69-eb2f-5137-bd47-5c44063d4296",
+      "title": "Node.js Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-08-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a3f6c4ae-61a6-528b-baa9-e9917e5a3b95",
+      "title": "Backend JavaScript Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-04-01",
+      "skills": [
+        "graphql",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a4519ac5-5719-55f3-81ae-46d96b9a5e05",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-07-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a47fb85e-6c0f-56b9-a29b-a9cd8ce5f985",
+      "title": "Junior NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-01-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "jest",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a4a0aff6-6ea1-53d9-9ee3-c0cc27e613aa",
+      "title": "Junior Back-End Web-Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "bootstrap",
+        "css",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "jquery",
+        "nodejs",
+        "react",
+        "sass"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a4b63340-a8b5-5b26-8271-908e3ccdcf7a",
+      "title": "Junior Strong Back End Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-05-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a5432014-e021-517a-9492-522f11c1027f",
+      "title": "Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "docker",
+        "express",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a561e48c-0c02-533d-8296-b99fa2a0c297",
+      "title": "Node.JS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-09-01",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a63777d0-df61-579e-8597-4d60c49b5a73",
+      "title": "Trainee Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-09-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a8f9cee8-cbfd-57dc-afef-a4724e8653f9",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "docker",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a97d4ecd-a73c-549b-86d7-0e8c21e80d1f",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-06-01",
+      "skills": [
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "a994842a-10d8-5c06-8296-07296321d12e",
+      "title": "Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-09-01",
+      "skills": [
+        "docker",
+        "git",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ab0c11b5-8bfb-5ddf-a774-066873dd236f",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-08-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ab41f453-2621-5f02-a66f-91e692f1831c",
+      "title": "Back End Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-04-01",
+      "skills": [
+        "docker",
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ab8ceb75-10f6-52b3-911c-297ba67af6dc",
+      "title": "Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-01-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "aba7c3c0-6afb-5980-95c7-08139e4d68c9",
+      "title": "Node.js intern",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "express",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ac62e834-df3e-51d6-8eff-965c82d2cbd1",
+      "title": "Junior+ Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-08-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "acd86f2d-1b49-5719-a761-2109a3ccbcb5",
+      "title": "NodeJS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-01-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ad7a9bc4-8024-5135-8e79-f48bf764dc8b",
+      "title": "Strong Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "adca1f49-9e34-5efa-a27e-37ae6b1c0456",
+      "title": "Junior/Junior Strong NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-03-01",
+      "skills": [
+        "express",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ae715c61-08ba-54ba-b744-c673433072dc",
+      "title": "Back-End developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "nodejs",
+        "sql",
+        "typescript",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ae716e18-6c07-5eae-aad5-6d4bf08d45b1",
+      "title": "Node JS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "aea2751f-a7b3-5b2f-8f53-c27e0324e123",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-02-01",
+      "skills": [
+        "angular",
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "aee10b61-c454-5c7a-a614-2fd3ef5b57aa",
+      "title": "Node.js  Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "angular",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "aee412fb-063f-5556-92dd-5675aa624019",
+      "title": "Back End (Node.js) Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "css",
+        "docker",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "af4f8c64-e162-518a-b3de-696b22695355",
+      "title": "Back-end NodeJS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-12-01",
+      "skills": [
+        "css",
+        "nodejs",
+        "rest-api",
+        "sass",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "b0d97e98-2a23-5785-a5db-1c43b8c6d439",
+      "title": "Back-End Developer (Node.JS)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-07-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "b2373768-0e0a-5ccc-b911-5447a3845b65",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "git",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "b43019d4-be74-59a8-80bf-9c2cb17332b4",
+      "title": "Junior Node.JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "b4cc111c-d98a-5932-a7ef-08f1d0ad09df",
+      "title": "Junior  Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "angular",
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "b59d1005-402a-5e38-af3b-ae8af05c6329",
+      "title": "Junior Node.JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "docker",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "b6679b22-e9d6-5a19-be9d-412b2c70b544",
+      "title": "Back End Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-10-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "b93d66a3-ca63-55f1-8343-3289565c0a84",
+      "title": "Junior Node.JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "bb598656-f418-5fb0-8a00-ead85ae0803f",
+      "title": "Junior JavaScript Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "docker",
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "typescript",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "bd37af73-0624-5fdc-ad2c-3c034b2cf9f8",
+      "title": "Trainee Node.js Engineer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-04-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "bf0d1853-754b-5297-852f-9013f74d390d",
+      "title": "Junior Software Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-04-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "bf1cebc1-790d-539c-9baf-a0f01badd45b",
+      "title": "Node.JS data scraper",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "docker",
+        "express",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "bf3f7d6d-9e74-5054-b47f-7bc1e4e6d066",
+      "title": "Junior Node.JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "css",
+        "express",
+        "git",
+        "graphql",
+        "html",
+        "javascript",
+        "jest",
+        "jquery",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "bf9402b5-2205-51a8-aa49-eb3cf86f8965",
+      "title": "Junior Back-End developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "bootstrap",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jquery",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "bf99d3e0-605b-5212-90d6-b3aa9a180ab3",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "css",
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "sass",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "bfbf7837-5a53-5dc1-9ef0-ae68c6cc6bb7",
+      "title": "Intern Node.js",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "angular",
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "bfc1e6e6-3fcb-514c-bd9d-1f7361b8480a",
+      "title": "Junior NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-09-01",
+      "skills": [
+        "graphql",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "c2210c3b-fa0f-5bcb-8298-0502972a75c7",
+      "title": "Junior Node.Js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-07-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "c365eab4-248a-5015-930a-9c70cb6a2d41",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "docker",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "c4fd3d3b-2be5-562b-a1a7-fd14a918e2cf",
+      "title": "Node JS Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "javascript",
+        "jest",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "c628cd54-ae29-5e84-adf8-c8c7701524d1",
+      "title": "Junior Node JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "graphql",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "c6ca9e27-2c3c-5928-9470-aadf50a20b8b",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-04-01",
+      "skills": [
+        "express",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "c8bb9a4a-93a4-5fc1-9843-6bb81d178879",
+      "title": "Backend Nodejs Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ca9677a5-3345-5694-996f-cc7ed5c8d40a",
+      "title": "Junior Back-End Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-06-01",
+      "skills": [
+        "express",
+        "git",
+        "graphql",
+        "javascript",
+        "nextjs",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "cc9626b4-a85e-51eb-a6f5-8773cb2dc6a9",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "css",
+        "git",
+        "graphql",
+        "html",
+        "javascript",
+        "jest",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "cd1f32ce-12d7-5af7-b2fb-2aa76457e340",
+      "title": "Trainee back end developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-11-01",
+      "skills": [
+        "docker",
+        "git",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ce7983dc-b6be-5722-83d2-58bd7db6817c",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ced16184-1e4b-5cc6-ac50-31be01dabf23",
+      "title": "Back end developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "docker",
+        "express",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "cfd1e33b-ebb0-51aa-9fa5-7a624b71a3e5",
+      "title": "Junior Backend Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d269bfa1-ec51-524e-b856-ec27056cc0b3",
+      "title": "Trainee NodeJs developer (IRC183573)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-04-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d341f996-eba8-5d53-9c1d-bc6eaf773372",
+      "title": "Strong junior NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-08-01",
+      "skills": [
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d40bc0ae-18e7-545e-ab4c-5d28ec21f30c",
+      "title": "NodeJS developer (MongoDB, PostgreSQL)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-04-01",
+      "skills": [
+        "css",
+        "javascript",
+        "nodejs",
+        "sass",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d58f5fd9-7903-5ebb-9825-9d364f1e5cfe",
+      "title": "Node.js",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-07-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d5976405-ea06-591b-905e-7a990a28375d",
+      "title": "Junior Node.JS developer ( at least 6 months of experience)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d61672d6-eec4-57fc-9720-4995a9e2383f",
+      "title": "Junior Backend (NodeJS + TypeScript) Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-03-01",
+      "skills": [
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d7330f06-20c3-598a-bfdf-1cb1a2180bfe",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "angular",
+        "css",
+        "figma",
+        "javascript",
+        "jest",
+        "nodejs",
+        "sass",
+        "sql",
+        "typescript",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d73ea6d1-b9e4-530d-bc30-378224bae651",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-11-01",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d7bcc199-8c76-5965-95f7-9ffb1d23af73",
+      "title": "Trainee NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d8be7111-2414-52ac-8bea-98c5f522fd8c",
+      "title": "Junior Node.JS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d8eaf733-a83a-51ce-add5-189f48cc04bf",
+      "title": "Backend Developer with Node",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-03-01",
+      "skills": [
+        "express",
+        "javascript",
+        "jest",
+        "nextjs",
+        "nodejs",
+        "rest-api",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "d9b3f447-59dd-5c8f-bb2a-c0e666768c21",
+      "title": "Trainee Node.js Engineer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "css",
+        "git",
+        "graphql",
+        "html",
+        "javascript",
+        "nodejs",
+        "rest-api"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "da47da64-fe9e-578e-85d3-5bd5c4cfb7b0",
+      "title": "Back-End Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-11-01",
+      "skills": [
+        "express",
+        "git",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "da83f51f-b0d7-5c9e-bb56-b81a52e190fb",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "express",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "dad69588-aba5-5f88-8573-5b82e977fe79",
+      "title": "junior node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "express",
+        "graphql",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "dc59e805-a8e9-5bf5-bff5-8a7f2501f549",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "express",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e021ef00-aa5e-5a50-be77-247c902d0929",
+      "title": "Junior Back End Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-05-01",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs",
+        "react",
+        "redux",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e2e85d40-5175-548e-b7ac-c0161be7d639",
+      "title": "NodeJS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-02-01",
+      "skills": [
+        "css",
+        "docker",
+        "express",
+        "git",
+        "html",
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e32460b8-a576-5a84-820b-e4efb5044049",
+      "title": "Backend Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "graphql",
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e38f7695-772e-5a5a-ba6c-77841da1d74d",
+      "title": "Junior Node.js Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-02-01",
+      "skills": [
+        "docker",
+        "express",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e3ce549a-b2a2-5a73-978a-528f4c401848",
+      "title": "Junior Node.JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-12-01",
+      "skills": [
+        "css",
+        "docker",
+        "express",
+        "html",
+        "javascript",
+        "nodejs",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e56a4a8c-e25d-59d8-8efc-7977e36d312a",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e7f12b61-4b26-552f-98e7-b2d3e00aaac0",
+      "title": "Backend Developer (Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "docker",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e816a0c7-aff1-5cec-b105-59d4f541f3cd",
+      "title": "Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e905841b-ec38-5864-8ee5-a721b718f164",
+      "title": "Junior Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-12-01",
+      "skills": [
+        "graphql",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "e9b46ded-d68e-5e2a-878f-b9842912920f",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2020-10-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ebb42518-9794-585b-a7f1-b9be7e16f034",
+      "title": "Back-end Developer (Node.JS)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "express",
+        "nodejs",
+        "react",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ec3c7f98-16c5-5e3d-8226-59408ed476c9",
+      "title": "Junior Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ed2817e3-310c-5235-b531-93efa1bde4fa",
+      "title": "Node JS Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-08-01",
+      "skills": [
+        "angular",
+        "css",
+        "javascript",
+        "nodejs",
+        "redux",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ed919333-dc35-593e-8cb4-8fa63374646e",
+      "title": "Back-end Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-10-01",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "eda0f0e0-08f6-5687-a734-39494bef8990",
+      "title": "Node.JS developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "docker",
+        "express",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "edaba055-ddfa-5cf3-9cde-35f5d63fdb3d",
+      "title": "Junior/Junior Strong Node.js developer [Communication platform]",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-07-01",
+      "skills": [
+        "express",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "f4a1684d-cdc2-54d8-a142-c9447d5c5ab5",
+      "title": "Strong Junior Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2020-09-01",
+      "skills": [
+        "angular",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "f4ce60ff-b082-5729-8acd-d9fc38b33472",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-01-01",
+      "skills": [
+        "docker",
+        "javascript",
+        "jest",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "f638be1b-ffd2-59f6-8550-6e894f85ae7f",
+      "title": "Junior Node.js developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-03-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "f6b0ab09-dc5b-5ca6-8eac-44e4030ab470",
+      "title": "Intern NodeJS Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-06-01",
+      "skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "f93584b8-97f4-552c-ac81-2c5fc68b624c",
+      "title": "Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-11-01",
+      "skills": [
+        "angular",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "f97ca400-f929-5d34-acff-8b77a9035dce",
+      "title": "Node.js Developer (English Must Have)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-05-01",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "fb1d3add-6da0-5b36-8cc1-69106e6f04bf",
+      "title": "Junior Backend Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "fb2fff41-3cba-5c8f-8cd8-09ea07afcd1e",
+      "title": "JavaScript (Node.js) Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2021-10-01",
+      "skills": [
+        "express",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript",
+        "webpack"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "fb4eb8c6-40ad-5520-819f-f8129246d2cc",
+      "title": "Node.js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2023-04-01",
+      "skills": [
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "fb6fbc9f-30e2-580d-898e-db6694553ec3",
+      "title": "Backend Developer (Corezoid)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2022-08-01",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "fba07514-f47a-5c49-9e07-06cfeae9762b",
+      "title": "Strong Junior Node.Js Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-07-01",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "fc97c536-70bb-5a6f-90e2-5592856ea96a",
+      "title": "Junior NodeJS engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-01-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "fd9977d7-4aaf-50db-ae58-d6d78d7a4021",
+      "title": "Back-End JavaScript Internship",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-07-01",
+      "skills": [
+        "angular",
+        "css",
+        "html",
+        "javascript",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "fdc1cec7-7f84-54b6-8d60-9388e593a6c0",
+      "title": "Junior Back-end Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2021-09-01",
+      "skills": [
+        "express",
+        "git",
+        "graphql",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "djinni-recruitment-english",
+      "externalId": "ff3fea67-3171-56a1-8988-4b987c9032ec",
+      "title": "Junior Back-end developer ( Node.js, Express, MongoDB)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2023-04-01",
+      "skills": [
+        "express",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    }
+  ]
+}
