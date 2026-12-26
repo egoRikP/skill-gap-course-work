@@ -1,15 +1,23 @@
 import { formatCount, formatList, formatShare } from '../format';
-import type { RoadmapStep } from './types';
+import type { LearningTopic, RoadmapStep } from './types';
 
 /** Тему, схоже, вже знають: до неї можна повернутися наприкінці. */
 export const isPostponed = ({ signal }: RoadmapStep) => signal === 'GOOD' || signal === 'DEFERRED';
 
-/** Назва головної дії кроку. */
-export function stepAction({ type, signal }: RoadmapStep): string {
-  if (type === 'LEARNING') return signal === null ? 'Вивчити тему' : 'Почати з матеріалу';
+/** Назва перевірки теми: однакова в карті й на сторінці теми. */
+export function checkLabel({
+  confirmedLevel,
+  signal,
+}: Pick<RoadmapStep, 'confirmedLevel' | 'signal'>): string {
+  if (confirmedLevel !== null) return 'Перевірити знання знову';
   if (signal === 'MIXED') return 'Уточнити рівень';
-  if (signal === 'GOOD') return 'Підтвердити рівень';
-  return 'Перевірити знання';
+  return signal === 'GOOD' ? 'Підтвердити рівень' : 'Перевірити знання';
+}
+
+/** Назва головної дії кроку. */
+export function stepAction(step: RoadmapStep): string {
+  if (step.type === 'DIAGNOSTIC') return checkLabel(step);
+  return step.signal === null ? 'Вивчити тему' : 'Почати з матеріалу';
 }
 
 /** Рівень за шкалою до 5; null — не оцінено. */
@@ -43,6 +51,26 @@ export function stepState({
       return `Ви впоралися з темою «${deferredBy}»`;
     default:
       return levelFacts(null, targetLevel);
+  }
+}
+
+/** Порада на сторінці теми: з чого почати за тим, що вже відомо. */
+export function topicAdvice({ step, confirmedLevel }: LearningTopic): string {
+  if (step.status === 'COMPLETED') return 'Вимогу вашої цілі виконано.';
+  if (confirmedLevel !== null) return 'Почніть із матеріалу нижче, а потім перевірте знання знову.';
+  switch (step.signal) {
+    case 'NOT_STUDIED':
+      return 'Почніть із матеріалу нижче.';
+    case 'WEAK':
+      return `${startScore(0)}. Почніть із матеріалу нижче.`;
+    case 'MIXED':
+      return `${startScore(1)}. Уточніть рівень перевіркою. Якщо не впевнені, почніть із матеріалу.`;
+    case 'GOOD':
+      return `${startScore(2)}. Підтвердьте рівень повною перевіркою.`;
+    case 'DEFERRED':
+      return `Ви впоралися з темою «${step.deferredBy}», тож цю, схоже, знаєте. Підтвердьте рівень перевіркою.`;
+    default:
+      return 'Перевірте знання, щоб визначити рівень. Якщо не впевнені, почніть із матеріалу.';
   }
 }
 

@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react';
 import { useParams } from 'react-router';
+import { checkLabel, topicAdvice } from '../career/step';
 import type { LearningTopic } from '../career/types';
 import { ArticleText } from '../components/ArticleText';
 import { BackLink } from '../components/BackLink';
@@ -49,9 +51,10 @@ function Loader({ topicKey }: { topicKey: string }) {
 }
 
 function Topic({ topic }: { topic: LearningTopic }) {
-  const openDiagnostics = useOpenDiagnostics();
-  const action = useAttemptAction(openDiagnostics);
-  const { run, isPending } = action;
+  const { step, confirmedLevel, requiredLevel } = topic;
+  const hasMaterials = topic.materials.length > 0;
+  // Прогалину спершу вчать, тож перевірка головна лише там, де рівень невідомий.
+  const isCheckFirst = step.status === 'PENDING' && step.type === 'DIAGNOSTIC';
   const articles = topic.materials.filter(({ body }) => body !== null);
   const links = topic.materials.filter(({ body }) => body === null);
 
@@ -63,30 +66,18 @@ function Topic({ topic }: { topic: LearningTopic }) {
       <div className="grid gap-4">
         <Panel
           aria-label="Рівень знань"
-          className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+          className="grid gap-4 p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-6 sm:p-6"
         >
-          <div className="grid gap-2 sm:w-72">
-            <LevelScale current={topic.confirmedLevel} required={topic.requiredLevel} />
-            <p className="text-sm text-muted">
-              {topic.step.status === 'COMPLETED'
-                ? 'Вимогу вашої цілі виконано.'
-                : 'Рівень змінює лише перевірка знань, а не матеріали чи практика.'}
-            </p>
+          <div className="grid gap-2">
+            <div className="max-w-72">
+              <LevelScale current={confirmedLevel} required={requiredLevel} />
+            </div>
+            <p className="text-sm text-muted">{topicAdvice(topic)}</p>
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            <ButtonLink to={`/goal/topics/${topic.key}/practice`}>Практика</ButtonLink>
-            <Button
-              variant="secondary"
-              disabled={isPending}
-              onClick={() => void run('', { topic: topic.key }, openDiagnostics)}
-            >
-              {topic.confirmedLevel === null ? 'Перевірити знання' : 'Перевірити знання знову'}
-            </Button>
-          </div>
+          <CheckAction topic={topic} variant={isCheckFirst ? 'primary' : 'secondary'} />
         </Panel>
-        <AttemptError action={action} />
 
-        {topic.materials.length === 0 && (
+        {!hasMaterials && (
           <Panel>
             <StateBox
               heading="h2"
@@ -122,21 +113,51 @@ function Topic({ topic }: { topic: LearningTopic }) {
             </ul>
           </Panel>
         )}
-        {topic.materials.length > 0 && (
-          <Panel
-            aria-labelledby="after-title"
-            className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
-          >
-            <div>
-              <h2 id="after-title" className="text-lg font-bold tracking-tight">
-                Опрацювали матеріали?
-              </h2>
-              <p className="mt-1 text-sm text-muted">Потренуйтеся перед перевіркою знань.</p>
-            </div>
+        <Panel
+          aria-labelledby="after-title"
+          className="grid gap-4 p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-6 sm:p-6"
+        >
+          <div>
+            <h2 id="after-title" className="text-lg font-bold tracking-tight">
+              {hasMaterials ? 'Опрацювали матеріал?' : 'Що далі?'}
+            </h2>
+            <p className="mt-1 text-sm text-muted">
+              Потренуйтеся або одразу перевірте знання. Рівень змінює лише перевірка.
+            </p>
+          </div>
+          <CheckAction topic={topic} variant="secondary">
             <ButtonLink to={`/goal/topics/${topic.key}/practice`}>Практика</ButtonLink>
-          </Panel>
-        )}
+          </CheckAction>
+        </Panel>
       </div>
+    </>
+  );
+}
+
+interface CheckActionProps {
+  topic: LearningTopic;
+  variant: 'primary' | 'secondary';
+  /** Дії перед перевіркою. */
+  children?: ReactNode;
+}
+
+/** Запуск повної перевірки; помилка з'являється під натиснутою кнопкою. */
+function CheckAction({ topic, variant, children }: CheckActionProps) {
+  const openDiagnostics = useOpenDiagnostics();
+  const action = useAttemptAction(openDiagnostics);
+  return (
+    <>
+      <div className="flex flex-wrap gap-2.5">
+        {children}
+        <Button
+          variant={variant}
+          disabled={action.isPending}
+          onClick={() => void action.run('', { topic: topic.key }, openDiagnostics)}
+        >
+          {checkLabel({ confirmedLevel: topic.confirmedLevel, signal: topic.step.signal })}
+        </Button>
+      </div>
+      <AttemptError action={action} className="col-span-full" />
     </>
   );
 }

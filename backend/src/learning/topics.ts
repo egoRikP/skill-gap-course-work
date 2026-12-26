@@ -1,16 +1,24 @@
-import { loadConfirmedLevels } from '../diagnostics/confirmed-levels.js';
+import type { StartSignal } from '../diagnostics/start-check.js';
+import { loadStartResults } from '../diagnostics/start-results.js';
 import type { PrismaClient } from '../generated/prisma/client.js';
 import type {
   MaterialType,
   RoadmapStepStatus,
   RoadmapStepType,
 } from '../generated/prisma/enums.js';
+import { loadSkillGap } from '../skill-gap/load-skill-gap.js';
 
 export interface LearningTopic {
   key: string;
   name: string;
   skill: string;
-  step: { type: RoadmapStepType; status: RoadmapStepStatus };
+  step: {
+    type: RoadmapStepType;
+    status: RoadmapStepStatus;
+    /** Попередній висновок стартової перевірки, як і в кроці карти. */
+    signal: StartSignal | null;
+    deferredBy: string | null;
+  };
   requiredLevel: number;
   confirmedLevel: number | null;
   /** Статті, далі зовнішні посилання. */
@@ -47,13 +55,22 @@ export async function findLearningTopic(
   if (!step) return null;
 
   const { topic, topicId, type, status, targetLevel } = step;
+  const goalTopics = (await loadSkillGap(prisma, userId))?.topics ?? [];
+  const goalTopic = (id: number | null | undefined) =>
+    goalTopics.find((item) => item.topicId === id);
+  const start = (await loadStartResults(prisma, userId, goalTopics)).results.get(topicId);
   return {
     key: topic.key,
     name: topic.name,
     skill: topic.skill.name,
-    step: { type, status },
+    step: {
+      type,
+      status,
+      signal: start?.signal ?? null,
+      deferredBy: goalTopic(start?.deferredBy)?.name ?? null,
+    },
     requiredLevel: targetLevel,
-    confirmedLevel: (await loadConfirmedLevels(prisma, userId)).get(topicId) ?? null,
+    confirmedLevel: goalTopic(topicId)?.confirmedLevel ?? null,
     materials: topic.materials,
   };
 }

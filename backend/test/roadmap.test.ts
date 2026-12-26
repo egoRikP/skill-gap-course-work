@@ -329,7 +329,7 @@ describe('навчальна тема', () => {
       key: 'html-basics',
       name: 'Основи HTML',
       skill: 'HTML',
-      step: { type: 'LEARNING', status: 'PENDING' },
+      step: { type: 'LEARNING', status: 'PENDING', signal: null, deferredBy: null },
       requiredLevel: 4,
       confirmedLevel: 2,
       materials: [

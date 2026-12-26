@@ -21,7 +21,7 @@ const topic = (changes: object = {}) =>
       key: 'html-basics',
       name: 'Основи HTML',
       skill: 'HTML',
-      step: { type: 'LEARNING', status: 'PENDING' },
+      step: { type: 'LEARNING', status: 'PENDING', signal: null, deferredBy: null },
       requiredLevel: 4,
       confirmedLevel: 1,
       materials: [
@@ -42,12 +42,12 @@ describe('сторінка теми', () => {
     open('/goal/topics/html-basics');
     await screen.findByRole('heading', { level: 1, name: 'Основи HTML' });
     expect(screen.getByText(/Потрібен 4/)).toBeDefined();
-    // Практика доступна і на початку, і після матеріалів.
-    const practice = screen.getAllByRole('link', { name: 'Практика' });
-    expect(practice.map((link) => link.getAttribute('href'))).toEqual([
-      '/goal/topics/html-basics/practice',
-      '/goal/topics/html-basics/practice',
-    ]);
+    // Практика йде після матеріалу, а перевірити знання можна і до, і після нього.
+    const practice = screen.getByRole('link', { name: 'Практика' });
+    expect(practice.getAttribute('href')).toBe('/goal/topics/html-basics/practice');
+    const after = screen.getByRole('region', { name: 'Опрацювали матеріал?' });
+    expect(after.contains(practice)).toBe(true);
+    expect(screen.getAllByRole('button', { name: 'Перевірити знання знову' })).toHaveLength(2);
 
     const article = screen.getByRole('region', { name: 'Стаття' });
     expect(within(article).getByRole('heading', { level: 3, name: 'Форми' })).toBeDefined();
@@ -74,11 +74,45 @@ describe('сторінка теми', () => {
   it('запускає повторну перевірку теми', async () => {
     replies['POST /api/diagnostics/attempts'] = ok({ attempt: {} });
     const router = open('/goal/topics/html-basics');
-    await userEvent.click(await screen.findByRole('button', { name: 'Перевірити знання знову' }));
+    const level = within(await screen.findByRole('region', { name: 'Рівень знань' }));
+    await userEvent.click(level.getByRole('button', { name: 'Перевірити знання знову' }));
     expect(router.state.location.pathname).toBe('/goal/diagnostics');
     expect(router.state.location.state).toEqual({ from: '/goal/topics/html-basics' });
     const [, init] = fetchMock.mock.calls.find(([, options]) => options?.method === 'POST')!;
     expect(init!.body).toBe(JSON.stringify({ topic: 'html-basics' }));
+  });
+
+  it.each([
+    [{ type: 'LEARNING', signal: 'NOT_STUDIED' }, 'Почніть із матеріалу нижче.', 'Перевірити знання'],
+    [{ type: 'LEARNING', signal: 'WEAK' }, /0 правильних відповідей із 2\. Почніть/, 'Перевірити знання'],
+    [{ type: 'DIAGNOSTIC', signal: 'MIXED' }, /1 правильна відповідь із 2\. Уточніть/, 'Уточнити рівень'],
+    [{ type: 'DIAGNOSTIC', signal: 'GOOD' }, /2 правильні відповіді із 2\. Підтвердьте/, 'Підтвердити рівень'],
+    [
+      { type: 'DIAGNOSTIC', signal: 'DEFERRED', deferredBy: 'Сітки' },
+      /темою «Сітки»/,
+      'Перевірити знання',
+    ],
+    [{ type: 'DIAGNOSTIC', signal: null }, /щоб визначити рівень/, 'Перевірити знання'],
+  ])('радить, з чого почати: %o', async (step, advice, button) => {
+    replies[PATH] = topic({
+      confirmedLevel: null,
+      step: { status: 'PENDING', deferredBy: null, ...step },
+    });
+    open('/goal/topics/html-basics');
+    const level = within(await screen.findByRole('region', { name: 'Рівень знань' }));
+    expect(level.getByText(advice)).toBeDefined();
+    // Головною перевірка є лише там, де рівень невідомий.
+    expect(level.getByRole('button', { name: button }).className.includes('bg-primary')).toBe(
+      step.type === 'DIAGNOSTIC',
+    );
+  });
+
+  it('помилку перевірки показує під натиснутою кнопкою', async () => {
+    replies['POST /api/diagnostics/attempts'] = errorReply(409, 'QUESTIONS_UNAVAILABLE', 'Бракує питань');
+    open('/goal/topics/html-basics');
+    const after = await screen.findByRole('region', { name: 'Опрацювали матеріал?' });
+    await userEvent.click(within(after).getByRole('button', { name: 'Перевірити знання знову' }));
+    expect(after.contains(await screen.findByRole('alert'))).toBe(true);
   });
 
   it('повідомляє, що матеріалів немає', async () => {

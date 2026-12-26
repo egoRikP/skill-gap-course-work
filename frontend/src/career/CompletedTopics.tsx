@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Button, ButtonLink } from '../components/Button';
+import { Link } from 'react-router';
+import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { LevelScale } from '../components/LevelScale';
 import { Panel } from '../components/Panel';
 import { formatDate } from '../format';
+import { CARD_LINK } from './TopicRow';
 import type { RoadmapStep, SkillGapTopic } from './types';
 import type { TopicCheck } from './useTopicCheck';
 
@@ -54,10 +56,21 @@ export function CompletedList({ topics, steps, check }: CompletedListProps) {
       {topics.map(({ key, name, skill, confirmedLevel, requiredLevel }) => (
         <li
           key={key}
-          className="grid break-inside-avoid gap-x-6 gap-y-2 px-5 py-3 sm:px-6 md:grid-cols-[1fr_190px_auto] md:items-center"
+          className="group relative grid break-inside-avoid gap-x-6 gap-y-2 px-5 py-3 sm:px-6 md:grid-cols-[1fr_220px_auto] md:items-center"
         >
           <div className="min-w-0">
-            <p className="font-semibold break-words">{name}</p>
+            <p className="font-semibold break-words">
+              {stepOf.has(key) ? (
+                <Link
+                  to={`/goal/topics/${key}`}
+                  className={`group-hover:text-primary ${CARD_LINK}`}
+                >
+                  {name}
+                </Link>
+              ) : (
+                name
+              )}
+            </p>
             <p className="text-sm text-muted">
               {skill}
               {stepOf.get(key)?.completedAt &&
@@ -65,27 +78,25 @@ export function CompletedList({ topics, steps, check }: CompletedListProps) {
             </p>
           </div>
           <LevelScale current={confirmedLevel} required={requiredLevel} />
-          <div className="-mx-4 flex flex-wrap md:justify-end print:hidden">
-            {stepOf.has(key) && (
-              <ButtonLink
-                to={`/goal/topics/${key}`}
-                variant="quiet"
-                aria-label={`Переглянути тему: ${name}`}
-              >
-                Переглянути тему
-              </ButtonLink>
-            )}
-            {!check.isLocked && (
+          {stepOf.has(key) ? (
+            <Icon
+              name="arrow"
+              className="hidden size-4 text-muted group-hover:text-primary md:block print:hidden"
+            />
+          ) : (
+            // Сторінка теми відкрита лише для кроків карти, тож перевірити знову можна тільки тут.
+            !check.isLocked && (
               <Button
                 variant="quiet"
                 aria-label={`Перевірити знання знову: ${name}`}
                 disabled={check.isPending}
                 onClick={() => check.start(key)}
+                className="-mx-4 justify-self-start print:hidden"
               >
                 Перевірити знання знову
               </Button>
-            )}
-          </div>
+            )
+          )}
           {check.noticeFor(key)}
         </li>
       ))}

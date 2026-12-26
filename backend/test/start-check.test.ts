@@ -215,6 +215,13 @@ describe('стартова перевірка', () => {
     const roadmap = await readRoadmap();
     expect(stepOf(roadmap, 'js-basics').signal).toBe('DEFERRED');
     expect(stepOf(roadmap, 'git-basics').signal).toBe('NOT_STUDIED');
+    // Сторінка теми бачить той самий висновок, що й карта.
+    for (const key of ['js-basics', 'react-state', 'git-basics']) {
+      const { type, status, signal, deferredBy } = stepOf(roadmap, key);
+      const { topic } = (await api('get', `/career/roadmap/topics/${key}`)).body;
+      expect(topic).toMatchObject({ confirmedLevel: null });
+      expect(topic.step).toEqual({ type, status, signal, deferredBy });
+    }
   });
 
   it('повторний запит не дублює відповідь, а чужу тему відхиляє', async () => {

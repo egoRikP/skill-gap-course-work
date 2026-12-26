@@ -120,7 +120,7 @@ export interface LearningTopic {
   key: string;
   name: string;
   skill: string;
-  step: Pick<RoadmapStep, 'type' | 'status'>;
+  step: Pick<RoadmapStep, 'type' | 'status' | 'signal' | 'deferredBy'>;
   requiredLevel: number;
   confirmedLevel: number | null;
   materials: {
