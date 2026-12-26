@@ -5,8 +5,6 @@ import { NARROW_WRAP } from '../components/Layout';
 import { PageHeading } from '../components/PageHeading';
 import { Panel } from '../components/Panel';
 
-const ROLES = { USER: 'Користувач', ADMIN: 'Адміністратор' } as const;
-
 export function ProfilePage() {
   const { session, setUser } = useAuth();
   const [googleVersion, setGoogleVersion] = useState(0);
@@ -26,11 +24,9 @@ export function ProfilePage() {
         <h2 id="account-title" className="text-xl font-bold tracking-tight">
           Акаунт
         </h2>
-        <dl className="mt-4 grid gap-x-6 gap-y-1 border-t border-line pt-4 sm:grid-cols-[120px_1fr] sm:gap-y-3">
+        <dl className="mt-4 grid gap-x-6 gap-y-1 border-t border-line pt-4 sm:grid-cols-[120px_1fr]">
           <dt className="text-muted">Основна пошта</dt>
-          <dd className="mb-2 font-semibold break-words sm:mb-0">{user.email}</dd>
-          <dt className="text-muted">Роль</dt>
-          <dd className="font-semibold">{ROLES[user.role]}</dd>
+          <dd className="font-semibold break-words">{user.email}</dd>
         </dl>
       </Panel>
       {/* Після від’єднання панель завантажує стан заново. */}

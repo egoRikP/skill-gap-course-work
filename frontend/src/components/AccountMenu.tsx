@@ -67,7 +67,7 @@ export function AccountMenu({
             <Avatar user={user} className="size-11 text-lg" />
             <div className="min-w-0 wrap-anywhere">
               {user.name && <p className="font-semibold">{user.name}</p>}
-              <p className={user.name ? 'text-sm text-muted' : 'font-semibold'}>{user.email}</p>
+              <p className={`text-sm ${user.name ? 'text-muted' : 'font-semibold'}`}>{user.email}</p>
             </div>
           </div>
           <nav aria-label="Меню акаунта" className="border-t border-line py-2">
