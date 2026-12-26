@@ -88,8 +88,6 @@ function refreshLogin(): Promise<boolean> {
       return true;
     } catch (error) {
       if (isUnauthenticated(error)) return false;
-      // Вхід щойно оновив інший запит, нові cookie вже на місці.
-      if (error instanceof ApiError && error.code === 'ALREADY_REFRESHED') return true;
       throw error;
     }
   }).finally(() => {

@@ -100,7 +100,7 @@ function Question({ check, question, onChange, onStale }: QuestionProps) {
             {question.topic}
           </h2>
           <p className="text-sm text-muted">
-            Питання {check.answeredCount + 1} · усього не більше {check.maxQuestions}
+            Питання {check.answeredCount + 1}, усього не більше {check.maxQuestions}
           </p>
         </div>
         <div className="flex">

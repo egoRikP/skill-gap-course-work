@@ -362,7 +362,7 @@ describe('кнопка цілі', () => {
     replies[`PUT ${GOAL}`] = goal('JUNIOR');
     open('/analytics');
     await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
-    expect(screen.getByText('Змінити ціль з «Frontend · Trainee» на «Frontend · Junior»?')).toBeDefined();
+    expect(screen.getByText('Змінити ціль з «Frontend Trainee» на «Frontend Junior»?')).toBeDefined();
     expect(screen.getByText(/Поточна ціль перейде до попередніх/)).toBeDefined();
     const cancel = screen.getByRole('button', { name: 'Скасувати' });
     expect(document.activeElement).toBe(cancel);

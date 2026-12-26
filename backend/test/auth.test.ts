@@ -269,14 +269,24 @@ describe('оновлення входу', () => {
     expect((await refresh(other)).status).toBe(204);
   });
 
-  it('з одночасних запитів оновлює лише один, і вхід лишається чинним', async () => {
+  it('одночасні запити отримують чинні токени того самого входу', async () => {
     const responses = await Promise.all([refresh(cookie), refresh(cookie), refresh(cookie)]);
-    expect(responses.map(({ status }) => status).sort()).toEqual([204, 409, 409]);
-    const conflict = responses.find(({ status }) => status === 409)!;
-    expect(conflict.body.error.code).toBe('ALREADY_REFRESHED');
-    expect(setCookies(conflict)).toEqual([]);
-    const next = cookieOf(responses.find(({ status }) => status === 204)!);
-    expect((await refresh(next)).status).toBe(204);
+    expect(responses.map(({ status }) => status)).toEqual([204, 204, 204]);
+    for (const response of responses) {
+      expect((await refresh(cookieOf(response))).status).toBe(204);
+    }
+    const families = await prisma.refreshToken.groupBy({ by: ['familyId'] });
+    expect(families).toHaveLength(1);
+  });
+
+  it('загублену відповідь можна повторити, але виняток повтори не подовжують', async () => {
+    await refresh(cookie);
+    const used = await prisma.refreshToken.findFirstOrThrow({ where: { usedAt: { not: null } } });
+    const retried = await refresh(cookie);
+    expect(retried.status).toBe(204);
+    expect((await me(cookieOf(retried))).status).toBe(200);
+    const same = await prisma.refreshToken.findUniqueOrThrow({ where: { tokenHash: used.tokenHash } });
+    expect(same.usedAt).toEqual(used.usedAt);
   });
 
   it('вихід відкликає вхід, навіть якщо збігся з оновленням', async () => {

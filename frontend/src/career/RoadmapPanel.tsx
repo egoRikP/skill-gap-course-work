@@ -74,6 +74,11 @@ export function RoadmapPanel({
         <h2 id="map-title" className="text-xl font-bold tracking-tight sm:text-[23px]">
           Персональна дорожня карта
         </h2>
+        {main.length > 0 && (
+          <p className="hidden text-sm text-muted print:block">
+            Пріоритет — від 0 до 1: що більше число, то важливіша тема.
+          </p>
+        )}
         {roadmap.startCheck?.status === 'COMPLETED' &&
           skillGap.topics.every(({ gap }) => gap === null) && (
             <p className="mt-1 text-sm text-muted">

@@ -164,7 +164,7 @@ describe('сторінка цілі', () => {
 
     it('показує період, результат і чи можна повернутися', async () => {
       const [first, second] = await openArchive();
-      expect(first!.getByText('Frontend · Junior')).toBeDefined();
+      expect(first!.getByText('Frontend Junior')).toBeDefined();
       expect(first!.getByText('1 грудня 2026 р. – 20 грудня 2026 р.')).toBeDefined();
       expect(first!.getByText('Підтверджено 3 з 10 тем')).toBeDefined();
       expect(first!.queryByText(/Ціль досягнуто/)).toBeNull();
@@ -179,7 +179,7 @@ describe('сторінка цілі', () => {
     it('повертає до цілі, а помилку показує біля неї', async () => {
       replies[`PUT ${GOAL}`] = errorReply(404, 'PROFILE_NOT_FOUND', 'Профіль недоступний');
       const [first] = await openArchive();
-      const button = first!.getByRole('button', { name: 'Повернутися до цілі Frontend · Junior' });
+      const button = first!.getByRole('button', { name: 'Повернутися до цілі Frontend Junior' });
       await userEvent.click(button);
       expect((await first!.findByRole('alert')).textContent).toContain('Профіль недоступний');
 

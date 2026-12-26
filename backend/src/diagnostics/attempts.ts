@@ -299,16 +299,3 @@ export function abortAttempt(
     toView(await abort(tx, await requireActiveAttempt(tx, userId, attemptId))),
   );
 }
-
-/** Перериває спробу й одразу починає нову з тієї самої теми. */
-export function restartAttempt(
-  prisma: PrismaClient,
-  userId: number,
-  attemptId: number,
-): Promise<AttemptView> {
-  return changeAttempts(prisma, userId, async (tx) => {
-    const attempt = await requireActiveAttempt(tx, userId, attemptId);
-    await abort(tx, attempt);
-    return createAttempt(tx, userId, attempt.topicId);
-  });
-}

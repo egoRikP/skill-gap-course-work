@@ -46,7 +46,7 @@ interface ActionProps extends GoalActionProps {
   initial: CareerGoal | null;
 }
 
-const nameOf = ({ profession, level }: ProfileRef) => `${profession.name} · ${LEVEL_NAMES[level]}`;
+const nameOf = ({ profession, level }: ProfileRef) => `${profession.name} ${LEVEL_NAMES[level]}`;
 
 function Action({ initial, target, isAvailable }: ActionProps) {
   const [goal, setGoal] = useState(initial);

@@ -310,9 +310,10 @@ describe('переривання й повторна діагностика', ()
     expect(history.map(({ level }) => level)).toEqual([5, 1]);
   });
 
-  it('перезапуск перериває спробу й починає нову з небачених питань', async () => {
+  it('після переривання нова спроба починається з небачених питань', async () => {
     const first = await play('+', await start());
-    const { attempt } = (await post(`/${first.id}/restart`)).body;
+    await post(`/${first.id}/abort`);
+    const attempt = await start();
     expect(attempt).toMatchObject({ status: 'ACTIVE', answeredCount: 0 });
     expect(attempt.id).not.toBe(first.id);
     // Питання 2.1 і 2.2 уже показано, тож далі 2.3, 2.4 і лише потім знайомі.
@@ -332,7 +333,6 @@ describe('переривання й повторна діагностика', ()
     for (const response of [
       await post(`/${started.id}/answers`, { questionId: started.question!.id, selected: ['a'] }),
       await post(`/${started.id}/abort`),
-      await post(`/${started.id}/restart`),
     ]) {
       expect(response.status).toBe(409);
       expect(response.body.error.code).toBe('ATTEMPT_FINISHED');
@@ -370,7 +370,6 @@ describe('обмеження', () => {
     for (const [path, body] of [
       ['answers', { questionId: question!.id, selected: ['a'] }],
       ['abort', {}],
-      ['restart', {}],
     ] as const) {
       expect((await post(`/${id}/${path}`, body, other.cookie)).status).toBe(404);
     }

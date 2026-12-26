@@ -41,7 +41,7 @@ export function PreviousGoals({ profiles, pending, error, onReturn }: PreviousGo
       </p>
       <ul className="mt-4 divide-y divide-line">
         {goals.map((goal) => {
-          const name = `${goal.profession.name} · ${LEVEL_NAMES[goal.level]}`;
+          const name = `${goal.profession.name} ${LEVEL_NAMES[goal.level]}`;
           return (
             <li
               key={name}
@@ -52,7 +52,7 @@ export function PreviousGoals({ profiles, pending, error, onReturn }: PreviousGo
                 <p className="text-sm text-muted">{periodOf(goal)}</p>
                 <p className="text-sm text-muted">
                   {goal.completedAt && (
-                    <span className="font-semibold text-success">Ціль досягнуто · </span>
+                    <span className="mr-3 font-semibold text-success">Ціль досягнуто</span>
                   )}
                   Підтверджено {goal.knownTopicCount} з {goal.topicCount} тем
                 </p>

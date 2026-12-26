@@ -67,7 +67,7 @@ describe('стартова перевірка', () => {
   it('проходить питання й відкриває «Мій розвиток»', async () => {
     replies[`${START}/answers`] = check(2, { answeredCount: 1 });
     const router = open(PAGE);
-    expect(await screen.findByText('Питання 1 · усього не більше 16')).toBeDefined();
+    expect(await screen.findByText('Питання 1, усього не більше 16')).toBeDefined();
     await userEvent.click(screen.getByRole('radio', { name: 'Другий' }));
     await click('Відповісти');
 

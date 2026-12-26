@@ -41,6 +41,7 @@ describe('доступ до адміністрування', () => {
     signIn('USER');
     open('/admin');
     expect(await screen.findByRole('heading', { name: 'Недостатньо прав' })).toBeDefined();
+    expect(document.title).toBe('Недостатньо прав — Skill-Gap');
     await userEvent.click(screen.getByRole('button', { name: /^Меню акаунта/ }));
     expect(screen.getByRole('link', { name: 'Профіль' })).toBeDefined();
     expect(screen.queryByRole('link', { name: 'Панель адміністратора' })).toBeNull();

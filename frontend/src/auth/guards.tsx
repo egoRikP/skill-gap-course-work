@@ -21,7 +21,7 @@ export function RequireUser() {
         <StateBox
           role="alert"
           icon="alert"
-          title="Не вдалося перевірити сесію"
+          title="Не вдалося перевірити вхід"
           message="Сервер тимчасово недоступний. Ваш вхід збережено, спробуйте ще раз."
           action={
             <Button variant="secondary" onClick={retry}>
@@ -43,12 +43,15 @@ export function RequireAdmin() {
   const { session } = useAuth();
   if (session.status === 'user' && session.user.role === 'ADMIN') return <Outlet />;
   return (
-    <StateBox
-      icon="alert"
-      title="Недостатньо прав"
-      message="Ця сторінка доступна лише адміністратору."
-      action={<ButtonLink to="/">На головну</ButtonLink>}
-    />
+    <>
+      <title>Недостатньо прав — Skill-Gap</title>
+      <StateBox
+        icon="alert"
+        title="Недостатньо прав"
+        message="Ця сторінка доступна лише адміністратору."
+        action={<ButtonLink to="/">На головну</ButtonLink>}
+      />
+    </>
   );
 }
 

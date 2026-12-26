@@ -37,11 +37,6 @@ describe('оновлення входу', () => {
     expect(calls(DATA)).toBe(6);
   });
 
-  it('якщо вхід щойно оновила інша вкладка, просто повторює запит', async () => {
-    expireAccess(errorReply(409, 'ALREADY_REFRESHED', 'Вхід щойно оновлено') as { status: number });
-    expect(await request('/data')).toEqual({ value: 1 });
-  });
-
   it('коли вхід завершено, повідомляє про це один раз і не повторює запит', async () => {
     replies[DATA] = GUEST;
     const onEnd = vi.fn();

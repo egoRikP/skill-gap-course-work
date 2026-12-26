@@ -7,7 +7,6 @@ import {
   abortAttempt,
   answerQuestion,
   findActiveAttempt,
-  restartAttempt,
   startAttempt,
 } from './attempts.js';
 import {
@@ -54,11 +53,6 @@ export function diagnosticRoutes({ prisma, jwtSecret }: AppDeps): Router {
   router.post('/attempts/:id/abort', async (req, res) => {
     const { id: attemptId } = parseInput(paramsSchema, req.params);
     res.json({ attempt: await abortAttempt(prisma, currentUser(res).id, attemptId) });
-  });
-
-  router.post('/attempts/:id/restart', async (req, res) => {
-    const { id: attemptId } = parseInput(paramsSchema, req.params);
-    res.json({ attempt: await restartAttempt(prisma, currentUser(res).id, attemptId) });
   });
 
   router.get('/start-check', async (_req, res) => {
