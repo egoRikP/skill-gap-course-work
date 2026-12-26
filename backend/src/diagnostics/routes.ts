@@ -7,7 +7,6 @@ import {
   abortAttempt,
   answerQuestion,
   findActiveAttempt,
-  restartAttempt,
   startAttempt,
 } from './attempts.js';
 import {
@@ -24,7 +23,7 @@ const startSchema = z.strictObject({ topic: z.string().min(1) });
 /** Порожній selected — «Не знаю». */
 const answerSchema = z.strictObject({ questionId: id, selected: z.array(z.string()) });
 
-const beginStartSchema = z.strictObject({ notStudied: z.array(z.string()) });
+const beginStartSchema = z.strictObject({ studied: z.array(z.string()) });
 const skipSchema = z.strictObject({ questionId: id });
 
 export function diagnosticRoutes({ prisma, jwtSecret }: AppDeps): Router {
@@ -56,18 +55,13 @@ export function diagnosticRoutes({ prisma, jwtSecret }: AppDeps): Router {
     res.json({ attempt: await abortAttempt(prisma, currentUser(res).id, attemptId) });
   });
 
-  router.post('/attempts/:id/restart', async (req, res) => {
-    const { id: attemptId } = parseInput(paramsSchema, req.params);
-    res.json({ attempt: await restartAttempt(prisma, currentUser(res).id, attemptId) });
-  });
-
   router.get('/start-check', async (_req, res) => {
     res.json({ startCheck: await readStartCheck(prisma, currentUser(res).id) });
   });
 
   router.post('/start-check', async (req, res) => {
-    const { notStudied } = parseInput(beginStartSchema, req.body);
-    res.json({ startCheck: await beginStartCheck(prisma, currentUser(res).id, notStudied) });
+    const { studied } = parseInput(beginStartSchema, req.body);
+    res.json({ startCheck: await beginStartCheck(prisma, currentUser(res).id, studied) });
   });
 
   router.post('/start-check/answers', async (req, res) => {

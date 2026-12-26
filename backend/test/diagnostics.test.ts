@@ -105,8 +105,9 @@ describe('діагностична спроба', () => {
 
   it('показує вимогу лише поточної цілі', async () => {
     expect((await start()).requiredLevel).toBe(4);
+    const attempt = await start();
     await prisma.roadmap.updateMany({ data: { archivedAt: new Date() } });
-    expect((await getActive()).body.attempt.requiredLevel).toBeNull();
+    expect((await post(`/${attempt.id}/abort`)).body.attempt.requiredLevel).toBeNull();
   });
 
   it('починається зі складності 2 і не передає клієнту ключів', async () => {
@@ -297,15 +298,22 @@ describe('переривання й повторна діагностика', ()
 
   it('новий результат замінює рівень, а історія зберігається', async () => {
     expect((await play('++++++', await start())).previousLevel).toBeNull();
-    expect(await play('--++', await start())).toMatchObject({ level: 1, previousLevel: 5 });
+    // Рівень, який може змінитися, видно ще до результату.
+    const repeated = await start();
+    expect(repeated).toMatchObject({ level: null, previousLevel: 5 });
+    expect((await getActive()).body.attempt).toEqual(repeated);
+    const answered = await play('-', repeated);
+    expect(answered.previousLevel).toBe(5);
+    expect(await play('-++', answered)).toMatchObject({ level: 1, previousLevel: 5 });
     expect([...(await loadConfirmedLevels(prisma, userId)).values()]).toEqual([1]);
     const history = await prisma.testAttempt.findMany({ orderBy: { id: 'asc' } });
     expect(history.map(({ level }) => level)).toEqual([5, 1]);
   });
 
-  it('перезапуск перериває спробу й починає нову з небачених питань', async () => {
+  it('після переривання нова спроба починається з небачених питань', async () => {
     const first = await play('+', await start());
-    const { attempt } = (await post(`/${first.id}/restart`)).body;
+    await post(`/${first.id}/abort`);
+    const attempt = await start();
     expect(attempt).toMatchObject({ status: 'ACTIVE', answeredCount: 0 });
     expect(attempt.id).not.toBe(first.id);
     // Питання 2.1 і 2.2 уже показано, тож далі 2.3, 2.4 і лише потім знайомі.
@@ -325,7 +333,6 @@ describe('переривання й повторна діагностика', ()
     for (const response of [
       await post(`/${started.id}/answers`, { questionId: started.question!.id, selected: ['a'] }),
       await post(`/${started.id}/abort`),
-      await post(`/${started.id}/restart`),
     ]) {
       expect(response.status).toBe(409);
       expect(response.body.error.code).toBe('ATTEMPT_FINISHED');
@@ -363,7 +370,6 @@ describe('обмеження', () => {
     for (const [path, body] of [
       ['answers', { questionId: question!.id, selected: ['a'] }],
       ['abort', {}],
-      ['restart', {}],
     ] as const) {
       expect((await post(`/${id}/${path}`, body, other.cookie)).status).toBe(404);
     }
@@ -392,6 +398,53 @@ describe('обмеження', () => {
   it('відхиляє некоректний ID', async () => {
     expect((await post('/abc/abort')).status).toBe(400);
     expect((await post('/99999999999/abort')).status).toBe(400);
+  });
+});
+
+describe('незавершена спроба після зміни цілі', () => {
+  /** Друга ціль містить лише js-basics. */
+  beforeEach(async () => {
+    const { professionId } = await prisma.professionProfile.findFirstOrThrow();
+    await prisma.professionProfile.create({
+      data: {
+        professionId,
+        level: 'TRAINEE',
+        status: 'PUBLISHED',
+        publishedAt: new Date(),
+        sampleSize: 0,
+        topics: { create: { topicId: await topicId('js-basics'), requiredLevel: 2 } },
+      },
+    });
+  });
+  const switchTo = (level: 'TRAINEE' | 'JUNIOR') =>
+    selectGoal(prisma, userId, { profession: 'frontend', level });
+
+  it('з теми поза новою ціллю не показується й не блокує перевірок', async () => {
+    const old = await play('+', await start('html-basics'));
+    await switchTo('TRAINEE');
+    expect((await getActive()).body).toEqual({ attempt: null });
+
+    const current = await start('js-basics');
+    expect((await getActive()).body.attempt.id).toBe(current.id);
+    expect(await prisma.testAttempt.findUniqueOrThrow({ where: { id: old.id } })).toMatchObject({
+      status: 'ABORTED',
+      level: null,
+    });
+  });
+
+  it('продовжується після повернення до попередньої цілі', async () => {
+    const old = await play('+', await start('html-basics'));
+    await switchTo('TRAINEE');
+    // Невдалий старт не перериває відкладеної спроби.
+    expect((await post('', { topic: 'html-basics' })).body.error.code).toBe('TOPIC_NOT_AVAILABLE');
+    await switchTo('JUNIOR');
+    expect((await getActive()).body.attempt).toEqual(old);
+  });
+
+  it('зі спільної теми лишається активною', async () => {
+    const shared = await start('js-basics');
+    await switchTo('TRAINEE');
+    expect((await getActive()).body.attempt).toMatchObject({ id: shared.id, requiredLevel: 2 });
   });
 });
 

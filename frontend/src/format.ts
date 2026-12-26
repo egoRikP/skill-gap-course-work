@@ -1,11 +1,6 @@
 const pluralRules = new Intl.PluralRules('uk');
 const numberFormat = new Intl.NumberFormat('uk');
 const percentFormat = new Intl.NumberFormat('uk', { style: 'percent' });
-const frequencyFormat = new Intl.NumberFormat('uk', {
-  style: 'percent',
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
 const monthFormat = new Intl.DateTimeFormat('uk', { month: 'long', timeZone: 'UTC' });
 const listFormat = new Intl.ListFormat('uk');
 const dateFormat = new Intl.DateTimeFormat('uk', { dateStyle: 'long' });
@@ -36,12 +31,11 @@ export function formatShare(share: number): string {
   return percentFormat.format(share);
 }
 
-/** Частота до десятих відсотка. Округлення не видає рідкісне за відсутнє, а неповне — за повне. */
+/** Частота цілими відсотками. Округлення не видає рідкісне за відсутнє, а неповне — за повне. */
 export function formatFrequency(share: number): string {
-  if (share > 0 && share < 0.0005) return '<0,1%';
-  if (share < 1 && share >= 0.9995) return '>99,9%';
-  // Однакова кількість знаків вирівнює стовпці; 0% і 100% — точні значення.
-  return share === 0 || share === 1 ? formatShare(share) : frequencyFormat.format(share);
+  if (share > 0 && share < 0.005) return '<1%';
+  if (share < 1 && share >= 0.995) return '>99%';
+  return formatShare(share);
 }
 
 /** «React і TypeScript» */

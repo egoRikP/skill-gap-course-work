@@ -39,7 +39,7 @@ export interface AttemptView {
   question: (Pick<AttemptItem, 'format' | 'prompt' | 'options'> & { id: number }) | null;
   /** Підтверджений рівень; null, якщо спроба не дала оцінки. */
   level: number | null;
-  /** У результаті повторної діагностики — рівень до неї; інакше null. */
+  /** Рівень, підтверджений до цієї спроби; null, якщо тему ще не оцінювали або спробу перервано. */
   previousLevel: number | null;
 }
 
@@ -60,6 +60,9 @@ const withTopic = (userId: number) =>
 type AttemptRow = TestAttempt & {
   topic: { key: string; name: string; profiles: { requiredLevel: number }[] };
 };
+
+/** Після зміни цілі незавершена спроба може лишитися з теми, якої в новій цілі немає. */
+const isInCurrentGoal = ({ topic }: AttemptRow) => topic.profiles.length > 0;
 
 // items записує лише цей модуль, тому структура відома.
 const itemsOf = (attempt: Pick<TestAttempt, 'items'>) => attempt.items as unknown as AttemptItem[];
@@ -85,6 +88,12 @@ function toView(attempt: AttemptRow, previousLevel: number | null = null): Attem
     level: attempt.level,
     previousLevel,
   };
+}
+
+/** Незавершена спроба разом із рівнем, який вона може змінити. */
+async function toActiveView(db: PrismaClient | Tx, attempt: AttemptRow): Promise<AttemptView> {
+  const levels = await loadConfirmedLevels(db, attempt.userId);
+  return toView(attempt, levels.get(attempt.topicId) ?? null);
 }
 
 /** Наступний крок за відповідями спроби; питання, яких користувач ще не бачив, ідуть першими. */
@@ -130,7 +139,7 @@ async function createAttempt(tx: Tx, userId: number, topicId: number): Promise<A
     data: { userId, topicId, items: toJson([toItem(step.question)]) },
     include: withTopic(userId),
   });
-  return toView(attempt);
+  return toActiveView(tx, attempt);
 }
 
 /** Спроба користувача, яку ще можна змінити; чужа виглядає як неіснуюча. */
@@ -187,6 +196,7 @@ function changeAttempts<T>(
   });
 }
 
+/** Незавершена спроба з теми поточної цілі. */
 export async function findActiveAttempt(
   prisma: PrismaClient,
   userId: number,
@@ -195,10 +205,13 @@ export async function findActiveAttempt(
     where: { userId, status: 'ACTIVE' },
     include: withTopic(userId),
   });
-  return attempt && toView(attempt);
+  return attempt && isInCurrentGoal(attempt) ? toActiveView(prisma, attempt) : null;
 }
 
-/** Починає діагностику теми поточної цілі або повертає вже розпочату спробу з цієї теми. */
+/**
+ * Починає діагностику теми поточної цілі або повертає вже розпочату спробу з цієї теми.
+ * Спробу з теми поза ціллю перериває: завершити її з карти вже не можна.
+ */
 export function startAttempt(
   prisma: PrismaClient,
   userId: number,
@@ -209,8 +222,8 @@ export function startAttempt(
       where: { userId, status: 'ACTIVE' },
       include: withTopic(userId),
     });
-    if (active?.topic.key === topicKey) return toView(active);
-    if (active) {
+    if (active && isInCurrentGoal(active)) {
+      if (active.topic.key === topicKey) return toActiveView(tx, active);
       throw new HttpError(
         409,
         'ACTIVE_ATTEMPT_EXISTS',
@@ -228,6 +241,7 @@ export function startAttempt(
     if (!topic) {
       throw new HttpError(404, 'TOPIC_NOT_AVAILABLE', 'Ця тема не входить до вашої поточної цілі');
     }
+    if (active) await abort(tx, active);
     return createAttempt(tx, userId, topic.id);
   });
 }
@@ -264,7 +278,8 @@ export function answerQuestion(
       case 'insufficient':
         return toView(await abort(tx, attempt, answered));
       case 'question':
-        return toView(
+        return toActiveView(
+          tx,
           await tx.testAttempt.update({
             where: { id: attempt.id },
             data: { items: toJson([...answered, toItem(step.question)]) },
@@ -283,17 +298,4 @@ export function abortAttempt(
   return changeAttempts(prisma, userId, async (tx) =>
     toView(await abort(tx, await requireActiveAttempt(tx, userId, attemptId))),
   );
-}
-
-/** Перериває спробу й одразу починає нову з тієї самої теми. */
-export function restartAttempt(
-  prisma: PrismaClient,
-  userId: number,
-  attemptId: number,
-): Promise<AttemptView> {
-  return changeAttempts(prisma, userId, async (tx) => {
-    const attempt = await requireActiveAttempt(tx, userId, attemptId);
-    await abort(tx, attempt);
-    return createAttempt(tx, userId, attempt.topicId);
-  });
 }

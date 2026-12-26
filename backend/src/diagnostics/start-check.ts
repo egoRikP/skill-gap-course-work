@@ -3,7 +3,8 @@
  * попередні висновки. Підтвердженого рівня (ALG-02) вона не визначає.
  */
 
-export const MAX_START_QUESTIONS = 14;
+/** Верхня межа: 24 вистачає, щоб оцінити всі теми найбільшого профілю (17 тем). */
+export const MAX_START_QUESTIONS = 24;
 /** Питань на тему; складність дорівнює потрібному рівню. */
 export const QUESTIONS_PER_TOPIC = 2;
 
@@ -21,7 +22,7 @@ export interface StartTopic {
 /** Відповіді стартової перевірки. */
 export interface StartEvidence {
   answers: readonly { topicId: number; isCorrect: boolean }[];
-  /** Теми, які користувач позначив «Не вивчав». */
+  /** Теми, яких користувач не вивчав: не позначені на початку або пропущені. */
   notStudied: ReadonlySet<number>;
 }
 
@@ -60,6 +61,32 @@ function collectAncestors(topics: readonly StartTopic[]): Map<number, Set<number
     ancestors.set(topicId, found);
   }
   return ancestors;
+}
+
+/**
+ * Невивчені теми за позначками «вже вивчав». Основи позначеної теми лишаються відкритими,
+ * навіть якщо їх не позначено: інакше сама тема чекала б на них і питань із неї не було б.
+ */
+export function findNotStudied(
+  topics: readonly StartTopic[],
+  studied: ReadonlySet<number>,
+): number[] {
+  const ancestors = collectAncestors(topics);
+  const open = new Set([...studied].flatMap((id) => [id, ...(ancestors.get(id) ?? [])]));
+  return topics
+    .filter(({ topicId, confirmedLevel }) => confirmedLevel === null && !open.has(topicId))
+    .map(({ topicId }) => topicId);
+}
+
+/** Скільки питань щонайбільше може бути в цій перевірці з урахуванням пропущених тем. */
+export function maxStartQuestions(topics: readonly StartTopic[], evidence: StartEvidence): number {
+  const { answers, notStudied } = evidence;
+  const open = topics.filter((topic) => {
+    return topic.confirmedLevel === null && !notStudied.has(topic.topicId);
+  });
+  const isOpen = (id: number) => open.some(({ topicId }) => topicId === id);
+  const closedAnswers = answers.filter(({ topicId }) => !isOpen(topicId)).length;
+  return Math.min(MAX_START_QUESTIONS, open.length * QUESTIONS_PER_TOPIC + closedAnswers);
 }
 
 /** Висновок лише за власними відповідями теми; null — їх ще не досить. */

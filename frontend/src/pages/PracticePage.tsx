@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import { ApiError, send } from '../api';
 import type { Practice, PracticeResult } from '../career/practice';
@@ -15,7 +15,6 @@ import { QuestionForm } from '../diagnostics/QuestionForm';
 import { AttemptError } from '../diagnostics/AttemptError';
 import { useAttemptAction } from '../diagnostics/useAttemptAction';
 import { useOpenDiagnostics } from '../diagnostics/useOpenDiagnostics';
-import { formatShare } from '../format';
 import { useApi } from '../useApi';
 
 export function PracticePage() {
@@ -56,7 +55,7 @@ function Loader({ topicKey, onRestart }: { topicKey: string; onRestart: () => vo
       <BackLink to={`/goal/topics/${practice.topic.key}`}>Тема й матеріали</BackLink>
       <PageHeading
         title={`Практика: ${practice.topic.name}`}
-        intro="Потренуйтеся перед перевіркою знань. Практика не змінює ваш рівень."
+        intro="Після кожної відповіді побачите пояснення. Практика не змінює ваш рівень."
       />
       {practice.questions.length === 0 ? (
         <Panel>
@@ -80,12 +79,14 @@ function Loader({ topicKey, onRestart }: { topicKey: string; onRestart: () => vo
 function PracticeTest({ practice, onRestart }: { practice: Practice; onRestart: () => void }) {
   const { topic, revision, questions } = practice;
   const [answers, setAnswers] = useState<{ questionId: number; selected: string[] }[]>([]);
+  // Результат усіх наданих відповідей: сервер щоразу перевіряє їх разом.
   const [result, setResult] = useState<PracticeResult | null>(null);
+  /** Номер питання на екрані; після останнього — підсумок. */
+  const [index, setIndex] = useState(0);
   const [isPending, setIsPending] = useState(false);
   const [isChanged, setIsChanged] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (result) return <Result topic={topic} result={result} onRestart={onRestart} />;
   if (isChanged) {
     return (
       <Panel>
@@ -100,13 +101,25 @@ function PracticeTest({ practice, onRestart }: { practice: Practice; onRestart: 
       </Panel>
     );
   }
+  const question = questions[index];
+  if (!question) return result && <Summary topic={topic} result={result} onRestart={onRestart} />;
 
-  const question = questions[answers.length]!;
-  const isLast = answers.length === questions.length - 1;
+  const progress = `Питання ${index + 1} з ${questions.length}`;
+  const reviewed = answers.length > index ? result?.questions[index] : undefined;
+  if (reviewed) {
+    return (
+      <QuestionReview
+        key={question.id}
+        question={reviewed}
+        progress={progress}
+        nextLabel={index === questions.length - 1 ? 'Завершити' : 'Наступне питання'}
+        onNext={() => setIndex(index + 1)}
+      />
+    );
+  }
 
   const answer = async (selected: string[]) => {
     const given = [...answers, { questionId: question.id, selected }];
-    if (!isLast) return setAnswers(given);
     setError(null);
     setIsPending(true);
     try {
@@ -114,35 +127,126 @@ function PracticeTest({ practice, onRestart }: { practice: Practice; onRestart: 
         revision,
         answers: given,
       });
+      setAnswers(given);
       setResult(response.result);
     } catch (cause) {
-      setIsPending(false);
       if (cause instanceof ApiError && cause.code === 'PRACTICE_CHANGED') return setIsChanged(true);
-      setError(cause instanceof ApiError ? cause.message : 'Не вдалося перевірити відповіді.');
+      setError(cause instanceof ApiError ? cause.message : 'Не вдалося перевірити відповідь.');
+    } finally {
+      setIsPending(false);
     }
   };
 
   return (
     <Panel aria-labelledby="practice-progress">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line px-5 py-4 sm:px-6">
-        <h2 id="practice-progress" className="text-lg font-bold tracking-tight">
-          Питання {answers.length + 1} з {questions.length}
-        </h2>
-        <p className="text-sm text-muted">Відповіді перевіримо в кінці</p>
-      </div>
+      <h2
+        id="practice-progress"
+        className="border-b border-line px-5 py-4 text-lg font-bold tracking-tight sm:px-6"
+      >
+        {progress}
+      </h2>
       <QuestionForm
         key={question.id}
         question={question}
         isPending={isPending}
         error={error}
-        submitLabel={isLast ? 'Завершити' : 'Далі'}
+        submitLabel="Перевірити відповідь"
         onAnswer={(selected) => void answer(selected)}
       />
     </Panel>
   );
 }
 
-function Result({
+function noteOf(isSelected: boolean, isRight: boolean): string | null {
+  if (isSelected) return isRight ? 'Ваша відповідь, правильна' : 'Ваша відповідь';
+  return isRight ? 'Правильна відповідь' : null;
+}
+
+/** Розбір щойно наданої відповіді. */
+function QuestionReview({
+  question,
+  progress,
+  nextLabel,
+  onNext,
+}: {
+  question: PracticeResult['questions'][number];
+  progress: string;
+  nextLabel: string;
+  onNext: () => void;
+}) {
+  const { prompt, options, selected, correct, isCorrect, explanation, source } = question;
+  const verdict = isCorrect ? 'Правильно' : selected.length === 0 ? 'Пропущено' : 'Неправильно';
+  // Розбір замінює форму разом із кнопкою, тому фокус переводимо на вердикт.
+  const header = useRef<HTMLDivElement>(null);
+  useEffect(() => header.current?.focus(), []);
+
+  return (
+    <Panel aria-labelledby="practice-progress">
+      <div
+        ref={header}
+        tabIndex={-1}
+        className="flex items-center justify-between gap-3 border-b border-line px-5 py-4 outline-none sm:px-6"
+      >
+        <h2 id="practice-progress" className="text-lg font-bold tracking-tight">
+          {progress}
+        </h2>
+        <Badge tone={isCorrect ? 'success' : selected.length === 0 ? 'neutral' : 'danger'}>
+          {verdict}
+        </Badge>
+      </div>
+      <div className="grid gap-4 p-5 sm:p-6">
+        <div className="min-w-0 font-semibold break-words sm:text-base">
+          <CodeText>{prompt}</CodeText>
+        </div>
+        <ul className="grid min-w-0 gap-2">
+          {options.map(({ key, text }) => {
+            const isRight = correct.includes(key);
+            const isSelected = selected.includes(key);
+            const note = noteOf(isSelected, isRight);
+            return (
+              <li
+                key={key}
+                className={`min-w-0 rounded-control border px-3.5 py-2.5 break-words ${
+                  isRight
+                    ? 'border-success-line bg-success-tint'
+                    : isSelected
+                      ? 'border-danger-line bg-danger-tint'
+                      : 'border-line'
+                }`}
+              >
+                <CodeText>{text}</CodeText>
+                {note && (
+                  <p
+                    className={`mt-1 text-sm font-semibold ${isRight ? 'text-success' : 'text-danger'}`}
+                  >
+                    {note}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <div className="grid min-w-0 gap-1.5 break-words">
+          {explanation && (
+            <>
+              <h3 className="font-bold">Пояснення</h3>
+              <CodeText>{explanation}</CodeText>
+            </>
+          )}
+          <p className="text-sm text-muted">
+            Джерело: <ExternalLink url={source}>{new URL(source).hostname}</ExternalLink>
+          </p>
+        </div>
+        <div>
+          <Button onClick={onNext}>{nextLabel}</Button>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+/** Підсумок: головна дія залежить від результату, але перевірка доступна завжди. */
+function Summary({
   topic,
   result,
   onRestart,
@@ -151,127 +255,54 @@ function Result({
   result: PracticeResult;
   onRestart: () => void;
 }) {
+  const openDiagnostics = useOpenDiagnostics();
+  const action = useAttemptAction(openDiagnostics);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
 
-  return (
-    <div className="grid gap-4">
-      <Panel aria-labelledby="practice-result" className="grid gap-4 p-5 sm:p-6">
-        <div>
-          <p className="text-sm text-muted">Результат практики</p>
-          <h2
-            id="practice-result"
-            ref={heading}
-            tabIndex={-1}
-            className="mt-0.5 text-xl font-bold tracking-tight outline-none sm:text-[23px]"
-          >
-            Правильно {result.correctCount} з {result.total} (
-            {formatShare(result.correctCount / result.total)})
-          </h2>
-        </div>
-        <p className="text-muted">
-          Ваш рівень не змінився. Щоб оновити його, перевірте знання.
-        </p>
-        <DiagnoseAction topicKey={topic.key}>
-          <Button variant="secondary" onClick={onRestart}>
-            Практика ще раз
-          </Button>
-          <ButtonLink to={`/goal/topics/${topic.key}`} variant="secondary">
-            До матеріалів
-          </ButtonLink>
-        </DiagnoseAction>
-      </Panel>
-      <ol className="grid gap-4">
-        {result.questions.map((question, index) => (
-          <li key={question.id}>
-            <QuestionReview question={question} position={index + 1} />
-          </li>
-        ))}
-      </ol>
-      <Panel aria-labelledby="after-title" className="grid gap-4 p-5 sm:p-6">
-        <h2 id="after-title" className="text-lg font-bold tracking-tight">
-          Готові підтвердити рівень?
-        </h2>
-        <DiagnoseAction topicKey={topic.key} />
-      </Panel>
-    </div>
+  const isPerfect = result.correctCount === result.total;
+  const check = (
+    <Button
+      variant={isPerfect ? 'primary' : 'secondary'}
+      disabled={action.isPending}
+      onClick={() => void action.run('', { topic: topic.key }, openDiagnostics)}
+    >
+      Перевірити знання
+    </Button>
   );
-}
-
-/** Головна дія після практики; помилка з'являється під нею. */
-function DiagnoseAction({ topicKey, children }: { topicKey: string; children?: ReactNode }) {
-  const openDiagnostics = useOpenDiagnostics();
-  const action = useAttemptAction(openDiagnostics);
   return (
-    <>
-      <div className="flex flex-wrap gap-2.5">
-        <Button
-          disabled={action.isPending}
-          onClick={() => void action.run('', { topic: topicKey }, openDiagnostics)}
+    <Panel aria-labelledby="practice-result" className="grid gap-4 p-5 sm:p-6">
+      <div>
+        <p className="text-sm text-muted">Результат практики</p>
+        <h2
+          id="practice-result"
+          ref={heading}
+          tabIndex={-1}
+          className="mt-0.5 text-xl font-bold tracking-tight outline-none sm:text-[23px]"
         >
-          Перевірити знання
+          Правильно {result.correctCount} з {result.total}
+        </h2>
+      </div>
+      <p className="text-muted">
+        {isPerfect
+          ? 'Тепер можна підтвердити рівень перевіркою знань.'
+          : 'Перегляньте матеріал ще раз, а потім перевірте знання.'}{' '}
+        Практика не змінює ваш рівень.
+      </p>
+      <div className="flex flex-wrap gap-2.5">
+        {isPerfect && check}
+        <ButtonLink
+          to={`/goal/topics/${topic.key}`}
+          variant={isPerfect ? 'secondary' : 'primary'}
+        >
+          До матеріалів
+        </ButtonLink>
+        {!isPerfect && check}
+        <Button variant="quiet" onClick={onRestart}>
+          Практика ще раз
         </Button>
-        {children}
       </div>
       <AttemptError action={action} />
-    </>
-  );
-}
-
-function QuestionReview({
-  question,
-  position,
-}: {
-  question: PracticeResult['questions'][number];
-  position: number;
-}) {
-  const { prompt, options, selected, correct, isCorrect, explanation, source } = question;
-  const verdict = isCorrect ? 'Правильно' : selected.length === 0 ? 'Пропущено' : 'Неправильно';
-  return (
-    <Panel aria-label={`Питання ${position}`} className="grid gap-3 p-5 sm:p-6">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-muted">Питання {position}</p>
-        <Badge tone={isCorrect ? 'accent' : 'danger'}>{verdict}</Badge>
-      </div>
-      <div className="min-w-0 font-semibold break-words">
-        <CodeText>{prompt}</CodeText>
-      </div>
-      <ul className="grid gap-2">
-        {options.map(({ key, text }) => {
-          const isRight = correct.includes(key);
-          const isSelected = selected.includes(key);
-          const notes = [isSelected && 'ваш вибір', isRight && 'правильна відповідь'].filter(
-            Boolean,
-          );
-          return (
-            <li
-              key={key}
-              className={`min-w-0 rounded-control border px-3.5 py-2.5 break-words ${
-                isRight
-                  ? 'border-gap bg-tint'
-                  : isSelected
-                    ? 'border-danger-line bg-danger-tint'
-                    : 'border-line'
-              }`}
-            >
-              <CodeText>{text}</CodeText>
-              {notes.length > 0 && (
-                <p className="text-sm font-semibold text-muted-strong first-letter:uppercase">
-                  {notes.join(', ')}
-                </p>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      {explanation && (
-        <div className="min-w-0 break-words">
-          <CodeText>{explanation}</CodeText>
-        </div>
-      )}
-      <p className="text-sm text-muted">
-        Джерело: <ExternalLink url={source}>{new URL(source).hostname}</ExternalLink>
-      </p>
     </Panel>
   );
 }

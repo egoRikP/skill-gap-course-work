@@ -22,6 +22,12 @@ const packages = ['content.json', 'content.backend-nodejs.json'].map(
     ) as ContentPackage,
 );
 const bank = new Map(packages.flatMap(({ questions }) => questions).map((q) => [q.prompt, q]));
+/** Теми профілю Junior, крім названої. */
+const except = (excluded: string | null, index = 0) =>
+  packages[index]!.profiles.find(({ level }) => level === 'JUNIOR')!
+    .topics.map(({ topic }) => topic)
+    .filter((key) => key !== excluded);
+const ALL = except(null);
 const PATH = '/diagnostics/start-check';
 /** Проходження — десятки запитів, тому стандартних 5 секунд може не вистачити. */
 const SLOW = 30_000;
@@ -88,14 +94,14 @@ afterAll(() => prisma.$disconnect());
 describe('стартова перевірка', () => {
   it('доступна лише після входу та з обраною ціллю', async () => {
     expect((await api('get', PATH, undefined, 'access_token=x')).status).toBe(401);
-    expect((await api('post', PATH, { notStudied: [] }, 'access_token=x')).status).toBe(401);
+    expect((await api('post', PATH, { studied: [] }, 'access_token=x')).status).toBe(401);
     await prisma.roadmap.deleteMany();
-    expect(await codeOf('', { notStudied: [] })).toBe('GOAL_REQUIRED');
+    expect(await codeOf('', { studied: [] })).toBe('GOAL_REQUIRED');
     expect((await api('get', PATH)).body).toEqual({ startCheck: null });
   });
 
   it('не видає клієнту ключів, складності й правильності', async () => {
-    const check = await answer(await post('', { notStudied: [] }), true);
+    const check = await answer(await post('', { studied: ALL }), true);
     expect(Object.keys(check).sort()).toEqual([
       'answeredCount',
       'canFinish',
@@ -115,12 +121,12 @@ describe('стартова перевірка', () => {
   it(
     'питає на потрібному рівні, вкладається в ліміт і одразу формує карту',
     async () => {
-      const { check, asked } = await pass(await post('', { notStudied: ['typescript-basics'] }), {
+      const { check, asked } = await pass(await post('', { studied: except('typescript-basics') }), {
         'js-async': 0,
         'css-layout': 1,
       });
       expect(check).toMatchObject({ status: 'COMPLETED', question: null, canFinish: false });
-      expect(check.answeredCount).toBeLessThanOrEqual(14);
+      expect(check.answeredCount).toBeLessThanOrEqual(24);
       expect(asked).not.toContain('typescript-basics');
       const stored = await prisma.startCheck.findFirstOrThrow({ where: { userId } });
       expect((stored.items as unknown as StartItem[]).map(({ difficulty }) => difficulty)).toEqual(
@@ -153,7 +159,7 @@ describe('стартова перевірка', () => {
   it(
     'завершується раніше: теми, до яких не дійшли, лишаються неоціненими',
     async () => {
-      let check = await post('', { notStudied: [] });
+      let check = await post('', { studied: ALL });
       expect(check.canFinish).toBe(false);
       expect(await codeOf('/finish')).toBe('START_CHECK_EMPTY');
       const first = topicOf(check);
@@ -165,13 +171,13 @@ describe('стартова перевірка', () => {
       expect(stepOf(roadmap, first)).toMatchObject({ signal: 'WEAK', type: 'LEARNING' });
       expect(stepOf(roadmap, 'git-basics')).toMatchObject({ signal: null, type: 'DIAGNOSTIC' });
       expect(await codeOf('/finish')).toBe('START_CHECK_FINISHED');
-      expect(await codeOf('', { notStudied: [] })).toBe('START_CHECK_FINISHED');
+      expect(await codeOf('', { studied: [] })).toBe('START_CHECK_FINISHED');
     },
     SLOW,
   );
 
   it('«Не вивчав» пропускає тему, а залежні чекають на неї', async () => {
-    let check = await post('', { notStudied: [] });
+    let check = await post('', { studied: ALL });
     const first = topicOf(check);
     check = await post('/skip', { questionId: check.question!.id });
     expect(topicOf(check)).not.toBe(first);
@@ -191,10 +197,7 @@ describe('стартова перевірка', () => {
   });
 
   it('усі теми невивчені: карта готова без жодного питання', async () => {
-    const notStudied = packages[0]!.profiles
-      .find(({ level }) => level === 'JUNIOR')!
-      .topics.map(({ topic }) => topic);
-    expect(await post('', { notStudied })).toMatchObject({ status: 'COMPLETED', answeredCount: 0 });
+    expect(await post('', { studied: [] })).toMatchObject({ status: 'COMPLETED', answeredCount: 0 });
     const { steps } = await readRoadmap();
     expect(steps.every(({ type }) => type === 'LEARNING')).toBe(true);
     // Навіть без рівнів спершу йдуть передумови.
@@ -203,11 +206,29 @@ describe('стартова перевірка', () => {
     );
   });
 
+  it('позначена тема без позначених основ усе одно отримує питання', async () => {
+    const check = await post('', { studied: ['react-state'] });
+    expect(check.question).not.toBeNull();
+    const { check: done, asked } = await pass(check);
+    expect(asked).toContain('react-state');
+    expect(done.answeredCount).toBeLessThanOrEqual(done.maxQuestions);
+    const roadmap = await readRoadmap();
+    expect(stepOf(roadmap, 'js-basics').signal).toBe('DEFERRED');
+    expect(stepOf(roadmap, 'git-basics').signal).toBe('NOT_STUDIED');
+    // Сторінка теми бачить той самий висновок, що й карта.
+    for (const key of ['js-basics', 'react-state', 'git-basics']) {
+      const { type, status, signal, deferredBy } = stepOf(roadmap, key);
+      const { topic } = (await api('get', `/career/roadmap/topics/${key}`)).body;
+      expect(topic).toMatchObject({ confirmedLevel: null });
+      expect(topic.step).toEqual({ type, status, signal, deferredBy });
+    }
+  });
+
   it('повторний запит не дублює відповідь, а чужу тему відхиляє', async () => {
-    expect(await codeOf('', { notStudied: ['sql-basics'] })).toBe('TOPIC_NOT_AVAILABLE');
-    const check = await post('', { notStudied: [] });
+    expect(await codeOf('', { studied: ['sql-basics'] })).toBe('TOPIC_NOT_AVAILABLE');
+    const check = await post('', { studied: ALL });
     // Друга вкладка бачить ту саму перевірку.
-    expect(await post('', { notStudied: ['git-basics'] })).toEqual(check);
+    expect(await post('', { studied: [] })).toEqual(check);
     const body = { questionId: check.question!.id, selected: [] };
     const responses = await Promise.all([1, 2].map(() => api('post', `${PATH}/answers`, body)));
     expect(responses.map(({ status }) => status).sort()).toEqual([200, 409]);
@@ -221,7 +242,7 @@ describe('стартова перевірка', () => {
   it(
     'повна перевірка теми спростовує попередні висновки й перебудовує карту',
     async () => {
-      await pass(await post('', { notStudied: [] }));
+      await pass(await post('', { studied: ALL }));
       const before = await readRoadmap();
       expect(stepOf(before, 'js-basics')).toMatchObject({ signal: 'DEFERRED' });
       expect(stepOf(before, 'react-state').signal).toBe('GOOD');
@@ -254,7 +275,7 @@ describe('стартова перевірка', () => {
   it(
     'повна перевірка починає з питання, якого в стартовій не було',
     async () => {
-      await pass(await post('', { notStudied: [] }));
+      await pass(await post('', { studied: ALL }));
       const { items } = await prisma.startCheck.findFirstOrThrow({ where: { userId } });
       const used = (items as unknown as StartItem[]).map(({ questionId }) => questionId);
       // Для Git потрібен рівень 2, і повна перевірка теж починається з нього.
@@ -268,14 +289,14 @@ describe('стартова перевірка', () => {
   it(
     'працює для іншої професії, а повернення до цілі зберігає результат',
     async () => {
-      const { check } = await pass(await post('', { notStudied: [] }));
+      const { check } = await pass(await post('', { studied: ALL }));
       const backend = { profession: 'backend-nodejs', level: 'JUNIOR' };
       await api('put', '/career/goal', backend);
       expect((await api('get', PATH)).body).toEqual({ startCheck: null });
-      const other = await pass(await post('', { notStudied: ['docker-basics'] }), {
+      const other = await pass(await post('', { studied: except('docker-basics', 1) }), {
         'sql-basics': 0,
       });
-      expect(other.check.answeredCount).toBeLessThanOrEqual(14);
+      expect(other.check.answeredCount).toBeLessThanOrEqual(24);
       expect((await readRoadmap()).steps).toHaveLength(13);
 
       await api('put', '/career/goal', { profession: 'frontend', level: 'JUNIOR' });

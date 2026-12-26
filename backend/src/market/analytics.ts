@@ -13,6 +13,8 @@ export interface ProfessionOption {
   years: number[];
   /** Навички, згадані у вакансіях професії, за назвою: варіанти для пошуку. */
   skills: SkillName[];
+  /** Опубліковані профілі: їх можна обрати ціллю. skills — ключі навичок, які мають теми. */
+  profiles: { level: Level; skills: string[] }[];
 }
 
 export interface SkillName {
@@ -85,7 +87,18 @@ const LEVEL_ORDER: Level[] = ['TRAINEE', 'JUNIOR'];
 export async function listProfessions(prisma: PrismaClient): Promise<ProfessionOption[]> {
   const where = { skillsProcessed: true, level: { not: null } };
   const [professions, groups] = await Promise.all([
-    prisma.profession.findMany({ orderBy: { id: 'asc' } }),
+    prisma.profession.findMany({
+      orderBy: { id: 'asc' },
+      include: {
+        profiles: {
+          where: { status: 'PUBLISHED' },
+          select: {
+            level: true,
+            topics: { select: { topic: { select: { skill: { select: { key: true } } } } } },
+          },
+        },
+      },
+    }),
     prisma.vacancy.groupBy({ by: ['professionId', 'level', 'publishedAt'], where }),
   ]);
   const skills = new Map(
@@ -103,7 +116,7 @@ export async function listProfessions(prisma: PrismaClient): Promise<ProfessionO
     ),
   );
 
-  return professions.flatMap(({ id, key, name }) => {
+  return professions.flatMap(({ id, key, name, profiles }) => {
     const own = groups.filter((group) => group.professionId === id);
     if (own.length === 0) return [];
     const levels = LEVEL_ORDER.filter((level) => own.some((group) => group.level === level));
@@ -115,6 +128,11 @@ export async function listProfessions(prisma: PrismaClient): Promise<ProfessionO
         levels,
         years: [...years].sort((a, b) => b - a),
         skills: (skills.get(id) ?? []).sort((a, b) => a.name.localeCompare(b.name)),
+        profiles: LEVEL_ORDER.flatMap((level) => {
+          const profile = profiles.find((item) => item.level === level);
+          if (!profile) return [];
+          return [{ level, skills: [...new Set(profile.topics.map(({ topic }) => topic.skill.key))].sort() }];
+        }),
       },
     ];
   });

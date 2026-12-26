@@ -106,7 +106,7 @@ export function googleRoutes(
   router.post('/link', requireUser(deps), async (req, res) => {
     const { id, email, googleId } = await findLoginMethods(currentUser(res).id);
     if (googleId) {
-      throw new HttpError(409, 'GOOGLE_ALREADY_LINKED', 'До профілю вже підключено Google');
+      throw new HttpError(409, 'GOOGLE_ALREADY_LINKED', 'До акаунта вже підключено Google');
     }
     await confirmPassword(req, email);
     res.json({ url: await start(req, res, { intent: 'link', from: PAGES.link, linkUserId: id }) });
@@ -115,7 +115,7 @@ export function googleRoutes(
   router.post('/unlink', requireUser(deps), async (req, res) => {
     const { id, email, passwordHash } = await findLoginMethods(currentUser(res).id);
     const lastMethod = () =>
-      new HttpError(409, 'LAST_LOGIN_METHOD', 'Google — єдиний спосіб входу до цього профілю');
+      new HttpError(409, 'LAST_LOGIN_METHOD', 'Google — єдиний спосіб входу до цього акаунта');
     if (!passwordHash) throw lastMethod();
     await confirmPassword(req, email);
     if (!(await unlinkGoogle(prisma, id))) throw lastMethod();
@@ -139,7 +139,7 @@ export function googleRoutes(
     }
     const user = await resolveGoogleUser(prisma, signup.account, { create: true });
     if (typeof user === 'string') {
-      throw new HttpError(409, 'EMAIL_TAKEN', 'Цю пошту вже використовує інший профіль');
+      throw new HttpError(409, 'EMAIL_TAKEN', 'Цю пошту вже використовує інший акаунт');
     }
     await startLogin(req, res, user.id);
     res.status(201).json({ from: signup.from });

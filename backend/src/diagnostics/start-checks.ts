@@ -5,7 +5,12 @@ import type { StartCheckStatus } from '../generated/prisma/enums.js';
 import { HttpError } from '../http.js';
 import { rebuildRoadmap } from '../roadmap/roadmaps.js';
 import { loadSkillGap } from '../skill-gap/load-skill-gap.js';
-import { MAX_START_QUESTIONS, nextStartTopic, QUESTIONS_PER_TOPIC } from './start-check.js';
+import {
+  findNotStudied,
+  maxStartQuestions,
+  nextStartTopic,
+  QUESTIONS_PER_TOPIC,
+} from './start-check.js';
 import { evidenceOf, findStartCheck, startItemsOf, type StartItem } from './start-results.js';
 
 type Tx = Prisma.TransactionClient;
@@ -34,7 +39,7 @@ function toView(check: StartCheck, { topics }: SkillGap): StartCheckView {
   return {
     status: check.status,
     answeredCount: items.filter(({ selected }) => selected !== null).length,
-    maxQuestions: MAX_START_QUESTIONS,
+    maxQuestions: maxStartQuestions(topics, evidenceOf(check)),
     canFinish: check.status === 'ACTIVE' && canFinish(check),
     question: current
       ? {
@@ -169,18 +174,18 @@ export async function readStartCheck(
   return skillGap && check && toView(check, skillGap);
 }
 
-/** Починає перевірку поточної цілі або повертає вже розпочату. */
+/** Починає перевірку поточної цілі або повертає вже розпочату. studied — теми, які вже вивчали. */
 export function beginStartCheck(
   prisma: PrismaClient,
   userId: number,
-  notStudied: readonly string[],
+  studied: readonly string[],
 ): Promise<StartCheckView> {
   return change(prisma, userId, async (tx, skillGap) => {
     const existing = await findStartCheck(tx, userId);
     if (existing) return requireActive(tx, userId);
 
     const ids = new Map(skillGap.topics.map(({ key, topicId }) => [key, topicId]));
-    if (notStudied.some((key) => !ids.has(key))) {
+    if (studied.some((key) => !ids.has(key))) {
       throw new HttpError(400, 'TOPIC_NOT_AVAILABLE', 'Тема не входить до вашої поточної цілі');
     }
     const { profileId } = await tx.roadmap.findFirstOrThrow({
@@ -192,7 +197,7 @@ export function beginStartCheck(
         userId,
         profileId,
         items: [],
-        notStudied: [...new Set(notStudied)].map((key) => ids.get(key)!),
+        notStudied: findNotStudied(skillGap.topics, new Set(studied.map((key) => ids.get(key)!))),
       },
     });
     return advance(tx, skillGap, check);

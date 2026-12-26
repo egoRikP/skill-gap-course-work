@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type Ref } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
+import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
+import { Icon } from '../components/Icon';
 import { ErrorNotice } from '../components/Notice';
 import { Panel } from '../components/Panel';
 import { LoadError, LoadingState } from '../components/StateBox';
@@ -14,7 +16,7 @@ import { CurrentStep } from './CurrentStep';
 import { GoalSkills } from './GoalSkills';
 import { Progress } from './Progress';
 import { RoadmapPanel } from './RoadmapPanel';
-import type { CareerGoal, Roadmap, SkillGap } from './types';
+import { SHOW_MAP, type CareerGoal, type Roadmap, type SkillGap } from './types';
 import { useGenerateRoadmap } from './useGenerateRoadmap';
 import { useTopicCheck } from './useTopicCheck';
 
@@ -52,43 +54,42 @@ function Loader({
   return (
     <div className="grid gap-4 sm:gap-5">
       <Panel aria-labelledby="goal-title" className="divide-y divide-line">
-        <div className="grid divide-y divide-line md:grid-cols-2 md:divide-x md:divide-y-0">
-          <div className="min-w-0 p-5 sm:p-6">
-            <p className="text-sm text-muted">Поточна професійна ціль</p>
-            <h2
-              id="goal-title"
-              ref={headingRef}
-              tabIndex={-1}
-              className="mt-0.5 text-xl font-bold tracking-tight outline-none sm:text-[23px]"
-            >
-              {goal.profession.name} · {LEVEL_NAMES[goal.level]}
-            </h2>
-            <p className="hidden text-sm text-muted print:block">
-              Звіт сформовано {formatDate(new Date())}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2 print:hidden">
+        <div className="grid gap-4 px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5">
+            <div className="min-w-0">
+              <h2
+                id="goal-title"
+                ref={headingRef}
+                tabIndex={-1}
+                className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-2xl font-bold tracking-tight outline-none sm:text-[28px]"
+              >
+                {goal.profession.name} <Badge tone="neutral">{LEVEL_NAMES[goal.level]}</Badge>
+              </h2>
+              <p className="hidden text-sm text-muted print:block">
+                Звіт сформовано {formatDate(new Date())}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 print:hidden">
               <Button variant="secondary" onClick={onChangeGoal}>
                 Змінити ціль
               </Button>
               {isReady && roadmap.status !== 'NOT_GENERATED' && (
-                <Button variant="quiet" onClick={() => window.print()}>
-                  Друк
+                <Button variant="quiet" onClick={() => window.print()} className="sm:-mr-4">
+                  <Icon name="printer" className="size-4" /> Звіт
                 </Button>
               )}
             </div>
           </div>
-          <div className="grid min-w-0 content-center p-5 sm:p-6">
-            {isReady ? (
-              <Progress skillGap={skillGap} roadmap={roadmap} />
-            ) : isLoading ? (
-              <LoadingState />
-            ) : (
-              <LoadError title="Не вдалося завантажити прогрес" retry={reload} />
-            )}
-          </div>
+          {isReady ? (
+            <Progress skillGap={skillGap} roadmap={roadmap} />
+          ) : isLoading ? (
+            <LoadingState />
+          ) : (
+            <LoadError title="Не вдалося завантажити прогрес" retry={reload} />
+          )}
         </div>
         {isReady && (
-          <div className="p-5 sm:p-6">
+          <div className="px-5 py-4 sm:px-6">
             <GoalSkills skillGap={skillGap} />
           </div>
         )}
@@ -129,6 +130,16 @@ function Path({ roadmap, setRoadmap, skillGap, attempt, onChangeGoal, reload }: 
     isFirstRender.current = false;
   }, [isGenerated]);
 
+  // Після стартової перевірки результат — карта, а вона нижче першого екрана телефона.
+  const showMap = (useLocation().state as Partial<typeof SHOW_MAP> | null)?.showMap === true;
+  useEffect(() => {
+    if (!showMap || !map.current) return;
+    map.current.scrollIntoView({ block: 'start' });
+    map.current.focus({ preventScroll: true });
+    // Оновлення сторінки не має прокручувати її знову.
+    void navigate('/goal', { replace: true, state: null, preventScrollReset: true });
+  }, [showMap, navigate]);
+
   // Незавершена перевірка важливіша за порядок карти, а стартова не належить жодній темі.
   const pending = roadmap.steps.filter(({ status }) => status === 'PENDING');
   const next = roadmap.startCheck?.status === 'ACTIVE' ? undefined : pending[0];
@@ -154,7 +165,11 @@ function Path({ roadmap, setRoadmap, skillGap, attempt, onChangeGoal, reload }: 
       {needsStart ? (
         <StartIntro
           topics={skillGap.topics.filter(({ gap }) => gap === null)}
-          onStarted={({ question }) => (question ? void navigate('/goal/start-check') : reload())}
+          onStarted={({ question }) => {
+            if (question) return void navigate('/goal/start-check');
+            void navigate('/goal', { replace: true, state: SHOW_MAP, preventScrollReset: true });
+            reload();
+          }}
           onStale={reload}
         >
           {roadmap.canGenerate && <GenerateWithoutCheck onGenerated={setRoadmap} />}

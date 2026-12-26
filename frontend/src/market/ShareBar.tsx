@@ -1,4 +1,4 @@
-import { formatShare } from '../format';
+import { formatFrequency } from '../format';
 
 interface BarProps {
   share: number;
@@ -22,7 +22,7 @@ export function ShareBar({ share }: { share: number }) {
   return (
     <div className="flex items-center gap-2 sm:gap-3">
       <Bar share={share} />
-      <span className="w-11 text-right font-semibold tabular-nums">{formatShare(share)}</span>
+      <span className="w-11 text-right font-semibold tabular-nums">{formatFrequency(share)}</span>
     </div>
   );
 }

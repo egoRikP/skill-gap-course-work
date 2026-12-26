@@ -61,7 +61,7 @@ beforeEach(() => {
     status: 200,
     body: {
       professions: [
-        { key: 'frontend', name: 'Frontend', levels: ['JUNIOR'], years: [2023, 2020], skills: SKILLS },
+        { key: 'frontend', name: 'Frontend', levels: ['JUNIOR'], years: [2023, 2020], skills: SKILLS, profiles: [] },
       ],
     },
   };
@@ -71,9 +71,9 @@ beforeEach(() => {
 describe('динаміка технологій', () => {
   it('без вибору показує найчастіші технології, їхні частоти й вибірку графіка', async () => {
     open(VIEW);
-    expect(await cells(/^React/)).toEqual(['50,0%', '60,0%']);
+    expect(await cells(/^React/)).toEqual(['50%', '60%']);
     expect(await cells(/^Вакансій у вибірці/)).toEqual(['100', '200']);
-    expect(screen.getByRole('status').textContent).toBe('300 вакансій');
+    expect(screen.getByRole('status').textContent).toBe('Обсяг вибірки: 300 вакансій');
     expect(screen.getByRole('img', { name: /React, Angular/ })).toBeDefined();
     expect(screen.getByText(/Показано найчастіші технології/)).toBeDefined();
     expect(screen.getByText(/Шкала графіка починається з 27%/)).toBeDefined();
@@ -103,7 +103,7 @@ describe('динаміка технологій', () => {
   it('розрізняє відсутність даних і нульову частоту', async () => {
     replies[TRENDS] = trends(['React'], [year(2020, 40, [0]), year(2021, 0, [0], []), year(2022, 40, [10])]);
     open(VIEW);
-    expect(await cells(/^React/)).toEqual(['0%', '—немає даних', '25,0%']);
+    expect(await cells(/^React/)).toEqual(['0%', '—немає даних', '25%']);
     expect(screen.getByText(/вакансій за цей рік немає/)).toBeDefined();
     // Нуль має маркер, рік без вакансій — ні, і лінія через нього не проходить.
     const chart = screen.getByRole('img', { name: /React/ });
@@ -136,7 +136,10 @@ describe('динаміка технологій', () => {
   it('попереджає, якщо надійних років замало для висновку', async () => {
     replies[TRENDS] = trends(['React'], [year(2020, 4, [1]), year(2021, 56, [30])]);
     open(VIEW);
-    expect(await screen.findByText('Недостатньо даних для висновку про динаміку')).toBeDefined();
+    const warning = await screen.findByText('Недостатньо даних для висновку про динаміку');
+    // Попередження читають до графіка, а не після нього.
+    const chart = screen.getByRole('img', { name: /React/ });
+    expect(warning.compareDocumentPosition(chart)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it('порівнює до чотирьох технологій і не змінює кольорів решти', async () => {

@@ -29,7 +29,7 @@ export function ProfileRow({ profile, minSampleSize, disabled, onPublished }: Pr
   const [hasAsked, setHasAsked] = useState(false);
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
-  const name = `${profession.name} · ${LEVEL_NAMES[level]}`;
+  const name = `${profession.name} ${LEVEL_NAMES[level]}`;
   const isDraft = status === 'DRAFT';
   const isReady = isDraft && issues.length === 0;
 
@@ -53,18 +53,18 @@ export function ProfileRow({ profile, minSampleSize, disabled, onPublished }: Pr
   };
 
   return (
-    <li className="grid grid-cols-1 gap-3 px-5 py-4 sm:px-6">
+    <li className="grid grid-cols-1 gap-1.5 px-5 py-3 sm:px-6">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="min-w-0 font-semibold break-words">{name}</h3>
+        <span className="shrink-0">
+          <Badge tone={STATUSES[status].tone}>{STATUSES[status].label}</Badge>
+        </span>
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="font-semibold break-words">{name}</h3>
-          <p className="text-sm text-muted">
-            {publishedAt && `Опубліковано ${formatDate(new Date(publishedAt))} · `}
-            {formatVacancies(sampleSize)} у вибірці
-          </p>
-          <p className="mt-1.5">
-            <Badge tone={STATUSES[status].tone}>{STATUSES[status].label}</Badge>
-          </p>
-        </div>
+        <p className="flex flex-wrap gap-x-4 text-sm text-muted">
+          {publishedAt && <span>Опубліковано {formatDate(new Date(publishedAt))}</span>}
+          <span>{formatVacancies(sampleSize)} у вибірці</span>
+        </p>
         {isReady && !isConfirming && (
           <Button
             variant="secondary"

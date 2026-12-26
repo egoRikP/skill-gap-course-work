@@ -14,15 +14,16 @@ interface StartIntroProps {
   children?: ReactNode;
 }
 
-/** Початок стартової перевірки: незнайомі теми позначають тут, і питань із них не буде. */
+/** Стільки питань щонайбільше ставить сервер: по два на тему, але не більше 24. */
+const maxQuestions = (topicCount: number) => Math.min(24, topicCount * 2);
+
+/** Початок стартової перевірки: питання будуть лише з позначених тем та їхніх основ. */
 export function StartIntro({ topics, onStarted, onStale, children }: StartIntroProps) {
-  const [notStudied, setNotStudied] = useState<string[]>([]);
+  const [studied, setStudied] = useState<string[]>([]);
   const { run, isPending, error } = useStartCheckAction(onStarted, onStale);
   const toggle = (key: string) =>
-    setNotStudied(
-      notStudied.includes(key) ? notStudied.filter((item) => item !== key) : [...notStudied, key],
-    );
-  const isAllNew = notStudied.length === topics.length;
+    setStudied(studied.includes(key) ? studied.filter((item) => item !== key) : [...studied, key]);
+  const isAll = studied.length === topics.length;
   return (
     <Panel aria-labelledby="start-title" className="grid gap-5 border-primary p-5 sm:p-6">
       <div>
@@ -31,15 +32,24 @@ export function StartIntro({ topics, onStarted, onStale, children }: StartIntroP
           Стартова перевірка
         </h2>
         <p className="mt-1 text-muted">
-          До 14 питань з усіх тем цілі. Після них покажемо, з чого почати. Завершити можна
-          будь-коли.
+          До {maxQuestions(topics.length)} питань, щоб визначити, з чого почати. Перевірку можна
+          пройти один раз, а перерватися й продовжити — будь-коли.
         </p>
       </div>
       <fieldset className="min-w-0">
-        <legend className="font-semibold">Чого ви ще не вивчали?</legend>
+        <legend className="font-semibold">Що ви вже вивчали?</legend>
         <p className="text-sm text-muted">
-          Позначте такі теми, і питань із них не буде. Якщо сумніваєтеся, не позначайте.
+          Позначте теми, навіть якщо не впевнені: питання будуть лише з них і їхніх основ. Решта
+          потрапить у карту як «Ще не вивчали».
         </p>
+        <Button
+          variant="secondary"
+          disabled={isPending}
+          onClick={() => setStudied(isAll ? [] : topics.map(({ key }) => key))}
+          className="mt-3"
+        >
+          {isAll ? 'Зняти всі позначки' : 'Позначити всі'}
+        </Button>
         <div className="mt-3 flex flex-wrap gap-2">
           {topics.map(({ key, name }) => (
             <label
@@ -48,7 +58,7 @@ export function StartIntro({ topics, onStarted, onStale, children }: StartIntroP
             >
               <input
                 type="checkbox"
-                checked={notStudied.includes(key)}
+                checked={studied.includes(key)}
                 disabled={isPending}
                 onChange={() => toggle(key)}
                 className="size-4.5 shrink-0 accent-primary"
@@ -60,8 +70,8 @@ export function StartIntro({ topics, onStarted, onStale, children }: StartIntroP
       </fieldset>
       {error && <ErrorNotice>{error}</ErrorNotice>}
       <div className="flex flex-wrap gap-2.5">
-        <Button disabled={isPending} onClick={() => void run('', { notStudied })}>
-          {isAllNew ? 'Показати дорожню карту' : 'Почати перевірку'}
+        <Button disabled={isPending} onClick={() => void run('', { studied })}>
+          {studied.length === 0 ? 'Показати дорожню карту' : 'Почати перевірку'}
         </Button>
         {children}
       </div>

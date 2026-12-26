@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 const TONES = {
   accent: 'border-gap bg-tint text-primary',
+  success: 'border-success-line bg-success-tint text-success',
   neutral: 'border-line text-muted',
   /** Ще невідомо або не завершено. */
   pending: 'border-dashed border-control text-muted',

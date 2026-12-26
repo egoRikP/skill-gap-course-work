@@ -4,7 +4,10 @@ import { lockUser } from './users.js';
 
 /** Відлік іде від входу: оновлення токена цього строку не подовжує. */
 export const REFRESH_TTL_MS = 30 * 24 * 60 * 60 * 1000;
-/** Стільки заміненим токеном може помилково скористатися друга вкладка. */
+/**
+ * Стільки ще діє замінений токен: ним може скористатися друга вкладка або та сама сторінка,
+ * якщо її перезавантажили раніше, ніж надійшла відповідь із новим токеном.
+ */
 export const REUSE_GRACE_MS = 10 * 1000;
 
 type Tx = Prisma.TransactionClient;
@@ -39,13 +42,11 @@ export async function startRefreshFamily(tx: Tx, userId: number): Promise<Refres
 
 export type Rotation =
   | { status: 'rotated'; userId: number; refresh: RefreshToken }
-  /** Токен щойно замінив інший запит; нові cookie браузер уже має. */
-  | { status: 'conflict' }
   | { status: 'invalid' };
 
 /**
- * Замінює токен новим. Кожен токен одноразовий: якщо замінений надіслано ще раз,
- * його, ймовірно, викрадено, тому завершується весь вхід.
+ * Замінює токен новим. Кожен токен одноразовий: якщо замінений надіслано ще раз після
+ * REUSE_GRACE_MS, його, ймовірно, викрадено, тому завершується весь вхід.
  */
 export function rotateRefreshToken(prisma: PrismaClient, token: string): Promise<Rotation> {
   const tokenHash = hashToken(token);
@@ -60,12 +61,12 @@ export function rotateRefreshToken(prisma: PrismaClient, token: string): Promise
     if (!current || current.expiresAt <= now) return { status: 'invalid' };
 
     const { userId, familyId, expiresAt, usedAt } = current;
-    if (usedAt) {
-      if (now.getTime() - usedAt.getTime() <= REUSE_GRACE_MS) return { status: 'conflict' };
+    if (usedAt && now.getTime() - usedAt.getTime() > REUSE_GRACE_MS) {
       await tx.refreshToken.deleteMany({ where: { familyId } });
       return { status: 'invalid' };
     }
-    await tx.refreshToken.update({ where: { tokenHash }, data: { usedAt: now } });
+    // Час першої заміни не змінюємо, інакше повтори подовжували б виняток.
+    if (!usedAt) await tx.refreshToken.update({ where: { tokenHash }, data: { usedAt: now } });
     const refresh = await createToken(tx, { userId, familyId, expiresAt });
     return { status: 'rotated', userId, refresh };
   });

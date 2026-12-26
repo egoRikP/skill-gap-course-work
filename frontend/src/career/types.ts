@@ -113,11 +113,14 @@ export interface Roadmap {
   steps: RoadmapStep[];
 }
 
+/** Стан переходу в «Мій розвиток» після стартової перевірки: показати одразу карту. */
+export const SHOW_MAP = { showMap: true };
+
 export interface LearningTopic {
   key: string;
   name: string;
   skill: string;
-  step: Pick<RoadmapStep, 'type' | 'status'>;
+  step: Pick<RoadmapStep, 'type' | 'status' | 'signal' | 'deferredBy'>;
   requiredLevel: number;
   confirmedLevel: number | null;
   materials: {

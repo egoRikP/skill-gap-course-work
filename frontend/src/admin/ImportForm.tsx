@@ -137,6 +137,14 @@ const CELL =
   'px-1 py-2 text-right sm:px-2 tabular-nums first:pl-0 first:text-left last:pr-0 sm:first:pl-0 sm:last:pr-0';
 
 function Report({ fileName, result }: { fileName: string; result: Record<string, ImportCounts> }) {
+  const rows = Object.entries(result);
+  if (rows.every(([, { created, updated }]) => created + updated === 0)) {
+    return <p className="font-semibold wrap-anywhere">Змін не виявлено: {fileName}</p>;
+  }
+  // Розділи, яких немає у файлі, у звіті зайві.
+  const present = rows.filter(
+    ([, { created, updated, unchanged }]) => created + updated + unchanged > 0,
+  );
   return (
     <>
       <p className="font-semibold wrap-anywhere">Імпорт завершено: {fileName}</p>
@@ -151,7 +159,7 @@ function Report({ fileName, result }: { fileName: string; result: Record<string,
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
-          {Object.entries(result).map(([key, { created, updated, unchanged }]) => (
+          {present.map(([key, { created, updated, unchanged }]) => (
             <tr key={key}>
               <th scope="row" className={`${CELL} font-semibold`}>
                 {ROWS[key] ?? key}

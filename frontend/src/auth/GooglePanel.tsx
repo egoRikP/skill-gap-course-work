@@ -61,8 +61,7 @@ export function GooglePanel({ onUnlink }: { onUnlink: () => void }) {
         </>
       ) : (
         <p role="status" className="mt-1.5 text-muted">
-          Підключіть акаунт Google, щоб входити без пароля. Пароль також діятиме. Пошта Google може
-          відрізнятися від основної.
+          Підключіть Google, щоб входити без пароля. Вхід із паролем теж працюватиме.
         </p>
       )}
       {linked && !hasPassword ? (

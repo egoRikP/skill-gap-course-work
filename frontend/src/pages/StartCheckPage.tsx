@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { NoGoalState } from '../career/NoGoalState';
-import type { SkillGap } from '../career/types';
+import { SHOW_MAP, type SkillGap } from '../career/types';
 import { BackLink } from '../components/BackLink';
 import { Button, ButtonLink } from '../components/Button';
 import { NARROW_WRAP } from '../components/Layout';
@@ -66,7 +66,7 @@ interface CheckProps {
 function Check({ initial, topics, onStale }: CheckProps) {
   const [check, setCheck] = useState(initial);
   if (!check) return <StartIntro topics={topics} onStarted={setCheck} onStale={onStale} />;
-  if (!check.question) return <Navigate to="/goal" replace />;
+  if (!check.question) return <Navigate to="/goal" replace state={SHOW_MAP} />;
   return (
     <Question
       // Після кожної відповіді форма починається з чистого вибору.
@@ -89,7 +89,7 @@ interface QuestionProps {
 function Question({ check, question, onChange, onStale }: QuestionProps) {
   const navigate = useNavigate();
   const { run, isPending, error } = useStartCheckAction(
-    (next) => (next.question ? onChange(next) : void navigate('/goal', { replace: true })),
+    (next) => (next.question ? onChange(next) : void navigate('/goal', { replace: true, state: SHOW_MAP })),
     onStale,
   );
   return (
@@ -100,7 +100,7 @@ function Question({ check, question, onChange, onStale }: QuestionProps) {
             {question.topic}
           </h2>
           <p className="text-sm text-muted">
-            Питання {check.answeredCount + 1} · усього не більше {check.maxQuestions}
+            Питання {check.answeredCount + 1}, усього не більше {check.maxQuestions}
           </p>
         </div>
         <div className="flex">
@@ -120,7 +120,7 @@ function Question({ check, question, onChange, onStale }: QuestionProps) {
             disabled={isPending}
             onClick={() => void run('/skip', { questionId: question.id })}
           >
-            Не вивчав цю тему
+            Пропустити тему: не вивчав
           </Button>
           {check.canFinish && (
             <Button variant="quiet" disabled={isPending} onClick={() => void run('/finish')}>

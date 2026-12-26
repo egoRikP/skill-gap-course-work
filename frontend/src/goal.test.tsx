@@ -63,15 +63,29 @@ describe('сторінка цілі', () => {
     replies[`PUT ${GOAL}`] = goal('JUNIOR');
     open('/goal');
     await userEvent.selectOptions(await screen.findByLabelText('Професійний рівень'), 'JUNIOR');
-    expect(screen.getByText('10 тем')).toBeDefined();
+    expect(screen.getByText('10 навчальних тем')).toBeDefined();
     expect(screen.queryByRole('button', { name: 'Скасувати' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Обрати ціль' }));
 
-    const heading = await screen.findByRole('heading', { name: 'Frontend · Junior' });
+    const heading = await screen.findByRole('heading', { name: 'Frontend Junior' });
     expect(document.activeElement).toBe(heading);
     expect(saved()[0]![1]!.body).toBe(
       JSON.stringify({ profession: 'frontend', level: 'JUNIOR' }),
     );
+  });
+
+  it('за замовчуванням пропонує перший профіль, пояснює рівень і веде до його вимог', async () => {
+    open('/goal');
+    const level = await screen.findByLabelText('Професійний рівень');
+    expect([value('Професія'), value('Професійний рівень')]).toEqual(['frontend', 'TRAINEE']);
+    const hint = () => document.getElementById(level.getAttribute('aria-describedby')!)!.textContent;
+    const link = () => screen.getByRole('link', { name: 'Переглянути вимоги вакансій' });
+    expect(hint()).toMatch(/^Основи/);
+    expect(link().getAttribute('href')).toBe('/analytics?profession=frontend&level=TRAINEE');
+
+    await userEvent.selectOptions(level, 'JUNIOR');
+    expect(hint()).toMatch(/^Глибші знання/);
+    expect(link().getAttribute('href')).toBe('/analytics?profession=frontend&level=JUNIOR');
   });
 
   it('після зміни професії лишає доступний для неї рівень', async () => {
@@ -86,6 +100,7 @@ describe('сторінка цілі', () => {
     open('/goal');
     await userEvent.click(await screen.findByRole('button', { name: 'Змінити ціль' }));
     const save = await screen.findByRole<HTMLButtonElement>('button', { name: 'Зберегти ціль' });
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Змінити ціль' }));
     expect(value('Професійний рівень')).toBe('TRAINEE');
     expect(save.disabled).toBe(true);
     expect(screen.queryByText(/перейде до попередніх/)).toBeNull();
@@ -94,7 +109,7 @@ describe('сторінка цілі', () => {
     expect(screen.getByText(/перейде до попередніх.*Підтверджені рівні збережуться/)).toBeDefined();
 
     await userEvent.click(screen.getByRole('button', { name: 'Скасувати' }));
-    expect(screen.getByRole('heading', { name: 'Frontend · Trainee' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'Frontend Trainee' })).toBeDefined();
     expect(saved()).toHaveLength(0);
   });
 
@@ -108,7 +123,7 @@ describe('сторінка цілі', () => {
       fetchMock.mock.calls.filter(([path]) => String(path) === '/api/career/skill-gap').length;
     const before = reads();
     await userEvent.click(screen.getByRole('button', { name: 'Зберегти ціль' }));
-    await screen.findByRole('heading', { name: 'Frontend · Junior' });
+    await screen.findByRole('heading', { name: 'Frontend Junior' });
     expect(reads()).toBe(before + 1);
   });
 
@@ -149,9 +164,9 @@ describe('сторінка цілі', () => {
 
     it('показує період, результат і чи можна повернутися', async () => {
       const [first, second] = await openArchive();
-      expect(first!.getByText('Frontend · Junior')).toBeDefined();
+      expect(first!.getByText('Frontend Junior')).toBeDefined();
       expect(first!.getByText('1 грудня 2026 р. – 20 грудня 2026 р.')).toBeDefined();
-      expect(first!.getByText('Зараз підтверджено 3 з 10 тем')).toBeDefined();
+      expect(first!.getByText('Підтверджено 3 з 10 тем')).toBeDefined();
       expect(first!.queryByText(/Ціль досягнуто/)).toBeNull();
 
       expect(second!.getByText('1 грудня 2026 р.')).toBeDefined();
@@ -164,13 +179,13 @@ describe('сторінка цілі', () => {
     it('повертає до цілі, а помилку показує біля неї', async () => {
       replies[`PUT ${GOAL}`] = errorReply(404, 'PROFILE_NOT_FOUND', 'Профіль недоступний');
       const [first] = await openArchive();
-      const button = first!.getByRole('button', { name: 'Повернутися до цілі Frontend · Junior' });
+      const button = first!.getByRole('button', { name: 'Повернутися до цілі Frontend Junior' });
       await userEvent.click(button);
       expect((await first!.findByRole('alert')).textContent).toContain('Профіль недоступний');
 
       replies[`PUT ${GOAL}`] = goal('JUNIOR');
       await userEvent.click(button);
-      const heading = await screen.findByRole('heading', { name: 'Frontend · Junior' });
+      const heading = await screen.findByRole('heading', { name: 'Frontend Junior' });
       expect(document.activeElement).toBe(heading);
       expect(saved().at(-1)![1]!.body).toBe(
         JSON.stringify({ profession: 'frontend', level: 'JUNIOR' }),
@@ -207,6 +222,6 @@ describe('сторінка цілі', () => {
     const retry = await screen.findByRole('button', { name: 'Спробувати ще раз' });
     replies[GOAL] = goal('TRAINEE');
     await userEvent.click(retry);
-    expect(await screen.findByRole('heading', { name: 'Frontend · Trainee' })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: 'Frontend Trainee' })).toBeDefined();
   });
 });

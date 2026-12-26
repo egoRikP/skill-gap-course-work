@@ -84,6 +84,7 @@ function Result({ data, slots }: { data: SkillTrendsData; slots: string[] }) {
   const series = new Map(data.skills.map(({ key }) => [key, SERIES[slots.indexOf(key)]!]));
   return (
     <>
+      <SampleWarning data={data} />
       <TrendChart data={data} series={series} />
       <TrendTable data={data} series={series} />
       <Notes data={data} />
@@ -166,28 +167,35 @@ function NoData() {
   );
 }
 
-/** Застереження про роки, за якими не можна робити певних висновків. */
-function Notes({ data: { years, minSampleSize, undatedCount } }: { data: SkillTrendsData }) {
+/** Стоїть над графіком: інакше випадкову зміну малої вибірки легко прийняти за тенденцію. */
+function SampleWarning({ data: { years, minSampleSize } }: { data: SkillTrendsData }) {
   const small = years.filter(({ sampleSize }) => sampleSize > 0 && sampleSize < minSampleSize);
   const reliableCount = years.filter(({ sampleSize }) => sampleSize >= minSampleSize).length;
+  if (small.length === 0 && reliableCount >= 2) return null;
+  return (
+    <div className="my-3 text-sm">
+      <WarningNotice>
+        <strong className="block font-semibold">
+          {reliableCount < 2 ? 'Недостатньо даних для висновку про динаміку' : 'Мала вибірка'}
+        </strong>
+        {small.length > 0 &&
+          `Менше ${minSampleSize} вакансій за рік: ${formatList(
+            small.map(({ year, sampleSize }) => `${year} (${formatNumber(sampleSize)})`),
+          )}. Ці частоти нестабільні, тому на графіку вони мають порожні маркери й пунктир. `}
+        {reliableCount < 2 &&
+          `Щоб порівнювати роки, потрібно хоча б два з вибіркою від ${minSampleSize} вакансій.`}
+      </WarningNotice>
+    </div>
+  );
+}
+
+/** Пояснення до позначок графіка й таблиці. */
+function Notes({ data: { years, undatedCount } }: { data: SkillTrendsData }) {
   const partial = years.filter(({ isPartial }) => isPartial);
   const hasNoData = years.some(({ sampleSize }) => sampleSize === 0);
 
   return (
     <div className="mt-3 grid gap-3 text-sm text-muted">
-      {(small.length > 0 || reliableCount < 2) && (
-        <WarningNotice>
-          <strong className="block font-semibold">
-            {reliableCount < 2 ? 'Недостатньо даних для висновку про динаміку' : 'Мала вибірка'}
-          </strong>
-          {small.length > 0 &&
-            `Менше ${minSampleSize} вакансій за рік: ${formatList(
-              small.map(({ year, sampleSize }) => `${year} (${formatNumber(sampleSize)})`),
-            )}. Ці частоти нестабільні, тому на графіку вони мають порожні маркери й пунктир. `}
-          {reliableCount < 2 &&
-            `Щоб порівнювати роки, потрібно хоча б два з вибіркою від ${minSampleSize} вакансій.`}
-        </WarningNotice>
-      )}
       {partial.length > 0 && (
         <WarningNotice>
           <strong className="block font-semibold">

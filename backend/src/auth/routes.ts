@@ -81,9 +81,6 @@ export function authRoutes(deps: AppDeps): Router {
   router.post('/refresh', async (req, res) => {
     const token = readRefreshToken(req);
     const rotation = token ? await rotateRefreshToken(prisma, token) : null;
-    if (rotation?.status === 'conflict') {
-      throw new HttpError(409, 'ALREADY_REFRESHED', 'Вхід щойно оновлено');
-    }
     if (rotation?.status !== 'rotated') {
       clearAuthCookies(res, appOrigin);
       throw unauthenticated();

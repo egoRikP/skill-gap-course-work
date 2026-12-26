@@ -39,7 +39,7 @@ describe('stepReason', () => {
   it('неоцінену тему пояснює вагою, а не прогалиною', () => {
     const text = explain([step('a', 0.7)], skillGap([topic('a', null, 0.7)]));
     expect(text).toContain('Тему ще не оцінено');
-    expect(text).toMatch(/React згадано у 54,7\s?% вакансій/);
+    expect(text).toMatch(/React згадано у 55\s?% вакансій/);
     expect(text).toContain('порівну');
     expect(text).not.toContain('бракує');
   });

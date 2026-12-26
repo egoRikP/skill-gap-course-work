@@ -13,7 +13,7 @@ const check = (id: number | null, changes: object = {}) =>
     startCheck: {
       status: id === null ? 'COMPLETED' : 'ACTIVE',
       answeredCount: 0,
-      maxQuestions: 14,
+      maxQuestions: 16,
       canFinish: false,
       question: id && {
         id,
@@ -53,7 +53,7 @@ describe('стартова перевірка', () => {
     expect(await screen.findByRole('link', { name: 'Обрати ціль' })).toBeDefined();
   });
 
-  it('починається з вибору невивчених тем, крім уже оцінених', async () => {
+  it('починається з вибору вивчених тем, крім уже оцінених', async () => {
     replies[START] = ok({ startCheck: null });
     replies[`POST ${START}`] = check(1);
     open(PAGE);
@@ -61,13 +61,13 @@ describe('стартова перевірка', () => {
     expect(screen.queryByRole('checkbox', { name: 'Назва html' })).toBeNull();
     await click('Почати перевірку');
     expect(await screen.findByText('Питання №1')).toBeDefined();
-    expect(posted()).toEqual([['', { notStudied: ['git'] }]]);
+    expect(posted()).toEqual([['', { studied: ['git'] }]]);
   });
 
   it('проходить питання й відкриває «Мій розвиток»', async () => {
     replies[`${START}/answers`] = check(2, { answeredCount: 1 });
     const router = open(PAGE);
-    expect(await screen.findByText('Питання 1 · усього не більше 14')).toBeDefined();
+    expect(await screen.findByText('Питання 1, усього не більше 16')).toBeDefined();
     await userEvent.click(screen.getByRole('radio', { name: 'Другий' }));
     await click('Відповісти');
 
@@ -87,7 +87,7 @@ describe('стартова перевірка', () => {
   it('«Не вивчав» переходить до іншої теми', async () => {
     replies[`${START}/skip`] = check(2);
     open(PAGE);
-    await click('Не вивчав цю тему');
+    await click('Пропустити тему: не вивчав');
     expect(await screen.findByText('Питання №2')).toBeDefined();
     expect(posted()).toEqual([['/skip', { questionId: 1 }]]);
   });
@@ -99,7 +99,7 @@ describe('стартова перевірка', () => {
 
     replies[`${START}/skip`] = check(2, { canFinish: true });
     replies[`${START}/finish`] = check(null);
-    await click('Не вивчав цю тему');
+    await click('Пропустити тему: не вивчав');
     await click('Завершити й показати карту');
     await vi.waitFor(() => expect(router.state.location.pathname).toBe('/goal'));
   });

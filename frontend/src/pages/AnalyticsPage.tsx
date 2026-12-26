@@ -43,12 +43,13 @@ type Professions = [ProfessionOption, ...ProfessionOption[]];
 
 export function AnalyticsPage() {
   return (
-    <div className={`${WRAP} py-6 sm:py-7`}>
+    <div className={`${WRAP} py-4 sm:py-7`}>
       <title>Аналітика вакансій — Skill-Gap</title>
-      <PageHeading
-        title="Аналітика вакансій"
-        intro="Досліджуйте вимоги ринку до технічних навичок."
-      />
+      <PageHeading title="Аналітика вакансій" />
+      {/* На телефоні місце потрібне результатам, а не вступу. */}
+      <p className="-mt-4 mb-6 text-base text-muted max-sm:hidden">
+        Досліджуйте вимоги ринку до технічних навичок.
+      </p>
       <AnalyticsLoader />
     </div>
   );
@@ -132,6 +133,8 @@ function Analytics({ professions }: { professions: Professions }) {
   const data = state.status === 'success' ? state.data : undefined;
   const isEmpty = data?.sampleSize === 0;
   const sampleState = isTrends ? trends : state;
+  const profile = profession.profiles.find((item) => item.level === level);
+  const learnable = new Set(profile?.skills);
 
   return (
     <div className="grid gap-4">
@@ -185,7 +188,7 @@ function Analytics({ professions }: { professions: Professions }) {
           data={sampleState.status === 'success' ? sampleState.data : undefined}
           hasError={sampleState.status === 'error'}
         >
-          <GoalAction target={{ profession, level }} />
+          <GoalAction target={{ profession, level }} isAvailable={profile !== undefined} />
         </SampleInfo>
       </Panel>
 
@@ -221,7 +224,7 @@ function Analytics({ professions }: { professions: Professions }) {
             onChange={(key) => change({ view: key === 'overview' ? '' : key })}
             variant="line"
           />
-          <div role="tabpanel" id="view-panel" aria-labelledby={`view-${view}`} className="pt-5">
+          <div role="tabpanel" id="view-panel" aria-labelledby={`view-${view}`} className="pt-3 sm:pt-5">
             {isTrends ? (
               <SkillTrends
                 skills={profession.skills}
@@ -233,6 +236,7 @@ function Analytics({ professions }: { professions: Professions }) {
               <ExploreSkills
                 skills={profession.skills}
                 selected={skills}
+                learnable={learnable}
                 suggestions={data?.pairs.slice(0, SUGGESTION_COUNT)}
                 onChange={(selected) => change({ skills: skillsParam(selected) })}
                 path={
@@ -249,6 +253,7 @@ function Analytics({ professions }: { professions: Professions }) {
             ) : (
               <MarketOverview
                 data={data}
+                learnable={learnable}
                 onSelect={(selected) => {
                   change({
                     skills: skillsParam(selected),
@@ -278,60 +283,42 @@ function SampleInfo({
   children: ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const placeholder = hasError ? '—' : <SkeletonBar className="my-2 w-24" />;
+  const placeholder = hasError ? '—' : <SkeletonBar className="my-2 w-32" />;
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-x-10 gap-y-3 border-t border-line pt-4">
-      <dl className="grid w-full grid-cols-[2fr_3fr] gap-3 sm:mr-auto sm:flex sm:w-auto sm:gap-x-10">
-        <Fact label="Обсяг вибірки" className="col-span-2">
-          <span role="status" className="text-xl font-bold tracking-tight">
-            {data ? formatVacancies(data.sampleSize) : placeholder}
-          </span>
-        </Fact>
-        <Fact label="Джерело">{data ? formatSources(data.sources) || '—' : placeholder}</Fact>
-        <Fact
-          label="Період даних"
-          action={
-            <button
-              type="button"
-              aria-label="Про дані"
-              aria-expanded={isOpen}
-              aria-controls="sample-note"
-              onClick={() => setIsOpen(!isOpen)}
-              className="-my-3 grid size-11 place-items-center rounded-control hover:text-primary"
-            >
-              <Icon name="info" className="size-4" />
-            </button>
-          }
+    // На телефоні кнопка цілі стоїть поруч з обсягом, а на ширшому екрані — праворуч від періоду.
+    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 sm:mt-4 sm:pt-4">
+      <p role="status" className="mr-auto text-xl font-bold tracking-tight sm:-order-2 sm:mr-0">
+        <span className="sr-only">Обсяг вибірки: </span>
+        {data ? formatVacancies(data.sampleSize) : placeholder}
+      </p>
+      {children}
+      <div className="flex min-h-8 items-center text-sm text-muted max-sm:w-full sm:-order-1 sm:mr-auto">
+        <p>
+          <span className="sr-only">Джерело й період: </span>
+          {data ? describeOrigin(data) : placeholder}
+        </p>
+        <button
+          type="button"
+          aria-label="Про дані"
+          aria-expanded={isOpen}
+          aria-controls="sample-note"
+          onClick={() => setIsOpen(!isOpen)}
+          className="-my-3 grid size-11 shrink-0 place-items-center rounded-control hover:text-primary"
         >
-          {data ? (data.period ? formatPeriod(data.period) : '—') : placeholder}
-        </Fact>
-      </dl>
+          <Icon name="info" className="size-4" />
+        </button>
+      </div>
       <p id="sample-note" hidden={!isOpen} className="w-full text-sm text-muted">
         Дані описують лише вказані джерело й період, а не весь ринок. Враховано лише вакансії, опис
         яких успішно опрацьовано.
       </p>
-      {children}
     </div>
   );
 }
 
-interface FactProps {
-  label: string;
-  action?: ReactNode;
-  className?: string;
-  children: ReactNode;
-}
-
-function Fact({ label, action, className = '', children }: FactProps) {
-  return (
-    <div className={`min-w-0 ${className}`}>
-      <dt className="flex items-center text-sm text-muted">
-        {label}
-        {action}
-      </dt>
-      <dd className="flex min-h-8 items-center text-sm font-semibold">{children}</dd>
-    </div>
-  );
+/** «Stapply, січень 2025 – грудень 2026» */
+function describeOrigin({ sources, period }: Pick<MarketAnalytics, 'sources' | 'period'>): string {
+  return [formatSources(sources), period && formatPeriod(period)].filter(Boolean).join(', ') || '—';
 }
 
 function Explanation() {
