@@ -1,4 +1,4 @@
-import { formatList, formatShare } from '../format';
+import { formatCount, formatList, formatShare } from '../format';
 import type { RoadmapStep } from './types';
 
 /** Тему, схоже, вже знають: до неї можна повернутися наприкінці. */
@@ -18,6 +18,10 @@ export const levelFacts = (current: number | null, required: number): string =>
     ? `Не оцінено. Потрібен рівень ${required} з 5.`
     : `Ваш рівень: ${current} з 5. Потрібен ${required}.`;
 
+/** Стартова перевірка ставить по два питання на тему. */
+const startScore = (correct: number): string =>
+  `На старті: ${formatCount(correct, ['правильна відповідь', 'правильні відповіді', 'правильних відповідей'])} із 2`;
+
 /** Що відомо про тему. Попередній висновок не видаємо за підтверджений рівень. */
 export function stepState({
   signal,
@@ -30,11 +34,11 @@ export function stepState({
     case 'NOT_STUDIED':
       return 'Ще не вивчали';
     case 'WEAK':
-      return 'Стартова перевірка: 0 із 2';
+      return startScore(0);
     case 'MIXED':
-      return 'Стартова перевірка: 1 із 2';
+      return startScore(1);
     case 'GOOD':
-      return 'Стартова перевірка: 2 із 2';
+      return startScore(2);
     case 'DEFERRED':
       return `Ви впоралися з темою «${deferredBy}»`;
     default:

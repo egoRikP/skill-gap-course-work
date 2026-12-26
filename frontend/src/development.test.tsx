@@ -110,7 +110,7 @@ const knowledge = async () =>
   within((await screen.findByRole('heading', { name: /^(Відповідність цілі|Мої знання)$/ })).closest('section')!)
     .getAllByRole('list')[0]!
     .textContent!.replace(/\s+/g, ' ');
-const map = async () => within(await screen.findByRole('region', { name: 'Дорожня карта' }));
+const map = async () => within(await screen.findByRole('region', { name: 'Персональна дорожня карта' }));
 /** Рядки першої вкладки. */
 const rows = async () =>
   within((await map()).getAllByRole('list')[0]!)
@@ -251,7 +251,7 @@ describe('карти ще немає', () => {
     const panel = await current('Стартова перевірка');
     expect(panel.getAllByRole('checkbox')).toHaveLength(2);
     expect(panel.queryByRole('button', { name: /Сформувати/ })).toBeNull();
-    expect(screen.queryByRole('region', { name: 'Дорожня карта' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Персональна дорожня карта' })).toBeNull();
     await userEvent.click(panel.getByRole('checkbox', { name: 'Сітки' }));
     await userEvent.click(panel.getByRole('button', { name: 'Почати перевірку' }));
     expect(router.state.location.pathname).toBe('/goal/start-check');
@@ -269,7 +269,7 @@ describe('карти ще немає', () => {
     await userEvent.click(panel.getByRole('button', { name: 'Зняти всі позначки' }));
     replies[ROADMAP] = roadmap();
     await userEvent.click(panel.getByRole('button', { name: 'Показати дорожню карту' }));
-    const section = await screen.findByRole('region', { name: 'Дорожня карта' });
+    const section = await screen.findByRole('region', { name: 'Персональна дорожня карта' });
     await waitFor(() => expect(document.activeElement).toBe(section));
     expect(router.state.location.state).toBeNull();
   });
@@ -289,7 +289,7 @@ describe('карти ще немає', () => {
     expect(await knowledge()).toBe('Підтверджено 1Вивчити 2Перевірити 2');
     replies[`POST ${ROADMAP}`] = roadmap();
     await userEvent.click(button);
-    const section = await screen.findByRole('region', { name: 'Дорожня карта' });
+    const section = await screen.findByRole('region', { name: 'Персональна дорожня карта' });
     expect(await knowledge()).toBe('Підтверджено 1Вивчити 2Перевірити 2');
     await waitFor(() => expect(document.activeElement).toBe(section));
   });
@@ -327,7 +327,7 @@ describe('дорожня карта', () => {
     expect(panel.getAllByRole('button')).toHaveLength(1);
   });
 
-  it('показує п’ять тем, решту — на вимогу й у друці', async () => {
+  it('на телефоні показує п’ять тем, решту — на вимогу', async () => {
     const keys = [1, 2, 3, 4, 5, 6, 7].map((n) => `t${n}`);
     replies[ROADMAP] = roadmap({
       steps: keys.map((key) => ({
@@ -337,9 +337,9 @@ describe('дорожня карта', () => {
     });
     open('/goal');
     const items = within((await map()).getAllByRole('list')[0]!).getAllByRole('listitem');
-    const isHidden = () => items.map(({ className }) => className.includes('hidden print:grid'));
+    const isHidden = () => items.map(({ className }) => className.includes('hidden sm:grid print:grid'));
     expect(isHidden()).toEqual([false, false, false, false, false, true, true, false]);
-    const more = screen.getByRole('button', { name: 'Ще 2 навчальні теми' });
+    const more = screen.getByRole('button', { name: 'Показати ще 2 теми' });
     await userEvent.click(more);
     expect(isHidden()).not.toContain(true);
     await userEvent.click(screen.getByRole('button', { name: 'Згорнути', expanded: true }));
@@ -448,7 +448,7 @@ describe('після стартової перевірки', () => {
     const region = await map();
     expect(within(region.getAllByRole('list')[0]!).getAllByRole('listitem')).toHaveLength(3);
     const text = (await rows()).join('\n');
-    expect(text).toMatch(/^1Наступний крокСтилі.*Почати з матеріалу/);
+    expect(text).toMatch(/^1Наступний крокСтиліНа старті: 0 правильних відповідей із 2.*Почати з матеріалу/);
     expect(text).toMatch(/2Скрипти.*Ще не вивчали.*Почати з матеріалу/);
     expect(text).toMatch(/3Сітки.*Не оцінено.*Бажано спершу: Стилі.*Перевірити знання/);
     const group = region.getByRole('region', { name: 'Схоже, знаю' });
@@ -460,7 +460,7 @@ describe('після стартової перевірки', () => {
         .getAllByRole('listitem')
         .map((item) => item.textContent),
     ).toEqual([
-      expect.stringMatching(/^Форми.*2 із 2.*Підтвердити рівень/),
+      expect.stringMatching(/^Форми.*На старті: 2 правильні відповіді із 2.*Підтвердити рівень/),
       expect.stringMatching(/^Основи.*Ви впоралися з темою «Форми».*Перевірити знання/),
     ]);
     // Попередній висновок не видаємо за підтверджений рівень.
@@ -574,7 +574,7 @@ describe('завершені теми', () => {
     const panel = await current('Усі вимоги виконано');
     const toggle = screen.getByRole('button', { name: 'Завершені теми (1)' });
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    expect(screen.queryByRole('region', { name: 'Дорожня карта' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Персональна дорожня карта' })).toBeNull();
     await userEvent.click(panel.getByRole('button', { name: 'Обрати нову ціль' }));
     expect(await screen.findByRole('heading', { name: 'Змінити ціль' })).toBeDefined();
   });

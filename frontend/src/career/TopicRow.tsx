@@ -23,15 +23,17 @@ export function TopicRow({ step, check }: TopicRowProps) {
   const notice = check.noticeFor(topic.key);
   return (
     <div
-      className={`group relative break-inside-avoid rounded-panel border border-line px-4 py-3.5 sm:px-5 ${
+      className={`group relative grid break-inside-avoid gap-x-6 gap-y-1 rounded-panel border border-line px-4 py-2.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-5 ${
         isLocked ? '' : 'hover:border-primary'
       }`}
     >
-      <p className="font-semibold break-words">{topic.name}</p>
-      <p className="mt-0.5 text-sm text-muted">{stepState(step)}</p>
-      {prerequisites && <p className="text-sm break-words text-muted">{prerequisites}</p>}
-      <PrintedPriority priority={step.priority} />
-      <div className="mt-1 print:hidden">
+      <div className="min-w-0">
+        <p className="font-semibold break-words">{topic.name}</p>
+        <p className="text-sm text-muted">{stepState(step)}</p>
+        {prerequisites && <p className="text-sm break-words text-muted">{prerequisites}</p>}
+        <PrintedPriority priority={step.priority} />
+      </div>
+      <div className="print:hidden">
         <RowAction
           isLocked={isLocked}
           href={type === 'LEARNING' ? `/goal/topics/${topic.key}` : null}
@@ -44,7 +46,7 @@ export function TopicRow({ step, check }: TopicRowProps) {
           }
         />
       </div>
-      {notice && <div className="relative z-1 mt-3">{notice}</div>}
+      {notice && <div className="relative z-1 col-span-full mt-2">{notice}</div>}
     </div>
   );
 }

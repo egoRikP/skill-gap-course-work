@@ -12,7 +12,7 @@ import type { TopicCheck } from './useTopicCheck';
 
 type Group = 'todo' | 'likely' | 'known';
 
-/** Скільки тем після наступного кроку видно до розгортання. */
+/** Скільки тем після наступного кроку видно на телефоні до розгортання. */
 const VISIBLE_COUNT = 4;
 
 interface RoadmapPanelProps {
@@ -72,7 +72,7 @@ export function RoadmapPanel({
     >
       <div className="px-5 pt-5 pb-4 sm:px-6">
         <h2 id="map-title" className="text-xl font-bold tracking-tight sm:text-[23px]">
-          Дорожня карта
+          Персональна дорожня карта
         </h2>
         {roadmap.startCheck?.status === 'COMPLETED' &&
           skillGap.topics.every(({ gap }) => gap === null) && (
@@ -118,7 +118,8 @@ export function RoadmapPanel({
                 <TimelineItem
                   key={step.topic.key}
                   number={number}
-                  isHidden={canExpand && !isExpanded && index >= VISIBLE_COUNT}
+                  isCollapsed={canExpand && !isExpanded && index >= VISIBLE_COUNT}
+                  isLast={index === others.length - 1}
                 >
                   <TopicRow step={step} check={check} />
                 </TimelineItem>
@@ -126,7 +127,7 @@ export function RoadmapPanel({
               {canExpand && (
                 <TimelineItem
                   number={isExpanded ? undefined : others[VISIBLE_COUNT]!.number}
-                  isPrinted={false}
+                  isPhoneOnly
                 >
                   <button
                     type="button"
@@ -136,7 +137,7 @@ export function RoadmapPanel({
                   >
                     {isExpanded
                       ? 'Згорнути'
-                      : `Ще ${formatCount(others.length - VISIBLE_COUNT, ['навчальна тема', 'навчальні теми', 'навчальних тем'])}`}
+                      : `Показати ще ${formatCount(others.length - VISIBLE_COUNT, ['тему', 'теми', 'тем'])}`}
                   </button>
                 </TimelineItem>
               )}
@@ -154,7 +155,7 @@ export function RoadmapPanel({
             note="Так показала стартова перевірка. Підтвердити рівень можна будь-коли, це підвищить відповідність цілі."
             isSelected={group === 'likely'}
           >
-            <ul className="grid gap-3 p-4 sm:px-6">
+            <ul className="grid gap-2 p-4 sm:px-6">
               {first === 'likely' && <li aria-current="step">{currentStep}</li>}
               {likely
                 .filter(({ topic }) => !(first === 'likely' && topic.key === currentKey))
@@ -180,9 +181,11 @@ interface TimelineItemProps {
   /** Немає — теми кроку немає серед пронумерованих. */
   number?: number;
   isCurrent?: boolean;
-  /** Згорнута тема; у друкованому звіті її видно. */
-  isHidden?: boolean;
-  isPrinted?: boolean;
+  /** Остання тема; після неї на телефоні ще може бути кнопка розгортання. */
+  isLast?: boolean;
+  /** Згорнуто лише на телефоні. */
+  isCollapsed?: boolean;
+  isPhoneOnly?: boolean;
   children: ReactNode;
 }
 
@@ -190,22 +193,28 @@ interface TimelineItemProps {
 function TimelineItem({
   number,
   isCurrent = false,
-  isHidden = false,
-  isPrinted = true,
+  isLast = false,
+  isCollapsed = false,
+  isPhoneOnly = false,
   children,
 }: TimelineItemProps) {
   return (
     <li
       aria-current={isCurrent ? 'step' : undefined}
       className={`group/item grid-cols-[1.25rem_minmax(0,1fr)] gap-x-2.5 sm:gap-x-4 ${
-        isHidden ? 'hidden print:grid' : 'grid'
-      } ${isPrinted ? '' : 'print:hidden'}`}
+        isCollapsed ? 'hidden sm:grid print:grid' : 'grid'
+      } ${isPhoneOnly ? 'sm:hidden print:hidden' : ''}`}
     >
-      <div className="flex flex-col items-center gap-1 pt-3 text-sm font-semibold text-muted-strong tabular-nums">
+      <div className="flex flex-col items-center gap-1 pt-2.5 text-sm font-semibold text-muted-strong tabular-nums">
         {number}
-        <span aria-hidden="true" className="-mb-2 w-px flex-1 bg-line group-last/item:hidden" />
+        <span
+          aria-hidden="true"
+          className={`-mb-1.5 w-px flex-1 bg-line group-last/item:hidden ${
+            isLast ? 'sm:hidden print:hidden' : ''
+          }`}
+        />
       </div>
-      <div className="min-w-0 pb-3">{children}</div>
+      <div className="min-w-0 pb-2">{children}</div>
     </li>
   );
 }

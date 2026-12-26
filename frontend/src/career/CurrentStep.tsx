@@ -220,10 +220,10 @@ function Step({
   return (
     <section
       aria-labelledby="current-step-title"
-      className={`grid break-inside-avoid gap-x-6 gap-y-3 rounded-panel border sm:grid-cols-[1fr_auto] ${
+      className={`grid break-inside-avoid gap-x-6 gap-y-3 rounded-panel border sm:grid-cols-[1fr_auto] sm:items-center ${
         isRow
-          ? 'border-gap bg-tint p-4 sm:items-end sm:p-5'
-          : 'border-primary bg-surface p-5 sm:items-center sm:p-6'
+          ? 'border-gap bg-tint px-4 py-3 sm:px-5'
+          : 'border-primary bg-surface p-5 sm:p-6'
       }`}
     >
       <div className="min-w-0">
