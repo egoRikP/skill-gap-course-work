@@ -31,6 +31,7 @@ export async function loadDataPackages(prisma: PrismaClient): Promise<LoadedProf
   for (const { suffix } of PACKAGES) {
     await importContent(prisma, await readData(`content${suffix}.json`));
     await importVacancies(prisma, await readData(`vacancies${suffix}.json`));
+    await importVacancies(prisma, await readData(`vacancies${suffix}.additional.json`));
   }
 
   // Чернетки інших професій, наприклад пілотної, не чіпаємо.

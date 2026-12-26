@@ -269,7 +269,7 @@ npm run import:vacancies --prefix backend -- data/vacancies.json
 
 ### Оновлення вибірки до 2025–2026
 
-`data/vacancies.json` і `data/vacancies.backend-nodejs.json` містять вакансії 2025–2026 років зі Stapply. Попередні вибірки Djinni збережено у файлах `*.2020-2023.json`; імпортувати їх не потрібно.
+Вибірка 2025–2026 років має 1701 вакансію: 1247 зі Stapply (`data/vacancies*.json`) і 454 з [чотирьох інших джерел](research/vacancies-2025-2026/README.md) (`data/vacancies*.additional.json`). Попередні вибірки Djinni збережено у файлах `*.2020-2023.json`; імпортувати їх не потрібно.
 
 У новій БД достатньо `data:load`. Якщо БД уже містить вакансії Djinni, імпорт їх не видалить, і аналітика змішає обидві вибірки. Щоб залишити лише нову, після імпорту один раз видаліть старі записи:
 
@@ -277,19 +277,23 @@ npm run import:vacancies --prefix backend -- data/vacancies.json
 docker compose exec db psql -U skillgap -d skillgap -c "DELETE FROM vacancies WHERE source = 'djinni-recruitment-english';"
 ```
 
+Якщо в БД є лише основна вибірка, повторний `data:load` додасть нові вакансії до аналітики.
+
 Вимоги й ваги вже опублікованих профілів від цього не зміняться: їх зафіксовано під час публікації за попередньою вибіркою.
 
 ### Пакети професій
 
 `npm run data:load --prefix backend` завантажує всі пакети в потрібному порядку. Окремо їх імпортують і публікують у тому самому порядку, бо наступні посилаються на теми попередніх:
 
+Для кожної професії спершу імпортують каталог, потім обидва файли вакансій:
+
 | № | Професія | Ключ | Файли в `data/` |
 | --- | --- | --- | --- |
-| 1 | Frontend | `frontend` | `content.json`, `vacancies.json` |
-| 2 | Backend (Node.js) | `backend-nodejs` | `content.backend-nodejs.json`, `vacancies.backend-nodejs.json` |
-| 3 | Data Analyst | `data-analyst` | `content.data-analyst.json`, `vacancies.data-analyst.json` |
-| 4 | Full Stack | `full-stack` | `content.full-stack.json`, `vacancies.full-stack.json` |
-| 5 | AI/ML Engineer | `ai-ml-engineer` | `content.ai-ml-engineer.json`, `vacancies.ai-ml-engineer.json` |
+| 1 | Frontend | `frontend` | `content.json`, `vacancies.json`, `vacancies.additional.json` |
+| 2 | Backend (Node.js) | `backend-nodejs` | `content.backend-nodejs.json`, `vacancies.backend-nodejs.json`, `vacancies.backend-nodejs.additional.json` |
+| 3 | Data Analyst | `data-analyst` | `content.data-analyst.json`, `vacancies.data-analyst.json`, `vacancies.data-analyst.additional.json` |
+| 4 | Full Stack | `full-stack` | `content.full-stack.json`, `vacancies.full-stack.json`, `vacancies.full-stack.additional.json` |
+| 5 | AI/ML Engineer | `ai-ml-engineer` | `content.ai-ml-engineer.json`, `vacancies.ai-ml-engineer.json`, `vacancies.ai-ml-engineer.additional.json` |
 
 Рівні зі спільних тем, підтверджені в одному напрямі, діють і в інших.
 

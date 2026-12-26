@@ -24,6 +24,7 @@ it('готує всі п’ять професій, а повторно нічо
     vacancies: await prisma.vacancy.count(),
   });
   const before = await readState();
+  expect(before.vacancies).toBe(1701);
   expect(before.profiles.every(({ status, sampleSize }) => status === 'PUBLISHED' && sampleSize! >= 30)).toBe(true);
 
   const second = await loadDataPackages(prisma);

@@ -1,0 +1,624 @@
+{
+  "vacancies": [
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "1e2cfd446d86851aa91629a2f747c6bbb71aa413",
+      "title": "Junior Cloud Backend Developer, Lund",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-08-29",
+      "skills": [
+        "aws",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "656440456edd444a45c7f666142ac2b6fee4f327",
+      "title": "Junior Software Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-28",
+      "skills": [
+        "nextjs",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "a6b908ffa1957b60b6a6d835f988d6bb0971ccfc",
+      "title": "Software Engineer Summer Internship",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-30",
+      "skills": [
+        "aws",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:NationGraph:a1bcdd3e-d863-42b6-8469-ec587190ad68",
+      "title": "Winter 2027 Software Engineering Intern",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-03-21",
+      "skills": [
+        "docker",
+        "javascript",
+        "kubernetes",
+        "nextjs",
+        "nodejs",
+        "react",
+        "redis",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:almedia:23e35956-6342-40fc-9764-b2dd40f5da7e",
+      "title": "Junior Backend Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-19",
+      "skills": [
+        "docker",
+        "graphql",
+        "javascript",
+        "jest",
+        "kubernetes",
+        "mongodb",
+        "nestjs",
+        "nodejs",
+        "redis",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:canals:06a7ec78-d84f-4035-9799-747524dbdc49",
+      "title": "Junior Software Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-04",
+      "skills": [
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:frontcareers:1026a32c-f8cc-4eee-992b-bacdf771d9fc",
+      "title": "Software Engineering Intern - Spring/Summer 2027",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-12",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:reonic:dd26ab09-62de-4d27-9e11-64eccb2e33df",
+      "title": "Software Engineering Intern (AI x Greentech) (m/f/d)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-06",
+      "skills": [
+        "nodejs",
+        "react",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "breezy:plexxis-software:e845df178343",
+      "title": "Jr. Software Developer (Vancouver Island residents ONLY)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "angular",
+        "nodejs",
+        "react",
+        "sql",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:cannondesign:8643101002",
+      "title": "Jr. Software Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-21",
+      "skills": [
+        "aws",
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:esri:5225186007",
+      "title": "Software Development Engineer I – ArcGIS Hub",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "angular",
+        "docker",
+        "javascript",
+        "kubernetes",
+        "nodejs",
+        "react",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:garnerhealth:6164698004",
+      "title": "Software Engineering Intern",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "aws",
+        "docker",
+        "javascript",
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:hyphenconnect:5026249007",
+      "title": "(Junior) Software Engineer (Tech Development Labs)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-16",
+      "skills": [
+        "docker",
+        "javascript",
+        "nodejs",
+        "rest-api",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:later:8643138002",
+      "title": "Software Development Co-op (Later Influence)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-22",
+      "skills": [
+        "aws",
+        "docker",
+        "git",
+        "javascript",
+        "kubernetes",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:rocketlab:7821120003",
+      "title": "Web Services Intern",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-03",
+      "skills": [
+        "angular",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:yotpo:7981955",
+      "title": "Junior Software Engineer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-04",
+      "skills": [
+        "aws",
+        "docker",
+        "git",
+        "graphql",
+        "nodejs",
+        "react",
+        "redis",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:altaml:bd8167f5-e84c-48b1-9cad-2831bf71dea1",
+      "title": "Associate Software Engineer (Winter 2027)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-27",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "react",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:binance:88fe7933-859b-47e7-a1a0-29c5e14de573",
+      "title": "Junior Software Engineer（AI&LLM)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [
+        "angular",
+        "express",
+        "nodejs",
+        "react",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:ttecdigital:88439cbd-c02d-4149-81af-adbce33aa6b6",
+      "title": "AWS MS Engineer (Typescript OR Node.js)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2025-05-20",
+      "skills": [
+        "aws",
+        "javascript",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "personio:journey-travel:2609733",
+      "title": "Junior Software Engineer in Hotel Tech",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-22",
+      "skills": [
+        "nodejs",
+        "react",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.bcg.com:BCG1US56340EXTERNALENGLOBAL",
+      "title": "Delivery AI Software ​Engineer​ing Intern",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-07",
+      "skills": [
+        "angular",
+        "aws",
+        "docker",
+        "express",
+        "git",
+        "jest",
+        "kubernetes",
+        "nestjs",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.chewy.com:CHINUSR30757EXTERNALENUS",
+      "title": "Software Engineer I",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "angular",
+        "aws",
+        "graphql",
+        "javascript",
+        "kubernetes",
+        "nodejs",
+        "react",
+        "typescript",
+        "vue"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.rocket.com:RCARCAUSR083083EXTERNALENUS",
+      "title": "Software Developer I",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-11",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.usventure.com:USVEUSR8573",
+      "title": "Software Development Intern - Breakthrough",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:Wix2:744000146619169",
+      "title": "Software Engineering Internship - Wix Grow",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "javascript",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:devoteam:744000146762399",
+      "title": "Software Engineer Internship (AI-Powered Software Factory)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "aws",
+        "docker",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:westerndigital:744000134646158",
+      "title": "Intern - Software Developer (Studying Bachelor Degree) - Start in January 2027",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-28",
+      "skills": [
+        "javascript",
+        "kubernetes",
+        "nodejs",
+        "react",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:activate-interactive-pte-ltd:1AD6CF565A",
+      "title": "Software Engineering Intern - IN26005",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-08",
+      "skills": [
+        "nodejs",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:alpheya:B902E5C276",
+      "title": "Software Engineering Internship (UAE N.)",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-12",
+      "skills": [
+        "git",
+        "graphql",
+        "javascript",
+        "kubernetes",
+        "nextjs",
+        "nodejs",
+        "sql",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:indico:B2B2EFD9D7",
+      "title": "Backend Developer",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "INFERRED",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "git",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:adtran.wd3.myworkdayjobs.com:/job/Gdynia-Poland/Junior-Software-Engineer--TypeScript-AWS-_R005656",
+      "title": "Software Engineer I (TypeScript/AWS)",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-25",
+      "skills": [
+        "angular",
+        "aws",
+        "nodejs",
+        "typescript"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:cisco.wd5.myworkdayjobs.com:/job/Bratislava-Slovakia/Software-Engineer---Graduate---Slovakia_2022783",
+      "title": "Software Engineer - Graduate - Slovakia",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-14",
+      "skills": [
+        "git",
+        "nodejs",
+        "rest-api",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:fifththird.wd5.myworkdayjobs.com:/job/Cincinnati-OH/Software-Engineer-Co-Op---Enterprise-Finance-Applications---Spring-2027_R71587",
+      "title": "Software Engineer Co-Op - Enterprise Finance Applications - Spring 2027",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "angular",
+        "nodejs"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:gia.wd1.myworkdayjobs.com:/job/GIA-Services-Private-Limited-Navi-Mumbai/Associate-Application-Developer---Swing-Shift_R0011404-1",
+      "title": "Associate Application Engineer - Swing Shift",
+      "profession": "backend-nodejs",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-11",
+      "skills": [
+        "angular",
+        "git",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:nike.wd1.myworkdayjobs.com:/job/Beaverton-Oregon/NIKE--Inc-Software-Engineering-Undergraduate-Internship_R-91111",
+      "title": "NIKE, Inc. Software Engineering Undergraduate Internship",
+      "profession": "backend-nodejs",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "aws",
+        "javascript",
+        "nodejs",
+        "react"
+      ],
+      "skillsProcessed": true
+    }
+  ]
+}

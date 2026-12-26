@@ -1,0 +1,2475 @@
+{
+  "vacancies": [
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "0286b9e6aca1870d",
+      "title": "Junior Business Intelligence Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-22",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "0d34fb0d96f0bb34",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-16",
+      "skills": [
+        "data-visualization",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "244cda3570b81898",
+      "title": "Data Analyst, Intern (Master's degree)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-01",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "80abd770a68d3bc1",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-10",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "looker",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "a219878a447833ea",
+      "title": "Data Analyst Intern (SQL)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-08",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "c2b849defb06c945",
+      "title": "Product Data Analyst Intern - Platform",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-03-02",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "c7f10da02527973f",
+      "title": "Working Student Data / BI Analyst (m/f/d)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-09-09",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "looker",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "d183d16f8e437a47",
+      "title": "Working Student Energy Data Analyst (m/w/d)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-27",
+      "skills": [
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "e30f69d9622d9125",
+      "title": "Associate Marketing Data Analyst – Marketing Analytics",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-22",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "f1fc108a8495b867",
+      "title": "Junior Data Analyst - Customer Identity",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-14",
+      "skills": [
+        "data-visualization",
+        "looker",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Arbeitnow:junior-business-data-analyst-alkmaar-367366",
+      "title": "Junior Business Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-11",
+      "skills": [
+        "data-quality",
+        "etl",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Arbeitnow:junior-business-data-analyst-lausanne-187365",
+      "title": "Junior Business Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-20",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "looker",
+        "powerbi",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Greenhouse Boards:8802198002",
+      "title": "Data Analyst Intern (Summer 2027)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-11",
+      "skills": [
+        "data-visualization",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "297aa5ed282f3caa6170e9ce8cc1fb57cacf50e8",
+      "title": "Operations Graduate Program 2026 - Maintenance Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-27",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "31496749",
+      "title": "Junior Data Analyst/Product and Services Management",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-18",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "396adcb0cae616700846e0cf46826cea845c503e",
+      "title": "Operations Graduate Program 2026 - Data Analyst Assembly",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-24",
+      "skills": [
+        "data-visualization"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "3cddc6a3fc9c399fda1172838eb8969cabd4a80f",
+      "title": "JUNIOR DATA ANALYST",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-02-05",
+      "skills": [
+        "data-visualization",
+        "looker",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "4014ebe6a6a152ae10c84ad11a427f237562a9bb",
+      "title": "Junior Data Analyst (Fintech, Multilingual Preferred)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-01-20",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "45bf59927e79c112d36a018d399cc05289a45bea",
+      "title": "Data Analyst – junior (part-time)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-06-09",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "6433ccf80308cb40b1e19ef390053b6f2a8daca6",
+      "title": "Junior Data Analyst – Transport Material",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-05-27",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "7627cb315db39890f4f93976f0836d4ca1bccbbb",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-08",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "78a48e53aff20e1aa7f83316cfa82f42b2a00781",
+      "title": "Operations Graduate Program 2026 - Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-27",
+      "skills": [
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "a3011391df719161e3b07b323a3863bf208797fe",
+      "title": "Junior Data Analyst – Stockholm (part-time)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-06-10",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "bd5db0ce20b625a68528c1c4bd024084ec5e1a4a",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-06-09",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "cac2c72172980abda732ef03894b14fd51ac6d96",
+      "title": "Junior Data Analyst - Part time",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-06-11",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "ddefe1cc84c08b73c5d2e9974a6ea0142e5c540d",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-02-03",
+      "skills": [
+        "data-visualization",
+        "looker",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "e218644847a2db18a0d10797e5cd64c24f045c04",
+      "title": "Junior Data and Reporting Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-27",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "e76bbcfc15aecebccbd375110721f79e7c7c4f2d",
+      "title": "Finance Graduate Program 2026 - Business Control Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-24",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "f26bc3760deefdfa550ee646f93263c79ed8a0bf",
+      "title": "Junior Power BI Developer",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-29",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:joko:6aed4a35-456c-4ea4-9e69-c36e04be31db",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-06",
+      "skills": [
+        "data-visualization",
+        "etl"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:lgads:b583063e-60fc-4985-b2ee-11fa83d75943",
+      "title": "Global Reporting & Analytics Analyst (ENTRY LEVEL)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:strider-technologies:0c479648-68f9-478e-b643-f3aeba84a220",
+      "title": "Data Intelligence Analyst I – China Focus",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "data-quality",
+        "etl"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "bamboohr:balticapprenticeships:172",
+      "title": "Data Analyst Apprentice",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-07",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "bamboohr:structureit:128",
+      "title": "Junior Data Analyst - CMBS",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-01-15",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "bamboohr:structureit:130",
+      "title": "Junior Data Analyst - CLO",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-03-19",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "bamboohr:zoomph:114",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-09",
+      "skills": [
+        "data-quality",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "cornerstone:bil:981",
+      "title": "Intern Data Quality Analyst (M/F)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-21",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "cornerstone:henkel:87307",
+      "title": "Data Analyst Intern (m/f)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-08",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "governmentjobs:Florida:5471401-0",
+      "title": "Data Analyst I - Compliance",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:addepar1:8625641002",
+      "title": "Associate Alts Data Operation Analyst - Early Career",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-07",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:atek:5289002008",
+      "title": "Health IT Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-01",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:coherehealth:7823924003",
+      "title": "Associate Data Operations Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-17",
+      "skills": [
+        "data-quality",
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:garnerhealth:6144708004",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-24",
+      "skills": [
+        "data-visualization"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:hellofresh:7704587",
+      "title": "Growth Strategy Data Analyst - Intern (M/F/N)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-03-11",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "excel",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:instawork:4689262006",
+      "title": "Data Operations Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-13",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:legendcareers:4728086005",
+      "title": "Associate CMC Process Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-27",
+      "skills": [
+        "data-quality",
+        "data-visualization"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:tamara:4849500101",
+      "title": "Associate Data Analyst - Builders Program - (Emirati National)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-27",
+      "skills": [
+        "data-quality",
+        "data-visualization"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:thetradedesk:5158690007",
+      "title": "Data Support Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-08",
+      "skills": [
+        "data-quality",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:careers.amd.com:90895",
+      "title": "2027 Undergrad Data Analyst Intern/co-op",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:careers.amd.com:91179",
+      "title": "2027 Masters Data Analyst Intern/co-op",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [
+        "data-visualization",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:careers.amd.com:91311",
+      "title": "Short Term 2027 Data Analyst Intern/Co-Op",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:careers.axa.com:16403",
+      "title": "Apprenticeship | Reporting Analyst / Developer",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-25",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:careers.axa.com:21568",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-24",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:careers.certara.com:2509",
+      "title": "Data Analyst 1",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-27",
+      "skills": [
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:careers.publicisgroupe.com:163599",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-26",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "looker",
+        "powerbi",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:jobs.ohsu.edu:36630",
+      "title": "Research Data Analyst 1",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-31",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:GoToGroup:f3566bb7-f2fd-4aef-bf2d-a1e0108d24e3",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:bigblue:9c276113-679e-47c6-90fa-7cd805b7a667",
+      "title": "Data Analyst Intern — Ops Excellence",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-05",
+      "skills": [
+        "data-quality",
+        "etl",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:kpler:cb46dda8-a36f-4d77-b9f3-90ec61f0d1d4",
+      "title": "Junior Market Data Analyst – Chartering",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-24",
+      "skills": [
+        "data-quality",
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:portcast:f18cc64e-c34a-416c-b213-62a39906260e",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-07",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:totalsystech:e96d1334-8c05-443a-a866-1c9b00bc9638",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-29",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:zoox:11d7b37e-4420-4619-a465-d387ffc6ee16",
+      "title": "Contract Student Worker - Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "looker",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "oraclecloud:ebez.fa.us2.oraclecloud.com:6317",
+      "title": "Data Analyst Intern- Phoenix, AZ (Summer 2027)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-24",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "oraclecloud:ehxr.fa.us2.oraclecloud.com:34138",
+      "title": "DWM Data/Reporting Analyst I (Office of Engineering Services)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "oraclecloud:fa-ewfi-saasfaprod1.fa.ocs.oraclecloud.com:1886",
+      "title": "Procurement - Data Analyst Co-Op",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-26",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "oraclecloud:hcwp.fa.us2.oraclecloud.com:2013477",
+      "title": "Intern - Data Analyst (Store)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-15",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "excel",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "oraclecloud:hcwp.fa.us2.oraclecloud.com:2013479",
+      "title": "Intern - Data Analyst (Operation)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-29",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paycom:1A449B35167BB40706C055A54E4FB0DA:426081",
+      "title": "Student Data Analyst (45327)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-23",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paycom:56CA827D488C9EDCE842370F906D69ED:329673",
+      "title": "Strategic Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paycom:7EEBADA1A90CEA026B6502BA8C16CA15:57666",
+      "title": "Advancement Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paylocity:25a5d9d6-1fe5-4c07-a269-a32a5fd8659c:4403635",
+      "title": "Operations Junior Data & Staffing Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paylocity:6357ebaa-7c82-4e63-88fc-2fa1c293d1c0:4311086",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-07",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paylocity:8f46d949-c401-47b3-98f6-325a707e1198:4445477",
+      "title": "Associate Business Intelligence Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-24",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paylocity:d15ba6f5-29fa-49f9-adf9-6de708c4f325:4445172",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "looker",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.chop.edu:CHOPUS1027166EXTERNALENUS",
+      "title": "Data Analyst I - Neurocritical Care Program",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.usfoods.com:UFSUFAUSR282115EXTERNALENUS",
+      "title": "Intern – Data Advisory Analyst (Hybrid: Onsite & Remote)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.usfoods.com:UFSUFAUSR282121EXTERNALENUS",
+      "title": "Intern – Data Analyst (Hybrid: Onsite & Remote)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.usventure.com:USVEUSR8065",
+      "title": "Data Analyst Intern - U.S. AutoForce",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-30",
+      "skills": [
+        "data-visualization",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:jobs.gsk.com:GHVGPAGB444913EXTERNALENUS",
+      "title": "Internship: GenAI Data Analyst, Belgium – 2026",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-17",
+      "skills": [
+        "data-quality",
+        "etl",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:BoschGroup:744000145655349",
+      "title": "Intern, Data Analyst, Operations & Automation",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-26",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:BoschGroup:744000146109095",
+      "title": "Intern, Sales Excellence Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:DeliveryHero:744000133574326",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-23",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "looker",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:Grab:744000145128517",
+      "title": "GrabFin Process Management and Data Analyst Associate",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-24",
+      "skills": [
+        "data-quality",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:JobsForHumanity:744000060144015",
+      "title": "Data Analyst intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-05-17",
+      "skills": [
+        "data-quality",
+        "data-visualization"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:JobsForHumanity:744000105355265",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-24",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:REPAGROUP:744000145955800",
+      "title": "Junior Data Analyst & Data Operations Specialist (m/f/d)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-27",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:ValeoFoods:744000148239605",
+      "title": "Business Intelligence Analyst - Graduate",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "excel",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:cityofnewyork:3743990014914411",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:eurofins:744000136798890",
+      "title": "Junior Group Purchasing Data Analyst (M/F/X)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-09",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:experian:744000138265044",
+      "title": "Associate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-17",
+      "skills": [
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:mirantis:744000132893378",
+      "title": "Intern — Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "git",
+        "looker",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "teamtailor:skillonnet-1744715103.teamtailor.com:7019703",
+      "title": "Junior Business Intelligence Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-08",
+      "skills": [
+        "data-visualization",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "teamtailor:superloop-1733718881.teamtailor.com:7896798",
+      "title": "Graduate Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-11",
+      "skills": [
+        "data-quality",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ukg:recruiting.ultipro.com:MOD1003MWA:8990acfc-04f3-d65f-0565-a772e1a0157b:70700f10-7f5f-46b4-b6d7-900cc26964ad",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ukg:recruiting2.ultipro.com:GOO1038GOMN:75022464-9dbd-43d2-af44-2840603d5823:016d2b83-b435-4bb0-bb74-cb0555970a87",
+      "title": "Data Analyst Intern, Summer 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "data-quality",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:advansys-esc-1:08648C4C1F",
+      "title": "Junior BI Reporting Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-28",
+      "skills": [
+        "data-visualization",
+        "etl"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:alten-mexico-1:121704F47D",
+      "title": "0038 Data Analyst /Power BI JR",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-07-24",
+      "skills": [
+        "excel",
+        "powerbi"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:dane-street-llc:F0B85C1A0C",
+      "title": "Junior Business Intelligence Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-12",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:datafied-1:417466DC9C",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-09-30",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:davy:EBDB08A1E5",
+      "title": "Risk Reporting Junior Analyst - 12-18m FTC",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-07",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:focus-group:70814EFA9B",
+      "title": "Graduate Business Intelligence Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:kepak:18C12557B9",
+      "title": "Junior Operations Data Analyst - Boning Hall & Abattoir",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:knok:60F776578C",
+      "title": "Junior Healthcare Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-26",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:translation-empire:158DE92518",
+      "title": "BI Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-07-28",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:translation-empire:3E300838A0",
+      "title": "Data Analyst Intern (Leading to Full-Time Role)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-02-24",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:translation-empire:EE0090749B",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-02-24",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:usercentrics:FBD9CF72E8",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-07",
+      "skills": [
+        "data-visualization",
+        "looker",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:vortexa:FB313AEBAB",
+      "title": "Associate Data Analyst - Energy and Freight Markets",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-23",
+      "skills": [
+        "data-quality",
+        "excel",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:ag.wd3.myworkdayjobs.com:/job/Bristol-Area/AGGP2027---Graduate-Strategy-and-Data-Analyst_JR10430952",
+      "title": "AGGP2027 - Graduate Strategy and Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:airliquidehr.wd3.myworkdayjobs.com:/job/Portugal-Algs/Junior-Business---Data-Integration-Analyst--m-f----HR-Analytics_R10098647",
+      "title": "Junior Business & Data Integration Analyst (m/f) – HR Analytics",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-15",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python",
+        "r",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:amat.wd1.myworkdayjobs.com:/job/AlbanyNY/Summer-2027-Global-Technical-Learning-Center-Data-Analyst-Intern--Bachelor-s-Master-s--Albany--NY-_R2627551",
+      "title": "Summer 2027 Global Technical Learning Center Data Analyst Intern- Bachelor's/Master's (Albany, NY)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:amat.wd1.myworkdayjobs.com:/job/AustinTX/Global-Supply-Chain-Rotational-Program--Business-Intelligence-Analyst-I--New-College-Grad--Bachelor-s--Austin-TX-_R2627400",
+      "title": "Global Supply Chain Rotational Program, Business Intelligence Analyst I, New College Grad- Bachelor's (Austin TX)",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:bracco.wd103.myworkdayjobs.com:/job/ITA---Milano---Via-Egidio-Folli/Data-Analyst-Intern_JR100349",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:canadiansolar.wd5.myworkdayjobs.com:/job/Mesquite-TX/Data-Analyst--Quality-Intern_10001414",
+      "title": "Data Analyst, Quality Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-25",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:capitalone.wd12.myworkdayjobs.com:/job/Toronto-ON/Associate--Data-Analyst---New-Grad--2027-Start_R999613-1",
+      "title": "Associate, Data Analyst - New Grad, 2027 Start",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "git",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:cat.wd5.myworkdayjobs.com:/job/Peoria-Illinois/Business-Intelligence-Analyst-I--Cat-Digital_R0000389293",
+      "title": "Business Intelligence Analyst I, Cat Digital",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:cc.wd3.myworkdayjobs.com:/job/Geneve/Data-Analyst-Support-Intern---January-2027_JOBREQ00115200-3",
+      "title": "Data Analyst Support Intern - January 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-15",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:cnoinc.wd5.myworkdayjobs.com:/job/Carmel-IN/Summer-2027-Reporting-Analyst-Intern-2027---REMOTE-from-any-US-based-location_JR170455",
+      "title": "Summer 2027 Reporting Analyst Intern 2027 - REMOTE from any US based location",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:consertus.wd501.myworkdayjobs.com:/job/PR-San-Juan-2/Jr-Data-Analyst_JR1591",
+      "title": "Jr. Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:dentsuaegis.wd3.myworkdayjobs.com:/job/Jakarta/Data-Analyst-Intern_R1129197",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-10",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:dowjones.wd1.myworkdayjobs.com:/job/Romania/Data-Transformation-Analyst-I_Job_Req_54760",
+      "title": "Data Transformation Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:flir.wd1.myworkdayjobs.com:/job/Canada---Concord-ON-TDY/LiDAR-Data-Analyst--Co-op-_REQ36378",
+      "title": "LiDAR Data Analyst (Co-op)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "data-visualization",
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:gartner.wd5.myworkdayjobs.com:/job/Irving-TX/Data-Analyst-Internship--2028-Graduates-_113297",
+      "title": "Data Analyst Internship (2028 Graduates)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-27",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:gbmc.wd1.myworkdayjobs.com:/job/GBMC-Hospital/Junior-Health-Data-Analyst---Hybrid_JR107587",
+      "title": "Junior Health Data Analyst - Hybrid/On Site",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:hp.wd5.myworkdayjobs.com:/job/Sant-Cugat-del-Valles-Barcelona-Spain/Data-Analyst-Intern_UNI3248-1",
+      "title": "Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:intelcomgroup.wd3.myworkdayjobs.com:/job/Canada-Quebec-Montreal/AI-Data-Analyst-Intern_JR111568",
+      "title": "AI Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "data-quality",
+        "etl",
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:issgovernance.wd1.myworkdayjobs.com:/job/Mumbai-India/Junior-Data-Analyst_JR_10252",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:lilly.wd115.myworkdayjobs.com:/job/Ireland-Kinsale/Intern---Data-Analyst_R-111286-1",
+      "title": "Intern – Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "data-visualization"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:linklaters.wd3.myworkdayjobs.com:/job/Warsaw/Finance-Data-Analyst-Intern_R00015984",
+      "title": "Finance Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "data-quality",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:littelfuse.wd1.myworkdayjobs.com:/job/Lipa-EBU/Sales-Reporting-Analyst-I_JR-112464",
+      "title": "Sales Reporting Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "data-visualization",
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:manulife.wd3.myworkdayjobs.com:/job/Toronto-Ontario/XMLNAME-2027-Canada-Summer-Co-op---Reporting-Analyst_JR26080667",
+      "title": "Summer Intern 2027 - Reporting Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:massgeneralbrigham.wd1.myworkdayjobs.com:/job/Somerville-MA/Data-Analyst-I_RQ4078299",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-05",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:morningstar.wd5.myworkdayjobs.com:/job/Madrid/Data-Analyst-Intern_REQ-057189",
+      "title": "Data Analyst Intern (Korean Speaker)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-26",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:motorolasolutions.wd5.myworkdayjobs.com:/job/Chicago-IL/Supply-Chain-Data-Analyst-Internship-2027_R67489",
+      "title": "Supply Chain Data Analyst Internship 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-25",
+      "skills": [
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:ms.wd5.myworkdayjobs.com:/job/Dallas-Texas-United-States-of-America/Data-Analyst_PT-JR040220",
+      "title": "Junior Data Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-14",
+      "skills": [
+        "data-quality",
+        "excel",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:msd.wd5.myworkdayjobs.com:/job/SGP---Singapore---Singapore-Boulevard-Towers/Intern--D-L--Data-Analyst_R403554",
+      "title": "Intern, D&L  Data Analyst",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-27",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:nutrabolt.wd108.myworkdayjobs.com:/job/Bloom-Austin-HQ/Influencer-Marketing-Data-Analyst-Intern_R-100319",
+      "title": "Influencer Marketing Data Analyst Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:nxp.wd3.myworkdayjobs.com:/job/Nijmegen/Internship---Business-Analyst--Commercial-Marketing---Business-Operations-_R-10062550",
+      "title": "Internship – Business/Data Analyst (Commercial Marketing - Business Operations)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:pg.wd5.myworkdayjobs.com:/job/Brussels/Data-Engineering-Internship_R000153931",
+      "title": "Data Analyst Internship",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "python",
+        "r",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:pimco.wd1.myworkdayjobs.com:/job/Newport-Beach-CA-USA/XMLNAME-2027-Summer-Intern---Client-Solutions---Analytics-Analyst--US_R106605",
+      "title": "2027 Summer Intern - Client Solutions & Analytics Analyst, US",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "excel"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:qiagen.wd502.myworkdayjobs.com:/job/Wroclaw/XMLNAME--Associate--Specialist--Data-Analyst---Analytics-Engineering_JR00000954",
+      "title": "(Associate) Specialist, Data Analyst & Analytics Engineering",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-14",
+      "skills": [
+        "data-visualization",
+        "etl",
+        "powerbi",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:relx.wd3.myworkdayjobs.com:/job/PHL-RE-Shared-Services-Manila/Customer-Research---Analytics-Analyst-I_R117449-1",
+      "title": "Customer Research & Analytics Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "data-quality"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:sanofi.wd3.myworkdayjobs.com:/job/Waltham-MA/XMLNAME-2027-Spring-Co-op-Scientific-Data-Support-Analyst---mRNA-Center-of-Excellence---Vaccines--Waltham--MA_R2853711",
+      "title": "2027 Spring Co-op Scientific Data Support Analyst - mRNA Center of Excellence - Vaccines, Waltham, MA",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-05",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:srsdistribution.wd1.myworkdayjobs.com:/job/Norcross-Georgia/Data-Analyst--Intern-_REQ54848",
+      "title": "Data Analyst (Intern)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:stbancorp.wd5.myworkdayjobs.com:/job/Main-Office/Data---Analytics-Associate-Analyst_R-1580",
+      "title": "Data & Analytics Associate Analyst",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-13",
+      "skills": [
+        "data-visualization",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:stryker.wd1.myworkdayjobs.com:/job/Cary-Illinois/Customer-One-Intern--Data-Analyst----Cary--IL_R572734",
+      "title": "Customer One Intern (Data Analyst) - Cary, IL",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:td.wd3.myworkdayjobs.com:/job/Toronto-Ontario/TDAM-Portfolio-Analytics-Data-Analyst-Intern-Co-Op--Winter-202-_R_1506711",
+      "title": "TD Asset Management Portfolio Analytics Data Analyst Intern/Co-Op (Winter 2027)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "data-visualization",
+        "powerbi",
+        "python",
+        "sql",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:tel.wd3.myworkdayjobs.com:/job/Austin-RiverSouth/Business-Intelligence-Analyst-Summer-2027-Intern_R26-01504",
+      "title": "Business Intelligence Analyst Summer 2027 Intern",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-07",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:tucsonaz.wd1.myworkdayjobs.com:/job/Tucson-Police-Department-Headquarters/Data-Analyst-I_JR-1003361",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-24",
+      "skills": [
+        "data-visualization",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:tysonfoods.wd5.myworkdayjobs.com:/job/TRC-IT-HUB---Torreon-El-Fresno-Coahuila-Mexico/IT-Data-Analyst-I-MXT_R0483168-2",
+      "title": "IT Data Analyst I MXT",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:uline.wd1.myworkdayjobs.com:/job/Pleasant-Prairie-WI/Financial-Data-Analyst-Internship---Summer-2027_R265665",
+      "title": "Financial Data Analyst Internship - Summer 2027",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:vanguard.wd5.myworkdayjobs.com:/job/Charlotte-NC/College-to-Corporate-IT-Internship---Data-Analyst--NC-_181767",
+      "title": "College to Corporate IT Internship - Data Analyst (NC)",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:verdantas.wd108.myworkdayjobs.com:/job/San-Ramon-CA/Data-Analyst-I_R-101081",
+      "title": "Data Analyst I",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:vermeer.wd5.myworkdayjobs.com:/job/Pella-Iowa-USA---Corporate-Office/Data-Analyst-I---Operations_REQ-22099",
+      "title": "Data Analyst I - Operations",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:vst.wd5.myworkdayjobs.com:/job/Irving-Texas/Associate-Data-Analyst-Retail_40015958-1",
+      "title": "Associate Data Analyst-Retail",
+      "profession": "data-analyst",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "etl",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:xcelenergy.wd1.myworkdayjobs.com:/job/Denver-CO-80223/Reliability-Data-Analyst-Intern--CO_JR115833",
+      "title": "Reliability Data Analyst Intern- CO",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-07",
+      "skills": [
+        "data-quality",
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:xcelenergy.wd1.myworkdayjobs.com:/job/Minneapolis-MN-55418/Reporting-and-Compliance-Analyst-Intern---MN_JR115608-1",
+      "title": "Reporting and Compliance Analyst Intern - MN",
+      "profession": "data-analyst",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-07",
+      "skills": [
+        "data-visualization",
+        "excel",
+        "powerbi",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    }
+  ]
+}

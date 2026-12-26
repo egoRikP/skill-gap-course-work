@@ -75,13 +75,17 @@ describe('KAN-45: історична вибірка Backend (Node.js)', () => {
   });
 });
 
-/** Файл вибірки кожного напряму: Frontend — базовий, тому без суфікса. */
-const sampleFile = (profession: string) =>
-  profession === 'frontend' ? 'vacancies.json' : `vacancies.${profession}.json`;
+/** Вибірка напряму: основний файл Stapply і доповнення з інших джерел. Frontend — базовий, тому без суфікса. */
+const sampleName = (profession: string) =>
+  profession === 'frontend' ? 'vacancies' : `vacancies.${profession}`;
+const readMain = (profession: string) => readSample(`${sampleName(profession)}.json`);
+const readAdditional = (profession: string) =>
+  readSample(`${sampleName(profession)}.additional.json`);
+const readCurrent = (profession: string) => [...readMain(profession), ...readAdditional(profession)];
 const current = ['frontend', 'backend-nodejs', 'data-analyst', 'full-stack', 'ai-ml-engineer'];
 
 describe.each(current)('вибірка 2025–2026: %s', (profession) => {
-  const sample = readSample(sampleFile(profession));
+  const sample = readCurrent(profession);
   const known = ['backend-nodejs', 'stapply', 'data-analyst', 'ai-ml-engineer'].flatMap((name) =>
     Object.keys(readData(`skill-aliases.${name}.json`) as Record<string, string[]>),
   );
@@ -95,8 +99,17 @@ describe.each(current)('вибірка 2025–2026: %s', (profession) => {
     expect(sample.every((vacancy) => vacancy.skillsProcessed)).toBe(true);
   });
 
-  it('містить лише вакансії 2025–2026 років зі Stapply', () => {
-    expect(new Set(sample.map(({ source }) => source))).toEqual(new Set(['stapply-job-postings']));
+  it('містить лише вакансії 2025–2026 років із погоджених джерел', () => {
+    expect(new Set(readMain(profession).map(({ source }) => source))).toEqual(
+      new Set(['stapply-job-postings']),
+    );
+    const additional = new Set([
+      'open-jobs-daily',
+      'jobtech-historical-ads',
+      'eu-tech-jobs',
+      'job-market-intel-corpus',
+    ]);
+    expect(readAdditional(profession).filter(({ source }) => !additional.has(source))).toEqual([]);
     expect(sample.filter((v) => !/^202[56]-/.test(v.publishedAt ?? ''))).toEqual([]);
   });
 
@@ -107,7 +120,7 @@ describe.each(current)('вибірка 2025–2026: %s', (profession) => {
 
 it('вибірки 2025–2026 не мають спільних записів: імпорт одного напряму не перезапише інший', () => {
   const ids = current.flatMap((profession) =>
-    readSample(sampleFile(profession)).map(({ externalId }) => externalId),
+    readCurrent(profession).map(({ source, externalId }) => `${source}|${externalId}`),
   );
   expect(new Set(ids).size).toBe(ids.length);
 });

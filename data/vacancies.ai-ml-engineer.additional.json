@@ -1,0 +1,2897 @@
+{
+  "vacancies": [
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "1fb51da32636a182",
+      "title": "2026 Graduate Software Engineer - ML Kernels & Runtime Team",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-04",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "3feb298ea9e46081",
+      "title": "Graduate Machine Learning Engineer 2027",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-20",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "pytorch"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "4261b6f224eee734",
+      "title": "Intern Applied AI Engineering / Strategic Consulting (CoE Tiger Team)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-28",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "55af87cad3eb27ac",
+      "title": "Working Student Computer Vision Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-29",
+      "skills": [
+        "computer-vision",
+        "docker",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "7f68f84d68f87d91",
+      "title": "2027 Trinity College Dublin - AI, Data, and Platform Engineering Internship",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-30",
+      "skills": [
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "7fbb334ab3b3ac4f",
+      "title": "ML Engineer Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-19",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "azure",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "82ce438f66fa5f4e",
+      "title": "2026 Graduate Machine Learning Engineer - Applied AI",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-05",
+      "skills": [
+        "machine-learning",
+        "pytorch"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "8c8c65300143a800",
+      "title": "Machine Learning Engineer Intern (Summer 2026)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-13",
+      "skills": [
+        "ai-agents",
+        "docker",
+        "git",
+        "kubernetes",
+        "llm",
+        "machine-learning",
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "a29c0f6a30a8b04a",
+      "title": "Master's Fall Machine Learning Internship (ATG - Visual Search)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-22",
+      "skills": [
+        "computer-vision",
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "statistics",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "a512670ac1b056f1",
+      "title": "University Grad Machine Learning Engineer 2027 (Zurich)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-14",
+      "skills": [
+        "computer-vision",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "statistics",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "d7956b9629db978b",
+      "title": "Associate Applied AI Engineer (APAC) - Orbit Program",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-03-16",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "eu-tech-jobs",
+      "externalId": "dc9e8902f1fcde93",
+      "title": "AI Engineering Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-02",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "azure",
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Arbeitnow:ai-agentic-platform-intern-ai-software-engineering-sandwich-placement-year-london-435228",
+      "title": "AI & Agentic Platform Intern (AI & software engineering sandwich placement year)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-12-01",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "docker",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Arbeitnow:graduate-ai-engineer-london-474833",
+      "title": "Graduate AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-09",
+      "skills": [
+        "ai-agents",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Arbeitnow:jr-ai-engineer-amsterdam-262980",
+      "title": "Jr. AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-11-13",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "azure",
+        "docker",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Arbeitnow:working-student-ai-engineer-llms-rag-ai-agents-berlin-364158",
+      "title": "Working Student AI Engineer – LLMs, RAG & AI Agents",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-30",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "docker",
+        "git",
+        "llm",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Arbeitnow:working-student-ai-engineering-wurzburg-474175",
+      "title": "Working Student (m/f/d) - AI Engineering",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-30",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "azure",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Arbeitnow:working-student-werkstudent-applied-ai-software-engineering-herford-51530",
+      "title": "Working Student / Werkstudent — Applied AI - Software Engineering",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-19",
+      "skills": [
+        "aws",
+        "azure",
+        "docker",
+        "git",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Greenhouse Boards:8002099003",
+      "title": "Machine Learning Engineer 1",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-27",
+      "skills": [
+        "aws",
+        "machine-learning",
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Greenhouse Boards:8138080",
+      "title": "Machine Learning Intern 2027 (Toronto)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-01",
+      "skills": [
+        "computer-vision",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "statistics",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "job-market-intel-corpus",
+      "externalId": "Greenhouse Boards:8140219",
+      "title": "Master's University Grad Machine Learning Engineer 2027 (USA)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-10-01",
+      "skills": [
+        "computer-vision",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "statistics",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "007b1116157619413071ad2e9535ca9bbd1aefb5",
+      "title": "Graduate ML Software Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-07",
+      "skills": [
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "1e8982ba5b7683cffd1e7d72b6162c94abbabeec",
+      "title": "Junior AI Systems Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-11-26",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "31372940",
+      "title": "Junior Visual AI Developer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-19",
+      "skills": [
+        "computer-vision",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "31375975",
+      "title": "Junior Creative AI Developer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [
+        "computer-vision",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "31440715",
+      "title": "Graduate AI Engineer - ADAS AI Agents",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "ai-agents",
+        "computer-vision",
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "34f15832f1f392ecd540399189cc3ad803ec5c2c",
+      "title": "Junior Machine Learning Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-07",
+      "skills": [
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "4240916ba25c6a52cb28b96d07a6d0746ca4f694",
+      "title": "AI Developer Internship",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-06-10",
+      "skills": [
+        "ai-agents",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "676736f2f147892c39b49cb70d6e73245eddcfe7",
+      "title": "Graduate Program 2025: AI Developer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-02-11",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "727309ca8e84848ef8399f63fb49e5eb937b8545",
+      "title": "Summer Intern (Machine Learning)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-03-10",
+      "skills": [
+        "machine-learning",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "73904c1bc84352028c209e7aa7d68c998adbcff5",
+      "title": "Junior AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-30",
+      "skills": [
+        "ai-agents",
+        "docker",
+        "kubernetes",
+        "llm",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "82ef04c55a45c0b940c42d8358e642c53ef554da",
+      "title": "AI Engineer - Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-05-08",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "94270df7c6c780ed3fd66c433ecf729462b20f58",
+      "title": "Junior AI & Industrial Automation Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-07-04",
+      "skills": [
+        "machine-learning",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "9e9d559cb020074f7fd284fa12b6b16abbda5c46",
+      "title": "Junior Machine Learning Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-02-04",
+      "skills": [
+        "git",
+        "machine-learning",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "b352c2c0916ace2c1d2ffaf99683c21eee3c7073",
+      "title": "AI Engineer Internship",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-06-11",
+      "skills": [
+        "ai-agents"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "b686ef3fd05fcaf48bcc76576e2b91994b156174",
+      "title": "Junior Machine Learning Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-02-27",
+      "skills": [
+        "computer-vision",
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "jobtech-historical-ads",
+      "externalId": "b8bb0a685eaa5c26fff342dc98e7b1fe7887e8c1",
+      "title": "R&D Associate Engineer - AI",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-07-08",
+      "skills": [
+        "git",
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:Lightfield:fc93a467-773d-4805-b342-bf470950732d",
+      "title": "Software Engineer, Applied AI (Early Career)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-16",
+      "skills": [
+        "llm",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:almedia:86be9b83-2f9e-48a8-8b25-4c955ef834b7",
+      "title": "Junior Engineer (AI)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-26",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:bland:c8a5c0de-935d-4f76-bc7d-237cbfb2cf55",
+      "title": "Machine Learning Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "pytorch"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:brainco:bb6e555b-8bb1-4cd7-9813-4f82a5ebe839",
+      "title": "Early Career Machine Learning Engineer, Applied AI",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-01-21",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "pytorch",
+        "rag",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:bree:5e79b2fd-164c-4e72-91ef-1b8fd1c5518a",
+      "title": "Machine Learning Engineering, Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-15",
+      "skills": [
+        "machine-learning",
+        "pytorch",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:cantina:16c7915e-9fd7-413f-b7ee-590589fbdc01",
+      "title": "Machine Learning Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-07",
+      "skills": [
+        "aws",
+        "azure",
+        "computer-vision",
+        "docker",
+        "kubernetes",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:cohere:36d1f52f-8270-4652-adf5-5303a0ff341b",
+      "title": "Machine Learning Intern/Co-op  (Winter 2027)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-13",
+      "skills": [
+        "machine-learning",
+        "python",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:gen-digital:b3ab78c4-af7c-4a95-9bbb-f6264e0c3adf",
+      "title": "AI & Machine Learning Engineer I",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-05",
+      "skills": [
+        "machine-learning",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:human-computer-lab:7d13ae27-1f02-4d9b-8d39-e3d9d67df705",
+      "title": "Intern - Software/ML Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-03",
+      "skills": [
+        "computer-vision",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:liveflow:93a4d132-b68c-42d7-ace0-7975661130ba",
+      "title": "Graduate Engineer - AI Agents",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-05",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "llm"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:manex:7c7a9f91-8d59-4a75-a723-eadfe1e3f1bf",
+      "title": "AI Quality Engineer - Working Student (f/m/d)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-03",
+      "skills": [
+        "docker",
+        "llm",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:manex:ba2e6b81-606f-4176-9919-2ee0157a8475",
+      "title": "AI Software Engineer - Internship (f/m/d)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-19",
+      "skills": [
+        "docker",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:mollie:ff439d94-cfb5-4523-8e99-a19edcb56ed6",
+      "title": "Machine Learning Platform Engineer I",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-30",
+      "skills": [
+        "docker",
+        "kubernetes",
+        "machine-learning",
+        "python",
+        "scikit-learn"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:pangramlabs:52d3bc99-944f-4ed7-ae61-8ed5333fff1d",
+      "title": "Machine Learning Engineer (Junior)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-17",
+      "skills": [
+        "aws",
+        "llm",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:persona.ai:ed9a7425-9798-471e-b46a-fefd59570630",
+      "title": "Machine Learning Internship, Manipulation",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-31",
+      "skills": [
+        "aws",
+        "azure",
+        "machine-learning",
+        "pytorch",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:quora:452afc2e-0c79-41f8-8201-1aab7df775db",
+      "title": "Software Engineer, Machine Learning Platform, New Grad - Quora (Remote)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-31",
+      "skills": [
+        "aws",
+        "kubernetes",
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:tacto:6b175aec-f934-4e19-9c0a-3bbc6c3b4825",
+      "title": "(Intern) AI Automation Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-12",
+      "skills": [
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ashby:tilderesearch:b2e145db-0111-47c1-9d9f-e856a057d8ef",
+      "title": "ML Engineer (Internship and Full-time)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-07-14",
+      "skills": [
+        "machine-learning",
+        "pytorch"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "bamboohr:asuresoftware:1058",
+      "title": "Associate AI Software Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-04",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "llm",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "bamboohr:balticapprenticeships:170",
+      "title": "Graduate AI & Automation Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-25",
+      "skills": [
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "bamboohr:skydwellerus:220",
+      "title": "AI Flight Optimization Engineering Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-22",
+      "skills": [
+        "ai-agents",
+        "git",
+        "llm",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "breezy:vosyn:39ef20fe3f2a",
+      "title": "AI Integration & Data Engineer (Vibecoding) - Master-Level Internship",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-17",
+      "skills": [
+        "ai-agents",
+        "git",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "breezy:vosyn:88431c4279c9",
+      "title": "Applied AI Engineer (Agentic Workflows & RAG) - Master-Level Internship",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-17",
+      "skills": [
+        "ai-agents",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "cornerstone:bil:1012",
+      "title": "AI Engineer – Internship",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-02-11",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "dayforce:woodmenlife:2718",
+      "title": "2027 Summer AI Engineer Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "ai-agents",
+        "azure",
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:audaxgroup:4722801005",
+      "title": "AI Engineer Co-Op",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-24",
+      "skills": [
+        "ai-agents",
+        "azure",
+        "git",
+        "machine-learning",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:conga:5182914007",
+      "title": "Associate Software Engineer (AI Platform)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-14",
+      "skills": [
+        "docker",
+        "git",
+        "kubernetes",
+        "machine-learning",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:conga:5209063007",
+      "title": "Associate Software Engineer, AI",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-14",
+      "skills": [
+        "machine-learning",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:darkwolfsolutions:7886153003",
+      "title": "Junior AI Software Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [
+        "aws",
+        "azure",
+        "docker",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:devtechnology:8726074002",
+      "title": "AI/ML Intern (Summer 2027)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-19",
+      "skills": [
+        "machine-learning",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:highmetric:6163544004",
+      "title": "AI Engineer-Anthropic-University/Graduate Level - UK",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-26",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:m9solutions:5227236007",
+      "title": "Jr. Federal AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "aws",
+        "azure",
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:myfundedfutures:4390595009",
+      "title": "Junior Machine Learning Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "docker",
+        "machine-learning",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:nuro:7351061",
+      "title": "Software Engineer, AI Platform - Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-22",
+      "skills": [
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:nuro:7351066",
+      "title": "Software Engineer, AI Platform - New Grad",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-10-22",
+      "skills": [
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:pindropsecurity:7899137",
+      "title": "AI Engineering Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-12",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "docker",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:pmg:8587050002",
+      "title": "Graduate Leadership Program - AI & Software Engineering (January Start)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-20",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:postman:7823417003",
+      "title": "AI Engineer, Internship - Summer 2026 - Applications Open Now",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-01",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:preciselyinternationaljobs:4723447005",
+      "title": "Associate Applied AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [
+        "ai-agents"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:preciselyusjobs:4722721005",
+      "title": "Associate software Engineer (Python AI)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "aws",
+        "azure",
+        "git",
+        "llm",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:sertis:7847750002",
+      "title": "AI/ML Engineer Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-05-22",
+      "skills": [
+        "ai-agents",
+        "computer-vision",
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:sezzle:7906563003",
+      "title": "AI Engineering Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-19",
+      "skills": [
+        "aws",
+        "git",
+        "kubernetes",
+        "llm",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:tensordyne:8692391002",
+      "title": "Jr Software Engineer - ML Runtime - Rust",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-10",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:thenuclearcompany:5285585008",
+      "title": "AI Engineer 1 - Platform Integration & AI/Data",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-29",
+      "skills": [
+        "ai-agents",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:thenuclearcompany:5383163008",
+      "title": "Fall 2026 AI/ML Engineering Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-07",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "llm",
+        "machine-learning",
+        "rag",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:tifin:5981740004",
+      "title": "AI Engineering Intern, TIFIN.ai",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-24",
+      "skills": [
+        "ai-agents",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:towerresearchcapital:8143756",
+      "title": "Intern - AI/ML",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [
+        "ai-agents",
+        "git",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "sql",
+        "statistics",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:voyagertechnologiesinc:4356972009",
+      "title": "Machine Learning Engineer - Associate",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [
+        "computer-vision",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "greenhouse:workato:8492935002",
+      "title": "Intern, AI Engineering",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-04-10",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jazzhr:smadexslu:cvdgaV1pOj",
+      "title": "Machine Learning Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-19",
+      "skills": [
+        "aws",
+        "machine-learning",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:careers.medpace.com:12729",
+      "title": "AI Engineering Intern - Fall 2026",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-06",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "jibe:careers.medpace.com:12863",
+      "title": "AI Engineering Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-21",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:capital:371d503f-1eaf-4c83-a2d8-d312e44bca4d",
+      "title": "Junior AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-30",
+      "skills": [
+        "llm",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:kgroupcompanies:26491a9f-ac14-4f12-a1ff-a2b96bf0356e",
+      "title": "Junior AI Engineer - Onsite",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-14",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:mactores:6ba73d45-b772-455b-92d2-b42544b3f729",
+      "title": "Generative AI Engineer (Intern)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-29",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "lever:zoox:7206fd97-14e4-43a0-b903-ba65dfeee53e",
+      "title": "Contract Student Worker - Machine Learning Engineer - Data Mining & VLM (Full-time)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-07",
+      "skills": [
+        "ai-agents",
+        "computer-vision",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "oraclecloud:egug.fa.us2.oraclecloud.com:26011698",
+      "title": "Campus Undergraduate Summer Internship Program - 2027 AI Engineer, Enterprise Technology Services- New York, NY",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-17",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "oraclecloud:egug.fa.us2.oraclecloud.com:26012982",
+      "title": "Campus Undergraduate Full-Time Engineer - 2027 AI Engineer I, Enterprise Technology Services- New York, NY",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "machine-learning",
+        "python",
+        "r"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "oraclecloud:egug.fa.us2.oraclecloud.com:26013252",
+      "title": "Campus Undergraduate Full-Time Engineer - 2027 AI Engineer I, Enterprise Technology Services- Atlanta, GA",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "oraclecloud:jpmc.fa.oraclecloud.com:210768820",
+      "title": "Machine Learning Engineer, GenAI/ML Associate",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-28",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paycom:56CA827D488C9EDCE842370F906D69ED:327881",
+      "title": "AI Engineer Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-13",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paycom:56CA827D488C9EDCE842370F906D69ED:331290",
+      "title": "AI Software Engineering Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paycom:8B7C9FCA26D4003F25205FA111369368:28818",
+      "title": "AI/ML Engineer I",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paylocity:12776fae-4a6e-4875-99e9-78e5a8621042:4465652",
+      "title": "AI Applications Engineering Internship",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "rag",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "paylocity:67dde78f-b3a5-43a8-9ce2-cffd1f022491:4429295",
+      "title": "Machine Learning Engineer Co-Op",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-19",
+      "skills": [
+        "computer-vision",
+        "git",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "statistics",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.bcg.com:BCG1US56602EXTERNALENGLOBAL",
+      "title": "Forward Deployed AI  Engineer - Consulting (Graduate), BCG X",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-06",
+      "skills": [
+        "machine-learning",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.bcg.com:BCG1US58136EXTERNALENGLOBAL",
+      "title": "Delivery AI Engineering Entry Level, Brazil - X Delivery",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-05-19",
+      "skills": [
+        "aws",
+        "azure",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.excellusbcbs.com:EXBCUSJR103879EXTERNALENUS",
+      "title": "College Intern - AI Engineering - Fall 2026 (Multiple Openings)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "machine-learning",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.hpe.com:HPE1US1211033EXTERNALENUS",
+      "title": "AI Innovation Engineering Internship",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:careers.hpe.com:HPE1US1213583EXTERNALENUS",
+      "title": "AI and Machine Learning Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "phenom:www.yelp.careers:YELPUS14019EXTERNALENUS",
+      "title": "Entry Level Machine Learning Engineer (Remote - Canada)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-05",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "recruitee:aidence:2708781",
+      "title": "Junior Software Engineer, Clinical AI",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-24",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "docker",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "recruitee:huaweicanada:2687968",
+      "title": "Intern Engineer - openJiuwen AI Agent Platform",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-24",
+      "skills": [
+        "ai-agents",
+        "git",
+        "llm",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:AntonPaar1:744000145740049",
+      "title": "Junior AI Engineer (f/m/x)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-26",
+      "skills": [
+        "ai-agents",
+        "azure",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:Aumovio:744000142799570",
+      "title": "AI Automation Engineer Intern [IDA:00054]",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-11",
+      "skills": [
+        "ai-agents",
+        "docker",
+        "llm",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:Aumovio:744000145428219",
+      "title": "AI Web Application Developer Intern [IDA: 00011]",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-25",
+      "skills": [
+        "docker",
+        "llm",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:BoschGroup:744000135674088",
+      "title": "Internship AI Lighthouse & Data engineering",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-03",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:BoschGroup:744000137633884",
+      "title": "AI Software Engineer - Internship (f/m/div.)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-14",
+      "skills": [
+        "ai-agents",
+        "docker",
+        "git",
+        "kubernetes",
+        "llm",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:BoschGroup:744000142038898",
+      "title": "[Internship Program Q4] AI Engineer Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-07",
+      "skills": [
+        "machine-learning",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:BoschGroup:744000147750000",
+      "title": "[Bosch HcP - Internship] Industrial AI Engineer Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-07",
+      "skills": [
+        "ai-agents",
+        "computer-vision",
+        "docker",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "rag",
+        "sql",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:GhobashGroup:744000044225296",
+      "title": "Junior Data & AI Engineer - Emirati",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-02-24",
+      "skills": [
+        "machine-learning",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:JobsForHumanity:744000060143975",
+      "title": "AI Developer intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-05-17",
+      "skills": [
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "smartrecruiters:WilliamsRacing:744000146957079",
+      "title": "Graduate AI Machine Learning Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "git",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "statistics",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "teamtailor:antaretechnology-1748341798.teamtailor.com:6014066",
+      "title": "Graduate - Junior AI / ML Software Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-06-04",
+      "skills": [
+        "ai-agents",
+        "computer-vision",
+        "llm",
+        "machine-learning",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "teamtailor:axiansgroup.teamtailor.com:8116596",
+      "title": "Junior AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-23",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "teamtailor:twodaydenmark.teamtailor.com:8324786",
+      "title": "Early Career Python Developer – Machine Learning &amp; AI",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "ai-agents",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "ukg:recruiting.ultipro.com:TEG1001TEGR:ad4204e8-c7f7-47f1-8177-c9f64730dccc:11ce8665-83bc-4b74-8160-2688d6439d6f",
+      "title": "Associate AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [
+        "llm"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:accora:4A8BA0A44E",
+      "title": "Graduate Technology & AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:cathexis:A790441092",
+      "title": "Associate AI/ML Software Developer (req-261)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-15",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:destinusgroup:5E23867030",
+      "title": "Intern - ML for Computational Fluid Dynamics",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-07",
+      "skills": [
+        "git",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:frontier-medicines:5E53E8D60C",
+      "title": "AI Cheminformatics Engineer I",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-06-25",
+      "skills": [
+        "ai-agents",
+        "machine-learning",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:gek-terna:15662609C3",
+      "title": "Junior AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-17",
+      "skills": [
+        "ai-agents",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:pgtek:DB958E1A45",
+      "title": "Associate Cloud AI Engineer - TS/SCI clearance - Travel",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-07-17",
+      "skills": [
+        "docker",
+        "git",
+        "kubernetes",
+        "machine-learning",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:rapsodo:C227097436",
+      "title": "Junior Computer Vision Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-03-31",
+      "skills": [
+        "computer-vision",
+        "git",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:syntiant:113F994B7B",
+      "title": "Machine Learning Intern - KWS/AED",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "machine-learning",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:talentpluto:6F93C25627",
+      "title": "AI/ML Engineering Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:translation-empire:6E41412053",
+      "title": "Junior AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2025-04-30",
+      "skills": [
+        "machine-learning",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workable:v2-ai:71E4EABF40",
+      "title": "AI Engineering Graduate Program",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-17",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:accenture.wd103.myworkdayjobs.com:/job/Kronberg-Campus-Kronberg-1/AI-Native-Software-Engineering--Junior-_R00345665",
+      "title": "Junior Applied AI Engineer (all genders)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-21",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "azure",
+        "docker",
+        "llm",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:ag.wd3.myworkdayjobs.com:/job/Filton/AGGP2027---Graduate-AI-Engineer_JR10427632",
+      "title": "AGGP2027 - Graduate AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "aws",
+        "computer-vision",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:alcon.wd5.myworkdayjobs.com:/job/Fort-Worth-Texas/XMLNAME-2027-Summer-Software--Data---AI-Engineering-Interns_R-2026-49480",
+      "title": "2027 Summer Software, Data & AI Engineering Interns",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "machine-learning",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:alliancewd.wd3.myworkdayjobs.com:/job/Enstone/AI-Engineering-Student-Placement_JOBREQ_50277401",
+      "title": "AI Engineering Student Placement",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-07",
+      "skills": [
+        "azure",
+        "docker",
+        "machine-learning",
+        "python",
+        "scikit-learn"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:analogdevices.wd1.myworkdayjobs.com:/job/US-MA-Wilmington/AI-ML-Engineer-Intern_R265579",
+      "title": "AI/ML Engineer Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-29",
+      "skills": [
+        "computer-vision",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:bah.wd1.myworkdayjobs.com:/job/San-Antonio-TX/AI-Engineer--Junior_R0247417",
+      "title": "AI Engineer, Junior",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "machine-learning",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:bah.wd1.myworkdayjobs.com:/job/San-Diego-CA/AI-Software-Developer--Junior_R0248284",
+      "title": "AI Software Developer, Junior",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:bah.wd1.myworkdayjobs.com:/job/San-Diego-CA/AI-Software-Developer-Intern_R0248115",
+      "title": "AI Software Developer Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-29",
+      "skills": [
+        "aws",
+        "azure",
+        "docker",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:bmo.wd3.myworkdayjobs.com:/job/Toronto-ON-CAN/Machine-Learning-Developer--New-or-Recent-Graduate-_R260024265",
+      "title": "Machine Learning Developer (New or Recent Graduate)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "aws",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "statistics",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:capitalone.wd12.myworkdayjobs.com:/job/New-York-NY/Current-Master-s--AI-Engineering-Internship-Program---Summer-2027_R249109-1",
+      "title": "Current Master's, AI Engineering Internship Program - Summer 2027",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "azure",
+        "computer-vision",
+        "llm",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:circles.wd103.myworkdayjobs.com:/job/Sri-Lanka/Software-Engineer-I--Data-Science-AI-_R-100418",
+      "title": "Software Engineer I (AI Engineer)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-21",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:cna.wd1.myworkdayjobs.com:/job/Chicago-IL-USA/Technology-Internship-Program--AI-Engineering-_R-8126",
+      "title": "Technology Internship Program (AI Engineering)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-05",
+      "skills": [
+        "machine-learning",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:crowe.wd12.myworkdayjobs.com:/job/Chicago-IL-USA/Machine-Learning-Software-Engineer-1_R-71006",
+      "title": "Machine Learning Software Engineer 1",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-21",
+      "skills": [
+        "docker",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:ecolab.wd1.myworkdayjobs.com:/job/IND---Karnataka---Bangalore---EDC/Associate-AI-Engineer_R00300131",
+      "title": "Associate AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "ai-agents",
+        "llm"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:exelixis.wd1.myworkdayjobs.com:/job/Alameda-CA/Associate-Engineer---AI-and-Agentic_JR7031",
+      "title": "Associate Engineer - AI and Agentic",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-12",
+      "skills": [
+        "ai-agents",
+        "git",
+        "llm",
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:finastra.wd3.myworkdayjobs.com:/job/Atlanta/AI-Engineer-Intern--Summer-2027-_REQ0826_0038079",
+      "title": "AI Engineer Intern (Summer 2027)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-27",
+      "skills": [
+        "aws",
+        "azure",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:geaerospace.wd5.myworkdayjobs.com:/job/Evendale/Applied-AI-Engineer-Co-op---Spring-2027--January-Start-_R5039041-1",
+      "title": "Applied AI Engineer Co-op – Spring 2027 (January Start)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "aws",
+        "azure",
+        "computer-vision",
+        "llm",
+        "machine-learning",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:gilead.wd1.myworkdayjobs.com:/job/United-States---North-Carolina---Raleigh/Intern---CFO---IT--AI-Engineer-_R0054744",
+      "title": "Intern - CFO - IT (AI Engineer)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "ai-agents",
+        "aws"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:healthcare.wd1.myworkdayjobs.com:/job/IN-Bangalore-Kar/Associate-AI-ML-Engineer_R01133394",
+      "title": "Associate AI/ML Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "azure",
+        "llm",
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:hp.wd5.myworkdayjobs.com:/job/Singapore-South-West-Singapore/College-Intern---Machine-Learning-and-Artificial-Intelligence_UNI4651-1",
+      "title": "College Intern - Machine Learning and Artificial Intelligence",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-12",
+      "skills": [
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:huron.wd1.myworkdayjobs.com:/job/Chicago---550-Van-Buren/GenAI-Engineer--Associate_JR-0015456",
+      "title": "GenAI Engineer, Associate",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-12",
+      "skills": [
+        "ai-agents",
+        "aws"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:ing.wd3.myworkdayjobs.com:/job/CDR-Amsterdam---Cedar/Internship---Non-Financial-Risk-AI-Agent-Developer_REQ-10120768",
+      "title": "Internship – Non-Financial Risk AI Agent Developer",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "machine-learning"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:insperity.wd12.myworkdayjobs.com:/job/Kingwood-TX/Artificial-Intelligence-Engineer-I_JR103100",
+      "title": "Artificial Intelligence Engineer I",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-17",
+      "skills": [
+        "git",
+        "llm",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:iqvia.wd1.myworkdayjobs.com:/job/Warsaw-Poland/Junior-Machine-Learning-Engineer_R1556633",
+      "title": "Junior Machine Learning Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-05",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:kyndryl.wd5.myworkdayjobs.com:/job/USDALFRI---Dallas-Frisco-AI-HUB-FRI/Early-Career-Consult-Program---Associate-AI-Engineer_R-66739",
+      "title": "Early Career Consult Program - Associate AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-13",
+      "skills": [
+        "ai-agents",
+        "machine-learning",
+        "python",
+        "rag",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:lilly.wd115.myworkdayjobs.com:/job/US-Indianapolis-IN/AI-Data-Engineering-Intern--BS-_R-110843",
+      "title": "AI Data Engineering Intern (BS)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "machine-learning",
+        "python",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:lilly.wd115.myworkdayjobs.com:/job/US-Indianapolis-IN/AI-Machine-Learning-Engineer-Intern--BS-_R-110846",
+      "title": "AI Machine Learning Engineer Intern (BS)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-04",
+      "skills": [
+        "ai-agents",
+        "machine-learning",
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:micron.wd1.myworkdayjobs.com:/job/Folsom-CA/Intern---AI-Agentic-Systems-Engineer_JR110474",
+      "title": "Intern - AI Agentic Systems Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "azure",
+        "git",
+        "kubernetes",
+        "llm",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:micron.wd1.myworkdayjobs.com:/job/Hyderabad---Phoenix-Aquila-India/Engineer-Associate-Engineer---AI---Automation-Engineer_JR105692",
+      "title": "Engineer/Associate Engineer – AI & Automation Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-28",
+      "skills": [
+        "machine-learning",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:monolithicpower.wd12.myworkdayjobs.com:/job/San-Jose---California/AI-Developer-Intern_R-1756",
+      "title": "AI Developer Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-24",
+      "skills": [
+        "ai-agents",
+        "machine-learning",
+        "python",
+        "pytorch",
+        "rag",
+        "tensorflow"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:motorolasolutions.wd5.myworkdayjobs.com:/job/Chicago-IL/Applied-AI-Engineer-I---Supply-Chain_R67371",
+      "title": "Applied AI Engineer I – Supply Chain",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-01",
+      "skills": [
+        "ai-agents",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:motorolasolutions.wd5.myworkdayjobs.com:/job/Chicago-IL/Supply-Chain-Applied-AI-Engineering-Intern_R67461",
+      "title": "Supply Chain Applied AI Engineering Intern",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-27",
+      "skills": [
+        "ai-agents",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:msd.wd5.myworkdayjobs.com:/job/CZE---Central-Bohemian---Prague-Five/Associate-AI-Engineer_R390838-1",
+      "title": "Associate AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "aws",
+        "docker",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:nike.wd1.myworkdayjobs.com:/job/Beaverton-Oregon/NIKE--Inc-Artificial-Intelligence--Data----Machine-Learning-Engineering-Undergraduate-Internship_R-91110",
+      "title": "NIKE, Inc. Artificial Intelligence, Data, & Machine Learning Engineering Undergraduate Internship",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-03",
+      "skills": [
+        "aws",
+        "computer-vision",
+        "machine-learning",
+        "python",
+        "sql",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:nine.wd105.myworkdayjobs.com:/job/North-Sydney-New-South-Wales/Associate-Software-Engineer-and-AI-Agent-Orchestrator_JR001227-2",
+      "title": "Associate Software Engineer and AI Agent Orchestrator",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-29",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "docker",
+        "git",
+        "kubernetes"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:nttlimited.wd3.myworkdayjobs.com:/job/LUX-Luxembourg-Office/AI-Engineering-Intern---Mistral-AI---Forward-Deployment_R-148688",
+      "title": "AI Engineering Intern – Mistral AI & Forward Deployment",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-08",
+      "skills": [
+        "ai-agents",
+        "docker",
+        "git",
+        "llm",
+        "python",
+        "rag"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:proofpoint.wd5.myworkdayjobs.com:/job/Belfast-Northern-Ireland/Associate-Software-Engineer---AI-Agents--Satori-_R14682",
+      "title": "Associate Software Engineer - AI Agents (Satori)",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-31",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "llm",
+        "python"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:pwc.wd3.myworkdayjobs.com:/job/Cairo---ETIC/ETIC--AI-Engineer---Associate_752966WD",
+      "title": "ETIC, AI Engineer - Associate",
+      "profession": "ai-ml-engineer",
+      "level": "JUNIOR",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-18",
+      "skills": [],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:rockwoolgroup.wd3.myworkdayjobs.com:/job/Hedehusene/Student-Assistant---AI-Engineer_R0035700",
+      "title": "Student Assistant - AI Engineer",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-09-02",
+      "skills": [
+        "azure",
+        "llm",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:talentmanagementsolution.wd3.myworkdayjobs.com:/job/PER---Karachi-PK/Trainee-Software-Developer_R53683",
+      "title": "Trainee Software Developer (AI Focused)",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-20",
+      "skills": [
+        "llm",
+        "machine-learning",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:trendmicro.wd3.myworkdayjobs.com:/job/Cork/Applied-AI-Engineer-Internship_R0010091",
+      "title": "Applied AI Engineer Internship",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-24",
+      "skills": [
+        "ai-agents",
+        "azure",
+        "docker",
+        "git",
+        "llm",
+        "machine-learning",
+        "python",
+        "rag",
+        "sql"
+      ],
+      "skillsProcessed": true
+    },
+    {
+      "source": "open-jobs-daily",
+      "externalId": "workday:workiva.wd503.myworkdayjobs.com:/job/USA---Remote/Summer-2027-Intern---Machine-Learning-Engineering_R12194-1",
+      "title": "Summer 2027 Intern - Machine Learning Engineering",
+      "profession": "ai-ml-engineer",
+      "level": "TRAINEE",
+      "levelSource": "EXPLICIT",
+      "publishedAt": "2026-08-27",
+      "skills": [
+        "ai-agents",
+        "aws",
+        "docker",
+        "git",
+        "kubernetes",
+        "machine-learning",
+        "python",
+        "statistics"
+      ],
+      "skillsProcessed": true
+    }
+  ]
+}
