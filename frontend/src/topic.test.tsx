@@ -41,7 +41,7 @@ describe('сторінка теми', () => {
   it('показує рівні, статтю та зовнішні посилання', async () => {
     open('/goal/topics/html-basics');
     await screen.findByRole('heading', { level: 1, name: 'Основи HTML' });
-    expect(screen.getByText(/потрібен 4/)).toBeDefined();
+    expect(screen.getByText(/Потрібен 4/)).toBeDefined();
     // Практика доступна і на початку, і після матеріалів.
     const practice = screen.getAllByRole('link', { name: 'Практика' });
     expect(practice.map((link) => link.getAttribute('href'))).toEqual([

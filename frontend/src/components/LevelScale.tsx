@@ -29,11 +29,11 @@ export function LevelScale({ current, required, hasStatus = false }: LevelScaleP
   return (
     <div className="grid gap-1.5">
       <p className="text-sm font-semibold">
-        {current !== null && `Ваш рівень: ${current}`}
+        {current !== null && `Ваш рівень: ${current} з ${LEVELS.length}`}
         {current === null && !hasStatus && <span className="text-muted">Не оцінено</span>}
         {required !== undefined && (
           <span className="font-normal text-muted">
-            {current === null && hasStatus ? 'Потрібен рівень' : ' · потрібен'} {required}
+            {current === null && hasStatus ? 'Потрібен рівень' : '. Потрібен'} {required}
           </span>
         )}
       </p>

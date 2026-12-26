@@ -12,6 +12,12 @@ export function stepAction({ type, signal }: RoadmapStep): string {
   return 'Перевірити знання';
 }
 
+/** Рівень за шкалою до 5; null — не оцінено. */
+export const levelFacts = (current: number | null, required: number): string =>
+  current === null
+    ? `Не оцінено. Потрібен рівень ${required} з 5.`
+    : `Ваш рівень: ${current} з 5. Потрібен ${required}.`;
+
 /** Що відомо про тему. Попередній висновок не видаємо за підтверджений рівень. */
 export function stepState({
   signal,
@@ -19,27 +25,27 @@ export function stepState({
   confirmedLevel,
   targetLevel,
 }: RoadmapStep): string {
-  if (confirmedLevel !== null) return `Ваш рівень: ${confirmedLevel} · потрібен ${targetLevel}`;
+  if (confirmedLevel !== null) return levelFacts(confirmedLevel, targetLevel);
   switch (signal) {
     case 'NOT_STUDIED':
-      return 'Ви позначили «Не вивчав»';
+      return 'Ще не вивчали';
     case 'WEAK':
-      return 'Правильних відповідей на старті: 0 з 2';
+      return 'Стартова перевірка: 0 із 2';
     case 'MIXED':
-      return 'Правильних відповідей на старті: 1 з 2';
+      return 'Стартова перевірка: 1 із 2';
     case 'GOOD':
-      return 'Правильних відповідей на старті: 2 з 2';
+      return 'Стартова перевірка: 2 із 2';
     case 'DEFERRED':
       return `Ви впоралися з темою «${deferredBy}»`;
     default:
-      return `Не оцінено · потрібен рівень ${targetLevel}`;
+      return levelFacts(null, targetLevel);
   }
 }
 
 /** Скільки відповідності дасть вивчення теми; для інших кроків користь ще невідома. */
 export function stepGain({ type }: RoadmapStep, potential: number | undefined): string | null {
-  return type === 'LEARNING' && potential ? `до +${formatShare(potential)} до цілі` : null;
+  return type === 'LEARNING' && potential ? `До +${formatShare(potential)} до цілі.` : null;
 }
 
 export const prerequisiteNote = ({ prerequisites }: RoadmapStep): string | null =>
-  prerequisites.length > 0 ? `Бажано спершу: ${formatList(prerequisites)}` : null;
+  prerequisites.length > 0 ? `Бажано спершу: ${formatList(prerequisites)}.` : null;

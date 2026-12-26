@@ -61,7 +61,7 @@ export function CompletedList({ topics, steps, check }: CompletedListProps) {
             <p className="text-sm text-muted">
               {skill}
               {stepOf.get(key)?.completedAt &&
-                ` · завершено ${formatDate(new Date(stepOf.get(key)!.completedAt!))}`}
+                `, завершено ${formatDate(new Date(stepOf.get(key)!.completedAt!))}`}
             </p>
           </div>
           <LevelScale current={confirmedLevel} required={requiredLevel} />

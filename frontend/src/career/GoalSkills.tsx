@@ -4,14 +4,14 @@ import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { formatFrequency, formatPeriod, formatSources, formatVacancies } from '../format';
 import { Bar } from '../market/ShareBar';
-import type { ProfileSample, SkillGap, SkillGapTopic } from './types';
+import type { ProfileSample, SkillGap } from './types';
 
 /** Скільки технологій видно до розгортання. */
 const VISIBLE_COUNT = 3;
 
-/** Технології цілі: зафіксована частота у вакансіях, а докладніше — і стан їхніх тем. */
+/** Технології цілі та їхня зафіксована частота; на телефоні перелік спершу згорнуто. */
 export function GoalSkills({ skillGap }: { skillGap: SkillGap }) {
-  const { profession, level, skills, topics, sample } = skillGap;
+  const { profession, level, skills, sample } = skillGap;
   const [isExpanded, setIsExpanded] = useState(false);
   const id = useId();
   const analyticsLink = (skill: string) =>
@@ -38,11 +38,14 @@ export function GoalSkills({ skillGap }: { skillGap: SkillGap }) {
           onClick={() => setIsExpanded(!isExpanded)}
           className="-mx-4 text-primary print:hidden"
         >
-          {isExpanded ? 'Згорнути' : `Детальніше · усі ${skills.length}`}
+          {isExpanded ? 'Згорнути' : `Детальніше: усі ${skills.length}`}
           <Icon name="down" className={`size-4 ${isExpanded ? 'rotate-180' : ''}`} />
         </Button>
       </div>
-      <ul id={id} className="mt-3 grid gap-x-7 gap-y-4 sm:grid-cols-3">
+      <ul
+        id={id}
+        className={`mt-3 gap-x-7 gap-y-4 sm:grid-cols-3 ${isExpanded ? 'grid' : 'hidden sm:grid print:grid'}`}
+      >
         {skills.map(({ key, name, marketShare }, index) => (
           <li
             key={key}
@@ -68,9 +71,6 @@ export function GoalSkills({ skillGap }: { skillGap: SkillGap }) {
             <div className="flex">
               <Bar share={marketShare ?? 0} className="h-1.5" />
             </div>
-            <div className={isExpanded ? '' : 'hidden print:block'}>
-              <TopicStates topics={topics.filter(({ skillKey }) => skillKey === key)} />
-            </div>
           </li>
         ))}
       </ul>
@@ -83,49 +83,28 @@ export function GoalSkills({ skillGap }: { skillGap: SkillGap }) {
   );
 }
 
-/** Стани не змішуємо: неоцінена тема — не прогалина. */
-function TopicStates({ topics }: { topics: SkillGapTopic[] }) {
-  const unknown = topics.filter(({ gap }) => gap === null).length;
-  const satisfied = topics.filter(({ gap }) => gap === 0).length;
-  const states = [
-    { label: 'виконано', count: satisfied, color: 'text-success' },
-    { label: 'прогалини', count: topics.length - unknown - satisfied, color: 'text-warning' },
-    { label: 'не оцінено', count: unknown, color: 'text-muted' },
-  ].filter(({ count }) => count > 0);
-  return (
-    <p className="text-sm text-muted">
-      Теми:{' '}
-      {states.map(({ label, count, color }, index) => (
-        <span key={label}>
-          {index > 0 && ' · '}
-          <span className={`whitespace-nowrap ${color}`}>
-            {label} {count}
-          </span>
-        </span>
-      ))}
-    </p>
-  );
-}
-
-/** Обсяг і джерела вибірки — у докладному вигляді; про замалу вибірку попереджаємо завжди. */
+/** Обсяг, джерела й період вибірки, за якою зафіксовано частоти; про замалу — попередження. */
 function SampleNote({ sample, isExpanded }: { sample: ProfileSample; isExpanded: boolean }) {
   const { size, minSize, sources, period } = sample;
+  if (size === 0) {
+    return (
+      <p className="text-sm text-muted">
+        Під час публікації профілю вакансій не було, тож частоти невідомі.
+      </p>
+    );
+  }
   return (
-    <p className="text-sm text-muted">
-      {size === 0 ? (
-        'Під час публікації профілю вакансій не було, тож частоти невідомі.'
-      ) : (
-        <>
-          Частка вакансій, у яких згадано технологію
-          <span className={isExpanded || size < minSize ? '' : 'hidden print:inline'}>
-            {' · '}
-            {[formatVacancies(size), formatSources(sources), period && formatPeriod(period)]
-              .filter(Boolean)
-              .join(' · ')}
-          </span>
-          {size < minSize && `. Вакансій менше ${minSize}, тому частоти нестабільні.`}
-        </>
-      )}
-    </p>
+    <div className="text-sm text-muted">
+      {/* На телефоні в згорнутому вигляді часток не видно. */}
+      <p className={isExpanded ? '' : 'hidden sm:block print:block'}>
+        Частка вакансій, у яких згадано технологію.
+      </p>
+      <p>
+        {[formatVacancies(size), formatSources(sources), period && formatPeriod(period)]
+          .filter(Boolean)
+          .join(', ')}
+        {size < minSize && `. Вакансій менше ${minSize}, тому частоти нестабільні.`}
+      </p>
+    </div>
   );
 }

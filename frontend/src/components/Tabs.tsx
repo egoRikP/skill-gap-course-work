@@ -18,7 +18,7 @@ const LIST = {
 };
 const TAB = {
   line: 'border-b-2 border-line px-2 aria-selected:border-primary sm:text-base',
-  pill: 'rounded-full px-4 aria-selected:bg-tint',
+  pill: 'rounded-full px-2.5 sm:px-4 aria-selected:bg-tint',
 };
 
 /** Вкладки за WAI-ARIA: стрілки перемикають, Tab переходить до вмісту. */

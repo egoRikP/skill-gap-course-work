@@ -40,7 +40,7 @@ export function StartIntro({ topics, onStarted, onStale, children }: StartIntroP
         <legend className="font-semibold">Що ви вже вивчали?</legend>
         <p className="text-sm text-muted">
           Позначте теми, навіть якщо не впевнені: питання будуть лише з них і їхніх основ. Решта
-          потрапить у карту як «Не вивчав».
+          потрапить у карту як «Ще не вивчали».
         </p>
         <Button
           variant="secondary"
